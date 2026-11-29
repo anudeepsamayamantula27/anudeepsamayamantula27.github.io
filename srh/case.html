@@ -64,7 +64,83 @@
 .risks{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:1100px}
 .risks li{padding:20px 22px 20px 52px;position:relative;border-radius:16px;background:var(--bg2);border:1px solid var(--line);font-size:17px;color:#dcd8d2}
 .risks li::before{content:"!";position:absolute;left:18px;top:18px;width:22px;height:22px;border-radius:50%;background:rgba(242,101,34,.2);color:var(--or);font:700 13px/22px var(--mono);text-align:center}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1280px;margin-top:22px}
+.chart{padding:22px 24px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.chart h4{font:700 16px/1.3 var(--body);color:var(--tx);margin:0}
+.chart small{display:block;font:12px/1.4 var(--mono);color:var(--mut);margin:4px 0 16px;letter-spacing:.02em}
+.hb{display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:9px 12px;align-items:center}
+.hb span{font-size:14px;color:#cfc9c2;line-height:1.25}
+.hb .tr{position:relative;height:22px}
+.hb .br{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:#5d524b;min-width:2px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.hb .br.hi{background:var(--or)}
+.hb .vl{position:absolute;top:50%;transform:translateY(-50%);font:700 13px var(--mono);color:var(--tx);white-space:nowrap;padding-left:8px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:22px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cols i{display:block;width:100%;max-width:64px;border-radius:4px 4px 0 0;background:#5d524b;transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.cols i.hi{background:var(--or)}
+.cols b{font:700 13px var(--mono);color:var(--tx);margin-bottom:6px}
+.cols span{font:12px var(--mono);color:var(--mut);margin-top:8px}
+.cal{display:grid;grid-template-columns:90px repeat(12,1fr);gap:4px;align-items:center;font:11px var(--mono);color:var(--mut)}
+.cal em{font-style:normal;text-align:center}
+.cal .rl{color:#cfc9c2;font-size:12px}
+.cal .c{height:34px;border-radius:4px;background:#241f1c;display:grid;place-items:center;font:700 10px var(--mono);color:#0b0a0b}
+.cal .c.on{background:var(--or)} .cal .c.on2{background:var(--gold)}
+.chart.wide{grid-column:1/-1}
+.c-two .chart{margin-top:18px}
+@media (max-width:760px){.charts{grid-template-columns:1fr}.cal{grid-template-columns:62px repeat(12,1fr);gap:2px}.cal .c{height:26px;font-size:8px}}
 @media (max-width:760px){.pilot-t th{width:78px}.pilot-t{font-size:15px}}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1280px}
+.ch{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.ch h4{font:400 clamp(22px,2vw,28px)/1.05 var(--disp);text-transform:uppercase;margin:0}
+.ch .sub{font:12px/1.4 var(--mono);color:var(--mut);margin:6px 0 18px;letter-spacing:.04em}
+.ch-stack{display:flex;height:34px;border-radius:10px;overflow:hidden;background:#1d1a1b}
+.ch-stack i{display:block;height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .ch-stack i{width:var(--w)}
+.ch-leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:#d6d2cc}
+.ch-leg span{display:flex;align-items:center;gap:8px}
+.ch-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ch-leg b{font-weight:700;color:var(--tx)}
+.ch-bars{display:grid;gap:10px}
+.ch-bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 44px;gap:12px;align-items:center;font-size:14px;color:#d6d2cc}
+.ch-bar div{height:16px;border-radius:8px;background:#1d1a1b;overflow:hidden}
+.ch-bar div i{display:block;height:100%;width:0;border-radius:8px;background:#6b5446;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.ch-bar.hl div i{background:linear-gradient(90deg,var(--or),var(--gold))}
+.ch-bar.hl{color:var(--tx);font-weight:600}
+.in .ch-bar div i{width:var(--w)}
+.ch-bar b{text-align:right;font:700 14px var(--mono);color:var(--tx)}
+.ch-donut{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ch-donut svg{width:170px;height:170px;flex:none}
+.ch-donut circle{transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
+.ch-donut .ch-leg{flex-direction:column;margin:0}
+.ch-cols{display:flex;align-items:flex-end;gap:12px;height:170px;padding-top:10px}
+.ch-cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font:700 13px var(--mono);color:var(--mut)}
+.ch-cols i{display:block;width:100%;max-width:56px;height:0;border-radius:8px 8px 3px 3px;background:#6b5446;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.ch-cols div.hl i{background:linear-gradient(180deg,var(--gold),var(--or))}
+.ch-cols div.hl{color:var(--tx)}
+.in .ch-cols i{height:var(--h)}
+.ch-x{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:grid;gap:10px}
+.ch-x .ch-bar{grid-template-columns:minmax(120px,48%) 1fr 48px}
+.brand-ch{margin-top:22px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.brand-ch .ch-bar{grid-template-columns:52px 1fr 70px;font:700 15px var(--mono)}
+.brand-ch .ch-bar div{height:26px;border-radius:8px}
+.brand-ch .ch-bar div i{border-radius:8px}
+.brand-ch p{font:12px var(--mono);color:var(--mut);margin-top:10px}
+.fcal{max-width:1280px;display:grid;gap:12px}
+.fcal-row{display:grid;grid-template-columns:150px repeat(12,1fr);gap:6px;align-items:center}
+.fcal-row>span:first-child{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.fcal-row i{height:48px;border-radius:10px;background:#1a1718;border:1px solid var(--line);display:grid;place-items:center;font:700 11px var(--mono);font-style:normal;color:#5d5550;transition:background .6s,color .6s}
+.fcal-row.m i{height:auto;background:none;border:0;color:var(--mut)}
+.in .fcal-row i.on{background:linear-gradient(180deg,var(--or),#c8470f);border-color:var(--or);color:#fff}
+.in .fcal-row i.on.o{background:linear-gradient(180deg,var(--gold),#d99000);color:#1a0d04;border-color:var(--gold)}
+.fcal-row i:empty::after{content:attr(data-m);font-size:10px;color:#4f4843}
+@media (max-width:760px){.fcal-row.m{display:none}}
+.fcal-cap{font-size:16px;color:#d6d2cc;margin-top:8px}
+.up-bar{display:flex;height:40px;border-radius:12px;overflow:hidden;margin-top:20px;background:#1d1a1b}
+.up-bar i{display:grid;place-items:center;width:0;font:700 13px var(--mono);font-style:normal;color:#1a0d04;white-space:nowrap;overflow:hidden;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .up-bar i{width:var(--w)}
+.up-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:15px;color:#e2ded8}
+.up-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+@media (max-width:760px){.charts{grid-template-columns:1fr}.fcal-row{grid-template-columns:repeat(12,1fr)}.fcal-row>span:first-child{grid-column:1/-1}.fcal-row i{height:34px;font-size:9px}.ch-bar{grid-template-columns:minmax(100px,42%) 1fr 36px;font-size:13px}}
 @media (max-width:760px){.c-two{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:6px}.c-hero{padding-top:70px}}
 </style>
 </head>
@@ -93,17 +169,19 @@
   <div class="c-res" id="c-res"></div>
   <section class="sec"><div class="c-two">
     <div data-reveal><p class="eyebrow">Context</p><h3>The situation</h3><p id="c-context"></p></div>
-    <div data-reveal><p class="eyebrow">Problem</p><h3>What was broken</h3><p id="c-problem"></p></div>
+    <div data-reveal><p class="eyebrow">Problem</p><h3>What was broken</h3><p id="c-problem"></p><div id="ch-situation"></div></div>
   </div></section>
   <section class="sec" id="c-hyp-sec" style="padding-top:0" hidden><div class="c-two">
     <div data-reveal><p class="eyebrow">My hypothesis</p><h3>What I assumed</h3><p id="c-hyp"></p></div>
     <div data-reveal><p class="eyebrow">The test</p><h3>How I checked</h3><p id="c-method"></p></div>
   </div></section>
-  <section class="sec" id="c-find-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What 247 SRH fans told me</p><h2>Awareness isn't the gap. <span class="fire">Buying is.</span></h2></header><div class="finds" id="c-finds"></div></section>
+  <section class="sec" id="c-find-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What 247 SRH fans told me</p><h2>Awareness isn't the gap. <span class="fire">Buying is.</span></h2></header><div class="finds" id="c-finds"></div><div class="charts" id="ch-findings"></div></section>
+  <section class="sec" id="c-chart-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The data</p><h2>In <span class="fire">charts</span></h2></header><div class="charts" id="c-charts"></div></section>
   <section class="sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">Play by play</p><h2>What I <span class="fire">did</span></h2></header><ol class="steps" id="c-steps"></ol></section>
+  <section class="sec" id="c-cal-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The fan calendar</p><h2>3 months <span class="fire">→ 7</span></h2></header><div class="fcal" id="c-cal" data-reveal></div></section>
   <section class="sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">Big calls</p><h2>Decisions and <span class="fire">why</span></h2></header><div class="decs" id="c-decs"></div></section>
-  <section class="sec" id="c-pilot-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The test</p><h2>4 Nights. <span class="fire">Then go or stop.</span></h2></header><table class="pilot-t" id="c-pilot"></table></section>
-  <section class="sec" id="c-up-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What it could be worth</p><h2>The <span class="fire">upside</span></h2></header><div class="upside" data-reveal><b id="c-up-v"></b><p id="c-up-t"></p><p>The 4 Nights are step one. If they work, the Passport becomes a paid One Orange Army membership across all three Sunrisers teams.</p></div></section>
+  <section class="sec" id="c-pilot-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The test</p><h2>4 Nights. <span class="fire">Then go or stop.</span></h2></header><table class="pilot-t" id="c-pilot"></table><div class="charts" id="ch-pilot" style="grid-template-columns:1fr"></div></section>
+  <section class="sec" id="c-up-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What it could be worth</p><h2>The <span class="fire">upside</span></h2></header><div class="upside" data-reveal><b id="c-up-v"></b><p id="c-up-t"></p><div id="ch-upside" style="margin-top:18px"></div><p>The 4 Nights are step one. If they work, the Passport becomes a paid One Orange Army membership across all three Sunrisers teams.</p></div></section>
   <section class="sec" id="c-risk-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">Honest limits</p><h2>What could <span class="fire">go wrong</span></h2></header><ul class="risks" id="c-risks"></ul></section>
   <section class="sec" id="c-pages-sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">From the deck</p><h2>The <span class="fire">work</span></h2></header><div class="pages" id="c-pages"></div></section>
   <section class="sec" style="padding-top:0">
@@ -118,6 +196,17 @@
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var $=function(id){return document.getElementById(id);};
   var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=2','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
+  function chart(c){
+    var fmt=function(v){return (c.fmt||'{v}').replace('{v}',v);},h='';
+    if(c.type==='calendar'){var M=['J','F','M','A','M','J','J','A','S','O','N','D'],today={2:'SRH',3:'SRH',4:'SRH'},plan={0:'SEC',1:'SEC',2:'SRH',3:'SRH',4:'SRH',6:'LDS',7:'LDS'};
+      var row=function(lab,m){return '<span class="rl">'+lab+'</span>'+M.map(function(x,i){return '<div class="c'+(m[i]?(m[i]==='SRH'?' on':' on2'):'')+'" title="'+(m[i]?m[i]:'no Sunrisers cricket to gather for')+'">'+(m[i]||'')+'</div>';}).join('');};
+      h='<div class="cal"><span></span>'+M.map(function(x){return '<em>'+x+'</em>';}).join('')+row('Today',today)+row('With One Orange Army',plan)+'</div>';
+      return '<div class="chart wide" data-reveal><h4>'+esc(c.title)+': 3 months → 7</h4><small>'+esc(c.note)+' · SRH = IPL, SEC = Eastern Cape (SA20), LDS = Leeds (The Hundred)</small>'+h+'</div>';}
+    var max=Math.max.apply(null,c.data.map(function(d){return d[1];}));
+    if(c.type==='cols'){h='<div class="cols">'+c.data.map(function(d){return '<div title="'+esc(d[0])+': '+d[1]+'"><b>'+fmt(d[1])+'</b><i class="'+(d[2]?'hi':'')+'" style="height:'+(d[1]/max*100).toFixed(1)+'%"></i><span>'+esc(d[0])+'</span></div>';}).join('')+'</div>';}
+    else{h='<div class="hb">'+c.data.map(function(d){var w=(d[1]/max*82).toFixed(1);return '<span>'+esc(d[0])+'</span><div class="tr" title="'+esc(d[0])+': '+fmt(d[1])+'"><div class="br'+(d[2]?' hi':'')+'" style="width:'+w+'%"></div><b class="vl" style="left:'+w+'%">'+fmt(d[1])+'</b></div>';}).join('')+'</div>';}
+    return '<div class="chart" data-reveal><h4>'+esc(c.title)+'</h4><small>'+esc(c.note)+'</small>'+h+'</div>';
+  }
   var slug=new URLSearchParams(location.search).get('p')||'one-orange-army';
   var mb=document.querySelector('.hd-menu'),nav=$('hd-nav');
   mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));});
@@ -138,6 +227,7 @@
     if(pg.pilot){$('c-pilot').innerHTML=pg.pilot.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('');$('c-pilot-sec').hidden=false;}
     if(pg.upside){$('c-up-v').textContent=pg.upside.value;$('c-up-t').textContent=pg.upside.text;$('c-up-sec').hidden=false;}
     if(pg.risks){$('c-risks').innerHTML=pg.risks.map(function(x){return '<li data-reveal>'+esc(x)+'</li>';}).join('');$('c-risk-sec').hidden=false;}
+    (pg.charts||[]).forEach(function(c){var host=$('ch-'+c.at);if(!host)return;host.insertAdjacentHTML('beforeend',chart(c));});
     $('c-steps').innerHTML=(pg.what_i_did||[]).map(function(s){return '<li data-reveal><p>'+esc(s)+'</p></li>';}).join('');
     $('c-decs').innerHTML=(pg.decisions||[]).map(function(x){return '<div data-reveal><b>'+esc(x.choice)+'</b><p>'+esc(x.why)+'</p></div>';}).join('');
     var imgs=(pg.images||[]).slice(1).filter(function(i){return i.indexOf('kit/')<0;});
@@ -145,6 +235,25 @@
     else $('c-pages-sec').hidden=true;
     $('c-learned').textContent=pg.learned||'';$('c-next').textContent=pg.next||'';
     if(PDF[slug]){$('c-pdf').href=PDF[slug];$('c-pdf').hidden=false;if(slug==='one-orange-army')$('c-pdf').textContent='Download the one-page plan (PDF)';}
+    var C=pg.viz;
+    if(C){
+      var COL=['#F26522','#FFB000','#8a6a55','#4a3f3a','#2f2a29'],pct=function(a,b){return Math.round(100*a/b)+'%';},sum=function(r){return r.reduce(function(t,x){return t+x[1];},0);};
+      var bars=function(rows,hl,tot){var mx=Math.max.apply(null,rows.map(function(r){return r[1];}));return '<div class="ch-bars">'+rows.map(function(r,i){var h=(hl===i||(Array.isArray(hl)&&hl.indexOf(i)>=0));return '<div class="ch-bar'+(h?' hl':'')+'"><span>'+esc(r[0])+'</span><div><i style="--w:'+(100*r[1]/(tot||mx)).toFixed(1)+'%"></i></div><b>'+(tot?pct(r[1],tot):r[1])+'</b></div>';}).join('')+'</div>';};
+      var extra=function(x){return x?'<div class="ch-x">'+x.map(function(e){return '<div class="ch-bar hl"><span>'+esc(e[0])+'</span><div><i style="--w:'+(100*e[1]/e[2]).toFixed(1)+'%"></i></div><b>'+pct(e[1],e[2])+'</b></div>';}).join('')+'</div>':'';};
+      var html=C.grid.map(function(g){var t=sum(g.rows),body='';
+        if(g.type==='stack'){body='<div class="ch-stack">'+g.rows.map(function(r,i){return '<i style="--w:'+(100*r[1]/t).toFixed(2)+'%;background:'+(g.hl===undefined?COL[i]:(i===g.hl?COL[0]:COL[2+(i%3)]))+'"></i>';}).join('')+'</div><div class="ch-leg">'+g.rows.map(function(r,i){return '<span><i style="background:'+(g.hl===undefined?COL[i]:(i===g.hl?COL[0]:COL[2+(i%3)]))+'"></i>'+esc(r[0])+' <b>'+pct(r[1],t)+'</b></span>';}).join('')+'</div>';}
+        else if(g.type==='bars'){body=bars(g.rows,g.hl);}
+        else if(g.type==='cols'){var mx=Math.max.apply(null,g.rows.map(function(r){return r[1];}));body='<div class="ch-cols">'+g.rows.map(function(r,i){return '<div class="'+(g.hl.indexOf(i)>=0?'hl':'')+'"><span>'+pct(r[1],t)+'</span><i style="--h:'+(100*r[1]/mx).toFixed(1)+'%"></i><span>'+esc(r[0])+'</span></div>';}).join('')+'</div>';}
+        else if(g.type==='donut'){var R=60,Cc=2*Math.PI*R,off=0,seg=g.rows.map(function(r,i){var L=Cc*r[1]/t,c='<circle r="'+R+'" cx="85" cy="85" fill="none" stroke="'+[COL[0],COL[1],COL[2],COL[3]][i]+'" stroke-width="26" stroke-dasharray="'+L.toFixed(1)+' '+Cc.toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 85 85)"/>';off+=L;return c;}).join('');
+          body='<div class="ch-donut"><svg viewBox="0 0 170 170" role="img" aria-label="'+esc(g.title)+'">'+seg+'<text x="85" y="82" text-anchor="middle" fill="#F5F2EE" style="font:400 30px Anton,Impact,sans-serif">'+esc(g.center[0])+'</text><text x="85" y="100" text-anchor="middle" fill="#a49c95" style="font:9px Space Mono,monospace">no official</text><text x="85" y="111" text-anchor="middle" fill="#a49c95" style="font:9px Space Mono,monospace">merch</text></svg><div class="ch-leg">'+g.rows.map(function(r,i){return '<span><i style="background:'+[COL[0],COL[1],COL[2],COL[3]][i]+'"></i>'+esc(r[0])+' <b>'+pct(r[1],t)+'</b></span>';}).join('')+'</div></div>';}
+        return '<div class="ch" data-reveal><h4>'+esc(g.title)+'</h4><p class="sub">'+esc(g.sub)+'</p>'+body+extra(g.extra)+'</div>';}).join('');
+      $('c-charts').innerHTML=html;$('c-chart-sec').hidden=false;
+      if(C.brand){var bd=document.createElement('div');bd.className='brand-ch';bd.setAttribute('data-reveal','');var mxb=Math.max.apply(null,C.brand.rows.map(function(r){return r[1];}));bd.innerHTML='<div class="ch-bars">'+C.brand.rows.map(function(r,i){return '<div class="ch-bar'+(i===1?' hl':'')+'"><span>'+esc(r[0])+'</span><div><i style="--w:'+(100*r[1]/mxb).toFixed(1)+'%"></i></div><b>$'+r[1]+'M</b></div>';}).join('')+'</div><p>'+esc(C.brand.title)+' · '+esc(C.brand.note)+'</p>';$('c-problem').parentNode.appendChild(bd);}
+      if(C.calendar){var cal=C.calendar,on=function(list){var m={};list.forEach(function(x){if(Array.isArray(x))m[x[0]]=x[1];else m[x]='SRH';});return m;},T=on(cal.today),P=on(cal.plan);
+        var row=function(lab,M){return '<div class="fcal-row"><span>'+esc(lab)+'</span>'+cal.months.map(function(mo,i){return '<i data-m="'+mo+'" class="'+(M[i]?'on'+(M[i]!=='SRH'?' o':''):'')+'">'+(M[i]||'')+'</i>';}).join('')+'</div>';};
+        $('c-cal').innerHTML='<div class="fcal-row m"><span></span>'+cal.months.map(function(m){return '<i>'+m+'</i>';}).join('')+'</div>'+row('Today',T)+row('With One Orange Army',P)+'<p class="fcal-cap">Orange: Hyderabad (IPL). Gold: Eastern Cape (SA20) and Leeds (The Hundred), watched together in Hyderabad.</p>';$('c-cal-sec').hidden=false;}
+      if(C.upside){var u=C.upside,tu=sum(u.rows),ub=document.createElement('div');ub.innerHTML='<div class="up-bar">'+u.rows.map(function(r,i){return '<i style="--w:'+(100*r[1]/tu).toFixed(1)+'%;background:'+(i?'#FFB000':'#F26522')+'">₹'+r[1]+'L</i>';}).join('')+'</div><div class="up-leg">'+u.rows.map(function(r,i){return '<span><i style="background:'+(i?'#FFB000':'#F26522')+'"></i>'+esc(r[0])+' = ₹'+r[1]+'L</span>';}).join('')+'<span>Pilot cost: ₹'+u.cost[0]+'–'+u.cost[1]+'L</span></div>';$('c-up-t').parentNode.insertBefore(ub,$('c-up-t'));}
+    }
     var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
     if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){o.observe(e);});}
     else els.forEach(function(e){e.classList.add('in');});

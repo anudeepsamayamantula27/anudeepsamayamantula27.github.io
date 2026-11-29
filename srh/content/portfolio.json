@@ -571,7 +571,306 @@
         "The sample is engaged fans: 96% watched 8+ SRH matches in 2026, and most came through fan accounts on X. Casual fans may say no; I'm interviewing some to check.",
         "People say 'I'd go' and 'I'd pay' more easily than they do. That's why it starts as 4 cheap Nights with a go/stop, not a launch.",
         "Franchises earn most of their money from the BCCI central pool, so fan revenue may look small. The pilot also earns data and loyalty that sponsors pay for."
-      ]
+      ],
+      "viz": {
+        "brand": {
+          "title": "Brand value, 2026",
+          "unit": "$M",
+          "rows": [
+            [
+              "CSK",
+              244
+            ],
+            [
+              "SRH",
+              168
+            ]
+          ],
+          "note": "Houlihan Lokey 2026 via CricTracker"
+        },
+        "grid": [
+          {
+            "type": "stack",
+            "title": "Do they follow Eastern Cape and Leeds?",
+            "sub": "247 SRH fans · 98% already knew both teams",
+            "rows": [
+              [
+                "Regularly",
+                166
+              ],
+              [
+                "Sometimes",
+                74
+              ],
+              [
+                "No",
+                7
+              ]
+            ]
+          },
+          {
+            "type": "stack",
+            "title": "When did they last watch SRH at Uppal?",
+            "sub": "247 SRH fans",
+            "rows": [
+              [
+                "IPL 2026",
+                104
+              ],
+              [
+                "IPL 2025",
+                19
+              ],
+              [
+                "Before 2025",
+                32
+              ],
+              [
+                "Never",
+                92
+              ]
+            ],
+            "hl": 3,
+            "extra": [
+              [
+                "Never, living in Hyderabad",
+                36,
+                142
+              ],
+              [
+                "Never, living elsewhere",
+                56,
+                105
+              ]
+            ]
+          },
+          {
+            "type": "bars",
+            "title": "What was hardest at Uppal?",
+            "sub": "Fans who have been · mentions",
+            "rows": [
+              [
+                "Getting tickets",
+                116
+              ],
+              [
+                "Prices inside",
+                59
+              ],
+              [
+                "Food and water",
+                48
+              ],
+              [
+                "Queues at entry",
+                38
+              ],
+              [
+                "Getting there or parking",
+                36
+              ],
+              [
+                "Seating or view",
+                30
+              ]
+            ],
+            "hl": 0
+          },
+          {
+            "type": "donut",
+            "title": "What SRH merch do they own?",
+            "sub": "247 SRH fans",
+            "rows": [
+              [
+                "None",
+                107
+              ],
+              [
+                "Only copies",
+                79
+              ],
+              [
+                "Official",
+                51
+              ],
+              [
+                "Both",
+                10
+              ]
+            ],
+            "center": [
+              "75%",
+              "no official merch"
+            ]
+          },
+          {
+            "type": "cols",
+            "title": "Would they go to a local watch-along?",
+            "sub": "142 Hyderabad SRH fans · 1 = not at all, 5 = definitely",
+            "rows": [
+              [
+                "1",
+                13
+              ],
+              [
+                "2",
+                11
+              ],
+              [
+                "3",
+                31
+              ],
+              [
+                "4",
+                25
+              ],
+              [
+                "5",
+                62
+              ]
+            ],
+            "hl": [
+              3,
+              4
+            ],
+            "extra": [
+              [
+                "SRH fans rating 4–5",
+                147,
+                247
+              ],
+              [
+                "Other teams' fans rating 4–5",
+                49,
+                106
+              ]
+            ]
+          },
+          {
+            "type": "stack",
+            "title": "Would they pay for a yearly membership?",
+            "sub": "247 SRH fans",
+            "rows": [
+              [
+                "No",
+                114
+              ],
+              [
+                "Up to ₹500",
+                93
+              ],
+              [
+                "₹500–1,500",
+                30
+              ],
+              [
+                "Over ₹1,500",
+                10
+              ]
+            ],
+            "hl": 1
+          },
+          {
+            "type": "bars",
+            "title": "What would keep them connected between seasons?",
+            "sub": "247 SRH fans · pick up to 3",
+            "rows": [
+              [
+                "Behind-the-scenes content",
+                130
+              ],
+              [
+                "Watch-alongs for the other teams",
+                84
+              ],
+              [
+                "Local fan meet-ups",
+                77
+              ],
+              [
+                "Nothing, only during the IPL",
+                72
+              ],
+              [
+                "Membership with perks",
+                60
+              ],
+              [
+                "Prediction games",
+                39
+              ]
+            ],
+            "hl": 1
+          }
+        ],
+        "calendar": {
+          "months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "today": [
+            2,
+            3,
+            4
+          ],
+          "plan": [
+            [
+              0,
+              "SEC"
+            ],
+            [
+              1,
+              "SEC"
+            ],
+            [
+              2,
+              "SRH"
+            ],
+            [
+              3,
+              "SRH"
+            ],
+            [
+              4,
+              "SRH"
+            ],
+            [
+              6,
+              "LDS"
+            ],
+            [
+              7,
+              "LDS"
+            ]
+          ]
+        },
+        "upside": {
+          "rows": [
+            [
+              "Memberships: 5,000 × ₹500",
+              25
+            ],
+            [
+              "Official jerseys: 1,000 × ₹899",
+              9
+            ]
+          ],
+          "cost": [
+            0.22,
+            0.78
+          ]
+        }
+      }
     },
     "nivia-india-jersey": {
       "context": "NIVIA, an Indian sports brand founded in 1934, became the national football team's kit maker in 2026. Fans already buy unofficial jerseys at about ₹999, while official premium jerseys sit at ₹4,299–7,999.",
