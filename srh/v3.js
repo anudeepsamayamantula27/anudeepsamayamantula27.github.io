@@ -189,7 +189,7 @@
   if (!RM) {
     sizeEm(); addEventListener('resize', sizeEm);
     for (var i = 0; i < (MOBILE ? 40 : 80); i++) embers.push(mkEmber(true));
-    var emRun = false, sprite = function (c) { var o = document.createElement('canvas'); o.width = o.height = 48; var g = o.getContext('2d'), rg = g.createRadialGradient(24, 24, 0, 24, 24, 24); rg.addColorStop(0, c); rg.addColorStop(.28, c); rg.addColorStop(.45, 'rgba(255,106,26,.45)'); rg.addColorStop(1, 'rgba(255,106,26,0)'); g.fillStyle = rg; g.fillRect(0, 0, 48, 48); return o; }, SPR = { gold: sprite('#ffb000'), org: sprite('#ff7a2a') };
+    var emRun = false, sprite = function (c) { var o = document.createElement('canvas'); o.width = o.height = 96; var g = o.getContext('2d'), rg = g.createRadialGradient(48, 48, 0, 48, 48, 48); rg.addColorStop(0, 'rgba(255,106,26,.55)'); rg.addColorStop(.35, 'rgba(255,106,26,.22)'); rg.addColorStop(1, 'rgba(255,106,26,0)'); g.fillStyle = rg; g.fillRect(0, 0, 96, 96); g.fillStyle = c; g.shadowColor = '#ff6a1a'; g.shadowBlur = 10; g.beginPath(); g.arc(48, 48, 12, 0, 7); g.fill(); return o; }, SPR = { gold: sprite('#ffb000'), org: sprite('#ff7a2a') };
     var emStart = function () { if (!emRun && heroVisible) { emRun = true; requestAnimationFrame(emLoop); } };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; emStart(); }).observe(hero);
     var emLoop = function (t) {
@@ -199,7 +199,7 @@
         e.y -= e.vy; e.x += e.vx + Math.sin(t / 900 + e.ph) * .35;
         if (e.y < -10) embers[i] = mkEmber(false);
         var fl = .6 + .4 * Math.sin(t / 180 + e.ph);
-        ctx.globalAlpha = e.a * fl; var d = e.r * 5.5;
+        ctx.globalAlpha = e.a * fl; var d = e.r * 8;
         ctx.drawImage(e.r > 2.2 ? SPR.gold : SPR.org, e.x - d / 2, e.y - d / 2, d, d);
       });
       requestAnimationFrame(emLoop);
