@@ -48,10 +48,17 @@
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute('href'); if (id.length < 2) return;
     var t = document.querySelector(id); if (!t) return;
-    var mb = document.getElementById('more-body'); if (mb && mb.hidden && mb.contains(t)) openMore();
+    var mb = document.getElementById('more-body'), opened = false; if (mb && mb.hidden && (mb.contains(t) || id === '#more')) { openMore(); opened = true; }
     e.preventDefault(); closeMenu();
     markJump();
-    if (lenis) lenis.scrollTo(t, { offset: id === '#top' ? -200 : -70 }); else t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+    var off = id === '#top' ? -200 : -70;
+    // images above the target can finish loading mid-scroll and push it down, so re-aim until we land
+    var go = function (n) {
+      if (!lenis) { t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
+      lenis.resize && lenis.resize();
+      lenis.scrollTo(t, { offset: off, onComplete: function () { var miss = t.getBoundingClientRect().top + off; if (Math.abs(miss) > 6 && n < 4) go(n + 1); } });
+    };
+    if (opened) setTimeout(function () { go(0); }, 80); else go(0);
   });
 
   /* ============================ header ============================ */
