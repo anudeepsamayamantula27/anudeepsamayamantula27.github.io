@@ -1274,3 +1274,5 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .tldr-more:hover,.tldr-more:focus-visible{background:linear-gradient(90deg,rgba(242,101,34,.28),rgba(255,176,0,.12));border-color:#ffb000}
 .tldr-more:hover i,.tldr-more:focus-visible i{transform:translateX(4px)}
 @media (max-width:760px){.tldr-more{margin:26px 0 0;padding:14px 16px}.tldr-more b{flex:1 1 70%}}
+.pilot-nums li.up b{color:var(--gold)}
+.ts-next{margin-top:10px;font-size:.95em;opacity:.9}
