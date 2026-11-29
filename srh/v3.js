@@ -342,7 +342,7 @@
       text: 'In-game leader and event coordinator at TITANS IBS, the esports club at ICFAI Business School. A community is built one match night at a time.',
       nums: [['10+', 'tournaments for 250+ players'], ['1st', 'place, Valorant tournament']] },
     { img: 'media/kit/kit-5-riser.webp', tag: 'Kit 05 · The Riser', num: '05', title: 'Orange Army since I was a kid.',
-      text: 'That’s me at Uppal about 11 years ago, Sunrisers headband on. Hyderabad-raised and Orange Army ever since. Now I want to help the Sunrisers keep their fans all year, across all three teams.',
+      text: 'That’s me at Uppal about 11 years ago, Sunrisers headband on. Hyderabad-raised and Orange Army ever since. Now I want to help the Sunrisers turn that loyalty into tickets and official merch, across all three teams.',
       nums: [['11 yrs', 'in the Orange Army'], ['3', 'Sunrisers teams']] }
   ];
   var krow = $('#kits-row'), kitAt = -1;
