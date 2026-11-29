@@ -197,7 +197,7 @@ b.num{color:var(--or);font-weight:700}
   'use strict';
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var $=function(id){return document.getElementById(id);};
-  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=2','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
+  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=3','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
   function chart(c){
     var fmt=function(v){return (c.fmt||'{v}').replace('{v}',v);},h='';
     if(c.type==='calendar'){var M=['J','F','M','A','M','J','J','A','S','O','N','D'],today={2:'SRH',3:'SRH',4:'SRH'},plan={0:'SEC',1:'SEC',2:'SRH',3:'SRH',4:'SRH',6:'LDS',7:'LDS'};
