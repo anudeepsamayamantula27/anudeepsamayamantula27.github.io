@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>One Orange Army · Anudeep Gupta</title>
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton-latin.woff2) format('woff2')}
+@font-face{font-family:Bricolage;src:url(../fonts/bricolage-latin-var.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:SpaceMono;src:url(../fonts/spacemono-400-latin.woff2) format('woff2');font-weight:400}
+@font-face{font-family:SpaceMono;src:url(../fonts/spacemono-700-latin.woff2) format('woff2');font-weight:700}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm}
+body{font:8.9pt/1.34 Bricolage,system-ui,sans-serif;color:#1b1714;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--or:#F26522;--gold:#FFB000;--ink:#0b0a0b;--mut:#6b625c;--line:#eadfd6}
+.page{width:210mm;height:297mm;display:flex;flex-direction:column;overflow:hidden}
+.hd{flex:none;background:var(--ink);color:#fff;padding:7mm 12mm 6mm;position:relative;overflow:hidden}
+.hd:after{content:"";position:absolute;right:-30mm;top:-40mm;width:110mm;height:110mm;border-radius:50%;background:radial-gradient(circle,rgba(242,101,34,.55),rgba(242,101,34,0) 65%)}
+.kick{font:700 7.4pt SpaceMono,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:400 30pt/0.95 Anton,Impact,sans-serif;letter-spacing:.01em;margin:2.5mm 0 2mm;text-transform:uppercase}
+h1 span{color:var(--or)}
+.sub{font-size:9.6pt;max-width:122mm;color:#e9e2dc}
+.who{position:absolute;right:12mm;top:6.5mm;text-align:right;font:7.4pt/1.5 SpaceMono,monospace;color:#cfc6bf;z-index:1}
+.who b{color:#fff;font-family:Bricolage;font-size:10pt}
+.body{flex:1 1 auto;min-height:0;padding:5mm 12mm 0;display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 7mm;align-content:start}
+.full{grid-column:1/-1}
+h2{font:700 7.4pt SpaceMono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:1.6mm;display:flex;gap:2mm;align-items:center}
+h2 i{font-style:normal;color:#b9aea6}
+h3{font:400 13.5pt/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:1.8mm}
+p{margin-bottom:1.6mm}
+.mut{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.st{border:1px solid var(--line);border-top:3px solid var(--or);border-radius:2.5mm;padding:1.8mm 2.4mm}
+.st b{display:block;font:400 17pt/1 Anton,Impact,sans-serif;color:var(--or)}
+.st span{font-size:7.7pt;display:block;margin-top:.8mm;line-height:1.28}
+.st.k{border-top-color:var(--ink)} .st.k b{color:var(--ink)}
+.vs{display:flex;gap:3mm;margin:1.5mm 0 2mm}
+.vs div{flex:1;background:#fbf4ee;border-radius:2.5mm;padding:2.4mm 3mm}
+.vs b{font:400 18pt/1 Anton,Impact,sans-serif;color:var(--ink)} .vs b em{font-style:normal;color:var(--or)}
+.vs span{display:block;font-size:8pt;color:var(--mut)}
+ul{list-style:none} li{position:relative;padding-left:4mm;margin-bottom:1.2mm} li:before{content:"";position:absolute;left:0;top:1.7mm;width:2mm;height:2mm;border-radius:50%;background:var(--or)}
+.idea{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.card{background:var(--ink);color:#f3ece6;border-radius:3mm;padding:3mm 3.4mm}
+.card b{display:block;font:400 12pt/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;margin-bottom:1mm}
+.card b span{color:var(--gold)}
+.card p{font-size:8pt;margin:0;color:#d9d0c9}
+.tbl{width:100%;border-collapse:collapse;font-size:8pt}
+.tbl td{padding:1mm 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font:700 7pt SpaceMono,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);width:22mm;padding-top:1.7mm}
+.up{background:linear-gradient(135deg,#fff3e8,#fff9f2);border:1px solid #f6d6bd;border-radius:3mm;padding:3mm 3.6mm}
+.up b.big{font:400 26pt/1 Anton,Impact,sans-serif;color:var(--or)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.why div{border-left:3px solid var(--or);padding:.4mm 0 .4mm 2.6mm;font-size:7.9pt;line-height:1.3}
+.why b{display:block;font:400 13pt/1 Anton,Impact,sans-serif;color:var(--ink);margin-bottom:.6mm}
+.ft{flex:none;padding:3mm 12mm 5mm;font:6.2pt/1.42 SpaceMono,monospace;color:#8a817a;border-top:1px solid var(--line);margin-top:4mm}
+.cta{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:3mm;padding:2.4mm 4mm;font-size:9pt}
+.cta b{font:400 13pt Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.cta span{font:7.6pt/1.5 SpaceMono,monospace;color:#e7dfd8;text-align:right}
+</style></head>
+<body><div class="page">
+<header class="hd">
+  <p class="kick">An independent concept for the Sunrisers group · Nov 2026</p>
+  <h1>One Orange Army. <span>Three seasons.</span></h1>
+  <p class="sub">Turning SRH's loyal fans into ticket and official-merch buyers, all year, through the group's teams in South Africa and England.</p>
+  <p class="who"><b>Anudeep Gupta</b><br>Masters' Union, SMG<br>anudeepgupta.me/srh</p>
+</header>
+
+<main class="body">
+  <section>
+    <h2><i>01</i> The problem</h2>
+    <h3>Watched 4th. Valued 5th.</h3>
+    <div class="vs">
+      <div><b>4<em>th</em></b><span>most-watched IPL team in 2026, about 290M average viewers a match</span></div>
+      <div><b>5<em>th</em></b><span>in brand value: $168M, against CSK's $244M</span></div>
+    </div>
+    <p>A $76M gap to CSK. Some of it is history (5 titles against 1). Some is fixable: fans watch, but too few of them buy.</p>
+  </section>
+
+  <section>
+    <h2><i>02</i> What 247 SRH fans told me</h2>
+    <h3>Awareness isn't the gap. <span style="color:var(--or)">Buying is.</span></h3>
+    <p class="mut" style="font-size:8.2pt">Survey: 353 IPL fans (247 SRH) via fan accounts on X and Reddit, 23–28 Nov 2026.</p>
+    <div class="stats" style="grid-template-columns:1fr 1fr">
+      <div class="st k"><b>98%</b><span>know Eastern Cape and Leeds; 67% follow them regularly</span></div>
+      <div class="st"><b>37%</b><span>have never watched SRH at Uppal; tickets are the top complaint</span></div>
+      <div class="st"><b>75%</b><span>own no official SRH merch (43% none, 32% only copies)</span></div>
+      <div class="st"><b>61%</b><span>of Hyderabad fans rate a local watch-along 4–5/5; 54% would pay for a membership</span></div>
+    </div>
+  </section>
+
+  <section class="full">
+    <h2><i>03</i> The idea</h2>
+    <div class="idea">
+      <div class="card"><b>Orange Army <span>Nights</span></b><p>Watch-alongs in Hyderabad for Eastern Cape (SA20, Jan–Feb) and Leeds (The Hundred, Jul–Aug) games, run like a home game: big screen, host, chants. Both land in India's evening.</p></div>
+      <div class="card"><b>The <span>Passport</span></b><p>A card stamped at every Night. The stamps unlock <b style="display:inline;font:inherit;color:#fff;font-weight:700">ticket priority</b> and an <b style="display:inline;font:inherit;color:#fff;font-weight:700">official-merch discount</b> at the IPL opener, so loyalty turns into tickets and real jerseys.</p></div>
+      <div class="card"><b>3 months <span>→ 7</span></b><p>Today Hyderabad gathers only for the IPL, March to May. With the other two teams, the Orange Army cheers 7 months a year.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>04</i> How I'd test it</h2>
+    <h3>4 Nights. Then go or stop.</h3>
+    <table class="tbl">
+      <tr><td>When</td><td>SA20 season 5, 17 Jan – 21 Feb 2027, so results are in before the IPL opener</td></tr>
+      <tr><td>Where</td><td>Venues that already screen SRH games, plus campuses. Nothing new to build</td></tr>
+      <tr><td>Cost</td><td><b>₹22K–78K plus a host</b>: LED wall ₹5K–15K a day, creator reels ₹2K–8K each (published rates, my estimate)</td></tr>
+      <tr><td>Read</td><td>Fans per Night, Passport sign-ups, follows, reel views, stamps redeemed</td></tr>
+      <tr><td>Go if</td><td>Attendance grows Night on Night and most attendees take a Passport (thresholds to agree with SRH)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><i>05</i> What it could be worth</h2>
+    <div class="up">
+      <b class="big">~₹34L a year</b>
+      <p style="margin:1.4mm 0 0">If it scales into a paid One Orange Army membership: <b>5,000 members at ₹500</b> (₹25L) and <b>1 in 5 buying an official ₹899 jersey</b> (₹9L).</p>
+      <p class="mut" style="font-size:7.8pt;margin:1.2mm 0 0">My estimate and my target, not a forecast. The bigger prize: fans who have never been to Uppal becoming ticket buyers, and jersey money moving back from copies to official merch.</p>
+    </div>
+    <p style="margin-top:2.4mm;font-size:8.6pt">The 4 Nights are step one. If they work, the Passport becomes a paid membership across all three Sunrisers teams.</p>
+  </section>
+
+  <section class="full">
+    <h2><i>06</i> Why me</h2>
+    <div class="why">
+      <div><b>3 yrs</b>research consulting at The Business Research Company: 55+ market reports, 2 clients bought a product I proposed</div>
+      <div><b>353 fans</b>surveyed in a week for this idea, through SRH fan accounts on X and Reddit</div>
+      <div><b>10,500</b>athletes at HYROX Delhi; I ran the Masters' Union zone for 3 days</div>
+      <div><b>₹5L+</b>sales and ₹1L profit in 6 weeks from a dropshipping store I helped build</div>
+    </div>
+  </section>
+
+  <section class="full">
+    <div class="cta"><b>Can I get 15 minutes of your view?</b><span>anudeepgupta31@gmail.com · +91 82475 01625<br>anudeepgupta.me/srh · linkedin.com/in/itsanudeepgupta</span></div>
+  </section>
+</main>
+
+<footer class="ft">Sources: viewers, The Sunday Guardian, 9 May 2026 · brand values, Houlihan Lokey 2026 via CricTracker, 30 Jul 2026 · survey: my own, 353 real responses (247 SRH fans), 23–28 Nov 2026; about 20,000 automated entries excluded; "would go" and "would pay" answers overstate real behaviour · costs: published rate guides, planning estimates, not quotes · jersey price: playR (official merchandise partner) listing, Nov 2026 · 5,000 members is my target. Independent concept by Anudeep Gupta; not affiliated with, or endorsed by, the Sunrisers group.</footer>
+</div></body></html>
