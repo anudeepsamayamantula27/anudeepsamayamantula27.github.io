@@ -1239,3 +1239,12 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .lr-grp-tv .lk-hero .lk-rod{top:5%}
 .lr-grp-tv .lk-hero .lk-seat{height:9%}
 @media (max-width:760px){.lr-stage{height:430px}.lr-grp-tv .lk-tv{flex:0 0 46%!important}}
+/* phone locker room: no empty strips while swiping or at the ends */
+@media (max-width:760px){
+  .lr-stage{background:#121011;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .lr-stage .lk,.lr-stage .lr-grp-tv{scroll-snap-align:start}
+  .lr-wall{backface-visibility:hidden}
+  /* filters and moving layers inside a touch scroller can flash blank strips on iPhone */
+  .lr-stage .lk-cub svg{filter:none}
+  .lr .lk{translate:none;transition:opacity .4s ease}
+}
