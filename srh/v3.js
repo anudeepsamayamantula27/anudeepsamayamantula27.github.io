@@ -563,7 +563,7 @@
     { obj: 'tv', left: 38, top: 2.2, w: 24, label: 'IPL auction draft', cat: 'events', kicker: 'Events · SMG Club', title: 'An auction students asked to repeat.', text: 'An IPL auction for the Masters’ Union SMG Club. Ten student teams planned their budgets around live bidding and surprise wildcards, like a star player ruled out injured mid-auction. It ran on time and within its ₹5K budget. Masters’ Union’s Student Union President rated it the best event across the 13 student clubs, and students asked us to run another.', nums: [['Top', 'event of MU’s 13 clubs, per the Student Union President'], ['Repeat', 'event requested by students'], ['60', 'students, 10 teams']], role: 'My role: ran it end to end.', video: 'media/video/auction.mp4', poster: 'media/photos/auction-draft.webp' },
     { obj: 'board', left: 69, top: 6, w: 14, label: 'Astralis', cat: 'strategy', kicker: 'Esports strategy · Masters’ Union, Term 1', title: 'Rebuilding an esports empire.',
       text: 'A strategic analysis of Astralis: why a famous esports team was losing money, and a turnaround built on an asset-light model, D2C membership and an India creator plan.', nums: [['DKK 5.4M', 'annual EBITDA loss diagnosed'], ['Solo', 'project']], role: 'My role: financial diagnosis, turnaround model and India creator go-to-market.' },
-    { obj: 'laptop', left: 2, bottom: 47.8, w: 13, label: 'Market research', cat: 'strategy', kicker: 'Work · The Business Research Company', title: 'The research desk.',
+    { obj: 'laptop', left: 2, bottom: 47.8, w: 13, label: 'Consulting', cat: 'strategy', kicker: 'Work · The Business Research Company', title: 'The research desk.',
       text: 'Nearly 3 years as an associate consultant: 55+ market research reports across 10 industries and 5 regions. I proposed a green hydrogen database that TBRC turned into a new product, sold to 2 clients at $10K each. I proposed an automated drafting workflow that doubled weekly output from 2 to 4, and cut report delivery from 7 to 2–3 business days. I also ran first-level QC on every report and wrote proposal sample pages for 500–600 reports for the sales team.', nums: [['2', 'clients for my database, at $10K each'], ['7 → 2–3', 'business days to deliver a report'], ['2 → 4', 'reports a week, my workflow']], role: 'My role: researched, wrote and QC’d reports; proposed the database and the workflow.' },
     { obj: 'notebook', left: 16.5, bottom: 47.8, w: 9.5, label: 'goSTOPS', cat: 'strategy', kicker: 'Hostels · goSTOPS live challenge', nums: [['Top 5', 'of 93 teams']], title: 'Filling hostels in the off-season', page: 'gostops-off-season' },
     { obj: 'kettlebell', left: 28.5, bottom: 47.8, w: 5.5, label: 'HYROX Delhi', cat: 'events', kicker: 'Events · HYROX Delhi 2026', title: 'Where the crowd is.',
@@ -595,11 +595,11 @@
   ];
   var rlist = $('#room-list'), tvVid = null;
   var WALLS = {
-    L: [['Work', ['Market research', 'Internships']], ['Strategy & research', ['Astralis', 'NIVIA launch', 'Beyond sports']]],
+    L: [['Work', ['Consulting', 'Internships']], ['Strategy & research', ['Astralis', 'NIVIA launch', 'Beyond sports']]],
     B: [['The player', ['Badminton', 'Esports']], ['', ['IPL auction draft', 'About me']], ['Fans & events', ['One Orange Army', 'HYROX Delhi', 'TITANS IBS']]],
     R: [['Learning', ['Decoding Business Models', 'Certifications']], ['Built by me', ['Entrepreneurship', 'Apps I built']]]
   };
-  var SHORT = { 'Decoding Business Models': 'Business models', 'Internships': 'Early work', 'Entrepreneurship': 'Ventures', 'Certifications': 'Certs',  'The Better Store': 'Better Store', 'IPL auction draft': 'IPL auction', 'Market research': 'Market research' };
+  var SHORT = { 'Decoding Business Models': 'Business models', 'Internships': 'Early work', 'Entrepreneurship': 'Ventures', 'Certifications': 'Certs',  'The Better Store': 'Better Store', 'IPL auction draft': 'IPL auction', 'Consulting': 'Consulting' };
   var byLabel = {}; ROOM.forEach(function (c) { byLabel[c.label] = c; });
   var openOf = function (c) { return function () { if (c.store) openCase(STORE); else if (c.page) openPage(c.page); else openCase(c); }; };
   Object.keys(WALLS).forEach(function (w) {
@@ -744,7 +744,7 @@
     { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: 'media/resume.pdf', link: 'Open my resume' },
     { k: ['salary', 'ctc', 'pay', 'compensation', 'expect'], a: 'Happy to talk about that on a call. Right now, getting started with the right team matters more to me.' },
     { k: ['hobby', 'hobbies', 'free time', 'fun'], a: 'Badminton, competitive gaming (Valorant), building small apps, and IPL nights in the stands.' },
-    { w: 0.3, k: ['who are you', 'about you', 'about anudeep', 'tell me about', 'introduce', 'yourself', 'who is'], a: 'I’m Anudeep Gupta, from Hyderabad: nearly 3 years in market research at TBRC, now in Masters’ Union’s Sports Management & Gaming programme, and a lifelong Orange Army fan. I want to work with the Sunrisers.' },
+    { w: 0.3, k: ['who are you', 'about you', 'about anudeep', 'tell me about', 'introduce', 'yourself', 'who is'], a: 'I’m Anudeep Gupta, from Hyderabad: nearly 3 years in consulting at TBRC, now in Masters’ Union’s Sports Management & Gaming programme, and a lifelong Orange Army fan. I want to work with the Sunrisers.' },
     { w: 0.4, k: ['hi ', 'hello', 'hey ', 'namaste'], a: 'Hey Riser! Ask me anything about my studies, work, projects or sports.' },
     { w: 0.4, k: ['thank', 'great ', 'cool ', 'nice '], a: 'Thank you! If you’d like to talk, pick a slot in my calendar.', href: BOOK, link: 'Book a 15-min call' }
   ];
