@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="v3.css?v=1795961858">
+<link rel="stylesheet" href="v3.css?v=1795976894">
 <style>
 .c-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:120px var(--pad) 60px;overflow:hidden;isolation:isolate}
 .c-hero-img{position:absolute;inset:0;z-index:-2}
@@ -24,7 +24,7 @@
 .c-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .c-meta span{padding:9px 14px;border-radius:999px;background:rgba(10,10,11,.7);border:1px solid var(--line);font-size:14px;color:#d8d4ce}
 .c-meta b{color:var(--or);font-weight:700}
-.c-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0 var(--pad);margin-top:-10px}
+.c-res{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0 var(--pad);margin-top:-10px}
 .c-res div{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--or)}
 .c-res b{display:block;font:400 clamp(40px,4.4vw,64px)/1 var(--disp);color:var(--or)}
 .c-res strong{display:block;margin-top:10px;font-size:16px}
@@ -47,6 +47,8 @@
 .c-learn{max-width:1100px;padding:30px;border-radius:20px;background:linear-gradient(140deg,rgba(242,101,34,.18),rgba(242,101,34,.04));border:1px solid rgba(242,101,34,.4)}
 .c-learn p{font-size:clamp(17px,1.4vw,20px);color:#e2ded8;margin-top:10px}
 .c-learn p+.eyebrow{margin-top:26px}
+b.num{color:var(--or);font-weight:700}
+.c-learn b.num,.upside b.num{color:var(--gold)}
 .finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:1280px}
 .finds div{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--or)}
 .finds div:first-child{border-top-color:var(--tx)}
@@ -210,6 +212,7 @@
   var slug=new URLSearchParams(location.search).get('p')||'one-orange-army';
   var mb=document.querySelector('.hd-menu'),nav=$('hd-nav');
   mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));});
+  var hl=function(t){t=String(t||'');var re=/(~?[₹$]?\d[\d,.]*(?:K|L|M|Cr)?(?:[–-][₹$]?\d[\d,.]*(?:K|L|M|Cr)?)?(?:%|\+)?)/g,out='',last=0,m;while((m=re.exec(t))){var a=m.index,b=a+m[0].length,pre=t.charAt(a-1),post=t.charAt(b),num=m[0].replace(/[.,]$/,'');b=a+num.length;post=t.charAt(b);out+=esc(t.slice(last,a));if(/[\w:]/.test(pre)||/[\w:]/.test(post)||/^(19|20)\d\d$/.test(num))out+=esc(num);else out+='<b class="num">'+esc(num)+'</b>';last=b;re.lastIndex=b;}return out+esc(t.slice(last));};
   fetch('content/portfolio.json').then(function(r){return r.json();}).then(function(d){
     var p=(d.projects||[]).filter(function(x){return x.slug===slug;})[0],pg=(d.project_pages||{})[slug];
     if(!p||!pg){location.replace('index.html#room');return;}
@@ -218,22 +221,22 @@
     $('c-img').src='media/'+p.thumbnail;
     $('c-kicker').textContent=p.org+' · '+p.year;
     $('c-title').textContent=p.title;
-    $('c-sum').textContent=p.summary;
+    $('c-sum').innerHTML=hl(p.summary);
     $('c-meta').innerHTML=[['My role',pg.my_role||p.role],['Team',p.team],['When',pg.dates||p.duration]].filter(function(m){return m[1];}).map(function(m){return '<span><b>'+esc(m[0])+':</b> '+esc(m[1])+'</span>';}).join('');
     $('c-res').innerHTML=(pg.results||[]).map(function(r){return '<div data-reveal><b>'+esc(r.value)+'</b><strong>'+esc(r.metric)+'</strong><span>'+esc(r.note||'')+'</span></div>';}).join('');
-    $('c-context').textContent=pg.context;$('c-problem').textContent=pg.problem;
-    if(pg.hypothesis){$('c-hyp').textContent=pg.hypothesis;$('c-method').textContent=pg.method||'';$('c-hyp-sec').hidden=false;}
-    if(pg.findings){$('c-finds').innerHTML=pg.findings.map(function(x){return '<div data-reveal><b>'+esc(x.value)+'</b><strong>'+esc(x.label)+'</strong><span>'+esc(x.detail||'')+'</span></div>';}).join('');$('c-find-sec').hidden=false;}
-    if(pg.pilot){$('c-pilot').innerHTML=pg.pilot.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('');$('c-pilot-sec').hidden=false;}
-    if(pg.upside){$('c-up-v').textContent=pg.upside.value;$('c-up-t').textContent=pg.upside.text;$('c-up-sec').hidden=false;}
-    if(pg.risks){$('c-risks').innerHTML=pg.risks.map(function(x){return '<li data-reveal>'+esc(x)+'</li>';}).join('');$('c-risk-sec').hidden=false;}
+    $('c-context').innerHTML=hl(pg.context);$('c-problem').innerHTML=hl(pg.problem);
+    if(pg.hypothesis){$('c-hyp').innerHTML=hl(pg.hypothesis);$('c-method').innerHTML=hl(pg.method||'');$('c-hyp-sec').hidden=false;}
+    if(pg.findings){$('c-finds').innerHTML=pg.findings.map(function(x){return '<div data-reveal><b>'+esc(x.value)+'</b><strong>'+esc(x.label)+'</strong><span>'+hl(x.detail||'')+'</span></div>';}).join('');$('c-find-sec').hidden=false;}
+    if(pg.pilot){$('c-pilot').innerHTML=pg.pilot.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+hl(r[1])+'</td></tr>';}).join('');$('c-pilot-sec').hidden=false;}
+    if(pg.upside){$('c-up-v').textContent=pg.upside.value;$('c-up-t').innerHTML=hl(pg.upside.text);$('c-up-sec').hidden=false;}
+    if(pg.risks){$('c-risks').innerHTML=pg.risks.map(function(x){return '<li data-reveal>'+hl(x)+'</li>';}).join('');$('c-risk-sec').hidden=false;}
     (pg.charts||[]).forEach(function(c){var host=$('ch-'+c.at);if(!host)return;host.insertAdjacentHTML('beforeend',chart(c));});
-    $('c-steps').innerHTML=(pg.what_i_did||[]).map(function(s){return '<li data-reveal><p>'+esc(s)+'</p></li>';}).join('');
-    $('c-decs').innerHTML=(pg.decisions||[]).map(function(x){return '<div data-reveal><b>'+esc(x.choice)+'</b><p>'+esc(x.why)+'</p></div>';}).join('');
+    $('c-steps').innerHTML=(pg.what_i_did||[]).map(function(s){return '<li data-reveal><p>'+hl(s)+'</p></li>';}).join('');
+    $('c-decs').innerHTML=(pg.decisions||[]).map(function(x){return '<div data-reveal><b>'+esc(x.choice)+'</b><p>'+hl(x.why)+'</p></div>';}).join('');
     var imgs=(pg.images||[]).slice(1).filter(function(i){return i.indexOf('kit/')<0;});
     if(imgs.length)$('c-pages').innerHTML=imgs.map(function(i){return '<a href="media/'+i+'" target="_blank" rel="noopener" aria-label="Open this page full size"><figure data-reveal><img src="media/'+i+'" alt="A page from the '+esc(p.title)+' work" loading="lazy"></figure></a>';}).join('');
     else $('c-pages-sec').hidden=true;
-    $('c-learned').textContent=pg.learned||'';$('c-next').textContent=pg.next||'';
+    $('c-learned').innerHTML=hl(pg.learned||'');$('c-next').innerHTML=hl(pg.next||'');
     if(PDF[slug]){$('c-pdf').href=PDF[slug];$('c-pdf').hidden=false;if(slug==='one-orange-army')$('c-pdf').textContent='Download the one-page plan (PDF)';}
     var C=pg.viz;
     if(C){

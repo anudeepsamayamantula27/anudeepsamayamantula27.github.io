@@ -446,7 +446,7 @@
     if (st === 'plan') { var r = monthsEl.getBoundingClientRect(); setTimeout(function () { burst(r.left + r.width * .3, r.top + 40, 30, .8); burst(r.left + r.width * .6, r.top + 40, 30, .8); }, 500); }
   }
   setYear('today');
-  segBtns.forEach(function (b) { b.addEventListener('click', function () { userPicked = true; setYear(b.dataset.year); }); });
+  segBtns.forEach(function (b) { b.addEventListener('click', function () { userPicked = true; setYear(b.dataset.year); segBtns.forEach(function (x) { x.classList.remove('nudge'); }); }); });
   var planBtn = $('.seg button[data-year="plan"]'); planBtn.classList.add('hint');
   segBtns.forEach(function (b) { b.addEventListener('click', function () { planBtn.classList.remove('hint'); }); });
   io([$('#passport')], function (el) { el.classList.add('in'); }, { threshold: 0.5 });
@@ -463,7 +463,7 @@
       cnt.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
       var c = cur < 2 ? 0 : cur < 3 ? 1 : cur < 6 ? 2 : 3; chaps.forEach(function (b, i) { b.classList.toggle('on', i === c); });
-      if (cur === 6 && !userPicked) setYear('plan');
+      if (cur === 6 && !userPicked) { var pb = document.querySelector('.seg [data-year="plan"]'); if (pb) pb.classList.add('nudge'); }
     }
     // page flip: forward turns the current page away to reveal the next; back turns the earlier page in on top
     function go(i) {
