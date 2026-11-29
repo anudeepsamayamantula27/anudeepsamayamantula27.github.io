@@ -744,7 +744,7 @@
     { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: 'media/resume.pdf', link: 'Open my resume' },
     { k: ['salary', 'ctc', 'pay', 'compensation', 'expect'], a: 'Happy to talk about that on a call. Right now, getting started with the right team matters more to me.' },
     { k: ['hobby', 'hobbies', 'free time', 'fun'], a: 'Badminton, competitive gaming (Valorant), building small apps, and IPL nights in the stands.' },
-    { w: 0.3, k: ['who are you', 'about you', 'about anudeep', 'tell me about', 'introduce', 'yourself', 'who is'], a: 'I’m Anudeep Gupta, from Hyderabad: nearly 3 years in consulting at TBRC, now in Masters’ Union’s Sports Management & Gaming programme, and a lifelong Orange Army fan. I want to work with the Sunrisers.' },
+    { w: 0.3, k: ['who are you', 'about you', 'about anudeep', 'tell me about', 'introduce', 'yourself', 'who is'], a: 'I’m Anudeep Gupta, from Hyderabad: nearly 3 years in research consulting at TBRC, now in Masters’ Union’s Sports Management & Gaming programme, and a lifelong Orange Army fan. I want to work with the Sunrisers.' },
     { w: 0.4, k: ['hi ', 'hello', 'hey ', 'namaste'], a: 'Hey Riser! Ask me anything about my studies, work, projects or sports.' },
     { w: 0.4, k: ['thank', 'great ', 'cool ', 'nice '], a: 'Thank you! If you’d like to talk, pick a slot in my calendar.', href: BOOK, link: 'Book a 15-min call' }
   ];
