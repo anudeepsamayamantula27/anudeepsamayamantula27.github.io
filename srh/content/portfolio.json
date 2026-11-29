@@ -465,15 +465,15 @@
   ],
   "project_pages": {
     "one-orange-army": {
-      "context": "The Sunrisers group plays in three leagues: Sunrisers Eastern Cape in SA20 (January–February), Sunrisers Hyderabad in the IPL (March–May) and Sunrisers Leeds in The Hundred (July–August). Eastern Cape has won 3 titles in 4 seasons, and the Leeds women's team started 2026 as champions.",
-      "problem": "SRH is the 4th most-watched IPL team but 5th in brand value, $76M behind CSK. Fans already follow all three Sunrisers teams; the gap is turning that loyalty into tickets, official merch and memberships SRH can count.",
+      "context": "The Sunrisers group plays in three leagues: Sunrisers Eastern Cape in SA20 (January–February), Sunrisers Hyderabad in the IPL (March–May) and Sunrisers Leeds in The Hundred (July–August). Eastern Cape has won 3 titles in 4 seasons. SRH is the 4th most-watched IPL team (about 290M average viewers a match in 2026) but 5th in brand value: $168M, against CSK's $244M.",
+      "problem": "A $76M brand-value gap to CSK. Some of it is history (5 titles against 1). Some looks fixable: SRH fans watch, but too few of them buy tickets, official merch or memberships SRH can count.",
       "my_role": "Independent concept: the idea, the research and the pilot plan",
       "dates": "Nov 2026",
       "what_i_did": [
+        "Tested my own hypothesis first: designed and ran the fan survey, cleaned out about 20,000 bot entries, and split the answers by team and city.",
         "Mapped the three seasons against India's clock: South Africa is 3.5 hours behind IST, and Hundred men's games (2:30–6:30 pm UK) land at about 7–11 pm in India.",
-        "Designed Orange Army Nights: watch-alongs for Eastern Cape and Leeds matches at Hyderabad venues and campuses, run like a home game with screens, chants and a host.",
-        "Added a second screen: short local-creator reels that introduce 'your other Sunrisers', plus a live watch-along stream for fans at home.",
-        "Designed the Orange Army Passport: a card stamped at every Night, with stamps that carry into the IPL season.",
+        "Designed Orange Army Nights: watch-alongs for Eastern Cape and Leeds matches at Hyderabad venues and campuses, run like a home game with a big screen, chants and a host.",
+        "Designed the Orange Army Passport: a card stamped at every Night, whose stamps unlock ticket priority and an official-merch discount at the IPL opener.",
         "Costed a pilot from published rate guides: LED walls at ₹5K–15K a day and nano creators at ₹2K–8K a reel."
       ],
       "decisions": [
@@ -507,17 +507,70 @@
           "note": "5,000 members at ₹500 and 1 in 5 buying an official ₹899 jersey; 5,000 is my target"
         }
       ],
-      "learned": "SA20 is already looking for Indian fans: league-wide TV viewership grew 37% in season 3, and the league held an SA20 India Day in Mumbai.",
-      "next": "Read the pilot numbers in March, then decide whether to run Leeds Nights in July.",
+      "learned": "SA20 is already looking for Indian fans: league-wide TV viewership grew 37% in season 3, and the league held an SA20 India Day in Mumbai. The Sunrisers can own that demand in Hyderabad.",
+      "next": "Read the pilot numbers in March 2027, then decide whether to run Leeds Nights in July and launch the paid membership before IPL 2028.",
       "images": [
-        "projects/one-orange-army/thumb.webp",
-        "projects/one-orange-army/slide-2.webp",
-        "projects/one-orange-army/slide-3.webp",
-        "projects/one-orange-army/slide-4.webp",
-        "projects/one-orange-army/slide-5.webp",
-        "projects/one-orange-army/slide-6.webp",
-        "projects/one-orange-army/slide-7.webp",
-        "projects/one-orange-army/slide-8.webp"
+        "projects/one-orange-army/thumb.webp"
+      ],
+      "hypothesis": "My first guess was that Hyderabad fans didn't know, or didn't care, that SRH's owners also run Eastern Cape and Leeds. If that were true, the fix would be awareness. So I tested it before building anything.",
+      "method": "A 3-minute anonymous survey I designed, shared by SRH fan accounts on X and by Reddit communities (mods' permission first), 23–28 Nov 2026. 353 real responses, 247 from SRH fans, 142 of them living in Hyderabad. About 20,000 automated bot entries were filtered out.",
+      "findings": [
+        {
+          "value": "98%",
+          "label": "already know Eastern Cape and Leeds",
+          "detail": "and 67% follow them regularly. I was wrong: awareness isn't the gap."
+        },
+        {
+          "value": "37%",
+          "label": "have never watched SRH at Uppal",
+          "detail": "25% even among fans living in Hyderabad. Getting tickets is the top complaint (116 mentions), then prices inside (59)."
+        },
+        {
+          "value": "75%",
+          "label": "own no official SRH merch",
+          "detail": "43% own none and 32% own only copies: more fans buy fakes than the real jersey."
+        },
+        {
+          "value": "61%",
+          "label": "of Hyderabad fans rate a local watch-along 4–5/5",
+          "detail": "the top ways to stay connected: behind-the-scenes content (130), watch-alongs (84), meet-ups (77)."
+        },
+        {
+          "value": "54%",
+          "label": "would pay for a yearly fan membership",
+          "detail": "mostly up to ₹500 a year (93 of 133). Only 4 have ever joined a paid fan club; 102 joined free ones."
+        }
+      ],
+      "upside": {
+        "value": "~₹34L a year",
+        "text": "If the Passport becomes a paid One Orange Army membership: 5,000 members at ₹500 (₹25L) and 1 in 5 buying an official ₹899 jersey (₹9L). My estimate and my target, not a forecast. The bigger prize is fans who have never been to Uppal becoming ticket buyers, and jersey money moving back from copies to official merch."
+      },
+      "pilot": [
+        [
+          "When",
+          "SA20 season 5, 17 Jan – 21 Feb 2027, so results are in before the IPL opener"
+        ],
+        [
+          "Where",
+          "Venues that already screen SRH games, such as The Game Palacio in HITEC City, plus campuses"
+        ],
+        [
+          "Cost",
+          "₹22K–78K plus a host (published rates, my estimate)"
+        ],
+        [
+          "Read",
+          "Fans per Night, Passport sign-ups, follows of Eastern Cape and Leeds, reel views, stamps redeemed"
+        ],
+        [
+          "Go if",
+          "Attendance grows Night on Night and most attendees take a Passport (thresholds to agree with SRH)"
+        ]
+      ],
+      "risks": [
+        "The sample is engaged fans: 96% watched 8+ SRH matches in 2026, and most came through fan accounts on X. Casual fans may say no; I'm interviewing some to check.",
+        "People say 'I'd go' and 'I'd pay' more easily than they do. That's why it starts as 4 cheap Nights with a go/stop, not a launch.",
+        "Franchises earn most of their money from the BCCI central pool, so fan revenue may look small. The pilot also earns data and loyalty that sponsors pay for."
       ]
     },
     "nivia-india-jersey": {

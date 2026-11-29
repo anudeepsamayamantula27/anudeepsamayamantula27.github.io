@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="v3.css?v=1795961096">
+<link rel="stylesheet" href="v3.css?v=1795961858">
 <style>
 .c-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:120px var(--pad) 60px;overflow:hidden;isolation:isolate}
 .c-hero-img{position:absolute;inset:0;z-index:-2}
@@ -47,6 +47,24 @@
 .c-learn{max-width:1100px;padding:30px;border-radius:20px;background:linear-gradient(140deg,rgba(242,101,34,.18),rgba(242,101,34,.04));border:1px solid rgba(242,101,34,.4)}
 .c-learn p{font-size:clamp(17px,1.4vw,20px);color:#e2ded8;margin-top:10px}
 .c-learn p+.eyebrow{margin-top:26px}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:1280px}
+.finds div{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--or)}
+.finds div:first-child{border-top-color:var(--tx)}
+.finds b{display:block;font:400 clamp(44px,4.6vw,66px)/1 var(--disp);color:var(--or)}
+.finds div:first-child b{color:var(--tx)}
+.finds strong{display:block;margin-top:10px;font-size:17px}
+.finds span{display:block;margin-top:6px;font-size:15px;color:var(--mut)}
+.pilot-t{width:100%;max-width:1100px;border-collapse:collapse;font-size:17px}
+.pilot-t th{width:120px;text-align:left;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--or);padding:16px 12px 16px 0;vertical-align:top}
+.pilot-t td{padding:14px 0;border-bottom:1px solid var(--line);color:#dcd8d2}
+.pilot-t tr:first-child td,.pilot-t tr:first-child th{border-top:1px solid var(--line)}
+.upside{max-width:1100px;padding:30px;border-radius:20px;background:linear-gradient(140deg,rgba(255,176,0,.16),rgba(242,101,34,.06));border:1px solid rgba(255,176,0,.45)}
+.upside b{display:block;font:400 clamp(48px,6vw,84px)/1 var(--disp);color:var(--gold)}
+.upside p{font-size:clamp(17px,1.4vw,20px);color:#e2ded8;margin-top:12px}
+.risks{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:1100px}
+.risks li{padding:20px 22px 20px 52px;position:relative;border-radius:16px;background:var(--bg2);border:1px solid var(--line);font-size:17px;color:#dcd8d2}
+.risks li::before{content:"!";position:absolute;left:18px;top:18px;width:22px;height:22px;border-radius:50%;background:rgba(242,101,34,.2);color:var(--or);font:700 13px/22px var(--mono);text-align:center}
+@media (max-width:760px){.pilot-t th{width:78px}.pilot-t{font-size:15px}}
 @media (max-width:760px){.c-two{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:6px}.c-hero{padding-top:70px}}
 </style>
 </head>
@@ -77,8 +95,16 @@
     <div data-reveal><p class="eyebrow">Context</p><h3>The situation</h3><p id="c-context"></p></div>
     <div data-reveal><p class="eyebrow">Problem</p><h3>What was broken</h3><p id="c-problem"></p></div>
   </div></section>
+  <section class="sec" id="c-hyp-sec" style="padding-top:0" hidden><div class="c-two">
+    <div data-reveal><p class="eyebrow">My hypothesis</p><h3>What I assumed</h3><p id="c-hyp"></p></div>
+    <div data-reveal><p class="eyebrow">The test</p><h3>How I checked</h3><p id="c-method"></p></div>
+  </div></section>
+  <section class="sec" id="c-find-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What 247 SRH fans told me</p><h2>Awareness isn't the gap. <span class="fire">Buying is.</span></h2></header><div class="finds" id="c-finds"></div></section>
   <section class="sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">Play by play</p><h2>What I <span class="fire">did</span></h2></header><ol class="steps" id="c-steps"></ol></section>
   <section class="sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">Big calls</p><h2>Decisions and <span class="fire">why</span></h2></header><div class="decs" id="c-decs"></div></section>
+  <section class="sec" id="c-pilot-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The test</p><h2>4 Nights. <span class="fire">Then go or stop.</span></h2></header><table class="pilot-t" id="c-pilot"></table></section>
+  <section class="sec" id="c-up-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What it could be worth</p><h2>The <span class="fire">upside</span></h2></header><div class="upside" data-reveal><b id="c-up-v"></b><p id="c-up-t"></p><p>The 4 Nights are step one. If they work, the Passport becomes a paid One Orange Army membership across all three Sunrisers teams.</p></div></section>
+  <section class="sec" id="c-risk-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">Honest limits</p><h2>What could <span class="fire">go wrong</span></h2></header><ul class="risks" id="c-risks"></ul></section>
   <section class="sec" id="c-pages-sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">From the deck</p><h2>The <span class="fire">work</span></h2></header><div class="pages" id="c-pages"></div></section>
   <section class="sec" style="padding-top:0">
     <div class="c-learn" data-reveal><p class="eyebrow">What I learned</p><p id="c-learned"></p><p class="eyebrow">What's next</p><p id="c-next"></p></div>
@@ -91,7 +117,7 @@
   'use strict';
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var $=function(id){return document.getElementById(id);};
-  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
+  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=2','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
   var slug=new URLSearchParams(location.search).get('p')||'one-orange-army';
   var mb=document.querySelector('.hd-menu'),nav=$('hd-nav');
   mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));});
@@ -99,6 +125,7 @@
     var p=(d.projects||[]).filter(function(x){return x.slug===slug;})[0],pg=(d.project_pages||{})[slug];
     if(!p||!pg){location.replace('index.html#room');return;}
     document.title=p.title+' · Anudeep Gupta';
+    if(slug==='one-orange-army'){var bk=document.querySelector('.c-back');bk.href='index.html#fixtures';bk.textContent='← Back to the thesis';}
     $('c-img').src='media/'+p.thumbnail;
     $('c-kicker').textContent=p.org+' · '+p.year;
     $('c-title').textContent=p.title;
@@ -106,13 +133,18 @@
     $('c-meta').innerHTML=[['My role',pg.my_role||p.role],['Team',p.team],['When',pg.dates||p.duration]].filter(function(m){return m[1];}).map(function(m){return '<span><b>'+esc(m[0])+':</b> '+esc(m[1])+'</span>';}).join('');
     $('c-res').innerHTML=(pg.results||[]).map(function(r){return '<div data-reveal><b>'+esc(r.value)+'</b><strong>'+esc(r.metric)+'</strong><span>'+esc(r.note||'')+'</span></div>';}).join('');
     $('c-context').textContent=pg.context;$('c-problem').textContent=pg.problem;
+    if(pg.hypothesis){$('c-hyp').textContent=pg.hypothesis;$('c-method').textContent=pg.method||'';$('c-hyp-sec').hidden=false;}
+    if(pg.findings){$('c-finds').innerHTML=pg.findings.map(function(x){return '<div data-reveal><b>'+esc(x.value)+'</b><strong>'+esc(x.label)+'</strong><span>'+esc(x.detail||'')+'</span></div>';}).join('');$('c-find-sec').hidden=false;}
+    if(pg.pilot){$('c-pilot').innerHTML=pg.pilot.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('');$('c-pilot-sec').hidden=false;}
+    if(pg.upside){$('c-up-v').textContent=pg.upside.value;$('c-up-t').textContent=pg.upside.text;$('c-up-sec').hidden=false;}
+    if(pg.risks){$('c-risks').innerHTML=pg.risks.map(function(x){return '<li data-reveal>'+esc(x)+'</li>';}).join('');$('c-risk-sec').hidden=false;}
     $('c-steps').innerHTML=(pg.what_i_did||[]).map(function(s){return '<li data-reveal><p>'+esc(s)+'</p></li>';}).join('');
     $('c-decs').innerHTML=(pg.decisions||[]).map(function(x){return '<div data-reveal><b>'+esc(x.choice)+'</b><p>'+esc(x.why)+'</p></div>';}).join('');
     var imgs=(pg.images||[]).slice(1).filter(function(i){return i.indexOf('kit/')<0;});
     if(imgs.length)$('c-pages').innerHTML=imgs.map(function(i){return '<a href="media/'+i+'" target="_blank" rel="noopener" aria-label="Open this page full size"><figure data-reveal><img src="media/'+i+'" alt="A page from the '+esc(p.title)+' work" loading="lazy"></figure></a>';}).join('');
     else $('c-pages-sec').hidden=true;
     $('c-learned').textContent=pg.learned||'';$('c-next').textContent=pg.next||'';
-    if(PDF[slug]){$('c-pdf').href=PDF[slug];$('c-pdf').hidden=false;}
+    if(PDF[slug]){$('c-pdf').href=PDF[slug];$('c-pdf').hidden=false;if(slug==='one-orange-army')$('c-pdf').textContent='Download the one-page plan (PDF)';}
     var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
     if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){o.observe(e);});}
     else els.forEach(function(e){e.classList.add('in');});
