@@ -28,7 +28,7 @@
     "substack": ""
   },
   "pitch": {
-    "short": "I spent two and a half years in research consulting at TBRC, writing 55+ reports for global clients. Since then I have worked with crowds, from running the Masters' Union zone at HYROX Delhi (10,500 athletes) to an IPL auction draft for 60 classmates. I grew up in Hyderabad, and I want to put the research and the crowd work together for the Orange Army.",
+    "short": "I spent nearly 3 years in research consulting at TBRC, writing 55+ reports for global clients. Since then I have worked with crowds, from running the Masters' Union zone at HYROX Delhi (10,500 athletes) to an IPL auction draft for 60 classmates. I grew up in Hyderabad, and I want to put the research and the crowd work together for the Orange Army.",
     "why_hire": [
       "I start from the numbers: 55+ market research reports at TBRC, listed at about $4K each, and a green hydrogen database of 600+ projects, licensed at $10K.",
       "I've run the room: ran the Masters' Union zone at HYROX Delhi (10,500 athletes), 10+ esports tournaments for 250+ players, and an IPL auction draft for 60 participants on a ₹5K budget.",
@@ -37,7 +37,7 @@
     "for_company_template": "Why {company}: I'm a Hyderabad fan, and I want to help {company} keep the Orange Army close all year, across all three Sunrisers teams."
   },
   "about": {
-    "intro": "I grew up in Hyderabad, played national-level badminton for Telangana as an under-19 and earned a maroon belt in Kung Fu. I studied business at ICFAI Business School, where I also ran esports tournaments and was in-game leader for a Valorant team that won first place. I then spent two and a half years at The Business Research Company as an associate consultant. In 2026 I joined the founding cohort of the PGP in Sports Management & Gaming at Masters' Union, to move from studying markets to building fan communities.",
+    "intro": "I grew up in Hyderabad, played national-level badminton for Telangana as an under-19 and earned a maroon belt in Kung Fu. I studied business at ICFAI Business School, where I also ran esports tournaments and was in-game leader for a Valorant team that won first place. I then spent nearly 3 years at The Business Research Company as an associate consultant. In 2026 I joined the founding cohort of the PGP in Sports Management & Gaming at Masters' Union, to move from studying markets to building fan communities.",
     "now": "On the SMG Club core committee at Masters' Union: running a 50+ member gaming community, reaching out to 30+ brands for sports-event sponsorship, and planning my One Orange Army pilot."
   },
   "values": [
@@ -188,7 +188,7 @@
       "year": "2023"
     },
     {
-      "name": "IBM Data Science Specialization",
+      "name": "IBM Data Science",
       "issuer": "Coursera",
       "year": "2022"
     }
@@ -1149,7 +1149,7 @@
       },
       {
         "src": "photos/conclave-guest.webp",
-        "caption": "With Manish, VP Commercials & Partnerships at JioStar, at I Am Game 2026",
+        "caption": "With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026",
         "ratio": "3:4",
         "kind": "event"
       },
