@@ -212,6 +212,25 @@
     });
   }
 
+  /* hero spotlights aim at the photo on wide screens */
+  (function () {
+    var beams = $$('.lights .beam'), heroEl = document.querySelector('.hero'), img = document.querySelector('.hero-me:not(.hero-alt)');
+    if (!beams.length || !heroEl || !img) return;
+    var aim = function () {
+      if (innerWidth <= 760) { beams.forEach(function (b) { b.style.transform = ''; }); return; }
+      var hr = heroEl.getBoundingClientRect(), ir = img.getBoundingClientRect();
+      if (!ir.width) return;
+      var tx = ir.left + ir.width / 2 - hr.left, ty = ir.top + ir.height * 0.36 - hr.top;
+      beams.forEach(function (b) {
+        var x0 = b.offsetLeft + b.offsetWidth / 2, y0 = b.offsetTop;
+        var th = Math.atan2(-(tx - x0), ty - y0) * 180 / Math.PI;
+        b.style.transform = 'rotate(' + th.toFixed(1) + 'deg)';
+      });
+    };
+    aim(); if (!img.complete) img.addEventListener('load', aim);
+    addEventListener('load', aim); var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(aim, 120); });
+  })();
+
   /* ============================ reveal ============================ */
   io($$('[data-reveal]'), function (el) { el.classList.add('in'); }, { threshold: 0.15 });
 

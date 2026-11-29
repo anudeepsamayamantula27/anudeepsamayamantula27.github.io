@@ -1255,3 +1255,8 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .lk-hero::after{content:"";position:absolute;inset:-4px;border-radius:6px;box-shadow:0 0 22px rgba(255,176,0,.45);opacity:.35;pointer-events:none;animation:heroPulse 2.8s ease-in-out infinite}
 @keyframes heroPulse{50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lk-hero::after{animation:none}}
+/* hero spotlights: lamps spread across the top, all aimed at the photo (angles set in v3.js) */
+@media (min-width:761px){
+  .b1{left:14%}.b2{left:34%}.b3{left:52%}.b4{left:70%}
+  @keyframes sway{from{rotate:-1.2deg}to{rotate:1.2deg}}
+}
