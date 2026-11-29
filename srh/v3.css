@@ -1248,3 +1248,10 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
   .lr-stage .lk-cub svg{filter:none}
   .lr .lk{translate:none;transition:opacity .4s ease}
 }
+/* perf: hero glow is baked into the photos; a live drop-shadow filter re-rendered every frame */
+.hero-me,.hero .hero-me{filter:none!important}
+/* perf: About me locker glow pulses with opacity, not an animated filter */
+.lk-hero{animation:none;position:relative}
+.lk-hero::after{content:"";position:absolute;inset:-4px;border-radius:6px;box-shadow:0 0 22px rgba(255,176,0,.45);opacity:.35;pointer-events:none;animation:heroPulse 2.8s ease-in-out infinite}
+@keyframes heroPulse{50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lk-hero::after{animation:none}}
