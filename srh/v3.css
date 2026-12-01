@@ -1288,3 +1288,18 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .ts-pilot .pilot-nums li span{font-size:14px;line-height:1.4}
 .ts-pilot .pilot-nums li.up{border-color:rgba(255,176,0,.45);background:rgba(255,176,0,.06)}
 @media (max-width:420px){.ts-pilot .pilot-nums{grid-template-columns:1fr}}
+
+/* cupboards: one plate, racks of items, each item its own button */
+.lk-cab{cursor:default}
+.lk-cab .lk-cub.lk-rack{padding:16% 6% 5%;gap:4%;justify-content:space-evenly}
+.lk-cab .lk-shelf{display:flex;justify-content:space-evenly;align-items:flex-end;gap:4%;padding-bottom:5px}
+.lk-item{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;transition:opacity .3s,filter .3s}
+.lk-cab .lk-item svg{width:auto;height:auto;max-width:86%;max-height:calc(100% - 18px);flex:0 1 auto;min-height:0;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6));transition:transform .3s var(--ease)}
+.lk-cab:hover .lk-cub svg{transform:none}
+.lk-item:hover svg,.lk-item:focus-visible svg{transform:translateY(-6px) scale(1.07)!important}
+.lk-item small{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#bfb6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .2s}
+.lk-item:hover small,.lk-item:focus-visible small{color:var(--gold)}
+.lk-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.lk-cab:has(.lk-item:hover) .lk-plate,.lk-cab:has(.lk-item:focus-visible) .lk-plate{background:linear-gradient(#ffb000,#f26522)}
+#scene .lk-item.dim{opacity:.16;filter:grayscale(1)}
+@media (max-width:760px){.lk-cab{flex:0 0 calc(var(--cols) * 104px)}.lk-item small{font-size:9px}}

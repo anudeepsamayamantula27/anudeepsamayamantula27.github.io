@@ -605,36 +605,65 @@
     { obj: 'apps', label: 'Apps I built', cat: 'ai', kicker: 'Apps I built · with AI tools', title: 'Three apps, all live.', text: 'A meeting-to-task-tracker tool, a daily Indian-music puzzle and an online version of an ancient board game. Tap one to open it.', group: ['Meet2Tracker', 'Vaadyle', 'Ashta Chamma'] },
   ];
   var rlist = $('#room-list'), tvVid = null;
+  // each group is one cupboard; each inner array is one shelf (rack) of items
   var WALLS = {
-    L: [['Work', ['Consulting', 'Internships']], ['Strategy & research', ['Astralis', 'NIVIA launch', 'one8', 'Beyond sports']]],
-    B: [['The player', ['Badminton', 'Esports']], ['', ['IPL auction draft', 'About me']], ['Fans & events', ['One Orange Army', 'HYROX Delhi', 'TITANS IBS']]],
-    R: [['Learning', ['Decoding Business Models', 'Certifications']], ['Built by me', ['Entrepreneurship', 'Apps I built']]]
+    L: [['Work', [['Consulting'], ['Internships']]], ['Strategy & research', [['Astralis', 'NIVIA launch', 'one8'], ['Beyond sports']]]],
+    B: [['The player', [['Badminton', 'Esports']]], ['', ['IPL auction draft', 'About me']], ['Fans & events', [['One Orange Army'], ['HYROX Delhi', 'TITANS IBS']]]],
+    R: [['Learning', [['Decoding Business Models'], ['Certifications']]], ['Built by me', [['Entrepreneurship'], ['Apps I built']]]]
   };
-  var SHORT = { 'Decoding Business Models': 'Business models', 'Internships': 'Early work', 'Entrepreneurship': 'Ventures', 'Certifications': 'Certs',  'The Better Store': 'Better Store', 'IPL auction draft': 'IPL auction', 'Consulting': 'Consult\u00ADing' };
+  var SHORT = { 'Decoding Business Models': 'Business models', 'Internships': 'Early work', 'Entrepreneurship': 'Ventures', 'Certifications': 'Certs',  'The Better Store': 'Better Store', 'IPL auction draft': 'IPL auction', 'NIVIA launch': 'NIVIA', 'Consulting': 'Consulting' };
   var byLabel = {}; ROOM.forEach(function (c) { byLabel[c.label] = c; });
   var openOf = function (c) { return function () { if (c.store) openCase(STORE); else if (c.page) openPage(c.page); else openCase(c); }; };
+  var plateOf = function (pl) { return '<span class="lk-plate' + (/^[^\s\u00AD]{12,}$/.test(pl) ? ' long' : '') + '"><b>' + esc(pl) + '</b></span>'; };
   Object.keys(WALLS).forEach(function (w) {
     var wall = $('#lr-' + w);
     WALLS[w].forEach(function (g) {
-      var grp = document.createElement('div'); grp.className = 'lr-grp' + (g[0] ? '' : ' lr-grp-tv'); grp.style.flexGrow = g[0] ? g[1].length : 3;
-      grp.innerHTML = '<p class="lr-tag mono">' + esc(g[0]) + '</p><div class="lr-lks"></div>';
-      var row = grp.querySelector('.lr-lks');
-      g[1].forEach(function (lab) {
-        var c = byLabel[lab]; if (!c) return;
-        var b = document.createElement('button'); b.type = 'button';
-        b.className = 'lk' + (c.obj === 'tv' ? ' lk-tv' : '');
-        b.setAttribute('aria-label', c.label + (c.page ? ': open the full case' : ': open'));
-        var pl = SHORT[lab] || lab, plate = '<span class="lk-plate' + (/^[^\s\u00AD]{12,}$/.test(pl) ? ' long' : '') + '"><b>' + esc(pl) + '</b></span>';
-        if (c.obj === 'tv') {
-          b.innerHTML = plate + '<span class="lk-cub"><span class="tv-box"><video muted loop playsinline preload="none" poster="' + c.poster + '" data-src="' + c.video + '" aria-hidden="true"></video><span class="tv-live mono"><i class="live" aria-hidden="true"></i>Live · Auction night</span><span class="tv-cap"><b>I ran an IPL auction for 60 students.</b><span>Tap to watch →</span></span></span></span>';
-          tvVid = b.querySelector('video');
-        } else if (c.stack) b.innerHTML = plate + '<span class="lk-cub lk-rack"><i class="lk-rod" aria-hidden="true"></i>' + c.group.map(function (l) { return '<span class="lk-shelf">' + SVG[byLabel[l].obj] + '</span>'; }).join('') + '</span><span class="lk-seat" aria-hidden="true"></span>';
-        else b.innerHTML = plate + '<span class="lk-cub"><i class="lk-rod" aria-hidden="true"></i>' + SVG[c.obj] + '</span><span class="lk-seat" aria-hidden="true"></span>';
-        if (lab === 'About me') b.classList.add('lk-hero');
-        b.dataset.cat = c.cat || '';
-        b.addEventListener('click', openOf(c));
-        row.appendChild(b);
+      var grp = document.createElement('div'), row;
+      if (!g[0]) {
+        // the centre bay: auction TV over the About me locker
+        grp.className = 'lr-grp lr-grp-tv'; grp.style.flexGrow = 3;
+        grp.innerHTML = '<p class="lr-tag mono"></p><div class="lr-lks"></div>'; row = grp.querySelector('.lr-lks');
+        g[1].forEach(function (lab) {
+          var c = byLabel[lab]; if (!c) return;
+          var b = document.createElement('button'); b.type = 'button';
+          b.className = 'lk' + (c.obj === 'tv' ? ' lk-tv' : '');
+          b.setAttribute('aria-label', c.label + ': open');
+          var plate = plateOf(SHORT[lab] || lab);
+          if (c.obj === 'tv') {
+            b.innerHTML = plate + '<span class="lk-cub"><span class="tv-box"><video muted loop playsinline preload="none" poster="' + c.poster + '" data-src="' + c.video + '" aria-hidden="true"></video><span class="tv-live mono"><i class="live" aria-hidden="true"></i>Live · Auction night</span><span class="tv-cap"><b>I ran an IPL auction for 60 students.</b><span>Tap to watch →</span></span></span></span>';
+            tvVid = b.querySelector('video');
+          } else b.innerHTML = plate + '<span class="lk-cub"><i class="lk-rod" aria-hidden="true"></i>' + SVG[c.obj] + '</span><span class="lk-seat" aria-hidden="true"></span>';
+          if (lab === 'About me') b.classList.add('lk-hero');
+          b.dataset.cat = c.cat || '';
+          b.addEventListener('click', openOf(c));
+          row.appendChild(b);
+        });
+        wall.appendChild(grp); return;
+      }
+      // a cupboard: one name plate, racks of items, each item opens its own story
+      var cols = Math.max.apply(null, g[1].map(function (r) { return r.length; }));
+      grp.className = 'lr-grp'; grp.style.flexGrow = cols + 0.4;
+      grp.innerHTML = '<p class="lr-tag mono"></p><div class="lr-lks"></div>'; row = grp.querySelector('.lr-lks');
+      var cab = document.createElement('div'); cab.className = 'lk lk-cab'; cab.setAttribute('role', 'group'); cab.setAttribute('aria-label', g[0]); cab.style.setProperty('--cols', cols);
+      var cub = document.createElement('span'); cub.className = 'lk-cub lk-rack';
+      cub.innerHTML = '<i class="lk-rod" aria-hidden="true"></i>';
+      g[1].forEach(function (shelf) {
+        var sh = document.createElement('span'); sh.className = 'lk-shelf';
+        shelf.forEach(function (lab) {
+          var c = byLabel[lab]; if (!c) return;
+          var it = document.createElement('button'); it.type = 'button'; it.className = 'lk-item';
+          it.setAttribute('aria-label', c.label + (c.page ? ': open the full case' : ': open'));
+          it.innerHTML = SVG[c.obj] + '<small class="mono">' + esc(SHORT[lab] || lab) + '</small>';
+          it.dataset.cat = c.cat || '';
+          it.addEventListener('click', openOf(c));
+          sh.appendChild(it);
+        });
+        cub.appendChild(sh);
       });
+      cab.innerHTML = plateOf(g[0]);
+      cab.appendChild(cub);
+      cab.insertAdjacentHTML('beforeend', '<span class="lk-seat" aria-hidden="true"></span>');
+      row.appendChild(cab);
       wall.appendChild(grp);
     });
   });
@@ -656,7 +685,7 @@
     chip.addEventListener('click', function () {
       var cat = chip.dataset.cat;
       $$('#room-cats button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === chip)); });
-      $$('#scene .lk, #room-list button').forEach(function (o) { o.classList.toggle('dim', cat !== 'all' && o.dataset.cat !== cat); });
+      $$('#scene .lk:not(.lk-cab), #scene .lk-item, #room-list button').forEach(function (o) { o.classList.toggle('dim', cat !== 'all' && o.dataset.cat !== cat); });
     });
   });
   var lbtn = $('#room-list-btn');
