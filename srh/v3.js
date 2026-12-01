@@ -749,7 +749,7 @@
     { label: 'See my idea for SRH', run: function () { say('One Orange Army, three seasons: bringing Eastern Cape and Leeds home to Hyderabad.', 'b', '#fixtures', 'Jump to the idea'); } }
   ];
   R.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.textContent = r.label; b.addEventListener('click', function () { say(r.label, 'u'); setTimeout(r.run, 350); }); choices.appendChild(b); });
-  // typed questions: answered from a fixed set of facts (runs in the browser, no AI service, so it never makes things up)
+  // typed questions: an AI answers from Anudeep's fact sheet (content/bot-facts.md); if it's unavailable, the fixed answers below take over
   var KB = [
     { k: ['10th', 'tenth', 'class x', 'class 10', 'ssc', 'school', 'st martin', 'cbse'], a: 'Class X at St. Martin’s High School, Hyderabad (CBSE, 2017): a perfect 10/10 CGPA, one of 9 students to get it. I was also playing national-level badminton and earned a maroon belt in Kung Fu.' },
     { k: ['12th', 'twelfth', 'class xii', 'class 12', 'intermediate', 'inter ', 'junior college', 'avinash', 'tsbie'], a: 'Class XII at Avinash College of Commerce, Hyderabad (TSBIE, 2017–19): 90.5%. I won a 95% merit scholarship (₹50K) for Class XI and was runner-up in the college cricket tournament.' },
@@ -789,7 +789,7 @@
     { w: 0.4, k: ['hi ', 'hello', 'hey ', 'namaste'], a: 'Hey Riser! Ask me anything about my studies, work, projects or sports.' },
     { w: 0.4, k: ['thank', 'great ', 'cool ', 'nice '], a: 'Thank you! If you’d like to talk, pick a slot in my calendar.', href: BOOK, link: 'Book a 15-min call' }
   ];
-  var answer = function (q) {
+  var match = function (q) {
     var t = ' ' + q.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9+\- ]/g, ' ').replace(/\s+/g, ' ') + ' ';
     var best = null, bestScore = 0;
     KB.forEach(function (e) {
@@ -798,18 +798,38 @@
       sc *= (e.w || 1);
       if (sc > bestScore) { bestScore = sc; best = e; }
     });
+    return best;
+  };
+  var answer = function (q) {
+    var best = match(q);
     if (best) say(best.a, 'b', best.href, best.link);
     else say('I don’t have that one in my notes yet. Try asking about my studies, work, projects or sports, or message me on LinkedIn.', 'b', LINKEDIN, 'Message me on LinkedIn');
   };
+  var AI_URL = 'https://xlodwvmhacwvycqxyzvp.supabase.co/functions/v1/portfolio-chat', hist = [], aiOff = false;
+  var respond = function (q) {
+    if (aiOff || !window.fetch) { answer(q); return; }
+    hist.push({ role: 'user', content: q }); hist = hist.slice(-8);
+    var wait = say('…', 'b'); wait.classList.add('typing');
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (r.status === 503) aiOff = true; return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (d) {
+        clearTimeout(tm); if (!d || !d.text) throw 0;
+        wait.classList.remove('typing'); wait.textContent = d.text;
+        var best = match(q); if (best && best.href) { var a = document.createElement('a'); a.href = best.href; a.textContent = best.link; if (/^http/.test(best.href) || /\.pdf$/.test(best.href)) { a.target = '_blank'; a.rel = 'noopener'; } wait.appendChild(a); }
+        hist.push({ role: 'assistant', content: d.text }); msgs.scrollTop = msgs.scrollHeight;
+      })
+      .catch(function () { clearTimeout(tm); wait.remove(); hist.pop(); answer(q); });
+  };
   $('#bot-ask').addEventListener('submit', function (e) {
     e.preventDefault(); var inp = $('#bot-q'), q = inp.value.trim(); if (!q) return;
-    say(q, 'u'); inp.value = ''; setTimeout(function () { answer(q); }, 350);
+    say(q, 'u'); inp.value = ''; setTimeout(function () { respond(q); }, 250);
   });
   var greeted = false;
   var toggle = function (open) {
     var o = open == null ? !bot.classList.contains('open') : open;
     bot.classList.toggle('open', o); botBtn.setAttribute('aria-expanded', String(o)); teaser.classList.add('hide'); teaser.classList.remove('peek'); if (o) bot.classList.add('seen');
-    if (o && !greeted) { greeted = true; say('Hey Riser, nice to meet you! Like you, I’m a Riser too.'); setTimeout(function () { say('Ask me anything, like where I studied or how long I worked, or tap an option below.'); }, 500); }
+    if (o && !greeted) { greeted = true; say('Hey Riser, nice to meet you! Like you, I’m a Riser too.'); setTimeout(function () { say('Ask me anything, like where I studied or how long I worked, or tap an option below. I’m an AI that answers only from Anudeep’s own notes.'); }, 500); }
   };
   botBtn.addEventListener('click', function () { toggle(); });
   $('#bot-x').addEventListener('click', function () { toggle(false); });

@@ -1308,3 +1308,7 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .lr,.lr *{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .lr.in .lk{translate:none}
 @media (max-width:760px){.lr{margin-left:0}}
+
+.bot .m.typing{opacity:.7;letter-spacing:.2em;animation:botType 1s ease-in-out infinite}
+@keyframes botType{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.bot .m.typing{animation:none}}
