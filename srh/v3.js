@@ -810,7 +810,7 @@
     if (aiOff || !window.fetch) { answer(q); return; }
     hist.push({ role: 'user', content: q }); hist = hist.slice(-8);
     var wait = say('…', 'b'); wait.classList.add('typing');
-    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
     fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (r.status === 503) aiOff = true; return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (d) {
@@ -819,7 +819,7 @@
         var best = match(q); if (best && best.href) { var a = document.createElement('a'); a.href = best.href; a.textContent = best.link; if (/^http/.test(best.href) || /\.pdf$/.test(best.href)) { a.target = '_blank'; a.rel = 'noopener'; } wait.appendChild(a); }
         hist.push({ role: 'assistant', content: d.text }); msgs.scrollTop = msgs.scrollHeight;
       })
-      .catch(function () { clearTimeout(tm); wait.remove(); hist.pop(); answer(q); });
+      .catch(function () { clearTimeout(tm); aiOff = true; wait.remove(); hist.pop(); answer(q); });
   };
   $('#bot-ask').addEventListener('submit', function (e) {
     e.preventDefault(); var inp = $('#bot-q'), q = inp.value.trim(); if (!q) return;
