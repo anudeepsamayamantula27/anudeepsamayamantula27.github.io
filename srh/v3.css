@@ -966,7 +966,7 @@ a.bz:hover,.bz:has(button.bz-go:hover){border-color:var(--or);transform:translat
 .start b{font:400 24px/1 var(--disp);text-transform:uppercase}
 @media (max-width:760px){.start{flex-direction:column;align-items:flex-start}.start li+li:not(.start-lab)::before{content:none}.fit3 .fit-chips b{font-size:28px}}
 /* ===== locker room v2: three walls of lockers ===== */
-.lr{position:relative;width:min(calc(100vw - 24px),1640px);margin-left:50%;transform:translateX(-50%);height:clamp(470px,42vw,640px);border-radius:24px;overflow:hidden;border:1px solid #2a2320;background:#0f0d0e}
+.lr{position:relative;width:min(calc(100vw - 24px),1640px);margin-left:calc(50% - min(calc(100vw - 24px),1640px) / 2);transform:none;height:clamp(470px,42vw,640px);border-radius:24px;overflow:hidden;border:1px solid #2a2320;background:#0f0d0e}
 .lr::after{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 8%,rgba(255,214,170,.14),transparent 70%);pointer-events:none}
 .lr-ceil{position:absolute;left:0;right:0;top:0;height:12%;background:linear-gradient(#272224,#19161a);border-bottom:1px solid #2e2829}
 .lr-ceil i{position:absolute;top:32%;width:11%;height:16%;border-radius:3px;background:#fff4e2;box-shadow:0 0 34px 10px rgba(255,220,170,.28)}
@@ -1297,9 +1297,14 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .lk-cab .lk-item svg{width:auto;height:auto;max-width:86%;max-height:calc(100% - 18px);flex:0 1 auto;min-height:0;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6));transition:transform .3s var(--ease)}
 .lk-cab:hover .lk-cub svg{transform:none}
 .lk-item:hover svg,.lk-item:focus-visible svg{transform:translateY(-6px) scale(1.07)!important}
-.lk-item small{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#bfb6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .2s}
+.lk-item small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#bfb6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .2s}
 .lk-item:hover small,.lk-item:focus-visible small{color:var(--gold)}
 .lk-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
 .lk-cab:has(.lk-item:hover) .lk-plate,.lk-cab:has(.lk-item:focus-visible) .lk-plate{background:linear-gradient(#ffb000,#f26522)}
 #scene .lk-item.dim{opacity:.16;filter:grayscale(1)}
 @media (max-width:760px){.lk-cab{flex:0 0 calc(var(--cols) * 104px)}.lk-item small{font-size:9px}}
+
+/* crisper text in the locker room */
+.lr,.lr *{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.lr.in .lk{translate:none}
+@media (max-width:760px){.lr{margin-left:0}}
