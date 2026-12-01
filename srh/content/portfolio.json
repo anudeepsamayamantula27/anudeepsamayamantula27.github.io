@@ -267,6 +267,41 @@
       ]
     },
     {
+      "slug": "one8-proving-ground",
+      "title": "The one8 Proving Ground",
+      "org": "one8 × Masters' Union · one-day challenge",
+      "year": "2026",
+      "role": "Research, athlete poll, commercial model and full deck",
+      "type": "Go-to-market",
+      "summary": "A growth proposal for one8's Training line: a standing squad of everyday hybrid athletes who wear-test one8 shoes before launch, in public.",
+      "result": "A ₹6L, 90-day Delhi NCR pilot with go/stop targets; ₹4–11 Cr a year HYROX beachhead (computed). Results awaited.",
+      "thumbnail": "projects/one8-proving-ground/thumb.webp",
+      "has_page": false,
+      "tags": [
+        "Go-to-market",
+        "Product testing",
+        "Hybrid fitness",
+        "Community"
+      ],
+      "duration": "Dec 2026",
+      "team": "Team of 4 (Royal Challengers); I did the research, athlete poll, commercial model and deck; teammates reviewed",
+      "tools": [],
+      "metrics": [
+        [
+          "₹6L",
+          "90-day pilot"
+        ],
+        [
+          "100",
+          "hybrid athletes"
+        ],
+        [
+          "₹4–11 Cr",
+          "yearly beachhead, computed"
+        ]
+      ]
+    },
+    {
       "slug": "gostops-off-season",
       "title": "Filling hostels in the off-season",
       "org": "goSTOPS · one-day challenge",
