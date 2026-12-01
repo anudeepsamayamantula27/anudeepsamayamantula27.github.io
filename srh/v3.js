@@ -748,7 +748,8 @@
     { label: 'My socials', run: function () { say('LinkedIn is the best place to reach me.', 'b', LINKEDIN, 'linkedin.com/in/itsanudeepgupta'); setTimeout(function () { var m = say('I’m also on Instagram and X.', 'b', INSTAGRAM, 'instagram.com/itsanudeepgupta'); var a = document.createElement('a'); a.href = X; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'x.com/_anudeep_gupta_'; m.appendChild(a); }, 300); } },
     { label: 'See my idea for SRH', run: function () { say('One Orange Army, three seasons: bringing Eastern Cape and Leeds home to Hyderabad.', 'b', '#fixtures', 'Jump to the idea'); } }
   ];
-  R.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.textContent = r.label; b.addEventListener('click', function () { say(r.label, 'u'); setTimeout(r.run, 350); }); choices.appendChild(b); });
+  choices.hidden = true; // quick-reply buttons removed: typed questions only
+  if (0) R.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.textContent = r.label; b.addEventListener('click', function () { say(r.label, 'u'); setTimeout(r.run, 350); }); choices.appendChild(b); });
   // typed questions: an AI answers from Anudeep's fact sheet (content/bot-facts.md); if it's unavailable, the fixed answers below take over
   var KB = [
     { k: ['10th', 'tenth', 'class x', 'class 10', 'ssc', 'school', 'st martin', 'cbse'], a: 'Class X at St. Martin’s High School, Hyderabad (CBSE, 2017): a perfect 10/10 CGPA, one of 9 students to get it. I was also playing national-level badminton and earned a maroon belt in Kung Fu.' },
@@ -829,7 +830,7 @@
   var toggle = function (open) {
     var o = open == null ? !bot.classList.contains('open') : open;
     bot.classList.toggle('open', o); botBtn.setAttribute('aria-expanded', String(o)); teaser.classList.add('hide'); teaser.classList.remove('peek'); if (o) bot.classList.add('seen');
-    if (o && !greeted) { greeted = true; say('Hey Riser, nice to meet you! Like you, I’m a Riser too.'); setTimeout(function () { say('Ask me anything, like where I studied or how long I worked, or tap an option below. I’m an AI that answers only from Anudeep’s own notes.'); }, 500); }
+    if (o && !greeted) { greeted = true; say('Hey Riser, nice to meet you! Like you, I’m a Riser too.'); setTimeout(function () { say('Ask me anything, like where I studied, how long I worked or how to book a call. I’m an AI that answers only from Anudeep’s own notes.'); }, 500); }
   };
   botBtn.addEventListener('click', function () { toggle(); });
   $('#bot-x').addEventListener('click', function () { toggle(false); });
