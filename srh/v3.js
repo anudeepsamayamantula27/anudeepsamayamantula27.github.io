@@ -614,17 +614,6 @@
   var SHORT = { 'Decoding Business Models': 'Business models', 'Internships': 'Early work', 'Entrepreneurship': 'Ventures', 'Certifications': 'Certs',  'The Better Store': 'Better Store', 'IPL auction draft': 'IPL auction', 'NIVIA launch': 'NIVIA', 'Consulting': 'Consulting' };
   var byLabel = {}; ROOM.forEach(function (c) { byLabel[c.label] = c; });
   var openOf = function (c) { return function () { if (c.store) openCase(STORE); else if (c.page) openPage(c.page); else openCase(c); }; };
-  var LRB = /[?&]lr=b\b/.test(location.search);
-  if (LRB) $('#scene').classList.add('lr-b');
-  // where each thing lies in its locker: [left %, top %, width %, tilt deg, layer]
-  var SLOT = {
-    'Consulting': [52, 22, 62, -4], 'Internships': [30, 63, 34, 7, 3],
-    'Astralis': [27, 21, 40, -7], 'Beyond sports': [70, 22, 44, 5], 'NIVIA launch': [36, 57, 46, -3], 'one8': [68, 88, 46, -4, 3],
-    'Badminton': [30, 56, 34, -13], 'Esports': [70, 22, 34, 3],
-    'One Orange Army': [34, 47, 42, -9], 'TITANS IBS': [72, 40, 40, 9, 3], 'HYROX Delhi': [66, 85, 34, 0],
-    'Decoding Business Models': [50, 22, 76, 0], 'Certifications': [48, 72, 58, -5],
-    'Apps I built': [62, 30, 34, 6], 'Entrepreneurship': [42, 80, 70, -2]
-  };
   var plateOf = function (pl) { return '<span class="lk-plate' + (/^[^\s\u00AD]{12,}$/.test(pl) ? ' long' : '') + '"><b>' + esc(pl) + '</b></span>'; };
   Object.keys(WALLS).forEach(function (w) {
     var wall = $('#lr-' + w);
@@ -658,24 +647,6 @@
       var cab = document.createElement('div'); cab.className = 'lk lk-cab'; cab.setAttribute('role', 'group'); cab.setAttribute('aria-label', g[0]); cab.style.setProperty('--cols', cols);
       var cub = document.createElement('span'); cub.className = 'lk-cub lk-rack';
       cub.innerHTML = '<i class="lk-rod" aria-hidden="true"></i>';
-      if (LRB) {
-        // lived-in version: things sit where a player would leave them
-        cub.className = 'lk-cub lk-mess'; grp.style.flexGrow = 2.2;
-        cub.innerHTML = '<i class="lk-vent" aria-hidden="true"></i><i class="lk-top" aria-hidden="true"></i><i class="lk-rod" aria-hidden="true"></i><i class="lk-hook" aria-hidden="true"></i>';
-        [].concat.apply([], g[1]).forEach(function (lab) {
-          var c = byLabel[lab], sl = SLOT[lab]; if (!c || !sl) return;
-          var it = document.createElement('button'); it.type = 'button'; it.className = 'lk-item lk-loose';
-          it.setAttribute('aria-label', c.label + (c.page ? ': open the full case' : ': open'));
-          it.style.cssText = 'left:' + sl[0] + '%;top:' + sl[1] + '%;width:' + sl[2] + '%;--rot:' + sl[3] + 'deg;z-index:' + (sl[4] || 2);
-          it.innerHTML = SVG[c.obj] + '<small class="mono">' + esc(SHORT[lab] || lab) + '</small>';
-          it.dataset.cat = c.cat || '';
-          it.addEventListener('click', openOf(c));
-          cub.appendChild(it);
-        });
-        cab.innerHTML = plateOf(g[0]); cab.appendChild(cub);
-        cab.insertAdjacentHTML('beforeend', '<span class="lk-seat" aria-hidden="true"></span>');
-        row.appendChild(cab); wall.appendChild(grp); return;
-      }
       g[1].forEach(function (shelf) {
         var sh = document.createElement('span'); sh.className = 'lk-shelf';
         shelf.forEach(function (lab) {
