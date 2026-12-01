@@ -243,7 +243,7 @@
 
   /* ============================ case dialog ============================ */
   /* projects that used to open their own page now open in the same pop-up */
-  var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=5', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
+  var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=6', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
   var portfolioP = null;
   function openPage(slug, back) {
     portfolioP = portfolioP || fetch('content/portfolio.json').then(function (r) { return r.json(); });

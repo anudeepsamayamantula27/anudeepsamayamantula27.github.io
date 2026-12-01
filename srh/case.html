@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="v3.css?v=1795976894">
+<link rel="stylesheet" href="v3.css?v=1796139300">
 <style>
 .c-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:120px var(--pad) 60px;overflow:hidden;isolation:isolate}
 .c-hero-img{position:absolute;inset:0;z-index:-2}
@@ -207,7 +207,7 @@ b.num,.finds b.num,.decs b.num,.upside b.num,.c-res b.num{display:inline!importa
   'use strict';
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var $=function(id){return document.getElementById(id);};
-  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=5','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
+  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=6','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
   function chart(c){
     var fmt=function(v){return (c.fmt||'{v}').replace('{v}',v);},h='';
     if(c.type==='calendar'){var M=['J','F','M','A','M','J','J','A','S','O','N','D'],today={2:'SRH',3:'SRH',4:'SRH'},plan={0:'SEC',1:'SEC',2:'SRH',3:'SRH',4:'SRH',6:'LDS',7:'LDS'};
@@ -223,7 +223,7 @@ b.num,.finds b.num,.decs b.num,.upside b.num,.c-res b.num{display:inline!importa
   var mb=document.querySelector('.hd-menu'),nav=$('hd-nav');
   mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));});
   var hl=function(t){t=String(t||'');var re=/(~?[₹$]?\d[\d,.]*(?:K|L|M|Cr)?(?:[–-][₹$]?\d[\d,.]*(?:K|L|M|Cr)?)?(?:%|\+)?)/g,out='',last=0,m;while((m=re.exec(t))){var a=m.index,b=a+m[0].length,pre=t.charAt(a-1),post=t.charAt(b),num=m[0].replace(/[.,]$/,'');b=a+num.length;post=t.charAt(b);out+=esc(t.slice(last,a));var MO=/^\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/,before=t.slice(Math.max(0,a-8),a);if(/[\w:]/.test(pre)||/[\w:]/.test(post)||/^(19|20)\d\d$/.test(num)||MO.test(t.slice(b,b+5))||/(Season|season)\s$/.test(before))out+=esc(num);else out+='<b class="num">'+esc(num)+'</b>';last=b;re.lastIndex=b;}return out+esc(t.slice(last));};
-  fetch('content/portfolio.json').then(function(r){return r.json();}).then(function(d){
+  fetch('content/portfolio.json?v=1796139230').then(function(r){return r.json();}).then(function(d){
     var p=(d.projects||[]).filter(function(x){return x.slug===slug;})[0],pg=(d.project_pages||{})[slug];
     if(!p||!pg){location.replace('index.html#room');return;}
     document.title=p.title+' · Anudeep Gupta';
@@ -262,6 +262,7 @@ b.num,.finds b.num,.decs b.num,.upside b.num,.c-res b.num{display:inline!importa
         return '<div class="ch" data-reveal><h4>'+esc(g.title)+'</h4><p class="sub">'+esc(g.sub)+'</p>'+body+extra(g.extra)+'</div>';}).join('');
       $('c-charts').innerHTML=html;$('c-chart-sec').hidden=false;
       if(C.brand){var bd=document.createElement('div');bd.className='brand-ch';bd.setAttribute('data-reveal','');var mxb=Math.max.apply(null,C.brand.rows.map(function(r){return r[1];}));bd.innerHTML='<div class="ch-bars">'+C.brand.rows.map(function(r,i){return '<div class="ch-bar'+(i===1?' hl':'')+'"><span>'+esc(r[0])+'</span><div><i style="--w:'+(100*r[1]/mxb).toFixed(1)+'%"></i></div><b>$'+r[1]+'M</b></div>';}).join('')+'</div><p>'+esc(C.brand.title)+' · '+esc(C.brand.note)+'</p>';$('c-problem').parentNode.appendChild(bd);}
+      if(C.cricket){var ck=document.createElement('div');ck.className='brand-ch';ck.setAttribute('data-reveal','');var mxc=Math.max.apply(null,C.cricket.rows.map(function(r){return r[1];}));var hlc=C.cricket.hl||[];ck.innerHTML='<div class="ch-cols">'+C.cricket.rows.map(function(r,i){return '<div class="'+(hlc.indexOf(i)>-1?'hl':'')+'"><b>'+esc(String(r[1]))+'</b><i style="--h:'+(96*r[1]/mxc).toFixed(0)+'px"></i><span>'+esc(r[0])+'</span></div>';}).join('')+'</div><p>'+esc(C.cricket.title)+' ('+esc(C.cricket.unit)+') · '+esc(C.cricket.note)+'</p>';$('c-problem').parentNode.appendChild(ck);}
       if(C.calendar){var cal=C.calendar,on=function(list){var m={};list.forEach(function(x){if(Array.isArray(x))m[x[0]]=x[1];else m[x]='SRH';});return m;},T=on(cal.today),P=on(cal.plan);
         var row=function(lab,M){return '<div class="fcal-row"><span>'+esc(lab)+'</span>'+cal.months.map(function(mo,i){return '<i data-m="'+mo+'" class="'+(M[i]?'on'+(M[i]!=='SRH'?' o':''):'')+'">'+(M[i]||'')+'</i>';}).join('')+'</div>';};
         $('c-cal').innerHTML='<div class="fcal-row m"><span></span>'+cal.months.map(function(m){return '<i>'+m+'</i>';}).join('')+'</div>'+row('Today',T)+row('With One Orange Army',P)+'<p class="fcal-cap">Orange: Hyderabad (IPL). Gold: Eastern Cape (SA20) and Leeds (The Hundred), watched together in Hyderabad.</p>';$('c-cal-sec').hidden=false;}
