@@ -37,7 +37,7 @@ Only these facts are true. Anything not here is unknown.
 - [survey, fans said, data, research] I surveyed 353 IPL fans in Nov 2026, 247 of them SRH fans, via SRH fan accounts on X and Reddit. 98% already knew about Eastern Cape and Leeds, but 37% have never been to the home stadium, 75% own no official merch, and 61% of those living in Hyderabad rated a local watch-along 4 or 5 out of 5.
 - [idea, thesis, plan, one orange army] One Orange Army: bring Sunrisers Eastern Cape and Leeds home to Hyderabad with watch-along nights and a fan passport, so fans stay with the group between IPL seasons.
 - [classes, student, still studying, manage] If I land a full-time role, Masters’ Union lets me take classes online, whether or not the job came through the school, so I can work full-time from day one. Happy to walk you through how I’d balance both on a call.
-- [available, join, notice, start] I’m open to a full-time role starting now: Masters’ Union lets students who land a full-time job take classes online. For internships, I’m available in Masters’ Union’s internship window.
+- [available, join, notice, start] I’m open to a full-time role starting now: Masters’ Union lets students who land a full-time job take classes online. I can also start an internship now; Masters’ Union allows that at any time, and I’d manage it around my class schedule.
 - [where, location, based, live] I’m from Hyderabad, and I’m currently in Gurugram for Masters’ Union.
 - [contact, reach, email, call] Book a 15-minute call straight into my calendar, or message me on LinkedIn: linkedin.com/in/itsanudeepgupta.
 - [resume, cv] Here’s my one-page resume.
