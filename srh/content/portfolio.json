@@ -501,7 +501,7 @@
   "project_pages": {
     "one-orange-army": {
       "context": "The Sunrisers group plays in three leagues: Sunrisers Eastern Cape in SA20 (January–February), Sunrisers Hyderabad in the IPL (March–May) and Sunrisers Leeds in The Hundred (July–August). Eastern Cape has won 3 titles in 4 seasons. SRH is the 4th most-watched IPL team (about 290M average viewers a match in 2026) but 5th in brand value: $168M, against CSK's $244M.",
-      "problem": "A $76M brand-value gap to CSK. Some of it is history (5 titles against 1). And the money has stalled: Sun TV's cricket income, from SRH and Eastern Cape, fell from ₹659 Cr in FY24 to ₹558 Cr in FY26. The TV-rights share is fixed until the next rights deal, so growth has to come from what the teams earn themselves. That part looks fixable: SRH fans watch, but too few of them buy tickets, official merch or memberships SRH can count.",
+      "problem": "A $76M brand-value gap to CSK. Some of it is history (5 titles against 1). And the money has stalled: Sun TV's cricket income, from SRH and Eastern Cape, fell from ₹659 Cr in FY24 to ₹558 Cr in FY26. Most of a team's income is the league's TV-rights pool, which it can't do much about. What it can grow is sponsorship: CSK's group, which also owns an SA20 team, finished last in IPL 2025 and still grew 3%, on sponsorship, while SRH and Eastern Cape fell 13%. Sponsors pay for fans they can reach and count. SRH fans watch, but too few of them buy tickets or join anything SRH can count.",
       "my_role": "Independent concept: the idea, the research and the pilot plan",
       "dates": "Nov 2026",
       "what_i_did": [
@@ -578,7 +578,7 @@
       ],
       "upside": {
         "value": "~₹34L a year",
-        "text": "If the Passport becomes a paid One Orange Army membership: 5,000 members at ₹500 (₹25L) and 1 in 5 buying an official ₹899 jersey (₹9L). My estimate and my target, not a forecast. The bigger prize is fans who have never been to Uppal becoming ticket buyers, and jersey money moving back from copies to official merch."
+        "text": "If the Passport becomes a paid One Orange Army membership: 5,000 members at ₹500 (₹25L) and 1 in 5 buying an official ₹899 jersey (₹9L). My estimate and my target, not a forecast. The bigger prize is fans who have never been to Uppal becoming ticket buyers, and a fan base SRH can count and show to sponsors."
       },
       "pilot": [
         [
@@ -605,7 +605,7 @@
       "risks": [
         "The sample is engaged fans: 96% watched 8+ SRH matches in 2026, and most came through fan accounts on X. Casual fans may say no; I'm interviewing some to check.",
         "People say 'I'd go' and 'I'd pay' more easily than they do. That's why it starts as 4 cheap Nights with a go/stop, not a launch.",
-        "Franchises earn most of their money from the BCCI central pool, so fan revenue may look small next to it. But that pool is fixed until the next rights deal; the part teams earn themselves is what can grow. The pilot also earns data and loyalty that sponsors pay for."
+        "Franchises earn most of their money from the BCCI central pool, so fan revenue looks small next to it. Merch is small even at CSK (about ₹2 Cr a year). The case is sponsorship: about 17% of CSK's revenue, and it grew when CSK's results fell. The Nights build a fan base SRH can count and show to sponsors."
       ],
       "viz": {
         "brand": {
@@ -944,6 +944,33 @@
             6
           ],
           "note": "Revenue, not profit · Sun TV standalone accounts via CMIE Prowess · Eastern Cape from FY23"
+        },
+        "csk": {
+          "title": "Revenue: CSK group vs SRH + Eastern Cape",
+          "unit": "₹ Cr",
+          "caption": "Sponsorship can absorb a bad season. CSK finished last in IPL 2025, and its group still grew.",
+          "series": [
+            "CSK group (incl. Joburg Super Kings)",
+            "SRH + Eastern Cape"
+          ],
+          "rows": [
+            [
+              "FY24",
+              695,
+              659
+            ],
+            [
+              "FY25",
+              674,
+              642
+            ],
+            [
+              "FY26",
+              697,
+              558
+            ]
+          ],
+          "note": "Revenue, not profit · CSK: consolidated revenue from operations, MCA filings via Tracxn (FY26 via Precize) · SRH + Eastern Cape: Sun TV accounts via CMIE Prowess"
         }
       }
     },
