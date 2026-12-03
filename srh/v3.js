@@ -809,7 +809,9 @@
     else say('I don’t have that one in my notes yet. Try asking about my studies, work, projects or sports, or message me on LinkedIn.', 'b', LINKEDIN, 'Message me on LinkedIn');
   };
   var AI_URL = 'https://xlodwvmhacwvycqxyzvp.supabase.co/functions/v1/portfolio-chat', hist = [], aiOff = false;
+  var gcEv=function(p){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(_){}};
   var respond = function (q) {
+    gcEv('bot/question');
     if (aiOff || !window.fetch) { answer(q); return; }
     hist.push({ role: 'user', content: q }); hist = hist.slice(-8);
     var wait = say('…', 'b'); wait.classList.add('typing');
@@ -831,7 +833,7 @@
   var greeted = false;
   var toggle = function (open) {
     var o = open == null ? !bot.classList.contains('open') : open;
-    bot.classList.toggle('open', o); botBtn.setAttribute('aria-expanded', String(o)); teaser.classList.add('hide'); teaser.classList.remove('peek'); if (o) bot.classList.add('seen');
+    bot.classList.toggle('open', o); botBtn.setAttribute('aria-expanded', String(o)); teaser.classList.add('hide'); teaser.classList.remove('peek'); if (o) { bot.classList.add('seen'); gcEv('bot/open'); }
     if (o && !greeted) { greeted = true; say('Hey Riser, nice to meet you! Like you, I’m a Riser too.'); setTimeout(function () { say('Ask me anything, like where I studied, how long I worked or how to book a call. I’m an AI that answers only from Anudeep’s own notes.'); }, 500); }
   };
   botBtn.addEventListener('click', function () { toggle(); });
