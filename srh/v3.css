@@ -1312,3 +1312,11 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .bot .m.typing{opacity:.7;letter-spacing:.2em;animation:botType 1s ease-in-out infinite}
 @keyframes botType{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.bot .m.typing{animation:none}}
+
+/* group popups: same-size art, Open → pinned to the card bottom */
+.subs .sub{height:100%}
+.sub-art{position:relative;overflow:hidden;flex:none}
+.sub-art svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:88%;width:auto;max-width:86%}
+#case-kicker{padding-right:52px}
+.sub-go{margin-top:auto;padding-top:8px}
+@media (max-width:760px){.sub-art{aspect-ratio:1/1}}
