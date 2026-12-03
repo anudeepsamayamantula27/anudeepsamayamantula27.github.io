@@ -1320,3 +1320,13 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 #case-kicker{padding-right:52px}
 .sub-go{margin-top:auto;padding-top:8px}
 @media (max-width:760px){.sub-art{aspect-ratio:1/1}}
+
+/* phones: cupboards keep their full width (no squeezing/overlap), thesis slides only as tall as their content */
+@media (max-width:760px){
+  .lr-stage .lk-cab{flex:none!important;width:var(--cabw,208px);min-width:var(--cabw,208px)}
+  .lr-stage .lr-grp-tv{flex:none!important;width:270px;min-width:270px}
+  .ts-track{align-items:start;transition:height .35s ease}
+  .tslide{align-self:start;min-height:0}
+  .tslide .ts-line{margin-top:16px}
+  .tslide .ts-btns{margin-top:16px}
+}

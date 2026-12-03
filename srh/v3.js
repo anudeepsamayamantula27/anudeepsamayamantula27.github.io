@@ -458,7 +458,10 @@
     dots.innerHTML = slides.map(function () { return '<i></i>'; }).join('');
     var di = $$('i', dots), cur = 0, busy = false, T = 760;
     slides[0].classList.add('on');
+    function fit() { if (window.innerWidth <= 760) tr.style.height = slides[cur].offsetHeight + 'px'; else tr.style.height = ''; }
+    window.addEventListener('resize', fit); window.addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     function paint() {
+      fit();
       di.forEach(function (d, i) { d.classList.toggle('on', i <= cur); });
       cnt.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
@@ -644,7 +647,7 @@
       var cols = Math.max.apply(null, g[1].map(function (r) { return r.length; }));
       grp.className = 'lr-grp'; grp.style.flexGrow = cols + 0.4;
       grp.innerHTML = '<p class="lr-tag mono"></p><div class="lr-lks"></div>'; row = grp.querySelector('.lr-lks');
-      var cab = document.createElement('div'); cab.className = 'lk lk-cab'; cab.setAttribute('role', 'group'); cab.setAttribute('aria-label', g[0]); cab.style.setProperty('--cols', cols);
+      var cab = document.createElement('div'); cab.className = 'lk lk-cab'; cab.setAttribute('role', 'group'); cab.setAttribute('aria-label', g[0]); cab.style.setProperty('--cols', cols); cab.style.setProperty('--cabw', (cols * 104) + 'px');
       var cub = document.createElement('span'); cub.className = 'lk-cub lk-rack';
       cub.innerHTML = '<i class="lk-rod" aria-hidden="true"></i>';
       g[1].forEach(function (shelf) {
