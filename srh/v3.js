@@ -178,9 +178,9 @@
   function go() { document.body.classList.add('ready'); }
   if (RM) go();
   else {
-    var started = false, start = function () { if (started) return; started = true; setTimeout(go, 150); };
+    var started = false, start = function () { if (started) return; started = true; go(); };
     if (me.complete) start(); else { me.addEventListener('load', start); me.addEventListener('error', start); }
-    setTimeout(start, 1500);
+    setTimeout(start, 600);
   }
   var tk = $('#tk-track');
   var TICK = [['10,500 athletes', 'HYROX Delhi, I ran the MU zone'], ['U19 national', 'badminton, for Telangana'], ['Top 5 of 93', 'goSTOPS challenge'], ['₹5L+ in 6 weeks', 'The Better Store, dropshipping'], ['Top 3 of 15', 'NIVIA jersey challenge'], ['55+ reports', 'The Business Research Company'], ['60 players', 'IPL auction draft I ran'], ['10+ tournaments', 'TITANS IBS esports'], ['Voltix', 'co-founding a startup in the MU Venture Initiation Program'], ['3 teams', 'one Orange Army']];
