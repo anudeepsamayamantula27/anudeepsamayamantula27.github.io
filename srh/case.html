@@ -164,10 +164,20 @@ b.num,.finds b.num,.decs b.num,.upside b.num,.c-res b.num{display:inline!importa
 @media (max-width:760px){.c-two{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:6px}.c-hero{padding-top:70px}}
 </style>
 <script>window.goatcounter={path:function(p){return p.replace(/([?&])v=\d+&?/,'$1').replace(/[?&]$/,'');}};
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',n='';
-if(/resume\.pdf/.test(h))n='resume';else if(/\.pdf/.test(h))n='pdf/'+(h.split('/').pop().split('?')[0].replace('.pdf',''));else if(/calendar\.app\.google|calendly|cal\.com/.test(h))n='book-call';else if(/linkedin\.com/.test(h))n='linkedin';else if(/^mailto:/.test(h))n='email';else if(/wa\.me|whatsapp/.test(h))n='whatsapp';else if(/^tel:/.test(h))n='phone';
-if(n&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'click/'+n,title:'Click: '+n,event:true});},true);</script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c=null;try{c=localStorage.getItem('ga_consent');}catch(_){}
+gtag('consent','default',{analytics_storage:c==='yes'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config','G-38V4FHM68M',{page_location:location.origin+goatcounter.path(location.pathname+location.search)+location.hash});})();
+window.trackEv=function(n,extra){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n.replace('_','/'),title:n,event:true});}catch(_){}try{gtag('event',n,extra||{});}catch(_){}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',n='',x={};
+if(/resume\.pdf/.test(h))n='click_resume';else if(/\.pdf/.test(h)){n='click_pdf';x.file=h.split('/').pop().split('?')[0];}else if(/calendar\.app\.google|calendly|cal\.com/.test(h))n='book_call';else if(/linkedin\.com/.test(h))n='click_linkedin';else if(/^mailto:/.test(h))n='click_email';else if(/wa\.me|whatsapp/.test(h))n='click_whatsapp';else if(/^tel:/.test(h))n='click_phone';
+if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a-z0-9]/gi,'_'):n,x);},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-38V4FHM68M"></script>
 <script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>#cookie-note{position:fixed;left:16px;bottom:16px;z-index:150;max-width:440px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap;padding:10px 12px 10px 16px;border-radius:14px;background:#18181b;border:1px solid #2a2a2e;color:#a8a8b0;font:500 13px/1.45 system-ui,sans-serif;box-shadow:0 14px 34px -10px rgba(0,0,0,.7)}
+#cookie-note p{margin:0;flex:1 1 auto;white-space:nowrap}#cookie-note button{border:0;border-radius:999px;padding:7px 14px;font:700 12px system-ui,sans-serif;cursor:pointer}
+#cookie-note .ok{background:#f26522;color:#0a0a0b}#cookie-note .no{background:transparent;color:#a8a8b0;border:1px solid #2a2a2e}
+@media(max-width:600px){#cookie-note{left:12px;right:88px;max-width:none;bottom:12px;flex-wrap:wrap}#cookie-note p{white-space:normal;flex-basis:100%}}</style>
 </head>
 <body class="ready">
 <a class="skip" href="#main">Skip to content</a>
@@ -288,5 +298,11 @@ if(n&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({pat
   }).catch(function(){location.replace('index.html#room');});
 })();
 </script>
+<script>(function(){var c=null;try{c=localStorage.getItem('ga_consent');}catch(_){}if(c)return;
+var d=document.createElement('div');d.id='cookie-note';d.setAttribute('role','region');d.setAttribute('aria-label','Analytics notice');
+d.innerHTML='<p>This site uses Google Analytics.</p><button class="ok" type="button">OK</button><button class="no" type="button">No thanks</button>';
+var set=function(v){try{localStorage.setItem('ga_consent',v);}catch(_){}if(v==='yes')gtag('consent','update',{analytics_storage:'granted'});d.remove();};
+d.querySelector('.ok').onclick=function(){set('yes');};d.querySelector('.no').onclick=function(){set('no');};
+document.body.appendChild(d);})();</script>
 </body>
 </html>

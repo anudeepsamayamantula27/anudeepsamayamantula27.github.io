@@ -809,7 +809,7 @@
     else say('I don’t have that one in my notes yet. Try asking about my studies, work, projects or sports, or message me on LinkedIn.', 'b', LINKEDIN, 'Message me on LinkedIn');
   };
   var AI_URL = 'https://xlodwvmhacwvycqxyzvp.supabase.co/functions/v1/portfolio-chat', hist = [], aiOff = false;
-  var gcEv=function(p){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(_){}};
+  var gcEv=function(p){try{if(window.trackEv)window.trackEv(p.replace('/','_'));}catch(_){}};
   var respond = function (q) {
     gcEv('bot/question');
     if (aiOff || !window.fetch) { answer(q); return; }
