@@ -1330,3 +1330,13 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
   .tslide .ts-line{margin-top:16px}
   .tslide .ts-btns{margin-top:16px}
 }
+/* sources: collapsible list (4 Dec) */
+.ts-src summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 0}
+.ts-src summary::-webkit-details-marker{display:none}
+.ts-src summary::before{content:'+';display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;font-size:12px;line-height:1}
+.ts-src[open] summary::before{content:'–'}
+.ts-src summary span{opacity:.7}
+.ts-src summary:hover{color:var(--fire,#f26522)}
+.ts-src ul.src{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ts-src ul.src li{padding-left:14px;position:relative;letter-spacing:.02em}
+.ts-src ul.src li::before{content:'';position:absolute;left:0;top:.7em;width:6px;height:1px;background:currentColor;opacity:.6}
