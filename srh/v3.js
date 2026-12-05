@@ -24,7 +24,9 @@
   /* ============================ smooth scroll ============================ */
   var lenis = null, navJump = false, navTimer = null;
   function markJump() { navJump = true; clearTimeout(navTimer); navTimer = setTimeout(function () { navJump = false; }, 2200); }
-  if (!RM && window.Lenis && window.gsap) {
+  /* native scrolling (5 Dec): Lenis smooth-wheel made trackpad/mouse scrolling feel laggy; set USE_LENIS = true to bring it back */
+  var USE_LENIS = false;
+  if (USE_LENIS && !RM && window.Lenis && window.gsap) {
     lenis = new Lenis({ lerp: 0.14, smoothWheel: true });
     if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -54,7 +56,12 @@
     var off = id === '#top' ? -200 : -70;
     // images above the target can finish loading mid-scroll and push it down, so re-aim until we land
     var go = function (n) {
-      if (!lenis) { t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
+      if (!lenis) {
+        var y = t.getBoundingClientRect().top + scrollY + off;
+        window.scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
+        if (n < 3) setTimeout(function () { var miss = t.getBoundingClientRect().top + off; if (Math.abs(miss) > 6) go(n + 1); }, 900);
+        return;
+      }
       lenis.resize && lenis.resize();
       lenis.scrollTo(t, { offset: off, onComplete: function () { var miss = t.getBoundingClientRect().top + off; if (Math.abs(miss) > 6 && n < 4) go(n + 1); } });
     };
