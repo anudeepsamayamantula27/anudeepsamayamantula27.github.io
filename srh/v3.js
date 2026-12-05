@@ -854,7 +854,7 @@
     clearTimeout(peekT); peekT = setTimeout(function () { teaser.classList.add('hide'); teaser.classList.remove('peek'); }, 7000);
   };
   if ('IntersectionObserver' in window) {
-    [['proposal', 'Short on time? Ask me anything →'], ['room', 'Want the 60-second version? Chat with me →'], ['fanzone', 'Ready to talk? Book a call here →']].forEach(function (p) {
+    [['proposal', 'Short on time? Ask me anything →'], ['room', 'Want a quick answer? Chat with me →'], ['fanzone', 'Ready to talk? Book a call here →']].forEach(function (p) {
       var el = document.getElementById(p[0]); if (!el) return;
       var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { peek(p[1]); ob.disconnect(); } }); }, { threshold: 0.35 });
       ob.observe(el);
