@@ -714,7 +714,6 @@
     ['media/photos/hudle-ceo.webp?v=1795955506', 'With Suhail Narain, Founder and CEO of Hudle', ''],
     ['media/photos/pbks-coo.webp', 'With Saurabh Arora, COO of Punjab Kings', ''],
     ['media/photos/jsw-ceo.webp', 'With Divyanshu Singh Phogat, CEO of JSW Sports, at Masters’ Union', '', '50% 22%'],
-    ['media/photos/nimish-raut.webp', 'With Nimish Raut, Global Head Esports: Partnerships & Special Projects, NODWIN Gaming', '', '50% 18%'],
     ['media/photos/iamgame-guest.webp', 'With K. Srinivas Rao, Head of Sports Group at Times of India, at I Am Game 2026', '', '50% 12%'],
     ['media/photos/iamgame-awards.webp?v=1795955506', 'Masters’ Union cohort at the EY I Am Game Sports Awards 2026', ''],
     ['media/photos/conclave-guest.webp', 'With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026', '', '50% 15%'],
@@ -723,6 +722,7 @@
     ['media/photos/pro-panja.webp?v=1795955506', 'With Parvinn Dabass, owner of the Pro Panja League', ''],
     ['media/photos/smg-auction-team.webp', 'The SMG Club team after the IPL auction draft, with our guest auctioneer', ''],
     ['media/photos/nivia-jersey.webp?v=2', 'With the India football jersey, NIVIA live challenge', ''],
+    ['media/photos/nimish-raut.webp', 'With Nimish Raut, Global Head Esports: Partnerships & Special Projects, NODWIN Gaming', '', '50% 18%'],
     ['media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide']
   ];
   $('#gal-grid').innerHTML = GAL.map(function (g) { return '<figure class="' + g[2] + '" data-reveal><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
