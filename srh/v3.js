@@ -716,8 +716,7 @@
     ['media/photos/pro-panja.webp?v=1795955506', 'With Parvinn Dabass, owner of the Pro Panja League', ''],
     ['media/photos/smg-auction-team.webp', 'The SMG Club team after the IPL auction draft, with our guest auctioneer', ''],
     ['media/photos/nivia-jersey.webp?v=2', 'With the India football jersey, NIVIA live challenge', ''],
-    ['media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide'],
-    ['media/photos/auction-draft.webp', 'The IPL auction draft, SMG Club', 'wide']
+    ['media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide']
   ];
   $('#gal-grid').innerHTML = GAL.map(function (g) { return '<figure class="' + g[2] + '" data-reveal><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
   io($$('#gal-grid figure'), function (el) { el.classList.add('in'); }, { threshold: .15 });
