@@ -1422,3 +1422,13 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:760px){.logos .logo{flex-basis:calc((100% - 12px) / 2)}}
 /* locker labels never cut off with "…" on laptops either (6 Dec) */
 @media (min-width:761px){.lk-item small{white-space:normal;text-overflow:clip;overflow:visible;letter-spacing:.02em;line-height:1.15;text-align:center}}
+/* fan zone contact: 3 tidy rows on laptops (6 Dec): talk to me · documents · copy chips */
+@media (min-width:761px){
+  .fan-btns{display:grid;grid-template-columns:repeat(3,max-content);gap:12px}
+  .fan-btns .btn{white-space:nowrap;justify-content:center}
+  .copy-keys{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+  .copy-keys .ck-row{display:contents}
+  .copy-keys .copy-key{width:auto;margin-top:0}
+  .copy-keys .copy-key b{font-size:14.5px}
+}
+.fan-btns .ck-wa{width:auto;margin-top:0}
