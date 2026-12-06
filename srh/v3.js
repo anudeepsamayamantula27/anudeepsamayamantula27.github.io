@@ -858,12 +858,10 @@
   /* ===== gallery film reel: a curved strip of photo frames flies from deep background past the viewer as you scroll (6 Dec) ===== */
   (function () {
     var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;
-    var PICK = [0, 6, 1, 5, 12, 2, 10, 7, 3, 13, 4, 15];
-    var N = PICK.length, DS = 0.075, U0 = 0.5, U1 = 1.08 + (N - 1) * DS;
-    /* framing inside the near-square film frames, so nobody is cropped out (HYROX: he stands bottom-left; Neel Shah: keep heads, not a close-up) */
-    var RPOS = { 'uppal-srh-kid': '50% 40%', 'jsw-ceo': '50% 62%', 'sport-india': '50% 50%', 'pbks-coo': '50% 50%', 'pro-panja': '50% 55%', 'neel-shah': '50% 30%', 'hyrox': '30% 100%', 'iamgame-guest': '50% 55%', 'viren': '50% 55%', 'smg-auction': '50% 55%', 'hudle': '50% 45%', 'nimish': '50% 60%' };
-    function rpos(src) { for (var key in RPOS) if (src.indexOf(key) > -1) return RPOS[key]; return '50% 40%'; }
-    world.innerHTML = PICK.map(function (k) { var g = GAL[k]; return '<div class="rf"><img src="' + g[0] + '" alt="" decoding="async" style="object-position:' + rpos(g[0]) + '"></div>'; }).join('');
+    /* wide photos only, so every frame shows the whole moment (6 Dec) */
+    var REEL = [['media/photos/uppal-srh-kid.webp', '50% 45%'], ['media/photos/sport-india-2026.webp', '50% 50%'], ['media/projects/hyrox-delhi/thumb.webp', '50% 50%'], ['media/projects/ipl-auction-draft/thumb.webp', '50% 50%'], ['media/photos/smg-auction-team.webp', '50% 55%'], ['media/photos/iamgame-awards.webp?v=1795955506', '50% 40%'], ['media/projects/titans-esports/thumb.webp', '50% 35%'], ['media/projects/hyrox-delhi/course.webp', '50% 60%'], ['media/projects/hyrox-delhi/finish.webp', '50% 50%'], ['media/projects/hyrox-delhi/letters.webp', '50% 60%']];
+    var N = REEL.length, DS = 0.085, U0 = 0.5, U1 = 1.08 + (N - 1) * DS;
+    world.innerHTML = REEL.map(function (r) { return '<div class="rf"><img src="' + r[0] + '" alt="" decoding="async" style="object-position:' + r[1] + '"></div>'; }).join('');
     var fr = $$('.rf', world); reel.classList.add('reel-on');
     var W, H, A, B, on = false, raf = 0;
     var P = 900;
