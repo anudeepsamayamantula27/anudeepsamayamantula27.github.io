@@ -1476,3 +1476,7 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 }
 @media (min-width:1200px) and (max-width:1499px){.lk-item small{font-size:clamp(9px,.72vw,10.5px);letter-spacing:0}}
 
+/* reel: Orange Army film stock: orange sprocket holes, thin orange edges, warm glow (6 Dec) */
+.rf{background:linear-gradient(#1a0f08,#0b0b0c 22%,#0b0b0c 78%,#1a0f08);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1.5px rgba(242,101,34,.55),0 0 28px rgba(242,101,34,.18)}
+.rf::before,.rf::after{background:repeating-linear-gradient(90deg,#f26522 0 12px,transparent 12px 22px);opacity:.9}
+@media (max-width:760px){.rf::before,.rf::after{background:repeating-linear-gradient(90deg,#f26522 0 8px,transparent 8px 15px)}}
