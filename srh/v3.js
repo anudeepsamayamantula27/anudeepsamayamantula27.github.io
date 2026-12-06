@@ -848,34 +848,6 @@
     if (o && !greeted) { greeted = true; say('Hey Riser, nice to meet you! Like you, I’m a Riser too.'); setTimeout(function () { say('Ask me anything, like where I studied, how long I worked or how to book a call. I’m an AI that answers only from Anudeep’s own notes.'); }, 500); }
   };
   botBtn.addEventListener('click', function () { toggle(); });
-  /* mini Anudeep: the chat button's face turns toward the cursor (9-frame sprite, 3x3: rows up/level/down, cols left/centre/right) */
-  (function () {
-    var face = document.getElementById('bot-face'); if (!face) return;
-    var cur = '', idle = null, raf = 0, px = 0, py = 0;
-    function set(c, r) { var k = c + ',' + r; if (k === cur) return; cur = k; face.style.backgroundPosition = (c * 50) + '% ' + (r * 50) + '%'; }
-    function lookAt(x, y) {
-      var b = botBtn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-      var dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy);
-      if (d < b.width * 0.9) { set(1, 1); return; }
-      var a = Math.atan2(dy, dx), s = Math.round(a / (Math.PI / 4));   // 8 sectors
-      var map = { '0': [2, 1], '1': [2, 2], '2': [1, 2], '3': [0, 2], '4': [0, 1], '-4': [0, 1], '-3': [0, 0], '-2': [1, 0], '-1': [2, 0] };
-      var m = map[String(s)] || [1, 1]; set(m[0], m[1]);
-    }
-    function home() { set(1, 1); }
-    set(1, 1);
-    if (RM) return;
-    addEventListener('pointermove', function (e) {
-      px = e.clientX; py = e.clientY;
-      if (!raf) raf = requestAnimationFrame(function () { raf = 0; lookAt(px, py); });
-      clearTimeout(idle); idle = setTimeout(home, 2500);
-    }, { passive: true });
-    addEventListener('pointerdown', function (e) { lookAt(e.clientX, e.clientY); clearTimeout(idle); idle = setTimeout(home, 1800); }, { passive: true });
-    // touch screens have no cursor: glance around now and then
-    if (matchMedia('(hover: none)').matches) {
-      var seq = [[0, 0], [1, 1], [0, 1], [1, 1], [1, 0], [1, 1]], i = 0;
-      setInterval(function () { if (document.hidden) return; var m = seq[i++ % seq.length]; set(m[0], m[1]); }, 1600);
-    }
-  })();
   $('#bot-x').addEventListener('click', function () { toggle(false); });
   teaser.addEventListener('click', function () { toggle(true); });
   msgs.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === '#fixtures') toggle(false); });
