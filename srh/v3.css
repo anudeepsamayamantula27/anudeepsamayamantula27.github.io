@@ -1480,3 +1480,7 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .rf{background:linear-gradient(#1a0f08,#0b0b0c 22%,#0b0b0c 78%,#1a0f08);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1.5px rgba(242,101,34,.55),0 0 28px rgba(242,101,34,.18)}
 .rf::before,.rf::after{background:repeating-linear-gradient(90deg,#f26522 0 12px,transparent 12px 22px);opacity:.9}
 @media (max-width:760px){.rf::before,.rf::after{background:repeating-linear-gradient(90deg,#f26522 0 8px,transparent 8px 15px)}}
+
+/* reel frames near-square so tall photos aren't cropped to a sliver (6 Dec) */
+.rf{left:-150px;top:-160px;width:300px;height:320px;padding:22px 8px}
+@media (max-width:760px){.rf{left:-90px;top:-98px;width:180px;height:196px;padding:15px 6px}}

@@ -836,7 +836,10 @@
     var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;
     var PICK = [0, 6, 1, 5, 12, 2, 10, 7, 3, 13, 4, 15];
     var N = PICK.length, DS = 0.075, U0 = 0.5, U1 = 1.08 + (N - 1) * DS;
-    world.innerHTML = PICK.map(function (k) { var g = GAL[k]; return '<div class="rf"><img src="' + g[0] + '" alt="" decoding="async" style="object-position:' + (g[3] || '50% 25%') + '"></div>'; }).join('');
+    /* framing inside the near-square film frames, so nobody is cropped out (HYROX: he stands bottom-left; Neel Shah: keep heads, not a close-up) */
+    var RPOS = { 'uppal-srh-kid': '50% 40%', 'jsw-ceo': '50% 62%', 'sport-india': '50% 50%', 'pbks-coo': '50% 50%', 'pro-panja': '50% 55%', 'neel-shah': '50% 30%', 'hyrox': '30% 100%', 'iamgame-guest': '50% 55%', 'viren': '50% 55%', 'smg-auction': '50% 55%', 'hudle': '50% 45%', 'nimish': '50% 60%' };
+    function rpos(src) { for (var key in RPOS) if (src.indexOf(key) > -1) return RPOS[key]; return '50% 40%'; }
+    world.innerHTML = PICK.map(function (k) { var g = GAL[k]; return '<div class="rf"><img src="' + g[0] + '" alt="" decoding="async" style="object-position:' + rpos(g[0]) + '"></div>'; }).join('');
     var fr = $$('.rf', world); reel.classList.add('reel-on');
     var W, H, A, B, on = false, raf = 0;
     var P = 900;
