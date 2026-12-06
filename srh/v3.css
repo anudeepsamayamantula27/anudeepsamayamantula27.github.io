@@ -1381,3 +1381,25 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .ts-nums li.liq.go::after{bottom:calc(var(--p) * 100% - 7px);opacity:1;animation:liqwave 2.2s linear 3}
 @keyframes liqwave{to{background-position:120px 0}}
 @media (prefers-reduced-motion:reduce){.ts-nums li.liq::before,.ts-nums li.liq::after{transition:none;animation:none}}
+/* thesis deck fits one laptop screen (6 Dec): sizes follow screen height as well as width */
+@media (min-width:761px){
+  .tslide{min-height:0;padding:clamp(20px,min(3.4vw,4vh),48px)}
+  .tslide h3{font-size:clamp(32px,min(5vw,7.2vh),72px)}
+  .gap-card{padding:clamp(16px,2.4vh,26px) 28px}
+  .gap-card b{font-size:clamp(60px,min(9vw,14vh),140px)}
+  .ts-nums b{font-size:clamp(42px,min(6vw,9.5vh),88px)}
+  .ts-nums li{padding:clamp(14px,2.2vh,20px)}
+  .ts-line{font-size:clamp(15px,min(1.4vw,2.2vh),19px)}
+  .ts-crests .roundel{transform:scale(min(1,calc(100vh / 900px)))}
+  .ts-pilot .pilot-nums li{padding:clamp(10px,1.5vh,14px) 16px}
+  .ts-pilot .pilot-nums li b{font-size:clamp(24px,min(2.6vw,4vh),38px)}
+  .year{padding:clamp(14px,2.2vh,24px)}
+}
+@media (min-width:761px) and (max-height:760px){
+  .ts-pilot{gap:14px}
+  .ts-pilot .pilot-nums{gap:8px}
+  .ts-pilot .pilot-nums li span{font-size:13px;line-height:1.35}
+  .ts-btns{margin-top:10px}
+  .tslide .ts-line{line-height:1.45}
+}
+@media (min-width:761px) and (max-height:760px){.ts-pilot .passport{padding:18px}.ts-pilot .pp-head b{font-size:clamp(34px,6vh,52px)}}

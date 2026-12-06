@@ -88,10 +88,11 @@
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute('href'); if (id.length < 2) return;
     var t = document.querySelector(id); if (!t) return;
+    if (id === '#fixtures' && document.getElementById('tdeck')) t = document.getElementById('tdeck');   // land on the deck so its chapter buttons and the whole slide fit one screen
     var mb = document.getElementById('more-body'), opened = false; if (mb && mb.hidden && (mb.contains(t) || id === '#more')) { openMore(); opened = true; }
     e.preventDefault(); closeMenu();
     markJump();
-    var off = id === '#top' ? -200 : -70;
+    var off = id === '#top' ? -200 : id === '#fixtures' ? -80 : -70;
     // images above the target can finish loading mid-scroll and push it down, so re-aim until we land
     var go = function (n) {
       if (!lenis) {
