@@ -1416,3 +1416,7 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .gal-grid figure.drop[data-reveal]{opacity:0;transform:translateY(-80px) rotate(var(--r,0deg)) scale(1.08);transition:opacity .45s ease,transform 1s cubic-bezier(.2,1.35,.4,1);box-shadow:0 30px 50px -20px rgba(0,0,0,.8)}
 .gal-grid figure.drop[data-reveal].in{opacity:1;transform:none}
 .up-h .tw{display:inline-block;white-space:nowrap}
+/* logo wall: odd counts centre the last row (6 Dec, one8 added) */
+.logos{display:flex;flex-wrap:wrap;justify-content:center}
+.logos .logo{flex:0 0 calc((100% - 36px) / 4)}
+@media (max-width:760px){.logos .logo{flex-basis:calc((100% - 12px) / 2)}}
