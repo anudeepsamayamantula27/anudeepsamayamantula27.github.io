@@ -46,14 +46,72 @@
     addEventListener('resize', function () { last = -1; onScroll(); }, { passive: true });
   })();
 
+  /* ===== orange reading bar along the top: fills as you scroll the page (6 Dec) ===== */
+  (function () {
+    var bar = document.createElement('div'); bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    var raf = 0;
+    function paint() { raf = 0; var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0).toFixed(4) + ')'; }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+    addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+    paint();
+  })();
+
+  /* ===== turning headline: the letters of "Lights on. Who's in?" tilt toward the cursor (laptops only, 6 Dec) ===== */
+  (function () {
+    var h = document.querySelector('.up-h'); if (!h || RM || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var word = document.createElement('span'); word.className = 'tw';   // keep each word together so lines only break between words
+            w.split('').forEach(function (ch) { var s = document.createElement('span'); s.className = 'tl'; s.textContent = ch; word.appendChild(s); });
+            frag.appendChild(word);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) split(n);
+      });
+    })(h);
+    h.setAttribute('aria-label', h.textContent.replace(/ /g, ' '));
+    var letters = $$('.tl', h), boxes = [], active = false, raf = 0, mx = 0, my = 0;
+    function measure() { boxes = letters.map(function (l) { var r = l.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2 + scrollY]; }); }
+    function paint() {
+      raf = 0;
+      for (var i = 0; i < letters.length; i++) {
+        var dx = mx - boxes[i][0], dy = my - (boxes[i][1] - scrollY);
+        var ry = Math.max(-28, Math.min(28, dx / 14)), rx = Math.max(-22, Math.min(22, -dy / 12));
+        letters[i].style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)';
+      }
+    }
+    new IntersectionObserver(function (es) { active = es[0].isIntersecting; if (active) measure(); else letters.forEach(function (l) { l.style.transform = ''; }); }).observe(h);
+    addEventListener('resize', function () { if (active) measure(); }, { passive: true });
+    addEventListener('pointermove', function (e) { if (!active) return; mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  })();
+
   /* ===== liquid-fill stat cards: each % card fills to its own level when it comes into view (6 Dec) ===== */
   (function () {
     var cards = $$('.ts-nums li').filter(function (li) { var b = li.querySelector('b'); return b && /^\d{1,3}%$/.test(b.textContent.trim()); });
     cards.forEach(function (li) { li.classList.add('liq'); li.style.setProperty('--p', (parseInt(li.querySelector('b').textContent, 10) / 100).toFixed(2)); });
     var deck = document.getElementById('tdeck'), seen = false;
+    // count-ups: plain numbers and percentages on the thesis stat cards
+    var nums = $$('.tslide .ts-nums b, .tslide .pilot-nums b').filter(function (b) { return /^[~₹]*\d[\d,]*%?$/.test(b.textContent.trim()); });
+    nums.forEach(function (b) { b.dataset.raw = b.textContent.trim(); });
+    function countUp(b) {
+      if (b.dataset.done) return; b.dataset.done = '1';
+      var raw = b.dataset.raw, m = raw.match(/^(\D*?)(\d[\d,]*)(.*)$/); if (!m) return;
+      var pre = m[1], num = parseInt(m[2].replace(/,/g, ''), 10), suf = m[3], comma = m[2].indexOf(',') > -1, t0 = null;
+      (function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1300), v = Math.round(num * (1 - Math.pow(1 - p, 3)));
+        b.textContent = pre + (comma ? v.toLocaleString('en-IN') : v) + suf; if (p < 1) requestAnimationFrame(step); else b.textContent = raw; })(performance.now());
+    }
     if (!deck || !('IntersectionObserver' in window) || RM) { cards.forEach(function (li) { li.classList.add('go'); }); return; }
-    // fill only the cards on the slide that is showing, once the deck is on screen
-    function check() { if (!seen) return; $$('.tslide.on .ts-nums li.liq:not(.go)').forEach(function (li) { setTimeout(function () { li.classList.add('go'); }, 250); }); }
+    // fill and count only the cards on the slide that is showing, once the deck is on screen
+    function check() {
+      if (!seen) return;
+      $$('.tslide.on .ts-nums li.liq:not(.go)').forEach(function (li) { setTimeout(function () { li.classList.add('go'); }, 250); });
+      $$('.tslide.on').forEach(function (s) { nums.forEach(function (b) { if (s.contains(b)) setTimeout(function () { countUp(b); }, 200); }); });
+    }
     new IntersectionObserver(function (es) { seen = es[0].isIntersecting; check(); }, { threshold: 0.35 }).observe(deck);
     var mo = new MutationObserver(check);
     $$('.tslide').forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
@@ -765,6 +823,12 @@
     ['media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide']
   ];
   $('#gal-grid').innerHTML = GAL.map(function (g) { return '<figure class="' + g[2] + '" data-reveal><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
+  /* ===== gallery photo drop: each print drops in slightly tilted and settles into the grid (6 Dec) ===== */
+  (function () {
+    var figs = $$('#gal-grid figure'); if (!figs.length || RM) return;
+    figs.forEach(function (f, i) { f.classList.add('drop'); f.style.setProperty('--r', ((i * 37 % 15) - 7) + 'deg'); f.style.transitionDelay = (i % 4) * 0.09 + 's'; });
+  })();
+
   io($$('#gal-grid figure'), function (el) { el.classList.add('in'); }, { threshold: .15 });
   var LOGOS = [['media/logos/orgs/masters-union.svg', 'Masters’ Union · SMG Club'], ['media/logos/orgs/hyrox.svg', 'HYROX Delhi 2026'], ['media/logos/orgs/tbrc.svg', 'The Business Research Company'], ['media/logos/orgs/titans.webp', 'TITANS IBS esports'], ['media/logos/orgs/icfai.svg', 'ICFAI Business School'], ['', 'NIVIA · live challenge', 'NIVIA'], ['', 'goSTOPS · live challenge', 'goSTOPS'], ['media/logos/orgs/examate.svg', 'Examate']];
   $('#logos').innerHTML = LOGOS.map(function (l) { return '<div class="logo" data-reveal>' + (l[0] ? '<img src="' + l[0] + '" alt="" loading="lazy">' : '<b style="font:400 30px/1 var(--disp);text-transform:uppercase;color:var(--tx)">' + esc(l[2]) + '</b>') + '<span>' + esc(l[1]) + '</span></div>'; }).join('');

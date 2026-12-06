@@ -1407,3 +1407,12 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 @media (min-width:761px){.tslide .ts-line{margin-top:clamp(18px,3.2vh,32px)}}
 /* locker labels: long names wrap to 2 lines on phones instead of being cut off (6 Dec) */
 @media (max-width:760px){.lk-item small{white-space:normal;text-overflow:clip;overflow:visible;letter-spacing:0;font-size:8.5px;line-height:1.15;text-align:center;overflow-wrap:normal}}
+/* orange reading bar (6 Dec) */
+.read-bar{position:fixed;left:0;top:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,#ffb000,var(--or));transform-origin:0 50%;transform:scaleX(0);pointer-events:none;will-change:transform;box-shadow:0 0 10px rgba(242,101,34,.6)}
+/* turning headline letters (6 Dec) */
+.up-h{perspective:600px}
+.up-h .tl{display:inline-block;transition:transform .18s ease-out;transform-style:preserve-3d;will-change:transform}
+/* gallery photo drop (6 Dec) */
+.gal-grid figure.drop[data-reveal]{opacity:0;transform:translateY(-80px) rotate(var(--r,0deg)) scale(1.08);transition:opacity .45s ease,transform 1s cubic-bezier(.2,1.35,.4,1);box-shadow:0 30px 50px -20px rgba(0,0,0,.8)}
+.gal-grid figure.drop[data-reveal].in{opacity:1;transform:none}
+.up-h .tw{display:inline-block;white-space:nowrap}
