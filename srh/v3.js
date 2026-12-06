@@ -831,6 +831,30 @@
     ['media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide']
   ];
   $('#gal-grid').innerHTML = GAL.map(function (g) { return '<figure class="' + g[2] + '" data-reveal><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
+  /* ===== 60-second version: proof boxes rise in, numbers count up, "7 → 2–3" slides in (6 Dec) ===== */
+  (function () {
+    var ul = $('.tldr-proof'); if (!ul || RM) return;
+    var lis = $$('li', ul), nums = [];
+    lis.forEach(function (li, i) {
+      var b = $('b', li); if (!b) return;
+      li.style.transitionDelay = (i * 0.09) + 's';
+      if (b.textContent.indexOf('→') > -1) { b.innerHTML = b.innerHTML.replace(/^(\s*\d+\s*)([\s\S]*)$/, '<span class="tp-a">$1</span><span class="tp-b">$2</span>'); return; }
+      b.innerHTML = b.innerHTML.replace(/^([\d,]+)/, function (m) { nums.push(m); return '<span class="tp-n">' + m + '</span>'; });
+    });
+    var els = $$('.tp-n', ul); els.forEach(function (n) { n.textContent = '0'; });
+    ul.classList.add('tp-ready');
+    var done = false;
+    function go() {
+      if (done) return; done = true; ul.classList.add('tp-go');
+      var t0 = performance.now(), D = 1400;
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+        els.forEach(function (n, i) { var to = +nums[i].replace(/,/g, ''), v = Math.round(to * e); n.textContent = nums[i].indexOf(',') > -1 ? v.toLocaleString('en-IN') : v; });
+        if (k < 1) requestAnimationFrame(step); else els.forEach(function (n, i) { n.textContent = nums[i]; });
+      })(t0);
+    }
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { go(); o.disconnect(); } }, { threshold: 0.35 }).observe(ul);
+  })();
   /* ===== gallery film reel: a curved strip of photo frames flies from deep background past the viewer as you scroll (6 Dec) ===== */
   (function () {
     var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;

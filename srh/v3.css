@@ -1488,3 +1488,12 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 /* 60-second version: shorter copy, numbers in orange (6 Dec) */
 .tldr-who .n{font-style:normal;font-weight:700;color:var(--or)}
 .tldr-proof span{font-size:14.5px}
+
+/* 60-second proof boxes: rise in + count-up (6 Dec) */
+.tldr-proof.tp-ready li{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.tldr-proof.tp-go li{opacity:1;transform:none}
+.tldr-proof .tp-n{font-variant-numeric:tabular-nums}
+.tldr-proof.tp-ready .tp-b{display:inline-block;opacity:0;transform:translateX(-14px);transition:opacity .5s ease .75s,transform .5s ease .75s}
+.tldr-proof.tp-go .tp-b{opacity:1;transform:none}
+.tldr-proof b span{display:inline;margin:0;font:inherit;color:inherit;line-height:inherit}
+.tldr-proof.tp-ready b .tp-b{display:inline-block}
