@@ -1449,3 +1449,29 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
   .rf::before,.rf::after{height:6px;left:7px;right:7px;background:repeating-linear-gradient(90deg,#3a3a40 0 8px,transparent 8px 15px)}
   .rf::before{top:5px}.rf::after{bottom:5px}
 }
+
+/* ===== locker room on tablets / small windows (761–1199px): the curved room is too narrow there and labels collide,
+   so use the phone layout (full-size cabinets you swipe through). Copies the max-width:760px locker rules (6 Dec audit) ===== */
+@media (min-width:761px) and (max-width:1199px){
+  .lr{width:auto;margin-left:0;transform:none;height:auto;padding:54px 0 0}
+  .lr-ceil{height:46px}
+  .lr-stage{position:relative;top:auto;height:430px;perspective:none;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:#121011;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .lr-stage::-webkit-scrollbar{display:none}
+  .lr-wall{position:static;transform:none;width:auto;flex:none;height:100%;backface-visibility:hidden}
+  .lr-grp{flex:none!important}
+  .lr-tag{font-size:9.5px;padding:4px 10px 0}
+  .lk{flex:0 0 96px}
+  .lk-tv{flex:0 0 270px}
+  .lk-plate b{font-size:13px}
+  .lr-floor{position:relative;height:56px}
+  .lr-grp-tv{flex:none!important;width:270px;min-width:270px}
+  .lr-grp-tv .lk{flex-basis:auto!important}
+  .lr-grp-tv .lk-tv{flex:0 0 46%!important}
+  .lr-stage .lk,.lr-stage .lr-grp-tv{scroll-snap-align:start}
+  .lr-stage .lk-cub svg{filter:none}
+  .lr .lk{translate:none;transition:opacity .4s ease}
+  .lk-cab{flex:0 0 calc(var(--cols) * 104px)}
+  .lr-stage .lk-cab{flex:none!important;width:var(--cabw,208px);min-width:var(--cabw,208px)}
+  .lk-item small{white-space:normal;text-overflow:clip;overflow:visible;letter-spacing:0;font-size:8.5px;line-height:1.15;text-align:center;overflow-wrap:normal}
+}
+@media (min-width:1200px) and (max-width:1499px){.lk-item small{font-size:clamp(9px,.72vw,10.5px);letter-spacing:0}}
