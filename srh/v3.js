@@ -21,6 +21,44 @@
     els.forEach(function (el) { o.observe(el); });
   };
 
+  /* ===== Uppal after dark: floodlights switch on and the stands fill to 63% as you scroll (6 Dec) ===== */
+  (function () {
+    var sec = document.getElementById('uppal'); if (!sec) return;
+    var fills = sec.querySelectorAll('.fl'), num = document.getElementById('up-n'), TARGET = 63;
+    var active = false, raf = 0, last = -1;
+    function paint() {
+      raf = 0;
+      var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+      if (Math.abs(p - last) < 0.002) return; last = p;
+      var lights = Math.min(1, p / 0.45), seats = Math.min(1, Math.max(0, (p - 0.3) / 0.45));
+      for (var i = 0; i < fills.length; i++) fills[i].classList.toggle('on', lights >= (i + 1) / fills.length - 0.001);
+      var pct = Math.round(seats * TARGET);
+      sec.style.setProperty('--fill', (seats * TARGET) + '%');
+      sec.style.setProperty('--lit', lights.toFixed(2));
+      num.textContent = pct + '%';
+      sec.classList.toggle('done', seats >= 1);
+    }
+    function onScroll() { if (active && !raf) raf = requestAnimationFrame(paint); }
+    if (RM) { for (var i = 0; i < fills.length; i++) fills[i].classList.add('on'); sec.style.setProperty('--fill', TARGET + '%'); sec.style.setProperty('--lit', '1'); num.textContent = TARGET + '%'; sec.classList.add('done'); return; }
+    new IntersectionObserver(function (es) { active = es[0].isIntersecting; if (active) onScroll(); }, { rootMargin: '100px 0px' }).observe(sec);
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', function () { last = -1; onScroll(); }, { passive: true });
+  })();
+
+  /* ===== liquid-fill stat cards: each % card fills to its own level when it comes into view (6 Dec) ===== */
+  (function () {
+    var cards = $$('.ts-nums li').filter(function (li) { var b = li.querySelector('b'); return b && /^\d{1,3}%$/.test(b.textContent.trim()); });
+    cards.forEach(function (li) { li.classList.add('liq'); li.style.setProperty('--p', (parseInt(li.querySelector('b').textContent, 10) / 100).toFixed(2)); });
+    var deck = document.getElementById('tdeck'), seen = false;
+    if (!deck || !('IntersectionObserver' in window) || RM) { cards.forEach(function (li) { li.classList.add('go'); }); return; }
+    // fill only the cards on the slide that is showing, once the deck is on screen
+    function check() { if (!seen) return; $$('.tslide.on .ts-nums li.liq:not(.go)').forEach(function (li) { setTimeout(function () { li.classList.add('go'); }, 250); }); }
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; check(); }, { threshold: 0.35 }).observe(deck);
+    var mo = new MutationObserver(check);
+    $$('.tslide').forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+  })();
+
   /* ============================ smooth scroll ============================ */
   var lenis = null, navJump = false, navTimer = null;
   function markJump() { navJump = true; clearTimeout(navTimer); navTimer = setTimeout(function () { navJump = false; }, 2200); }
