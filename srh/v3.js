@@ -834,7 +834,6 @@
   /* ===== gallery film reel: a curved strip of photo frames flies from deep background past the viewer as you scroll (6 Dec) ===== */
   (function () {
     var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;
-    if (/[?&]gal=(film|pile)/.test(location.search)) return;   // try-outs below
     var PICK = [0, 6, 1, 5, 12, 2, 10, 7, 3, 13, 4, 15];
     var N = PICK.length, DS = 0.075, U0 = 0.5, U1 = 1.08 + (N - 1) * DS;
     world.innerHTML = PICK.map(function (k) { var g = GAL[k]; return '<div class="rf"><img src="' + g[0] + '" alt="" decoding="async" style="object-position:' + (g[3] || '50% 25%') + '"></div>'; }).join('');
@@ -843,8 +842,9 @@
     var P = 900;
     function size() { W = innerWidth; H = innerHeight; A = W * (W < 761 ? 0.5 : 0.44); B = H * (W < 761 ? 0.3 : 0.36); }
     /* screen-space spiral: frames leave from behind the headline, circle it once while growing, then fly past the edge */
-    function path(s) { var th = Math.PI * 2 * 1.05 * s - Math.PI * 0.1, k = Math.pow(s, 0.85), z = -2300 + 2750 * s, m = (P - z) / P;
-      var X = A * k * Math.cos(th), Y = B * k * Math.sin(th);
+    /* ends heading DOWN: the last quarter-turn lands at the bottom and the frames drop past the screen edge into the grid below */
+    function path(s) { var th = Math.PI * 2 * 1.05 * s + Math.PI * 0.4, k = Math.pow(s, 0.85), z = -2300 + 2750 * s, m = (P - z) / P;
+      var drop = Math.max(0, s - 0.72) / 0.28, X = A * k * Math.cos(th) * (1 - 0.55 * drop), Y = B * k * Math.sin(th) + H * 0.55 * drop * drop;
       return { x: X * m, y: Y * m, z: z, ry: -X / W * 70, rz: Math.cos(th) * 7 }; }
     function draw() {
       raf = 0; var r = reel.getBoundingClientRect();
@@ -865,52 +865,6 @@
     new IntersectionObserver(function (e) { on = e[0].isIntersecting; tick(); }, { rootMargin: '200px 0px' }).observe(reel);
   })();
 
-  /* ===== gallery try-outs (6 Dec): ?gal=film = captioned film reel on a drum, ?gal=pile = polaroid pile ===== */
-  (function () {
-    var m = location.search.match(/[?&]gal=(film|pile)/); if (!m || RM) return;
-    var MODE = m[1], reel = $('#reel'), world = $('#reel-world'); if (!reel || !world) return;
-    var PICK = [0, 6, 5, 12, 1, 2, 10, 7, 3, 13], N = PICK.length;
-    reel.classList.add('reel-on', MODE + '-on');
-    var stage = $('.reel-stage', reel), H, W, raf = 0, on = false, last = -1;
-    if (MODE === 'film') {
-      world.innerHTML = PICK.map(function (k) { var g = GAL[k]; return '<div class="ff"><img src="' + g[0] + '" alt="" decoding="async" style="object-position:' + (g[3] || '50% 25%') + '"></div>'; }).join('');
-      var cap = document.createElement('div'); cap.className = 'ff-cap'; cap.innerHTML = '<span class="mono ff-n"></span><p></p>'; stage.appendChild(cap);
-    } else {
-      world.innerHTML = PICK.map(function (k, i) { var g = GAL[k]; return '<figure class="pc" style="--r:' + (((i * 37) % 13) - 6) + 'deg;--ox:' + (((i * 53) % 9) - 4) * 3 + 'px;--oy:' + (((i * 29) % 7) - 3) * 3 + 'px;z-index:' + (N - i) + '"><img src="' + g[0] + '" alt="" decoding="async" style="object-position:' + (g[3] || '50% 25%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
-      var n = document.createElement('div'); n.className = 'pc-count mono'; stage.appendChild(n);
-    }
-    var fr = $$(MODE === 'film' ? '.ff' : '.pc', world);
-    function size() { W = innerWidth; H = innerHeight; }
-    function prog() { var r = reel.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - H))); }
-    function drawFilm() {
-      var fw = fr[0].offsetWidth, R = fw * 1.45, step = (fw + 4) / R, c = prog() * (N - 1);
-      for (var i = 0; i < N; i++) {
-        var d = i - c, f = fr[i], a = Math.abs(d);
-        if (a > 3) { f.style.opacity = 0; continue; }
-        f.style.transform = 'translateZ(' + R + 'px) rotateY(' + (-d * step) + 'rad) translateZ(' + (-R) + 'px)';
-        f.style.opacity = Math.min(1, 3 - a).toFixed(2);
-        f.classList.toggle('mid', a < .5);
-      }
-      var k = Math.round(c); if (k !== last) { last = k; $('p', cap).textContent = GAL[PICK[k]][1]; $('.ff-n', cap).textContent = (k < 9 ? '0' : '') + (k + 1) + ' / ' + (N < 10 ? '0' : '') + N; cap.classList.remove('sw'); void cap.offsetWidth; cap.classList.add('sw'); }
-    }
-    function drawPile() {
-      var c = prog() * N * 1.02;
-      for (var i = 0; i < N; i++) {
-        var f = fr[i], t = Math.min(1, Math.max(0, c - i)), dir = i % 2 ? 1 : -1, depth = Math.max(0, i - c);
-        if (depth > 4) { f.style.opacity = 0; continue; }
-        var e = t * t * (3 - 2 * t);
-        f.style.transform = 'translate(calc(-50% + var(--ox) + ' + (dir * e * W * .62).toFixed(1) + 'px), calc(-50% + var(--oy) + ' + (-e * H * .12 - depth * 6).toFixed(1) + 'px)) rotate(calc(var(--r) + ' + (dir * e * 32).toFixed(1) + 'deg)) scale(' + (1 - Math.min(depth, 3) * .035).toFixed(3) + ')';
-        f.style.opacity = (t > .55 ? 1 - (t - .55) / .45 : 1).toFixed(2);
-      }
-      var k = Math.min(N, Math.floor(c) + 1); if (k !== last) { last = k; n.textContent = (k > N ? N : k) + ' / ' + N; }
-    }
-    function draw() { raf = 0; MODE === 'film' ? drawFilm() : drawPile(); }
-    function tick() { if (on && !raf) raf = requestAnimationFrame(draw); }
-    size(); draw();
-    addEventListener('resize', function () { size(); tick(); }, { passive: true });
-    addEventListener('scroll', tick, { passive: true });
-    new IntersectionObserver(function (e) { on = e[0].isIntersecting; tick(); }, { rootMargin: '200px 0px' }).observe(reel);
-  })();
   io($$('#gal-grid figure'), function (el) { el.classList.add('in'); }, { threshold: .15 });
   var LOGOS = [['media/logos/orgs/masters-union.svg', 'Masters’ Union · SMG Club'], ['', 'School Sports League · intern', 'SSL'], ['media/logos/orgs/hyrox.svg', 'HYROX Delhi 2026'], ['media/logos/orgs/tbrc.svg', 'The Business Research Company'], ['media/logos/orgs/titans.webp', 'TITANS IBS esports'], ['media/logos/orgs/icfai.svg', 'ICFAI Business School'], ['', 'NIVIA · live challenge', 'NIVIA'], ['', 'goSTOPS · live challenge', 'goSTOPS'], ['', 'one8 · live challenge', 'one8'], ['media/logos/orgs/examate.svg', 'Examate']];
   $('#logos').innerHTML = LOGOS.map(function (l) { return '<div class="logo" data-reveal>' + (l[0] ? '<img src="' + l[0] + '" alt="" loading="lazy">' : '<b style="font:400 30px/1 var(--disp);text-transform:uppercase;color:var(--tx)">' + esc(l[2]) + '</b>') + '<span>' + esc(l[1]) + '</span></div>'; }).join('');
