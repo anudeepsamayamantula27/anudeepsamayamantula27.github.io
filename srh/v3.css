@@ -1420,3 +1420,5 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .logos{display:flex;flex-wrap:wrap;justify-content:center}
 .logos .logo{flex:0 0 calc((100% - 36px) / 4)}
 @media (max-width:760px){.logos .logo{flex-basis:calc((100% - 12px) / 2)}}
+/* locker labels never cut off with "…" on laptops either (6 Dec) */
+@media (min-width:761px){.lk-item small{white-space:normal;text-overflow:clip;overflow:visible;letter-spacing:.02em;line-height:1.15;text-align:center}}
