@@ -28,8 +28,9 @@
     var active = false, raf = 0, last = -1;
     function paint() {
       raf = 0;
-      var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+      /* not pinned any more (trackpad momentum made the pinned band feel stuck, then jump): animate as it travels up the screen */
+      var r = sec.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (innerHeight * 0.9 - r.top) / (innerHeight * 0.8)));
       if (Math.abs(p - last) < 0.002) return; last = p;
       var lights = Math.min(1, p / 0.45), seats = Math.min(1, Math.max(0, (p - 0.3) / 0.45));
       for (var i = 0; i < fills.length; i++) fills[i].classList.toggle('on', lights >= (i + 1) / fills.length - 0.001);

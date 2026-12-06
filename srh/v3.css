@@ -1494,3 +1494,8 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .tldr-proof.tp-go .tp-b{opacity:1;transform:none}
 .tldr-proof b span{display:inline;margin:0;font:inherit;color:inherit;line-height:inherit}
 .tldr-proof.tp-ready b .tp-b{display:inline-block}
+
+/* stadium band scrolls normally (no pin) so trackpad flicks don't stall then jump (6 Dec) */
+.uppal{height:auto}
+.up-stick{position:relative;top:auto;height:auto;min-height:min(100vh,780px);padding:90px var(--pad) 60px}
+@media (max-width:760px){.uppal{height:auto}.up-stick{min-height:0;padding:70px var(--pad) 40px}}
