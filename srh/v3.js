@@ -825,10 +825,37 @@
     ['media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide']
   ];
   $('#gal-grid').innerHTML = GAL.map(function (g) { return '<figure class="' + g[2] + '" data-reveal><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
-  /* ===== gallery photo drop: each print drops in slightly tilted and settles into the grid (6 Dec) ===== */
+  /* ===== gallery film reel: a curved strip of photo frames flies from deep background past the viewer as you scroll (6 Dec) ===== */
   (function () {
-    var figs = $$('#gal-grid figure'); if (!figs.length || RM) return;
-    figs.forEach(function (f, i) { f.classList.add('drop'); f.style.setProperty('--r', ((i * 37 % 15) - 7) + 'deg'); f.style.transitionDelay = (i % 4) * 0.09 + 's'; });
+    var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;
+    var PICK = [0, 6, 1, 5, 12, 2, 10, 7, 3, 13, 4, 15];
+    var N = PICK.length, DS = 0.075, U0 = 0.5, U1 = 1.08 + (N - 1) * DS;
+    world.innerHTML = PICK.map(function (k) { var g = GAL[k]; return '<div class="rf"><img src="' + g[0] + '" alt="" decoding="async" style="object-position:' + (g[3] || '50% 25%') + '"></div>'; }).join('');
+    var fr = $$('.rf', world); reel.classList.add('reel-on');
+    var W, H, A, B, on = false, raf = 0;
+    var P = 900;
+    function size() { W = innerWidth; H = innerHeight; A = W * (W < 761 ? 0.5 : 0.44); B = H * (W < 761 ? 0.3 : 0.36); }
+    /* screen-space spiral: frames leave from behind the headline, circle it once while growing, then fly past the edge */
+    function path(s) { var th = Math.PI * 2 * 1.05 * s - Math.PI * 0.1, k = Math.pow(s, 0.85), z = -2300 + 2750 * s, m = (P - z) / P;
+      var X = A * k * Math.cos(th), Y = B * k * Math.sin(th);
+      return { x: X * m, y: Y * m, z: z, ry: -X / W * 70, rz: Math.cos(th) * 7 }; }
+    function draw() {
+      raf = 0; var r = reel.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, -r.top / (r.height - H)));
+      var u = U0 + (U1 - U0) * p;
+      for (var i = 0; i < N; i++) {
+        var s = u - i * DS, f = fr[i];
+        if (s < 0 || s > 1.04) { if (f._v) { f.style.opacity = 0; f._v = 0; } continue; }
+        var q = path(s), o = Math.min(1, s * 6) * Math.min(1, (1.04 - s) * 8);
+        f.style.transform = 'translate3d(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px,' + q.z.toFixed(0) + 'px) rotateY(' + q.ry.toFixed(1) + 'deg) rotateZ(' + q.rz.toFixed(1) + 'deg)';
+        f.style.opacity = o.toFixed(2); f._v = 1;
+      }
+    }
+    function tick() { if (on && !raf) raf = requestAnimationFrame(draw); }
+    size(); draw();
+    addEventListener('resize', function () { size(); tick(); }, { passive: true });
+    addEventListener('scroll', tick, { passive: true });
+    new IntersectionObserver(function (e) { on = e[0].isIntersecting; tick(); }, { rootMargin: '200px 0px' }).observe(reel);
   })();
 
   io($$('#gal-grid figure'), function (el) { el.classList.add('in'); }, { threshold: .15 });
