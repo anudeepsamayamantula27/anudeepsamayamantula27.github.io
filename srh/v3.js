@@ -854,12 +854,10 @@
     var cur = '', idle = null, raf = 0, px = 0, py = 0;
     function set(c, r) { var k = c + ',' + r; if (k === cur) return; cur = k; face.style.backgroundPosition = (c * 50) + '% ' + (r * 50) + '%'; }
     function lookAt(x, y) {
-      var b = botBtn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-      var dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy);
-      if (d < b.width * 0.9) { set(1, 1); return; }
-      var a = Math.atan2(dy, dx), s = Math.round(a / (Math.PI / 4));   // 8 sectors
-      var map = { '0': [2, 1], '1': [2, 2], '2': [1, 2], '3': [0, 2], '4': [0, 1], '-4': [0, 1], '-3': [0, 0], '-2': [1, 0], '-1': [2, 0] };
-      var m = map[String(s)] || [1, 1]; set(m[0], m[1]);
+      // follow where the cursor is on the screen (thirds), so he turns both left and right even though he sits in the corner
+      var c = x < innerWidth / 3 ? 0 : x > innerWidth * 2 / 3 ? 2 : 1;
+      var r = y < innerHeight / 3 ? 0 : y > innerHeight * 2 / 3 ? 2 : 1;
+      set(c, r);
     }
     function home() { set(1, 1); }
     set(1, 1);
