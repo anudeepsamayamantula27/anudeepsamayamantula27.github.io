@@ -70,7 +70,7 @@ html[data-look=cream] .cta{color:#fff}
 .lede{max-width:620px;color:var(--mut);font-size:clamp(16px,1.35vw,19px);line-height:1.55;margin:22px 0 0}
 /* persona split */
 /* then / now */
-.duo{display:flex;gap:14px;height:min(86vh,820px);margin-top:42px}
+.duo{display:flex;gap:14px;height:min(78vh,760px);margin-top:42px}
 .pn{position:relative;flex:1;margin:0;border-radius:28px;overflow:hidden;background:var(--bg2);transition:flex 1s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .pn.on{flex:2.1}
 .pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s;filter:grayscale(.85) brightness(.7)}
@@ -281,6 +281,7 @@ await Promise.race([Promise.all(['400 64px Anton', '600 24px "DM Sans"', '400 20
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, MOB = innerWidth < 861 || matchMedia('(pointer:coarse)').matches;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let DT = 1 / 60; const ek = rate => 1 - Math.exp(-rate * DT * 60); /* frame-rate independent easing */
 const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); };
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 
@@ -324,7 +325,7 @@ const hero = { el: $('#hero'), on: true };
   const copy = $('#hcopy');
   hero.tick = (t) => {
     if (!hero.on) return;
-    const p = prog(hero.el); pS = lerp(pS, p, .12);
+    const p = prog(hero.el); pS = lerp(pS, p, ek(.12));
     mx = lerp(mx, tx, .06); my = lerp(my, ty, .06);
     root.children.forEach(g => { if (g.userData.r) g.rotation.z += (RM ? 0 : g.userData.sp) * .016 * (1 + pS * 4); });
     root.rotation.x = -.38 + my * .3 - pS * .25; root.rotation.y = mx * .45;
@@ -425,7 +426,7 @@ const objs = { el: $('#play'), on: false };
   const bgVars = ['--c0', '--c1', '--c2', '--c3', '--c4'];
   objs.tick = (t) => {
     if (!objs.on) return;
-    const p = prog(objs.el); pS = lerp(pS, p, .1); mx = lerp(mx, tx, .05);
+    const p = prog(objs.el); pS = lerp(pS, p, ek(.14)); mx = lerp(mx, tx, ek(.05));
     const f = pS * CH.length, i = clamp(Math.floor(f), 0, CH.length - 1), local = f - i;
     if (i !== cur) { cur = i; chs.forEach((c, k) => c.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); stage.style.background = `var(${bgVars[i]})`; oword.textContent = CH[i].k; }
     OBJ.forEach((o, k) => { const b = o.userData.base; const d = f - (k + .5); /* -0.5..0.5 inside its chapter */
@@ -471,7 +472,7 @@ const film = { el: $('#ground'), on: false };
   const size = () => { W = innerWidth; H = innerHeight; A = W * (W < 861 ? .5 : .44); B = H * (W < 861 ? .3 : .36); }; size(); addEventListener('resize', size);
   const path = s => { const th = Math.PI * 2 * 1.05 * s + Math.PI * .4, k = Math.pow(s, .85), z = -2300 + 2750 * s, m = (P - z) / P, drop = Math.max(0, s - .72) / .28, X = A * k * Math.cos(th) * (1 - .55 * drop), Y = B * k * Math.sin(th) + H * .55 * drop * drop; return { x: X * m, y: Y * m, z, ry: -X / W * 70, rz: Math.cos(th) * 7 }; };
   new IntersectionObserver(e => film.on = e[0].isIntersecting, { rootMargin: '200px' }).observe(film.el);
-  film.tick = () => { if (!film.on) return; const uT = U0 + (U1 - U0) * prog(film.el); uNow = uNow < 0 ? uT : lerp(uNow, uT, .1);
+  film.tick = () => { if (!film.on) return; const uT = U0 + (U1 - U0) * prog(film.el); uNow = uNow < 0 ? uT : lerp(uNow, uT, ek(.1));
     for (let i = 0; i < N; i++) { const s = uNow - i * DS, f = fr[i]; if (s < 0 || s > 1.04) { f.style.opacity = 0; continue; } const q = path(s), o = Math.min(1, s * 6) * Math.min(1, (1.04 - s) * 8);
       f.style.transform = `translate3d(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px,${q.z.toFixed(0)}px) rotateY(${q.ry.toFixed(1)}deg) rotateZ(${q.rz.toFixed(1)}deg)`; f.style.opacity = o.toFixed(2); } };
 }
@@ -493,7 +494,8 @@ const film = { el: $('#ground'), on: false };
 }
 
 /* one loop for everything */
-function frame(t) { hero.tick && hero.tick(t); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
+let lastT = 0;
+function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
 </body>
