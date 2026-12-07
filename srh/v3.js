@@ -346,7 +346,7 @@
 
   /* ============================ case dialog ============================ */
   /* projects that used to open their own page now open in the same pop-up */
-  var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=9', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
+  var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=10', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
   var portfolioP = null;
   function openPage(slug, back) {
     portfolioP = portfolioP || fetch('content/portfolio.json').then(function (r) { return r.json(); });
@@ -594,7 +594,7 @@
 
   /* ============================ 5. ORANGE VAULT ============================ */
   var WORK = [
-    { slug: 'one-orange-army', type: 'Concept', title: 'One Orange Army, three seasons', org: 'A concept for the Sunrisers group', big: '4', res: 'Nights in an SA20 2027 pilot', img: 'media/projects/one-orange-army/thumb.webp', page: true },
+    { slug: 'one-orange-army', type: 'Concept', title: 'One Orange Army, three seasons', org: 'A concept for the Sunrisers group', big: '4', res: 'Nights in a 2027 pilot: SA20, then IPL away games', img: 'media/projects/one-orange-army/thumb.webp', page: true },
     { slug: 'nivia-india-jersey', fit: true, type: 'Launch', title: 'Wear the Blue: India’s football jersey', org: 'NIVIA · live industry challenge', big: 'Top 3', res: 'of 15 teams; ₹50L plan, 30K jerseys in 90 days, base case', img: 'media/projects/nivia-india-jersey/thumb.webp', page: true },
     { slug: 'one8-proving-ground', fit: true, type: 'Go-to-market', title: 'The one8 Proving Ground', org: 'one8 × Masters’ Union · one-day challenge', big: '₹6L', res: 'pilot: 100 hybrid athletes test one8’s next Training shoe in public', img: 'media/projects/one8-proving-ground/thumb.webp',
       kicker: 'Go-to-market · one8 (Agilitas)', text: 'One8 asked how to grow its Training line, about 15% of revenue next to ~70% lifestyle. Big brands test shoes in secret, so we proposed the opposite: a standing squad of everyday hybrid athletes, the HYROX crowd who run and lift every week, wear-testing one8 shoes before launch and in public. It starts as a ₹6L, 90-day Delhi NCR pilot around HYROX Noida in January 2027, with clear go/stop targets and two fallback plans.', nums: [['₹6L', '90-day pilot, 100 athletes'], ['₹4–11 Cr', 'a year: the HYROX beachhead (computed)'], ['10', 'hybrid athletes polled; 9 use 2+ pairs']], role: 'My role: did the research and sourcing, ran the athlete poll, built the commercial model and designed the full deck (team of 4; teammates reviewed). Results awaited.', imgs: ['media/projects/one8-proving-ground/thumb.webp', 'media/projects/one8-proving-ground/loop.webp', 'media/projects/one8-proving-ground/commercial.webp', 'media/projects/one8-proving-ground/pilot.webp'], link: 'media/docs/one8-proving-ground.pdf' },

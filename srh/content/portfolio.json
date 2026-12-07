@@ -202,7 +202,7 @@
       "role": "Idea, research and pilot plan",
       "type": "Concept",
       "summary": "The Orange Army watches, but too few fans buy. In my survey of 247 SRH fans, 98% already know Eastern Cape and Leeds, yet 37% have never been to Uppal and 75% own no official merch. The plan: Orange Army Nights in Hyderabad that follow the Sunrisers year, Leeds then Eastern Cape then SRH’s IPL away games, and a Passport stamped at every Night that earns rewards at the Nights. If SRH joins, a full card earns ticket priority at Uppal.",
-      "result": "A 4-Night pilot in SA20 2027 at about ₹22K–78K plus a host; ~₹34L a year if it scales (my estimate)",
+      "result": "A 4-Night pilot in 2027, across SA20 and SRH’s IPL away games, at about ₹22K–78K plus a host; ~₹34L a year if it scales (my estimate)",
       "thumbnail": "projects/one-orange-army/thumb.webp",
       "has_page": true,
       "tags": [
@@ -211,7 +211,7 @@
         "Community",
         "Concept"
       ],
-      "duration": "Pilot: December to March",
+      "duration": "Pilot: January to May 2027",
       "team": "Solo",
       "tools": [],
       "metrics": [
@@ -221,7 +221,7 @@
         ],
         [
           "4",
-          "Nights in the SA20 pilot"
+          "Nights in the 2027 pilot"
         ],
         [
           "~₹34L",
@@ -513,12 +513,12 @@
       ],
       "decisions": [
         {
-          "choice": "Pilot in SA20 2027, before the IPL",
-          "why": "Season 5 runs 17 January to 21 February 2027, so the pilot's numbers are in before the IPL opener and before any decision on Leeds."
+          "choice": "Pilot across SA20 and the IPL, before Leeds",
+          "why": "Two Eastern Cape Nights in SA20 (17 January to 21 February 2027), then two Nights for SRH’s IPL away games. The trial tests two of the three stamps, and the numbers are in by May, before Leeds plays in August."
         },
         {
           "choice": "Start with venues that already screen SRH games",
-          "why": "Hyderabad venues such as The Game Palacio in HITEC City already run SRH screenings, so the pilot asks them to do the same for Eastern Cape games instead of building anything new."
+          "why": "Hyderabad venues such as The Game Palacio in HITEC City already run SRH screenings, so the pilot asks them to do the same for Eastern Cape games and SRH away games instead of building anything new."
         },
         {
           "choice": "Reward fans at the Nights, and leave Uppal perks to SRH",
@@ -527,9 +527,9 @@
       ],
       "results": [
         {
-          "metric": "Nights in an SA20 2027 pilot",
+          "metric": "Nights in the 2027 pilot",
           "value": "4",
-          "note": "on Eastern Cape match days, 17 Jan – 21 Feb 2027"
+          "note": "2 Eastern Cape Nights in SA20 (17 Jan – 21 Feb), then 2 SRH IPL away-game Nights"
         },
         {
           "metric": "pilot cost, plus a host (estimate)",
@@ -543,7 +543,7 @@
         }
       ],
       "learned": "SA20 is already looking for Indian fans: league-wide TV viewership grew 37% in season 3, and the league held an SA20 India Day in Mumbai. The Sunrisers can own that demand in Hyderabad.",
-      "next": "Read the pilot numbers in March 2027. If they work, run the full Orange Army year in calendar order: Leeds Nights in August 2027, Eastern Cape in January 2028, then IPL 2028, and launch the paid membership.",
+      "next": "Read the pilot numbers in May 2027. If they work, run the full Orange Army year in calendar order: Leeds Nights in August 2027, Eastern Cape in January 2028, then IPL 2028, and launch the paid membership.",
       "images": [
         "projects/one-orange-army/thumb.webp"
       ],
@@ -583,7 +583,7 @@
       "pilot": [
         [
           "When",
-          "SA20 season 5, 17 Jan – 21 Feb 2027, so results are in before the IPL opener"
+          "2 Eastern Cape Nights in SA20 (17 Jan – 21 Feb 2027), then 2 SRH away-game Nights in IPL 2027 (planned Mar–May), so the trial tests two stamps and the numbers are in by May, before Leeds"
         ],
         [
           "Where",
@@ -1609,7 +1609,7 @@
         ]
       },
       {
-        "label": "Pilot before the IPL",
+        "label": "Pilot: SA20, then the IPL",
         "from": "decisions.0",
         "poster": [
           "17 Jan",
