@@ -206,9 +206,10 @@ const passT = tex((g, W, H) => {
 }, 1600, 560);
 plane(passT, 2.2, .77, 10.5, 1.075, 7.3, 0).rotation.x = -Math.PI / 2;
 const stamp = new THREE.Group(); stamp.position.set(11.6, 1.07, 7.6); S.add(stamp);
-stamp.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .1, 20), mat(OR)), { position: new THREE.Vector3(0, .06, 0) }));
-stamp.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, .32, 12), mat(0x2a1a12)), { position: new THREE.Vector3(0, .27, 0) }));
-stamp.add(Object.assign(new THREE.Mesh(new THREE.SphereGeometry(.11, 14, 10), mat(0x2a1a12)), { position: new THREE.Vector3(0, .47, 0) }));
+const part = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; stamp.add(o); };
+part(new THREE.CylinderGeometry(.16, .16, .1, 20), mat(OR), .06);
+part(new THREE.CylinderGeometry(.06, .08, .32, 12), mat(0x2a1a12), .27);
+part(new THREE.SphereGeometry(.11, 14, 10), mat(0x2a1a12), .47);
 plane(textSign([['STAMP YOUR PASSPORT', .2, '#fff'], ['4 NIGHTS → TICKET PRIORITY + MERCH DISCOUNT AT UPPAL', .095, '#f26522']]), 4.2, 1.2, 10.5, 3.2, 9.82, Math.PI);
 fan(10.4, 8.4, false, false, Math.PI, mat(0x2a2a30)); fan(9.6, 6.2, false, true, 0); fan(10.9, 6.0, false, false, 0);
 
