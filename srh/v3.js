@@ -346,7 +346,7 @@
 
   /* ============================ case dialog ============================ */
   /* projects that used to open their own page now open in the same pop-up */
-  var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=10', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
+  var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=11', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
   var portfolioP = null;
   function openPage(slug, back) {
     portfolioP = portfolioP || fetch('content/portfolio.json').then(function (r) { return r.json(); });
@@ -534,7 +534,7 @@
 
   /* ============================ 4. FIXTURES: year + passport ============================ */
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var TEAM = { 0: 'SEC', 1: 'SEC', 2: 'SRH', 3: 'SRH', 4: 'SRH', 6: 'LDS', 7: 'LDS' };
+  var TEAM = { 0: 'SEC', 1: 'SEC', 2: 'SRH', 3: 'SRH', 4: 'SRH', 7: 'LDS' };
   var monthsEl = $('#months');
   monthsEl.innerHTML = MONTHS.map(function (m, i) { return '<div class="mo" data-i="' + i + '"><span class="m">' + m + '</span><span class="t">' + (TEAM[i] || '') + '</span></div>'; }).join('');
   var mos = $$('.mo', monthsEl), cap = $('#year-cap'), segBtns = $$('.seg button'), yearState = 'today', userPicked = false;
@@ -545,7 +545,7 @@
       var lit = st === 'today' ? TEAM[i] === 'SRH' : !!TEAM[i];
       setTimeout(function () { m.classList.toggle('lit', lit); }, RM ? 0 : i * 60);
     });
-    cap.textContent = st === 'today' ? 'Today: Hyderabad gathers for 3 months a year' : 'With One Orange Army: 7 months of Sunrisers cricket to cheer for';
+    cap.textContent = st === 'today' ? 'Today: Hyderabad gathers for 3 months a year' : 'With One Orange Army: 6 months of Sunrisers cricket to cheer for';
     if (st === 'plan') { var r = monthsEl.getBoundingClientRect(); setTimeout(function () { burst(r.left + r.width * .3, r.top + 40, 30, .8); burst(r.left + r.width * .6, r.top + 40, 30, .8); }, 500); }
   }
   setYear('today');
@@ -871,10 +871,14 @@
     function path(s) { var th = Math.PI * 2 * 1.05 * s + Math.PI * 0.4, k = Math.pow(s, 0.85), z = -2300 + 2750 * s, m = (P - z) / P;
       var drop = Math.max(0, s - 0.72) / 0.28, X = A * k * Math.cos(th) * (1 - 0.55 * drop), Y = B * k * Math.sin(th) + H * 0.55 * drop * drop;
       return { x: X * m, y: Y * m, z: z, ry: -X / W * 70, rz: Math.cos(th) * 7 }; }
+    /* eased: frames glide toward the scroll position instead of jumping with trackpad momentum (7 Dec) */
+    var uNow = -1;
     function draw() {
       raf = 0; var r = reel.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, -r.top / (r.height - H)));
-      var u = U0 + (U1 - U0) * p;
+      var uT = U0 + (U1 - U0) * p;
+      if (uNow < 0 || !on) uNow = uT; else uNow += (uT - uNow) * 0.1;
+      var u = uNow; if (on && Math.abs(uT - uNow) > 0.0008) raf = requestAnimationFrame(draw);
       for (var i = 0; i < N; i++) {
         var s = u - i * DS, f = fr[i];
         if (s < 0 || s > 1.04) { if (f._v) { f.style.opacity = 0; f._v = 0; } continue; }

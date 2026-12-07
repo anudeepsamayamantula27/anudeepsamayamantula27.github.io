@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="v3.css?v=1796664737">
+<link rel="stylesheet" href="v3.css?v=1796667378">
 <style>
 .c-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:120px var(--pad) 60px;overflow:hidden;isolation:isolate}
 .c-hero-img{position:absolute;inset:0;z-index:-2}
@@ -219,7 +219,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   <section class="sec" id="c-find-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What 247 SRH fans told me</p><h2>Awareness isn't the gap. <span class="fire">Buying is.</span></h2></header><div class="finds" id="c-finds"></div><div class="charts" id="ch-findings"></div></section>
   <section class="sec" id="c-chart-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The data</p><h2>In <span class="fire">charts</span></h2></header><div class="charts" id="c-charts"></div></section>
   <section class="sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">Play by play</p><h2>What I <span class="fire">did</span></h2></header><ol class="steps" id="c-steps"></ol></section>
-  <section class="sec" id="c-cal-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The fan calendar</p><h2>3 months <span class="fire">→ 7</span></h2></header><div class="fcal" id="c-cal" data-reveal></div></section>
+  <section class="sec" id="c-cal-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The fan calendar</p><h2>3 months <span class="fire">→ 6</span></h2></header><div class="fcal" id="c-cal" data-reveal></div></section>
   <section class="sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">Big calls</p><h2>Decisions and <span class="fire">why</span></h2></header><div class="decs" id="c-decs"></div></section>
   <section class="sec" id="c-pilot-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The test</p><h2>4 Nights. <span class="fire">Then go or stop.</span></h2></header><table class="pilot-t" id="c-pilot"></table><div class="charts" id="ch-pilot" style="grid-template-columns:1fr"></div></section>
   <section class="sec" id="c-up-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What it could be worth</p><h2>The <span class="fire">upside</span></h2></header><div class="upside" data-reveal><b id="c-up-v"></b><p id="c-up-t"></p><div id="ch-upside" style="margin-top:18px"></div><p>The 4 Nights are step one. If they work, the Passport becomes a paid One Orange Army membership across all three Sunrisers teams.</p></div></section>
@@ -236,13 +236,13 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   'use strict';
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var $=function(id){return document.getElementById(id);};
-  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=10','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
+  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=11','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
   function chart(c){
     var fmt=function(v){return (c.fmt||'{v}').replace('{v}',v);},h='';
     if(c.type==='calendar'){var M=['J','F','M','A','M','J','J','A','S','O','N','D'],today={2:'SRH',3:'SRH',4:'SRH'},plan={0:'SEC',1:'SEC',2:'SRH',3:'SRH',4:'SRH',6:'LDS',7:'LDS'};
       var row=function(lab,m){return '<span class="rl">'+lab+'</span>'+M.map(function(x,i){return '<div class="c'+(m[i]?(m[i]==='SRH'?' on':' on2'):'')+'" title="'+(m[i]?m[i]:'no Sunrisers cricket to gather for')+'">'+(m[i]||'')+'</div>';}).join('');};
       h='<div class="cal"><span></span>'+M.map(function(x){return '<em>'+x+'</em>';}).join('')+row('Today',today)+row('With One Orange Army',plan)+'</div>';
-      return '<div class="chart wide" data-reveal><h4>'+esc(c.title)+': 3 months → 7</h4><small>'+esc(c.note)+' · SRH = IPL, SEC = Eastern Cape (SA20), LDS = Leeds (The Hundred)</small>'+h+'</div>';}
+      return '<div class="chart wide" data-reveal><h4>'+esc(c.title)+': 3 months → 6</h4><small>'+esc(c.note)+' · SRH = IPL, SEC = Eastern Cape (SA20), LDS = Leeds (The Hundred)</small>'+h+'</div>';}
     var max=Math.max.apply(null,c.data.map(function(d){return d[1];}));
     if(c.type==='cols'){h='<div class="cols">'+c.data.map(function(d){return '<div title="'+esc(d[0])+': '+d[1]+'"><b>'+fmt(d[1])+'</b><i class="'+(d[2]?'hi':'')+'" style="height:'+(d[1]/max*100).toFixed(1)+'%"></i><span>'+esc(d[0])+'</span></div>';}).join('')+'</div>';}
     else{h='<div class="hb">'+c.data.map(function(d){var w=(d[1]/max*82).toFixed(1);return '<span>'+esc(d[0])+'</span><div class="tr" title="'+esc(d[0])+': '+fmt(d[1])+'"><div class="br'+(d[2]?' hi':'')+'" style="width:'+w+'%"></div><b class="vl" style="left:'+w+'%">'+fmt(d[1])+'</b></div>';}).join('')+'</div>';}
