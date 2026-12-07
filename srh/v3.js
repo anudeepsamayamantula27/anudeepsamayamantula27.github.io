@@ -819,7 +819,7 @@
     ['media/photos/hudle-ceo.webp?v=1795955506', 'With Suhail Narain, Founder and CEO of Hudle', ''],
     ['media/photos/pbks-coo.webp', 'With Saurabh Arora, COO of Punjab Kings', ''],
     ['media/photos/jsw-ceo.webp', 'With Divyanshu Singh Phogat, CEO of JSW Sports, at Masters’ Union', '', '50% 22%'],
-    ['media/photos/one8-prashant-kohli.webp', 'With Prashant Kohli, Brand Director at one8, at the one8 × Masters’ Union challenge', '', '50% 20%'],
+    ['media/photos/one8-prashant-kohli.webp?v=1740', 'With Prashant Kohli, Brand Director at one8, at the one8 × Masters’ Union challenge', '', '50% 20%'],
     ['media/photos/iamgame-guest.webp', 'With K. Srinivas Rao, Head of Sports Group at Times of India, at I Am Game 2026', '', '50% 12%'],
     ['media/photos/iamgame-awards.webp?v=1795955506', 'Masters’ Union cohort at the EY I Am Game Sports Awards 2026', ''],
     ['media/photos/conclave-guest.webp', 'With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026', '', '50% 15%'],
