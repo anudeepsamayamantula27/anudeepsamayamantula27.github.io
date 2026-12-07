@@ -86,7 +86,7 @@ const cv = $('#c');
 let R;
 try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !MOB, powerPreference: 'high-performance', logarithmicDepthBuffer: true }); }
 catch (e) { $('#load').innerHTML = 'This browser can’t show 3D. <a href="./#fixtures" style="color:#fff;margin-left:8px">Back to the plan</a>'; throw e; }
-R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 1.25));
+R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.75 : 2));
 R.setSize(innerWidth, innerHeight);
 R.outputColorSpace = THREE.SRGBColorSpace;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.3;
@@ -94,7 +94,7 @@ R.shadowMap.enabled = !MOB; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowM
 
 const S = new THREE.Scene();
 S.background = new THREE.Color(0x0d0b0a);
-S.fog = new THREE.FogExp2(0x0d0b0a, .018);
+S.fog = new THREE.FogExp2(0x0d0b0a, .009);
 const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
 const cam = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.2, 120);
 
@@ -121,7 +121,7 @@ function txt(g, s, x, y, kind, px, col, ls = 0, align = 'center', maxW = 1e9) {
   g.fillStyle = col; g.fillText(s, x, y); try { g.letterSpacing = '0px'; } catch (_) {}
 }
 function crest(g, x, y, w) { if (CREST) g.drawImage(CREST, x - w / 2, y - w * .376, w, w * .752); }
-function sign(wm, hm, draw, x, y, z, ry = 0, lit = 1.15) {
+function sign(wm, hm, draw, x, y, z, ry = 0, lit = 1) {
   const ppm = Math.min(512, 1024 / Math.max(wm, hm)), W = ppm * wm, H = ppm * hm; const t = tex((g) => draw(g, W, H), W, H);
   const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }); m.color.setScalar(lit);
   return add(new THREE.PlaneGeometry(wm, hm), m, x, y, z, ry);
@@ -182,7 +182,7 @@ function screenDraw(P, lower) { return (g, W, H) => {
     txt(g, 'WATCHED TOGETHER IN HYDERABAD', W * .06, H * .9, 'b', H * .032, '#ffb07a', .1, 'left', W * .57);
   }
 }; }
-const screenMesh = sign(9.6, 5.4, screenDraw(LIVE || MATCH || ST1, !LIVE), 0, 3.05, -9.53, 0, 1.25);
+const screenMesh = sign(9.6, 5.4, screenDraw(LIVE || MATCH || ST1, !LIVE), 0, 3.05, -9.53, 0, .95);
 const screenTex = [screenMesh.material.map];
 if (LIVE && MATCH) { const ppm = Math.min(512, 1024 / 9.6); screenTex.push(tex(g => screenDraw(MATCH, true)(g, ppm * 9.6, ppm * 5.4), ppm * 9.6, ppm * 5.4)); }
 box(9.6, .08, .12, glow(OR, 2.5), 0, .3, -9.5);
@@ -201,25 +201,26 @@ function person(x, z, { seated = true, cheer = false, ry = Math.PI, flag = false
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry;
   const top = shirt || (Math.random() < .72 ? kit : tee[(Math.random() * 2) | 0]), legM = jeans[(Math.random() * 3) | 0], skin = mat(skins[(Math.random() * skins.length) | 0], { roughness: .55 });
   const hip = seated ? .5 : .92, sh = s => { s.castShadow = true; return s; };
+  const b = new THREE.Group(); g.add(b);
   if (seated) {
     const seat = new THREE.Mesh(new THREE.BoxGeometry(.5, .05, .48), chairM); seat.position.y = .45; g.add(sh(seat));
     const back = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .04), chairM); back.position.set(0, .72, -.23); g.add(sh(back));
     const legs = new THREE.Mesh(new THREE.BoxGeometry(.44, .42, .02), chairM); legs.position.set(0, .21, -.2); g.add(legs);
-    for (const s of [-1, 1]) { const th = cap(.075, .3, legM); th.rotation.x = Math.PI / 2; th.position.set(s * .1, hip + .03, .18); g.add(sh(th)); const sn = cap(.06, .36, legM); sn.position.set(s * .1, .25, .38); g.add(sh(sn)); const shoe = new THREE.Mesh(new THREE.BoxGeometry(.1, .07, .22), mat(0xeeeeee, { roughness: .6 })); shoe.position.set(s * .1, .035, .44); g.add(shoe); }
+    for (const s of [-1, 1]) { const th = cap(.075, .3, legM); th.rotation.x = Math.PI / 2; th.position.set(s * .1, hip + .03, .18); b.add(sh(th)); const sn = cap(.06, .36, legM); sn.position.set(s * .1, .25, .38); g.add(sh(sn)); const shoe = new THREE.Mesh(new THREE.BoxGeometry(.1, .07, .22), mat(0xeeeeee, { roughness: .6 })); shoe.position.set(s * .1, .035, .44); g.add(shoe); }
   } else {
-    for (const s of [-1, 1]) { const lg = cap(.075, .72, legM); lg.position.set(s * .1, .46, 0); g.add(sh(lg)); const shoe = new THREE.Mesh(new THREE.BoxGeometry(.1, .07, .22), mat(0xeeeeee, { roughness: .6 })); shoe.position.set(s * .1, .035, .05); g.add(shoe); }
+    for (const s of [-1, 1]) { const lg = cap(.075, .72, legM); lg.position.set(s * .1, .46, 0); b.add(sh(lg)); const shoe = new THREE.Mesh(new THREE.BoxGeometry(.1, .07, .22), mat(0xeeeeee, { roughness: .6 })); shoe.position.set(s * .1, .035, .05); g.add(shoe); }
   }
-  const torso = cap(.16, .34, top); torso.scale.set(1.18, 1, .72); torso.position.y = hip + .33; g.add(sh(torso));
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .09, 10), skin); neck.position.y = hip + .66; g.add(neck);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.1, 18, 14), skin); head.scale.set(.95, 1.18, 1.05); head.position.y = hip + .8; g.add(sh(head));
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.104, 18, 10, 0, Math.PI * 2, 0, Math.PI * .52), hairM); hair.scale.set(.97, 1.15, 1.07); hair.position.y = hip + .815; hair.rotation.x = -.25; g.add(hair);
+  const torso = cap(.16, .34, top); torso.scale.set(1.18, 1, .72); torso.position.y = hip + .33; b.add(sh(torso));
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .09, 10), skin); neck.position.y = hip + .66; b.add(neck);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.1, 18, 14), skin); head.scale.set(.95, 1.18, 1.05); head.position.y = hip + .8; b.add(sh(head));
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.104, 18, 10, 0, Math.PI * 2, 0, Math.PI * .52), hairM); hair.scale.set(.97, 1.15, 1.07); hair.position.y = hip + .815; hair.rotation.x = -.25; b.add(hair);
   for (const s of [-1, 1]) {
-    const arm = new THREE.Group(); arm.position.set(s * .23, hip + .55, 0); g.add(arm);
+    const arm = new THREE.Group(); arm.position.set(s * .23, hip + .55, 0); b.add(arm);
     const up = cap(.05, .24, top); up.position.y = -.15; arm.add(sh(up)); const fo = cap(.042, .22, skin); fo.position.y = -.4; arm.add(sh(fo));
-    if (cheer) arm.rotation.z = s * 2.75; else if (seated) { arm.rotation.x = .55; arm.rotation.z = s * .08; } else arm.rotation.z = s * .1;
+    if (cheer) arm.rotation.z = s * 2.75; else if (seated) { arm.rotation.x = -.62; arm.rotation.z = s * .1; } else arm.rotation.z = s * .1;
   }
-  if (flag) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1.1, 6), mat(0xdddddd, { metalness: .5 })); st.position.set(.3, hip + 1.25, 0); g.add(st); const fl = new THREE.Mesh(new THREE.PlaneGeometry(.6, .4), mat(0xffffff, { map: flagT, side: THREE.DoubleSide, roughness: .7 })); fl.position.set(.61, hip + 1.6, 0); g.add(fl); }
-  S.add(g); people.push({ g, cheer, hip }); return g;
+  if (flag) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1.1, 6), mat(0xdddddd, { metalness: .5 })); st.position.set(.3, hip + 1.25, 0); b.add(st); const fl = new THREE.Mesh(new THREE.PlaneGeometry(.6, .4), mat(0xffffff, { map: flagT, side: THREE.DoubleSide, roughness: .7 })); fl.position.set(.61, hip + 1.6, 0); b.add(fl); }
+  S.add(g); people.push({ g, b, cheer, seated, hip }); return g;
 }
 
 /* ---------- STOP 3: rows of chairs facing the screen ---------- */
@@ -275,12 +276,16 @@ person(11.9, -1.2, { seated: false, ry: Math.PI / 2 }); person(11.8, .2, { seate
 
 /* ---------- STOP 5: photo booth ---------- */
 sign(6.6, 4, (g, W, H) => {
-  g.fillStyle = '#0d0a08'; g.fillRect(0, 0, W, H);
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) { g.globalAlpha = .55; crest(g, (c + .5 + (r % 2) * .5) * W / 9, (r + .5) * H / 6, W / 12); g.globalAlpha = 1; }
-  g.fillStyle = 'rgba(10,8,7,.85)'; g.fillRect(W * .1, H * .33, W * .8, H * .34); g.strokeStyle = ORs; g.lineWidth = H * .012; g.strokeRect(W * .1, H * .33, W * .8, H * .34);
-  txt(g, 'ONE ORANGE ARMY', W / 2, H * .46, 'd', H * .16, '#fff', .06, 'center', W * .74);
-  txt(g, 'HYDERABAD × EASTERN CAPE × LEEDS', W / 2, H * .59, 'b', H * .05, ORs, .1, 'center', W * .74);
-}, -14.78, 2.45, -4.2, Math.PI / 2, 1.1);
+  const cx = W / 2, cy = H * .42;
+  const bg = g.createRadialGradient(cx, cy, H * .05, cx, cy, W * .75); bg.addColorStop(0, '#ffb067'); bg.addColorStop(.35, '#f26522'); bg.addColorStop(1, '#8a2a07');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(cx, cy); for (let i = 0; i < 28; i++) { g.rotate(Math.PI * 2 / 28); g.fillStyle = i % 2 ? 'rgba(255,220,170,.16)' : 'rgba(120,30,0,.12)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, -W * .06); g.lineTo(W, W * .06); g.closePath(); g.fill(); } g.restore();
+  g.fillStyle = 'rgba(0,0,0,.18)'; for (let c = 0; c < 2; c++) for (let r = 0; r < 4; r++) { g.globalAlpha = .5; crest(g, c ? W * .93 : W * .07, H * (.14 + r * .24), W * .09); g.globalAlpha = 1; }
+  g.shadowColor = 'rgba(60,15,0,.55)'; g.shadowBlur = H * .04; crest(g, cx, cy, W * .5); g.shadowBlur = 0;
+  g.fillStyle = '#0b0908'; g.fillRect(W * .16, H * .74, W * .68, H * .17);
+  txt(g, 'ONE ORANGE ARMY', cx, H * .805, 'd', H * .09, '#fff', .06, 'center', W * .64);
+  txt(g, '#ORANGEARMY  ·  HYDERABAD × EASTERN CAPE × LEEDS', cx, H * .875, 'b', H * .032, '#ffb07a', .1, 'center', W * .64);
+}, -14.78, 2.45, -4.2, Math.PI / 2, 1);
 const blk = mat(0x111111, { roughness: .4, metalness: .3 });
 box(.3, 4.2, .3, blk, -12.2, 2.1, -7.7, 0, true); box(.3, 4.2, .3, blk, -12.2, 2.1, -.7, 0, true); box(.3, .7, 7.3, mat(OR, { emissive: OR, emissiveIntensity: .25, roughness: .5 }), -12.2, 4.35, -4.2);
 sign(6.8, .55, (g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); txt(g, 'ORANGE ARMY PHOTO BOOTH', W / 2, H / 2, 'd', H * .62, '#fff', .06, 'center', W * .94); }, -12.03, 4.35, -4.2, Math.PI / 2, 1.05);
@@ -396,7 +401,7 @@ const up = () => dragging = false; cv.addEventListener('pointerup', up); cv.addE
 
 /* glow on LEDs, screen and signs (laptops only) */
 let composer = null;
-if (!MOB) { composer = new EffectComposer(R); composer.setPixelRatio(1); composer.addPass(new RenderPass(S, cam)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .5, .45, .85)); composer.addPass(new OutputPass()); }
+if (!MOB) { const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 }); composer = new EffectComposer(R, rt); composer.setPixelRatio(R.getPixelRatio()); composer.addPass(new RenderPass(S, cam)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .38, .35, 1.05)); composer.addPass(new OutputPass()); }
 function fit() {
   const a = innerWidth / innerHeight; cam.aspect = a;
   const hf = 78 * Math.PI / 180; cam.fov = a >= 1.25 ? 56 : Math.min(88, 2 * Math.atan(Math.tan(hf / 2) / a) * 180 / Math.PI);
@@ -414,7 +419,7 @@ function frame(now) {
   dir.applyAxisAngle(UPV, yaw); const side = V().crossVectors(dir, UPV).normalize(); dir.applyAxisAngle(side, pitch);
   tgt.copy(cam.position).add(dir.setLength(len)); cam.lookAt(tgt);
   const s = now / 1000;
-  people.forEach((p, i) => { if (p.cheer) p.g.position.y = Math.abs(Math.sin(s * 3 + i)) * .1; });
+  people.forEach((p, i) => { if (p.cheer) p.b.position.y = Math.abs(Math.sin(s * 3 + i)) * (p.seated ? .05 : .1); });
   if (screenTex.length > 1) { const k = Math.floor(s / 7) % 2; if (screenMesh.material.map !== screenTex[k]) { screenMesh.material.map = screenTex[k]; screenMesh.material.needsUpdate = true; } }
   stamp.position.y = 1.07 + Math.max(0, Math.sin(s * 2.2)) * .25;
   passport.rotation.y = s * .55 + Math.PI; passport.position.y = 1.85 + Math.sin(s * 1.3) * .04;
@@ -422,7 +427,13 @@ function frame(now) {
   HS.forEach((b, i) => { tmp.copy(STOPS[i].mark).project(cam); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05; b.style.opacity = vis ? (i === cur ? 1 : .85) : 0; b.style.pointerEvents = vis ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px,${(-tmp.y * .5 + .5) * innerHeight}px)`; });
   requestAnimationFrame(frame);
 }
-ui(); requestAnimationFrame(t => { go(0); frame(t); setTimeout(() => $('#load').classList.add('gone'), 350); });
+ui();
+S.traverse(o => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) R.initTexture(m.map); }); });
+screenTex.forEach(x => R.initTexture(x));
+(R.compileAsync ? R.compileAsync(S, cam) : Promise.resolve(R.compile(S, cam))).catch(() => {}).then(() => {
+  if (composer) composer.render(); else R.render(S, cam);
+  requestAnimationFrame(t => { go(0); frame(t); setTimeout(() => $('#load').classList.add('gone'), 350); });
+});
 </script>
 </body>
 </html>
