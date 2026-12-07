@@ -51,7 +51,7 @@
   <a class="back" href="./#fixtures">← Back to the plan</a>
   <div class="ttl"><span class="eb">Concept walkthrough</span><b>An Orange Army Night</b></div>
 </div>
-<p class="note">Concept for illustration: the venue, layout and partners are not booked or confirmed. Uppal photos: Naren.Ayinala (CC BY 4.0), Sukeeshv and Phanidharvaranasi (CC BY-SA 4.0), via Wikimedia Commons.</p>
+<p class="note">Concept for illustration: the venue, layout and partners are not booked or confirmed. Uppal photos: Naren.Ayinala (CC BY 4.0), Sukeeshv and Phanidharvaranasi (CC BY-SA 4.0), via Wikimedia Commons. Screen: SA20 Final 2026, photo SA20.</p>
 <p class="hint">Drag to look around</p>
 <div id="hsw"></div>
 <div class="panel" role="region" aria-live="polite">
@@ -75,11 +75,11 @@ const $ = s => document.querySelector(s);
 await Promise.race([Promise.all(['400 64px Anton', '600 40px "Bricolage Grotesque"', '400 20px "Space Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 const loadImg = (src, cors) => new Promise(res => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; setTimeout(() => res(null), 8000); });
 const WM = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
-const [CREST, JERSEY, ST1, ST2, ST3] = await Promise.all([
+const [CREST, JERSEY, ST1, ST2, ST3, MATCH] = await Promise.all([
   loadImg('media/night/srh-crest.webp'), loadImg('media/night/jersey-front.webp'),
   loadImg(WM + '0/03/Rajiv_Gandhi_International_Cricket_Stadium.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium.jpg', true),
   loadImg(WM + '4/44/Rajiv_Gandhi_International_Cricket_Stadium_Uppal_Hyderabad.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium_Uppal_Hyderabad.jpg', true),
-  loadImg(WM + '2/2a/Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg', true)]);
+  loadImg(WM + '2/2a/Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg', true), loadImg('media/night/sec-final-2026.webp')]);
 
 const MOB = innerWidth < 761 || matchMedia('(pointer:coarse)').matches;
 const cv = $('#c');
@@ -173,15 +173,15 @@ const screenLight = new THREE.PointLight(0x9be0b0, 55, 20, 1.4); screenLight.pos
 /* ---------- STOP 2: big screen + crests ---------- */
 box(10.2, 5.9, .3, mat(0x050505, { roughness: .4 }), 0, 3.05, -9.7);
 sign(9.6, 5.4, (g, W, H) => {
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0b2a16'); gr.addColorStop(1, '#25713a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  if (ST1) { g.globalAlpha = .9; const r = Math.max(W / ST1.width, H / ST1.height); g.drawImage(ST1, (W - ST1.width * r) / 2, (H - ST1.height * r) / 2 + H * .05, ST1.width * r, ST1.height * r); g.globalAlpha = 1; }
-  else { g.fillStyle = '#2f7a3d'; g.beginPath(); g.ellipse(W / 2, H * .64, W * .44, H * .31, 0, 0, Math.PI * 2); g.fill(); }
-  g.fillStyle = 'rgba(0,0,0,.8)'; g.fillRect(0, 0, W, H * .15); g.fillStyle = ORs; g.fillRect(0, H * .15, W, H * .012);
-  g.fillStyle = '#e8352b'; g.beginPath(); g.arc(W * .03, H * .075, H * .02, 0, Math.PI * 2); g.fill();
-  txt(g, 'LIVE · SA20', W * .05, H * .075, 'b', H * .045, '#fff', .05, 'left', W * .15);
-  txt(g, 'SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W * .6, H * .075, 'd', H * .085, '#fff', .02, 'center', W * .7);
-  g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(W * .24, H * .86, W * .52, H * .1);
-  txt(g, 'WATCHED TOGETHER IN HYDERABAD', W / 2, H * .91, 'b', H * .05, '#ffb07a', .08, 'center', W * .48);
+  g.fillStyle = '#0b2a16'; g.fillRect(0, 0, W, H);
+  const P = MATCH || ST1;
+  if (P) { const r = Math.max(W / P.width, H / P.height); g.drawImage(P, (W - P.width * r) / 2, (H - P.height * r) / 2, P.width * r, P.height * r); }
+  /* broadcast lower third */
+  g.fillStyle = 'rgba(8,6,5,.86)'; g.fillRect(W * .03, H * .8, W * .62, H * .13); g.fillStyle = ORs; g.fillRect(W * .03, H * .8, W * .012, H * .13);
+  txt(g, 'SUNRISERS EASTERN CAPE · SA20 CHAMPIONS', W * .06, H * .845, 'd', H * .055, '#fff', .03, 'left', W * .57);
+  txt(g, 'WATCHED TOGETHER IN HYDERABAD', W * .06, H * .9, 'b', H * .032, '#ffb07a', .1, 'left', W * .57);
+  g.fillStyle = 'rgba(8,6,5,.75)'; g.fillRect(W * .86, H * .84, W * .11, H * .06); g.fillStyle = '#e8352b'; g.beginPath(); g.arc(W * .878, H * .87, H * .012, 0, Math.PI * 2); g.fill();
+  txt(g, 'ON SCREEN', W * .918, H * .87, 'b', H * .026, '#fff', .08, 'center', W * .07);
 }, 0, 3.05, -9.53, 0, 1.25);
 box(9.6, .08, .12, glow(OR, 2.5), 0, .3, -9.5);
 for (const sx of [-1, 1]) sign(3.4, 2.56, (g, W, H) => crest(g, W / 2, H / 2, W * .96), sx * 8.3, 3.5, -9.78, 0, 1.2);
