@@ -198,7 +198,7 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
 .xb-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(80% 70% at 50% 55%,var(--bg2),var(--bg) 75%)}
 #xbc{position:absolute;inset:0;width:100%;height:100%}
 .xb-head{position:absolute;left:var(--pad);top:clamp(90px,12vh,130px);z-index:2;max-width:520px}
-.xl{position:absolute;left:0;top:0;z-index:3;width:210px;opacity:0;transition:opacity .4s;pointer-events:none}
+.xl{position:absolute;left:0;top:0;z-index:3;width:180px;opacity:0;transition:opacity .4s;pointer-events:none}
 .xl.on{opacity:1}
 .xl i{display:block;width:1px;height:46px;background:var(--ac);margin:0 0 8px 0}
 .xl b{display:block;font:400 26px/1 var(--disp);text-transform:uppercase;color:var(--ac)}
@@ -503,8 +503,8 @@ const suit = { el: $('#suit'), on: false };
     /* visor across the eyes: the 'glasses' = vision */
     { const head = bone('Head'), hp0 = wp(head), mid = v(hp0.x, hp0.y + .1, hp0.z), front = surf(mid.clone(), v(0, 0, 1));
       const accM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .0, metalness: .4, roughness: .15 });
-      const depth = front.z - mid.z, rad = Math.max(.07, depth + .008);
-      const visor = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, .032, 48, 1, true, -1.05, 2.1), new THREE.MeshPhysicalMaterial({ color: 0x0b0d12, metalness: .9, roughness: .08, clearcoat: 1, side: THREE.DoubleSide }));
+      const depth = front.z - mid.z, rad = Math.max(.07, depth + .003);
+      const visor = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad * .96, .05, 48, 1, true, -1.15, 2.3), new THREE.MeshPhysicalMaterial({ color: 0x0b0d12, metalness: .9, roughness: .08, clearcoat: 1, side: THREE.DoubleSide }));
       const glowStrip = new THREE.Mesh(new THREE.CylinderGeometry(rad + .002, rad + .002, .006, 48, 1, true, -1.0, 2.0), accM);
       const gl = new THREE.Group(); gl.add(visor, glowStrip); gl.position.set(mid.x, mid.y + .006, mid.z); model.add(gl); head.attach(gl);
       const tip = new THREE.Object3D(); tip.position.set(mid.x, mid.y + .006, front.z + .02); model.add(tip); head.attach(tip);
@@ -588,11 +588,11 @@ const xb = { el: $('#apart'), on: false };
     const e = sm(clamp((pS - .18) / .5, 0, 1)), narrow = stage.clientWidth < 861, spread = narrow ? 1.25 : 2.1;
     ball.rotation.y = (RM ? 0 : t / 5000) * (1 - e) + e * .35; ball.rotation.x = .25 * (1 - e); ball.position.y = Math.sin(t / 1400) * .05;
     halfL.position.set(-spread * 1.5 * e, 0, 0); halfR.position.set(spread * 1.5 * e, 0, 0); halfL.rotation.y = e * .9; halfR.rotation.y = -e * .9;
-    seam.position.set(-spread * .62 * e, e * .25, 0); seam.rotation.x = e * .5;
-    yarn.position.set(spread * .62 * e, 0, 0); core.position.set(0, -e * .05, e * .6);
+    seam.position.set(-spread * .78 * e, e * .25, 0); seam.rotation.x = e * .5;
+    yarn.position.set(spread * .78 * e, 0, 0); core.position.set(0, -e * .05, e * .6);
     R.render(S, cam);
     const W = stage.clientWidth, H = stage.clientHeight, on = e > .85;
-    [[halfL, 0], [seam, 1], [yarn, 2], [core, 3]].forEach(([m, i]) => { m.getWorldPosition(tmp); tmp.y -= i === 0 ? .9 : i === 3 ? .5 : .85; tmp.project(cam); const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H; LB[i].style.transform = `translate(${x - 4}px,${y}px)`; LB[i].classList.toggle('on', on); });
+    [[halfL, 0], [seam, 1], [yarn, 2], [core, 3]].forEach(([m, i]) => { m.getWorldPosition(tmp); tmp.y -= i === 0 ? .9 : i === 3 ? .5 : .85; tmp.project(cam); const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H; LB[i].style.transform = i === 3 ? `translate(${x - 4}px,${y - 270}px)` : `translate(${x - 4}px,${y}px)`; LB[i].classList.toggle('on', on); });
   };
 }
 
