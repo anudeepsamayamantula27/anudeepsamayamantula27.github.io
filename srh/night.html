@@ -216,16 +216,16 @@ fan(10.4, 8.4, false, false, Math.PI, mat(0x2a2a30)); fan(9.6, 6.2, false, true,
 /* ---------- the tour ---------- */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const STOPS = [
-  { h: 'Check in', p: 'Fans book a free spot and get an <b>Orange Army Passport</b> at the door. Fans per Night and Passport sign-ups are the first two numbers I’d track.', pos: V(-7.4, 1.75, 10.6), at: V(-10.8, 1.1, 6.3), mark: V(-10.5, 1.6, 6.3) },
+  { h: 'Check in', p: 'Fans book a free spot and get an <b>Orange Army Passport</b> at the door. Fans per Night and Passport sign-ups are the first two numbers I’d track.', pos: V(-6.6, 1.8, 9.3), at: V(-10.8, 1.0, 6.1), mark: V(-10.5, 1.6, 6.3) },
   { h: 'Eastern Cape, live', p: 'Sunrisers Eastern Cape’s SA20 match on the big screen, so Hyderabad’s Orange Army has a reason to meet <b>between IPL seasons</b>. 98% of the fans I surveyed already know the team.', pos: V(0, 2.0, 4.6), at: V(0, 3.1, -9.6), mark: V(0, 5.0, -9.4) },
   { h: 'The Orange Army, together', p: '<b>61%</b> of the Hyderabad fans I surveyed rated a local watch-along 4–5 out of 5. People say yes more easily than they turn up, so the pilot has to prove it.', pos: V(6.2, 2.6, 1.6), at: V(-.6, .9, -3.6), mark: V(0, 1.9, -3.2) },
   { h: 'Food and official merch', p: 'Hyderabadi bites, and a rail of official jerseys to try on: <b>75%</b> of the fans I surveyed own no official merch.', pos: V(5.4, 1.8, 1.6), at: V(13.6, 1.5, 1.4), mark: V(13.2, 2.4, 1.4) },
   { h: 'The photo wall', p: 'Every Night makes content for the club. Follows and reel views are two of the <b>five numbers</b> I’d report after each Night.', pos: V(-6.2, 1.8, -1.0), at: V(-14.8, 2.1, -3.4), mark: V(-14.6, 3.9, -3.5) },
   { h: 'Stamp your Passport', p: 'Every Night stamps the Passport. The stamps unlock <b>ticket priority and an official-merch discount</b> at the IPL opener at Uppal. 4 Nights, 17 Jan – 21 Feb 2027. <a href="case.html">Read the full plan →</a>', pos: V(7.6, 2.3, 4.0), at: V(10.8, .9, 7.6), mark: V(10.5, 1.9, 7.4) }
 ];
-let cur = 0, from = { p: V(), t: V() }, to = { p: V(), t: V() }, t0 = -1, D = 1700;
+let cur = 0, from = { p: V(), t: V() }, to = { p: V(), t: V() }, t0 = -1, D = 1700, firstGo = true;
 const look = V(), tgt = V(); let yaw = 0, pitch = 0, yawT = 0, pitchT = 0;
-cam.position.copy(STOPS[0].pos).add(V(-1.6, .4, 2.6)); look.copy(STOPS[0].at);
+cam.position.set(0, 5.4, 8.6); look.set(0, 1.5, -4); /* opening swoop from above the room */
 
 const dots = $('#dots'); STOPS.forEach((s, i) => { const d = document.createElement('i'); d.title = s.h; d.onclick = () => go(i); dots.appendChild(d); });
 const hsw = $('#hsw'); const HS = STOPS.map((s, i) => { const b = document.createElement('button'); b.className = 'hs'; b.type = 'button'; b.textContent = i + 1; b.title = s.h; b.onclick = () => go(i); hsw.appendChild(b); return b; });
@@ -235,7 +235,7 @@ function ui() {
   $('#prev').disabled = cur === 0; $('#next').textContent = cur === STOPS.length - 1 ? 'Back to the plan →' : 'Next →';
   [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur)); HS.forEach((b, i) => b.classList.toggle('cur', i === cur));
 }
-function go(i) { cur = Math.max(0, Math.min(STOPS.length - 1, i)); from.p.copy(cam.position); from.t.copy(look); to.p.copy(STOPS[cur].pos); to.t.copy(STOPS[cur].at); t0 = performance.now(); yawT = pitchT = 0; ui(); }
+function go(i) { D = firstGo ? 2600 : 1700; firstGo = false; cur = Math.max(0, Math.min(STOPS.length - 1, i)); from.p.copy(cam.position); from.t.copy(look); to.p.copy(STOPS[cur].pos); to.t.copy(STOPS[cur].at); t0 = performance.now(); yawT = pitchT = 0; ui(); }
 $('#prev').onclick = () => go(cur - 1);
 $('#next').onclick = () => { if (cur === STOPS.length - 1) location.href = './#fixtures'; else go(cur + 1); };
 addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
