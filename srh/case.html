@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>try{if(sessionStorage.getItem("xfer")==="1")document.documentElement.classList.add("xfer-pre")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case · Anudeep Gupta</title>
@@ -21,7 +22,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="v3.css?v=1796647143">
+<link rel="stylesheet" href="v3.css?v=1796648647">
 <style>
 .c-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:120px var(--pad) 60px;overflow:hidden;isolation:isolate}
 .c-hero-img{position:absolute;inset:0;z-index:-2}
@@ -99,6 +100,9 @@ b.num,.finds b.num,.decs b.num,.upside b.num,.c-res b.num{display:inline!importa
 .cal .c.on{background:var(--or)} .cal .c.on2{background:var(--gold)}
 .chart.wide{grid-column:1/-1}
 .c-two .chart{margin-top:18px}
+#ch-situation{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+#ch-situation:empty{display:none}
+#ch-situation .chart,#ch-situation .brand-ch{margin-top:0}
 @media (max-width:760px){.charts{grid-template-columns:1fr}.cal{grid-template-columns:62px repeat(12,1fr);gap:2px}.cal .c{height:26px;font-size:8px}}
 @media (max-width:760px){.pilot-t th{width:78px}.pilot-t{font-size:15px}}
 .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1280px}
@@ -204,7 +208,8 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   <div class="c-res" id="c-res"></div>
   <section class="sec"><div class="c-two">
     <div data-reveal><p class="eyebrow">Context</p><h3>The situation</h3><p id="c-context"></p></div>
-    <div data-reveal><p class="eyebrow">Problem</p><h3>What was broken</h3><p id="c-problem"></p><div id="ch-situation"></div></div>
+    <div data-reveal><p class="eyebrow">Problem</p><h3>What was broken</h3><p id="c-problem"></p></div>
+    <div id="ch-situation"></div>
   </div></section>
   <section class="sec" id="c-hyp-sec" style="padding-top:0" hidden><div class="c-two">
     <div data-reveal><p class="eyebrow">My hypothesis</p><h3>What I assumed</h3><p id="c-hyp"></p></div>
@@ -284,9 +289,9 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
           body='<div class="ch-donut"><svg viewBox="0 0 170 170" role="img" aria-label="'+esc(g.title)+'">'+seg+'<text x="85" y="82" text-anchor="middle" fill="#F5F2EE" style="font:400 30px Anton,Impact,sans-serif">'+esc(g.center[0])+'</text><text x="85" y="100" text-anchor="middle" fill="#a49c95" style="font:9px Space Mono,monospace">no official</text><text x="85" y="111" text-anchor="middle" fill="#a49c95" style="font:9px Space Mono,monospace">merch</text></svg><div class="ch-leg">'+g.rows.map(function(r,i){return '<span><i style="background:'+[COL[0],COL[1],COL[2],COL[3]][i]+'"></i>'+esc(r[0])+' <b>'+pct(r[1],t)+'</b></span>';}).join('')+'</div></div>';}
         return '<div class="ch" data-reveal><h4>'+esc(g.title)+'</h4><p class="sub">'+esc(g.sub)+'</p>'+body+extra(g.extra)+'</div>';}).join('');
       $('c-charts').innerHTML=html;$('c-chart-sec').hidden=false;
-      if(C.brand){var bd=document.createElement('div');bd.className='brand-ch';bd.setAttribute('data-reveal','');var mxb=Math.max.apply(null,C.brand.rows.map(function(r){return r[1];}));bd.innerHTML='<div class="ch-bars">'+C.brand.rows.map(function(r,i){return '<div class="ch-bar'+(i===1?' hl':'')+'"><span>'+esc(r[0])+'</span><div><i style="--w:'+(100*r[1]/mxb).toFixed(1)+'%"></i></div><b>$'+r[1]+'M</b></div>';}).join('')+'</div><p>'+esc(C.brand.title)+' · '+esc(C.brand.note)+'</p>';$('c-problem').parentNode.appendChild(bd);}
-      if(C.cricket){var ck=document.createElement('div');ck.className='brand-ch';ck.setAttribute('data-reveal','');var mxc=Math.max.apply(null,C.cricket.rows.map(function(r){return r[1];}));var hlc=C.cricket.hl||[];ck.innerHTML='<div class="ch-cols">'+C.cricket.rows.map(function(r,i){return '<div class="'+(hlc.indexOf(i)>-1?'hl':'')+'"><b>'+esc(String(r[1]))+'</b><i style="--h:'+(96*r[1]/mxc).toFixed(0)+'px"></i><span>'+esc(r[0])+'</span></div>';}).join('')+'</div><p>'+esc(C.cricket.title)+' ('+esc(C.cricket.unit)+') · '+esc(C.cricket.note)+'</p>';$('c-problem').parentNode.appendChild(ck);}
-      if(C.csk){var cs=document.createElement('div');cs.className='brand-ch';cs.setAttribute('data-reveal','');var mxs=Math.max.apply(null,C.csk.rows.map(function(r){return Math.max(r[1],r[2]);}));var hp=function(v){return (96*v/mxs).toFixed(0)+'px';};cs.innerHTML='<p class="ch-cap">'+esc(C.csk.caption)+'</p><div class="ch-cols ch-pair">'+C.csk.rows.map(function(r){return '<div><div class="pr"><span class="pv"><b>'+esc(String(r[1]))+'</b><i style="--h:'+hp(r[1])+'"></i></span><span class="pv hl"><b>'+esc(String(r[2]))+'</b><i style="--h:'+hp(r[2])+'"></i></span></div><span>'+esc(r[0])+'</span></div>';}).join('')+'</div><p class="ch-leg"><em class="k1"></em>'+esc(C.csk.series[0])+'<em class="k2"></em>'+esc(C.csk.series[1])+'</p><p>'+esc(C.csk.title)+' ('+esc(C.csk.unit)+') · '+esc(C.csk.note)+'</p>';$('c-problem').parentNode.appendChild(cs);}
+      if(C.brand){var bd=document.createElement('div');bd.className='brand-ch';bd.setAttribute('data-reveal','');var mxb=Math.max.apply(null,C.brand.rows.map(function(r){return r[1];}));bd.innerHTML='<div class="ch-bars">'+C.brand.rows.map(function(r,i){return '<div class="ch-bar'+(i===1?' hl':'')+'"><span>'+esc(r[0])+'</span><div><i style="--w:'+(100*r[1]/mxb).toFixed(1)+'%"></i></div><b>$'+r[1]+'M</b></div>';}).join('')+'</div><p>'+esc(C.brand.title)+' · '+esc(C.brand.note)+'</p>';$('ch-situation').appendChild(bd);}
+      if(C.cricket){var ck=document.createElement('div');ck.className='brand-ch';ck.setAttribute('data-reveal','');var mxc=Math.max.apply(null,C.cricket.rows.map(function(r){return r[1];}));var hlc=C.cricket.hl||[];ck.innerHTML='<div class="ch-cols">'+C.cricket.rows.map(function(r,i){return '<div class="'+(hlc.indexOf(i)>-1?'hl':'')+'"><b>'+esc(String(r[1]))+'</b><i style="--h:'+(96*r[1]/mxc).toFixed(0)+'px"></i><span>'+esc(r[0])+'</span></div>';}).join('')+'</div><p>'+esc(C.cricket.title)+' ('+esc(C.cricket.unit)+') · '+esc(C.cricket.note)+'</p>';$('ch-situation').appendChild(ck);}
+      if(C.csk){var cs=document.createElement('div');cs.className='brand-ch';cs.setAttribute('data-reveal','');var mxs=Math.max.apply(null,C.csk.rows.map(function(r){return Math.max(r[1],r[2]);}));var hp=function(v){return (96*v/mxs).toFixed(0)+'px';};cs.innerHTML='<p class="ch-cap">'+esc(C.csk.caption)+'</p><div class="ch-cols ch-pair">'+C.csk.rows.map(function(r){return '<div><div class="pr"><span class="pv"><b>'+esc(String(r[1]))+'</b><i style="--h:'+hp(r[1])+'"></i></span><span class="pv hl"><b>'+esc(String(r[2]))+'</b><i style="--h:'+hp(r[2])+'"></i></span></div><span>'+esc(r[0])+'</span></div>';}).join('')+'</div><p class="ch-leg"><em class="k1"></em>'+esc(C.csk.series[0])+'<em class="k2"></em>'+esc(C.csk.series[1])+'</p><p>'+esc(C.csk.title)+' ('+esc(C.csk.unit)+') · '+esc(C.csk.note)+'</p>';$('ch-situation').appendChild(cs);}
       if(C.calendar){var cal=C.calendar,on=function(list){var m={};list.forEach(function(x){if(Array.isArray(x))m[x[0]]=x[1];else m[x]='SRH';});return m;},T=on(cal.today),P=on(cal.plan);
         var row=function(lab,M){return '<div class="fcal-row"><span>'+esc(lab)+'</span>'+cal.months.map(function(mo,i){return '<i data-m="'+mo+'" class="'+(M[i]?'on'+(M[i]!=='SRH'?' o':''):'')+'">'+(M[i]||'')+'</i>';}).join('')+'</div>';};
         $('c-cal').innerHTML='<div class="fcal-row m"><span></span>'+cal.months.map(function(m){return '<i>'+m+'</i>';}).join('')+'</div>'+row('Today',T)+row('With One Orange Army',P)+'<p class="fcal-cap">Orange: Hyderabad (IPL). Gold: Eastern Cape (SA20) and Leeds (The Hundred), watched together in Hyderabad.</p>';$('c-cal-sec').hidden=false;}
@@ -304,5 +309,6 @@ d.innerHTML='<p>This site uses Google Analytics.</p><button class="ok" type="but
 var set=function(v){try{localStorage.setItem('ga_consent',v);}catch(_){}if(v==='yes')gtag('consent','update',{analytics_storage:'granted'});d.remove();};
 d.querySelector('.ok').onclick=function(){set('yes');};d.querySelector('.no').onclick=function(){set('no');};
 document.body.appendChild(d);})();</script>
+<script src="xfer.js?v=1796648647" defer></script>
 </body>
 </html>

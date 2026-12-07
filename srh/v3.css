@@ -1499,3 +1499,17 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .uppal{height:auto}
 .up-stick{position:relative;top:auto;height:auto;min-height:min(100vh,780px);padding:90px var(--pad) 60px}
 @media (max-width:760px){.uppal{height:auto}.up-stick{min-height:0;padding:70px var(--pad) 40px}}
+
+/* ===== 3D page turn: thesis <-> full plan (7 Dec) ===== */
+html.xfer-pre::after{content:"";position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 90% at 30% 20%,#ff8a3d,#f26522 45%,#a83a0c)}
+.xfer{position:fixed;inset:0;z-index:10001;pointer-events:none;perspective:1400px;visibility:hidden}
+.xfer-door{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 90% at 30% 20%,#ff8a3d,#f26522 45%,#a83a0c);transform-origin:0 50%;transform:rotateY(-100deg);backface-visibility:hidden;box-shadow:0 0 80px rgba(0,0,0,.6)}
+.xfer-eb{font:600 11px/1 var(--mono,ui-monospace),monospace;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.xfer-t{font-family:var(--disp);font-weight:400;font-size:clamp(44px,8vw,120px);line-height:.95;text-transform:uppercase;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.25)}
+.xfer.in,.xfer.on,.xfer.out{visibility:visible}
+.xfer.in .xfer-door{transform:rotateY(0);transition:transform .62s cubic-bezier(.65,0,.25,1)}
+.xfer.on .xfer-door{transform:none;transition:none}
+.xfer.out .xfer-door{transform-origin:100% 50%;transform:rotateY(100deg);transition:transform .8s cubic-bezier(.65,0,.25,1) .08s}
+html.xfer-leaving main{transition:transform .62s cubic-bezier(.65,0,.25,1),filter .62s;transform:perspective(1400px) translateZ(-180px) rotateY(7deg);filter:brightness(.55)}
+html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
+@keyframes xfer-arr{from{transform:perspective(1400px) translateZ(-200px) rotateY(-7deg);opacity:.35}to{transform:none;opacity:1}}
