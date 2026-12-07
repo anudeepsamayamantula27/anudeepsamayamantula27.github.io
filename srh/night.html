@@ -37,7 +37,7 @@
   #dots i.on{background:var(--or);width:22px;border-radius:5px}
   .hs{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--or);color:#fff;font:800 13px/26px system-ui,sans-serif;text-align:center;cursor:pointer;z-index:4;box-shadow:0 0 0 6px rgba(242,101,34,.25);transition:opacity .3s}
   .hs.cur{box-shadow:0 0 0 8px rgba(242,101,34,.45)}
-  .note{position:fixed;left:clamp(14px,3vw,28px);top:64px;margin:0;font-size:11px;color:#9b928a;z-index:5;max-width:280px;line-height:1.35}
+  .note{position:fixed;left:clamp(14px,3vw,28px);top:66px;margin:0;font-size:11px;color:#9b928a;z-index:5;max-width:280px;line-height:1.35}.note summary{cursor:pointer;font:400 10px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a817a;list-style:none}.note summary::-webkit-details-marker{display:none}.note[open]{background:rgba(10,8,7,.88);padding:10px 12px;border-radius:10px}.note[open] summary{margin-bottom:6px}
   .hint{position:fixed;right:clamp(14px,3vw,28px);top:64px;margin:0;font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.14em;color:#9b928a;z-index:5;text-transform:uppercase}
   #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;color:var(--or);text-transform:uppercase;transition:opacity .6s}
   #load.gone{opacity:0;pointer-events:none}
@@ -51,7 +51,7 @@
   <a class="back" href="./#fixtures">← Back to the plan</a>
   <div class="ttl"><span class="eb">Concept walkthrough</span><b>An Orange Army Night</b></div>
 </div>
-<p class="note">Concept for illustration: the venue, layout and partners are not booked or confirmed. Uppal photos: Naren.Ayinala (CC BY 4.0), Sukeeshv and Phanidharvaranasi (CC BY-SA 4.0), via Wikimedia Commons. Screen: SA20 broadcast frames (SA20 / Willow), used for illustration.</p>
+<details class="note"><summary>Concept for illustration · credits</summary>The venue, layout and partners are not booked or confirmed. Uppal photos: Naren.Ayinala (CC BY 4.0), Sukeeshv and Phanidharvaranasi (CC BY-SA 4.0), via Wikimedia Commons. Screen: SA20 broadcast frames (SA20 / Willow), used for illustration.</details>
 <p class="hint">Drag to look around</p>
 <div id="hsw"></div>
 <div class="panel" role="region" aria-live="polite">
@@ -334,7 +334,7 @@ const backT = tex((g, W, H) => {
   g.fillStyle = ORs; g.fillRect(W * .08, H * .8, W * .84, H * .12);
   txt(g, 'EVERY STAMP EARNS A REWARD AT THE NIGHTS', W / 2, H * .835, 'b', H * .026, '#fff', .06, 'center', W * .8); txt(g, 'FULL CARD + SRH ON BOARD = TICKET PRIORITY AT UPPAL', W / 2, H * .885, 'b', H * .026, '#fff', .06, 'center', W * .8);
 }, 600, 850);
-const edge = mat(0xe9dccd, { roughness: .9 });
+const edge = mat(0x8f8478, { roughness: .95, envMapIntensity: .2 });
 const passport = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.7, .09), [edge, edge, edge, edge, mat(0xe6e0d8, { map: coverT, roughness: .5, metalness: .05, envMapIntensity: .3 }), mat(0xd4cdc3, { map: backT, roughness: .9, envMapIntensity: .3 })]);
 passport.position.set(7, 1.85, 8.55); passport.castShadow = true; S.add(passport);
 add(new THREE.CylinderGeometry(.45, .55, .9, 32), mat(0x121010, { roughness: .3, metalness: .4 }), 7, .45, 8.55, 0, true);
@@ -372,7 +372,7 @@ const STOPS = [
   { h: 'Official jerseys and Hyderabadi bites', p: 'Irani chai and Osmania biscuits, and a rail of official SRH jerseys to try on: <b>75%</b> of the fans I surveyed own no official merch.', pos: V(3.2, 2.1, 2.2), at: V(13.6, 1.8, 2.0), mark: V(13.2, 2.6, 1.4) },
   { h: 'The photo booth', p: 'An Orange Army booth with the SRH backdrop: every Night makes content for the club. Follows and reel views are two of the <b>five numbers</b> I’d report after each Night.', pos: V(-4.6, 2.0, -1.2), at: V(-14.8, 2.2, -4.2), mark: V(-12.2, 4.9, -4.2) },
   { h: 'Stamp your Passport', p: 'One stamp for every Night, and a reward on the spot: a priority seat at the next Night or a fan collectible. <b>Fans per Night</b> and <b>stamps redeemed</b> show whether loyalty turns into action.', pos: V(7.2, 2.6, 3.2), at: V(10.6, 1.4, 8.4), mark: V(10.5, 2.0, 7.4) },
-  { h: 'Your Orange Army Passport', p: 'One card for the Sunrisers year, in calendar order: <b>Leeds</b> in August, <b>Eastern Cape</b> in January–February, then <b>SRH’s IPL away games</b>. If SRH adopts it, a full card earns <b>ticket priority at Uppal</b>, and later a paid membership across all three teams. <a href="case.html">Read the full plan →</a>', pos: V(7, 1.95, 6.15), at: V(7, 1.75, 8.55), mark: V(7, 2.95, 8.55) }
+  { h: 'Your Orange Army Passport', p: 'One card for the Sunrisers year, in calendar order: <b>Leeds</b> in August, <b>Eastern Cape</b> in January–February, then <b>SRH’s IPL away games</b>. If SRH adopts it, a full card earns <b>ticket priority at Uppal</b>, and later a paid membership across all three teams. <a href="case.html">Read the full plan →</a>', pos: V(7, 2.0, 5.55), at: V(7, 1.75, 8.55), mark: V(7, 2.95, 8.55) }
 ];
 let cur = 0, from = { p: V(), t: V() }, to = { p: V(), t: V() }, t0 = -1, D = 1700, firstGo = true;
 const look = V(), tgt = V(); let yaw = 0, pitch = 0, yawT = 0, pitchT = 0;
