@@ -163,6 +163,48 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
 .btn.fire{background:var(--ac);border-color:var(--ac);color:#fff}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px var(--pad) 90px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .foot a{color:var(--ink)}
+/* true split: faces aligned */
+.fx{position:relative;margin:42px auto 0;height:min(84vh,800px);aspect-ratio:.9;max-width:100%;border-radius:28px;overflow:hidden;background:#0b0b0c;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.fx img{position:absolute;max-width:none;pointer-events:none}
+.fx .pb{clip-path:inset(0 0 0 var(--x,50%))}
+.fx .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--ac);box-shadow:0 0 30px var(--glow);z-index:3}
+.fx .bar:after{content:"⟷";position:absolute;top:58%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 20px/1 var(--sans)}
+.fx .tag{position:absolute;bottom:22px;z-index:3;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff}
+.fx .tag b{display:block;font:400 24px/1 var(--disp);text-transform:uppercase;margin-top:4px}
+.fx .t1{left:18px}.fx .t2{right:18px;text-align:right}
+.fx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.fx-row .fx{margin:0}
+/* suit */
+.suit{position:relative;min-height:100vh;padding-top:clamp(80px,9vw,130px);padding-bottom:40px;background:radial-gradient(70% 60% at 68% 55%,color-mix(in srgb,var(--ac) 16%,var(--bg2)),var(--bg) 70%)}
+.suit-grid{display:grid;grid-template-columns:minmax(320px,.8fr) minmax(0,1.2fr);gap:20px;align-items:center}
+.suit-stage{position:relative;height:min(88vh,860px)}
+#suitc{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#suitc:active{cursor:grabbing}
+.shs{position:absolute;left:0;top:0;z-index:3;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--ac);color:#fff;font:800 12px/26px var(--sans);text-align:center;cursor:pointer;box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 30%,transparent);transition:opacity .25s,box-shadow .3s}
+.shs.cur{box-shadow:0 0 0 10px color-mix(in srgb,var(--ac) 45%,transparent)}
+.shs:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--ac);animation:ping 2s infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.scard{margin-top:26px;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);min-height:260px}
+.scard .k{color:var(--ac)}
+.scard h3{margin:10px 0 0;font:400 clamp(32px,3.2vw,48px)/.95 var(--disp);text-transform:uppercase}
+.scard p{color:var(--mut);font-size:15.5px;line-height:1.55;margin:12px 0 0}
+.snav{display:flex;align-items:center;gap:10px;margin-top:16px}
+.snav button{font:700 14px/1 var(--sans);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 16px;cursor:pointer}
+.snav button.fire{background:var(--ac);border-color:var(--ac);color:#fff}
+.snav span{margin-left:auto;color:var(--mut)}
+.suit-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);z-index:1}
+/* exploded ball */
+.xb{position:relative;height:360vh}
+.xb-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(80% 70% at 50% 55%,var(--bg2),var(--bg) 75%)}
+#xbc{position:absolute;inset:0;width:100%;height:100%}
+.xb-head{position:absolute;left:var(--pad);top:clamp(90px,12vh,130px);z-index:2;max-width:520px}
+.xl{position:absolute;left:0;top:0;z-index:3;width:210px;opacity:0;transition:opacity .4s;pointer-events:none}
+.xl.on{opacity:1}
+.xl i{display:block;width:1px;height:46px;background:var(--ac);margin:0 0 8px 0}
+.xl b{display:block;font:400 26px/1 var(--disp);text-transform:uppercase;color:var(--ac)}
+.xl span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink);margin-top:6px}
+@media (max-width:860px){.fx-row{grid-template-columns:1fr}.fx{height:auto;width:100%;aspect-ratio:.9}.suit-grid{grid-template-columns:1fr}.suit-stage{height:70vh;order:-1}.scard{min-height:0}.xl{width:150px}.xl b{font-size:20px}.xl span{font-size:12px}.xb-head{top:80px;right:var(--pad)}}
+
 /* reveal */
 [data-rv]{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 [data-rv].in{opacity:1;transform:none}
@@ -182,7 +224,7 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
 <body>
 <nav class="nav">
   <a class="logo" href="#top" aria-label="Anudeep Gupta, back to top">AG</a>
-  <div class="links"><a href="#story">Story</a><a href="#play">Positions</a><a href="#work">Work</a><a href="#ground">On the ground</a><a href="#talk">Contact</a></div>
+  <div class="links"><a href="#story">Story</a><a href="#suit">The suit</a><a href="#play">Positions</a><a href="#work">Work</a><a href="#ground">On the ground</a><a href="#talk">Contact</a></div>
   <a class="cta" href="https://calendar.app.google/GHTx8vktZ8kw6CNe8" target="_blank" rel="noopener">Book a call</a>
 </nav>
 <div class="looks" aria-label="Choose a look"><span>Look</span><button data-l="red" style="background:#ff3b2f" title="Cinematic red"></button><button data-l="blue" style="background:#3f7dff" title="Electric blue"></button><button data-l="orange" style="background:#f26522" title="Black and orange"></button><button data-l="cream" style="background:#efe5d4;box-shadow:inset 0 0 0 5px #e0482b" title="Warm editorial"></button></div>
@@ -200,14 +242,36 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
   </div>
 </section>
 
-<!-- 2 · fan vs professional -->
+<!-- 2 · fan vs professional: one face, two halves -->
 <section class="sec" id="story">
-  <p class="eyebrow mono" data-rv>Two shirts, one player</p>
-  <h2 class="big" data-rv>The fan who <span class="ac">does the work.</span></h2>
-  <p class="lede" data-rv>I grew up in the stands at Uppal in Hyderabad. Then I spent three years writing market research for global clients. Now I build fan businesses: research first, then events, then revenue.</p>
-  <div class="duo" id="duo" data-rv>
-    <figure class="pn on" tabindex="0"><img src="img/riser.webp" alt="Anudeep as a kid at a cricket stadium, in a fan jersey and headband" style="object-position:72% 40%"><figcaption><span class="mono">Then · Hyderabad</span><b>The fan</b><small>In the stands as a kid, headband on. That’s where I learned what fans feel.</small></figcaption></figure>
-    <figure class="pn" tabindex="0"><img src="img/pro.webp" alt="Anudeep in a blazer, arms crossed" style="object-position:52% 14%"><figcaption><span class="mono">Now · Masters’ Union</span><b>The professional</b><small>Three years of research consulting, now building fan businesses for a living.</small></figcaption></figure>
+  <div class="fx-row">
+    <div>
+      <p class="eyebrow mono" data-rv>Two shirts, one player</p>
+      <h2 class="big" data-rv>The fan who <span class="ac">does the work.</span></h2>
+      <p class="lede" data-rv>Orange-shirt fan in the stands, blazer in the boardroom. Same person, same instinct: know the fans, then build something they’ll pay for.</p>
+      <p class="mono" style="color:var(--mut);margin-top:22px" data-rv>Move across the photo →</p>
+    </div>
+    <div class="fx" id="fx" data-rv>
+      <img class="pa" src="img/jersey.webp" alt="Anudeep in an orange cricket fan jersey, arms crossed">
+      <img class="pb" src="img/blazer.webp" alt="Anudeep in a blazer, hands clasped">
+      <div class="bar"></div>
+      <div class="tag t1 mono">The fan<b>Orange shirt</b></div>
+      <div class="tag t2 mono">The professional<b>Blazer on</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · the suit: every patch is earned -->
+<section class="sec suit" id="suit">
+  <div class="suit-grid">
+    <div class="suit-copy">
+      <p class="eyebrow mono">The suit</p>
+      <h2 class="big">Every patch <span class="serif ac">is earned.</span></h2>
+      <p class="lede" style="font-size:16px">Spin the suit. Tap a patch, the watch, the belt or the glasses to see what it stands for.</p>
+      <div class="scard" id="scard"><span class="mono k" id="sk"></span><h3 id="sh"></h3><p id="sp"></p><div class="chips" id="sc"></div>
+        <div class="snav"><button type="button" id="sprev" aria-label="Previous patch">←</button><button type="button" class="fire" id="snext">Next patch →</button><span class="mono" id="sn"></span></div></div>
+    </div>
+    <div class="suit-stage"><canvas id="suitc" aria-label="3D suit you can spin; patches open my skills"></canvas><div class="suit-load mono" id="sload">Suiting up…</div><div id="shw"></div></div>
   </div>
 </section>
 
@@ -227,6 +291,15 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
   <h2 class="big" data-rv>Real briefs. <span class="serif ac">Real numbers.</span></h2>
   <p class="lede" data-rv>Move your cursor over a project to light it up.</p>
   <div class="grid" id="grid"></div>
+</section>
+
+<!-- 5 · take it apart (exploded view) -->
+<section class="xb" id="apart">
+  <div class="xb-stage">
+    <canvas id="xbc" aria-hidden="true"></canvas>
+    <div class="xb-head"><p class="eyebrow mono">How I build a plan</p><h2 class="big">Take it <span class="serif ac">apart.</span></h2><p class="lede" style="font-size:16px">Every plan I make has the same four layers. Scroll to open it.</p></div>
+    <div id="xls"></div>
+  </div>
 </section>
 
 <!-- 5 · film strip -->
@@ -336,9 +409,190 @@ const hero = { el: $('#hero'), on: true };
   };
 }
 
-/* ================= 2 · THEN / NOW ================= */
-{ const ps = $$('#duo .pn'); const pick = p => ps.forEach(x => x.classList.toggle('on', x === p));
-  ps.forEach(p => { p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(p); }); p.addEventListener('click', () => pick(p)); p.addEventListener('focus', () => pick(p)); }); }
+/* ================= 2 · SPLIT: faces aligned ================= */
+{
+  const fx = $('#fx'), pa = fx.querySelector('.pa'), pb = fx.querySelector('.pb');
+  /* face landmarks measured on the source photos: eye centre and eye-to-chin length, in pixels */
+  const A = { w: 661, h: 1187, ex: 308, ey: 195, fc: 165 }, Bf = { w: 733, h: 1100, ex: 370, ey: 178, fc: 117 };
+  const place = () => { const W = fx.clientWidth, H = fx.clientHeight, F = .16 * H, cx = .5 * W, cy = .2 * H;
+    for (const [img, L] of [[pa, A], [pb, Bf]]) { const s = F / L.fc; Object.assign(img.style, { width: L.w * s + 'px', height: L.h * s + 'px', left: cx - L.ex * s + 'px', top: cy - L.ey * s + 'px' }); } };
+  addEventListener('resize', place); new ResizeObserver(place).observe(fx); place();
+  let x = 50, tx = 50, user = false, vis = false;
+  const set = e => { const r = fx.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width * 100, 3, 97); user = true; };
+  fx.addEventListener('pointermove', set); fx.addEventListener('pointerdown', set);
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(fx);
+  window.splitTick = t => { if (!vis) return; if (!user) tx = 50 + Math.sin(t / 1500) * 26; x = lerp(x, tx, ek(.14)); fx.style.setProperty('--x', x.toFixed(2) + '%'); };
+}
+
+/* ================= 3 · THE SUIT ================= */
+const suit = { el: $('#suit'), on: false };
+{
+  const HOT = [
+    { id: 'glasses', label: 'Glasses', k: 'Vision', h: 'Founder’s Office', p: 'I like owning the whole problem: the research, the plan, the numbers and the launch. That’s the Founder’s Office role I’m aiming for, next to someone building a sports business.', c: [['End to end', 'research → plan → launch'], ['2', 'businesses from zero']] },
+    { id: 'badge', label: 'Chest badge', k: 'IBS', h: 'ICFAI Business School', p: 'BBA, 2019–22, Hyderabad. Top 5% of 650+ students, a merit scholarship, and I ran the esports club’s tournaments on the side.', c: [['9.75', 'CGPA, top 5% of 650+'], ['₹3.3L', 'merit scholarship']] },
+    { id: 'shoulder', label: 'Shoulder patch', k: 'Masters’ Union', h: 'Sports Management & Gaming', p: 'Founding cohort of the PGP in Sports Management & Gaming. Picked for the SMG Club core committee, where I ran an IPL auction for 60 students and lead a 50+ member gaming community.', c: [['₹5.5L', 'Pankaj Bansal scholarship'], ['1 of 8', 'core committee, from ~500']] },
+    { id: 'elbow', label: 'Elbow patch', k: 'Achievement', h: 'HYROX Delhi', p: 'I ran the Masters’ Union zone for three days at a 10,500-athlete event. When AI-read scorecards put wrong times on about 100 finishers, I pushed to switch to official timing data. Errors went to zero.', c: [['10,500', 'athletes'], ['100 → 0', 'wrong time tags']] },
+    { id: 'watch', label: 'Watch', k: 'Time well spent', h: '3 years of research', p: 'Associate consultant at The Business Research Company, 2022–25. 55+ market reports; an automated workflow that cut delivery from 7 to 2–3 days; and a database I proposed that became a new product.', c: [['7 → 2–3', 'days per report'], ['12 × $10K', 'clients for my product']] },
+    { id: 'pocket', label: 'Pocket square', k: 'Live briefs', h: 'Brand challenges', p: 'Real briefs from real brands, against the clock: a ₹50L launch plan for NIVIA’s India football jersey, and an off-season plan for goSTOPS hostels.', c: [['Top 3', 'of 15 · NIVIA'], ['Top 5', 'of 93 · goSTOPS']] },
+    { id: 'belt', label: 'Belt', k: 'The athlete', h: 'Maroon belt', p: 'A maroon belt in Kung Fu, and national-level badminton for Telangana as an under-19. I know match day from the court, not just the stands.', c: [['Maroon', 'belt in Kung Fu'], ['U19', 'national badminton']] },
+    { id: 'knee', label: 'Knee patch', k: 'The gamer', h: 'TITANS IBS', p: 'In-game leader: 1st in a Valorant tournament, 2nd in Counter-Strike. Then event coordinator: 10+ tournaments, and sign-ups up from 9 to 40 per event.', c: [['1st', 'Valorant'], ['9 → 40', 'sign-ups per event']] },
+    { id: 'back', label: 'Back patch', k: 'Founder', h: 'Built from zero', p: 'The Better Store, started at a campus stall, made ₹5L+ in sales and ₹1L profit in 6 weeks, about ₹4L of it on Meesho after I moved us there. Now co-founding Voltix, a focus shot.', c: [['₹5L+', 'in 6 weeks'], ['₹1L', 'profit']] }
+  ];
+  const cv = $('#suitc'), stage = cv.parentElement;
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1;
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+  const cam = new THREE.PerspectiveCamera(28, 1, .05, 50);
+  const key = new THREE.SpotLight(0xffffff, 60, 12, .55, .6, 1.4); key.position.set(2.2, 4.2, 3.2); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0004; S.add(key, key.target);
+  const rimA = new THREE.DirectionalLight(0xffffff, 3), rimB = new THREE.DirectionalLight(0x8fb6ff, 1.6); rimA.position.set(-3, 2.5, -3); rimB.position.set(3, 1.5, -2.5); S.add(rimA, rimB, new THREE.HemisphereLight(0xffffff, 0x222222, .35));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: .35 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+  const ringM = new THREE.MeshBasicMaterial({ toneMapped: false }), ring = new THREE.Mesh(new THREE.RingGeometry(.62, .66, 96), ringM); ring.rotation.x = -Math.PI / 2; ring.position.y = .004; S.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.RingGeometry(.74, .745, 96), ringM); ring2.rotation.x = -Math.PI / 2; ring2.position.y = .004; S.add(ring2);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(.7, .74, .05, 64), new THREE.MeshStandardMaterial({ color: 0x15161a, metalness: .6, roughness: .35 })); disc.position.y = -.024; disc.receiveShadow = true; S.add(disc);
+  const pivot = new THREE.Group(); S.add(pivot);
+  const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const patchTex = (big, small) => tex(256, 256, (g, w, h) => {
+    const ac = css('--ac'); g.fillStyle = '#121318'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 4, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = ac; g.lineWidth = 14; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 14, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([7, 6]); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 26, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; let px = 74; g.font = `400 ${px}px Anton`; while (g.measureText(big).width > 170 && px > 30) { px -= 4; g.font = `400 ${px}px Anton`; } g.fillText(big, w / 2, h * .47);
+    g.fillStyle = ac; g.font = '700 20px "Space Mono"'; g.fillText(small, w / 2, h * .7); });
+  const PT = { badge: ['IBS', 'BBA'], shoulder: ['MU', 'SMG'], elbow: ['10.5K', 'HYROX'], pocket: ['TOP 3', 'NIVIA'], knee: ['1ST', 'VALO'], back: ['₹5L+', 'FOUNDER'] };
+  const anchors = {}; let model = null, mixer = null, cur = 0, spin = true, idleT = 0;
+  const hsw = $('#shw'), HS = HOT.map((h, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'shs'; b.textContent = i + 1; b.title = h.label; b.onclick = () => pick(i, true); hsw.appendChild(b); return b; });
+  const card = i => { const h = HOT[i]; $('#sk').textContent = `${String(i + 1).padStart(2, '0')} · ${h.label} · ${h.k}`; $('#sh').textContent = h.h; $('#sp').textContent = h.p; $('#sc').innerHTML = h.c.map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join(''); $('#sn').textContent = `${i + 1} / ${HOT.length}`; HS.forEach((b, k) => b.classList.toggle('cur', k === i)); };
+  let yawT = 0, yaw = 0, zoom = 0, zoomT = 0, lookY = 1.0, lookYT = 1.0;
+  function pick(i, user) { cur = (i + HOT.length) % HOT.length; card(cur); const a = anchors[HOT[cur].id]; if (!a) return; spin = false; idleT = performance.now();
+    const n = a.n0; let target = -Math.atan2(n.x, n.z); const d = ((target - yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; yawT = yaw + d; zoomT = 1; lookYT = a.y0; }
+  $('#snext').onclick = () => pick(cur + 1, true); $('#sprev').onclick = () => pick(cur - 1, true);
+  card(0);
+  /* drag to spin */
+  let drag = false, lx = 0; cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); spin = false; idleT = performance.now(); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yawT += (e.clientX - lx) * .012; lx = e.clientX; zoomT = 0; lookYT = 1.0; });
+  cv.addEventListener('pointerup', () => drag = false); cv.addEventListener('pointercancel', () => drag = false);
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 36 : 28; cam.updateProjectionMatrix(); };
+  addEventListener('resize', size); size();
+  new IntersectionObserver(e => suit.on = e[0].isIntersecting).observe(suit.el);
+  const setLook = () => { const ac = new THREE.Color(css('--ac')); ringM.color.copy(ac).multiplyScalar(1.6); if (model) { model.userData.joint.color.copy(ac); model.userData.joint.emissive.copy(ac).multiplyScalar(.25); } Object.values(anchors).forEach(a => { if (a.patch && a.big) { a.patch.material.map = patchTex(a.big, a.small); a.patch.material.needsUpdate = true; } if (a.acc) a.acc.forEach(m => m.color.copy(ac)); }); };
+  addEventListener('lookchange', setLook);
+  (async () => {
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    let g; try { g = await new GLTFLoader().loadAsync('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/Xbot.glb'); } catch (e) { $('#sload').textContent = 'The 3D suit could not load. Tap the patches list instead.'; return; }
+    model = g.scene; pivot.add(model);
+    const suitM = new THREE.MeshPhysicalMaterial({ color: 0x1a1d26, metalness: .55, roughness: .32, clearcoat: .7, clearcoatRoughness: .25 });
+    const joint = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .8, roughness: .3, emissive: 0x000000 }); model.userData.joint = joint;
+    let surface = null; model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (/Surface/.test(o.name)) { o.material = suitM; surface = o; } else o.material = joint; } });
+    mixer = new THREE.AnimationMixer(model); const idle = g.animations.find(a => a.name === 'idle'); if (idle) mixer.clipAction(idle).play(); mixer.update(.4); model.updateMatrixWorld(true);
+    const bone = n => model.getObjectByName('mixamorig' + n), wp = o => o.getWorldPosition(new THREE.Vector3());
+    const ray = new THREE.Raycaster();
+    const surf = (from, dir) => { ray.set(from.clone().addScaledVector(dir, 1.2), dir.clone().negate()); const hit = ray.intersectObject(surface, false)[0]; return hit ? hit.point : from.clone().addScaledVector(dir, .1); };
+    const glow = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .6, roughness: .3 }); return m; };
+    const addPatch = (id, b, offset, dir, size = .085) => { const bo = bone(b), base = wp(bo).add(offset), p = surf(base, dir); const [big, small] = PT[id];
+      const m = new THREE.Mesh(new THREE.CircleGeometry(size, 48), new THREE.MeshStandardMaterial({ map: patchTex(big, small), roughness: .75, polygonOffset: true, polygonOffsetFactor: -4 }));
+      m.position.copy(p).addScaledVector(dir, .006); m.lookAt(p.clone().add(dir)); model.add(m); bo.attach(m);
+      anchors[id] = { obj: m, n0: dir.clone(), y0: p.y, patch: m, big, small }; };
+    const v = (x, y, z) => new THREE.Vector3(x, y, z);
+    /* the model faces +z; its left is +x */
+    addPatch('badge', 'Spine2', v(.085, .06, 0), v(0, 0, 1));
+    addPatch('pocket', 'Spine2', v(-.085, .03, 0), v(0, 0, 1), .07);
+    addPatch('shoulder', 'LeftArm', v(.05, -.04, 0), v(1, 0, 0), .075);
+    addPatch('elbow', 'RightForeArm', v(0, .02, 0), v(-.55, 0, -.83).normalize(), .068);
+    addPatch('knee', 'LeftLeg', v(0, .05, 0), v(0, 0, 1), .075);
+    addPatch('back', 'Spine1', v(0, .05, 0), v(0, 0, -1), .11);
+    /* glasses on the face */
+    { const head = bone('Head'), le = wp(bone('LeftEye')), re = wp(bone('RightEye')), mid = le.clone().add(re).multiplyScalar(.5), front = surf(mid.clone(), v(0, 0, 1));
+      const gl = new THREE.Group(), frame = new THREE.MeshStandardMaterial({ color: 0x0d0d0f, metalness: .8, roughness: .25 }), lens = new THREE.MeshPhysicalMaterial({ color: 0x223044, metalness: .2, roughness: .05, transparent: true, opacity: .75, clearcoat: 1 }), accM = glow();
+      const half = Math.max(.032, Math.abs(le.x - re.x) / 2);
+      for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.CircleGeometry(.026, 32), lens); l.scale.y = .8; l.position.set(s * half, 0, .004); gl.add(l); const f = new THREE.Mesh(new THREE.TorusGeometry(.027, .0035, 8, 40), frame); f.scale.y = .8; f.position.set(s * half, 0, .004); gl.add(f); const arm = new THREE.Mesh(new THREE.BoxGeometry(.003, .004, .11), frame); arm.position.set(s * (half + .026), .004, -.05); gl.add(arm); }
+      const br = new THREE.Mesh(new THREE.BoxGeometry(half * 2 - .05, .004, .004), accM); br.position.set(0, .008, .004); gl.add(br);
+      gl.position.set(mid.x, mid.y + .004, front.z + .012); model.add(gl); head.attach(gl); anchors.glasses = { obj: gl, n0: v(0, 0, 1), y0: mid.y, acc: [accM] }; }
+    /* watch on the left wrist */
+    { const fa = bone('LeftForeArm'), hand = bone('LeftHand'), pa = wp(fa), ph = wp(hand), axis = ph.clone().sub(pa).normalize(), pos = pa.clone().lerp(ph, .86);
+      const w = new THREE.Group(), band = new THREE.Mesh(new THREE.TorusGeometry(.04, .011, 12, 40), new THREE.MeshStandardMaterial({ color: 0x0e0f12, roughness: .5 })), accM = glow();
+      const dial = tex(128, 128, (g2, W, H) => { g2.fillStyle = '#0b1426'; g2.beginPath(); g2.arc(64, 64, 62, 0, Math.PI * 2); g2.fill(); g2.fillStyle = '#fff'; g2.font = '400 44px Anton'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('3Y', 64, 66); });
+      const face = new THREE.Mesh(new THREE.CylinderGeometry(.024, .024, .012, 32), [accM, new THREE.MeshStandardMaterial({ map: dial, metalness: .3, roughness: .2 }), accM]); face.position.set(0, 0, .046); face.rotation.x = Math.PI / 2;
+      w.add(band, face); w.position.copy(pos); w.quaternion.setFromUnitVectors(v(0, 0, 1), axis); const out = v(1, 0, .2).normalize(); /* turn the dial outward */ w.rotateZ(Math.atan2(out.x, out.z)); model.add(w); fa.attach(w);
+      anchors.watch = { obj: face, n0: v(.7, 0, .7).normalize(), y0: pos.y, acc: [accM] }; }
+    /* belt round the hips */
+    { const hips = bone('Hips'), hp = wp(hips), y = hp.y + .03, c = v(hp.x, y, hp.z); const rx = surf(c.clone(), v(1, 0, 0)).x - c.x, rz = surf(c.clone(), v(0, 0, 1)).z - c.z, rzb = c.z - surf(c.clone(), v(0, 0, -1)).z;
+      const pts = []; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, s = Math.sin(a); pts.push(v(Math.cos(a) * (rx + .012), 0, s * ((s > 0 ? rz : rzb) + .012))); }
+      const beltM = new THREE.MeshStandardMaterial({ color: 0x5a1717, roughness: .55 }), accM = glow();
+      const belt = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, .02, 8, true), beltM); belt.scale.y = 1.6; belt.position.copy(c);
+      const buckle = new THREE.Mesh(new THREE.BoxGeometry(.07, .05, .014), accM); buckle.position.set(c.x, y, c.z + rz + .03);
+      model.add(belt, buckle); hips.attach(belt); hips.attach(buckle); anchors.belt = { obj: buckle, n0: v(0, 0, 1), y0: y, acc: [accM] }; }
+    setLook(); $('#sload').remove();
+    pick(0, false); spin = true; zoomT = 0;
+  })();
+  const tmp = new THREE.Vector3(), camDir = new THREE.Vector3(), nW = new THREE.Vector3();
+  suit.tick = t => {
+    if (!suit.on) return;
+    if (mixer) mixer.update(DT);
+    if (!spin && !drag && performance.now() - idleT > 9000) { spin = true; zoomT = 0; lookYT = 1.0; }
+    if (spin && !RM) yawT += DT * .35;
+    yaw = lerp(yaw, yawT, ek(.08)); zoom = lerp(zoom, zoomT, ek(.07)); lookY = lerp(lookY, lookYT, ek(.07));
+    pivot.rotation.y = yaw;
+    const dist = lerp(MOB ? 5.4 : 4.6, MOB ? 3.6 : 2.6, zoom); cam.position.set(0, lerp(1.25, lookY + .1, zoom), dist); cam.lookAt(0, lerp(.98, lookY, zoom), 0);
+    ring.rotation.z += DT * .3;
+    R.render(S, cam);
+    const W = stage.clientWidth, H = stage.clientHeight; cam.getWorldDirection(camDir);
+    HOT.forEach((h, i) => { const a = anchors[h.id], b = HS[i]; if (!a) { b.style.opacity = 0; return; } a.obj.getWorldPosition(tmp); nW.copy(a.n0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw); const facing = nW.dot(camDir) < -.15;
+      tmp.project(cam); b.style.opacity = facing ? 1 : 0; b.style.pointerEvents = facing ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * W + 22}px,${(-tmp.y * .5 + .5) * H - 18}px)`; });
+  };
+}
+
+/* ================= 5 · TAKE IT APART: exploded cricket ball ================= */
+const xb = { el: $('#apart'), on: false };
+{
+  const LAYERS = [
+    { k: 'leather', b: 'Execution', s: 'what people see: HYROX for 10,500 athletes, a ₹50L launch plan' },
+    { k: 'seam', b: 'The story', s: 'one line that holds it together, so a sponsor or a fan gets it in five seconds' },
+    { k: 'yarn', b: 'Strategy', s: 'segments, pricing and a pilot with go/stop numbers: Top 3 of 15, Top 5 of 93' },
+    { k: 'core', b: 'Research', s: 'the hard centre: 55+ market reports, 353 fans surveyed before I built anything' }
+  ];
+  const cv = $('#xbc'), stage = cv.parentElement;
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+  const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, .8, 9); cam.lookAt(0, 0, 0);
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); const sc = key.shadow.camera; sc.left = sc.bottom = -5; sc.right = sc.top = 5; S.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.6); rim.position.set(-5, 2, -4); S.add(rim);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: .3 })); fl.rotation.x = -Math.PI / 2; fl.position.y = -1.3; fl.receiveShadow = true; S.add(fl);
+  const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const leatherT = tex(512, 256, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .07})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } });
+  const yarnT = tex(512, 512, (g, w, h) => { g.fillStyle = '#efe6d6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${150 + Math.random() * 60 | 0},${130 + Math.random() * 50 | 0},${100 + Math.random() * 40 | 0},.6)`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h, a = (Math.random() - .5) * .8; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * 60, w * .7, y - a * 60, w, y + a * 30); g.stroke(); } });
+  const corkT = tex(256, 256, (g, w, h) => { g.fillStyle = '#9a5a2e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,30,10' : '200,140,90'},${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4, 0, Math.PI * 2); g.fill(); } });
+  const leatherM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: leatherT, roughness: .38, clearcoat: .8, clearcoatRoughness: .3, side: THREE.DoubleSide });
+  const ball = new THREE.Group(); S.add(ball);
+  const r = 1;
+  const halfL = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 32, 0, Math.PI), leatherM), halfR = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 32, Math.PI, Math.PI), leatherM);
+  const seam = new THREE.Group(); const seamM = new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: .6 });
+  seam.add(new THREE.Mesh(new THREE.TorusGeometry(r * 1.003, .022, 10, 120), new THREE.MeshStandardMaterial({ color: 0x3a0a0a, roughness: .5 })));
+  for (const off of [-.05, .05]) for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, st = new THREE.Mesh(new THREE.BoxGeometry(.014, .045, .012), seamM); st.position.set(Math.cos(a) * r * 1.012, Math.sin(a) * r * 1.012, off); st.rotation.z = a + (off > 0 ? .5 : -.5); seam.add(st); }
+  seam.rotation.y = Math.PI / 2;
+  const yarn = new THREE.Mesh(new THREE.SphereGeometry(r * .8, 64, 32), new THREE.MeshStandardMaterial({ map: yarnT, roughness: .9 }));
+  const core = new THREE.Mesh(new THREE.SphereGeometry(r * .42, 48, 24), new THREE.MeshStandardMaterial({ map: corkT, roughness: .85 }));
+  const parts = { leather: [halfL, halfR], seam: [seam], yarn: [yarn], core: [core] };
+  [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
+  const setLook = () => { leatherM.color.set(css('--ac')).multiplyScalar(.75); }; setLook(); addEventListener('lookchange', setLook);
+  const xls = $('#xls'); const LB = LAYERS.map(l => { const d = document.createElement('div'); d.className = 'xl'; d.innerHTML = `<i></i><b>${l.b}</b><span>${l.s}</span>`; xls.appendChild(d); return d; });
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 52 : 30; cam.updateProjectionMatrix(); };
+  addEventListener('resize', size); size();
+  new IntersectionObserver(e => xb.on = e[0].isIntersecting, { rootMargin: '100px' }).observe(xb.el);
+  let pS = 0; const sm = k => k * k * (3 - 2 * k), tmp = new THREE.Vector3();
+  xb.tick = t => {
+    if (!xb.on) return;
+    pS = lerp(pS, prog(xb.el), ek(.12));
+    const e = sm(clamp((pS - .18) / .5, 0, 1)), narrow = stage.clientWidth < 861, spread = narrow ? 1.25 : 2.1;
+    ball.rotation.y = (RM ? 0 : t / 5000) * (1 - e) + e * .35; ball.rotation.x = .25 * (1 - e); ball.position.y = Math.sin(t / 1400) * .05;
+    halfL.position.set(-spread * 1.5 * e, 0, 0); halfR.position.set(spread * 1.5 * e, 0, 0); halfL.rotation.y = e * .9; halfR.rotation.y = -e * .9;
+    seam.position.set(-spread * .62 * e, e * .25, 0); seam.rotation.x = e * .5;
+    yarn.position.set(spread * .62 * e, 0, 0); core.position.set(0, -e * .05, e * .6);
+    R.render(S, cam);
+    const W = stage.clientWidth, H = stage.clientHeight, on = e > .85;
+    [[halfL, 0], [seam, 1], [yarn, 2], [core, 3]].forEach(([m, i]) => { m.getWorldPosition(tmp); tmp.y -= i === 0 ? .9 : i === 3 ? .5 : .85; tmp.project(cam); const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H; LB[i].style.transform = `translate(${x - 4}px,${y}px)`; LB[i].classList.toggle('on', on); });
+  };
+}
 
 /* ================= 3 · OBJECTS (MELT-style) ================= */
 const CH = [
@@ -495,7 +749,7 @@ const film = { el: $('#ground'), on: false };
 
 /* one loop for everything */
 let lastT = 0;
-function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
+function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
 </body>
