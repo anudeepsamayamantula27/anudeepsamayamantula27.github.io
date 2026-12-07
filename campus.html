@@ -275,10 +275,10 @@ function site(key, x, z, col) { const g = new THREE.Group(); g.position.set(x, 0
   const stone = mat(0xa59d90, { roughness: .7, envMapIntensity: .35 }), dark = mat(0x1b1a18, { roughness: .5 });
   box(16, 1, 11, stone, 0, .5, -2, g, true); box(14, 8, 8, dark, 0, 5, -3, g, true);
   for (let i = 0; i < 6; i++) add(new THREE.CylinderGeometry(.42, .5, 7.4, 20), stone, -6.5 + i * 2.6, 4.7, 2.8, 0, g, true);
-  box(16, .9, 1.4, stone, 0, 8.9, 2.8, g, true);
+  box(16, 1.8, 1.4, stone, 0, 9.3, 2.8, g, true);
   const ped = new THREE.Shape(); ped.moveTo(-8.4, 0); ped.lineTo(8.4, 0); ped.lineTo(0, 2.6); ped.lineTo(-8.4, 0);
-  add(new THREE.ExtrudeGeometry(ped, { depth: 1.4, bevelEnabled: false }), stone, 0, 9.35, 2.1, 0, g);
-  sign(10, 2, nameBoard('HALL OF FAME', 'PLAYER · STUDENT · CADET', c), 0, 6.9, 1.05, 0, g);
+  add(new THREE.ExtrudeGeometry(ped, { depth: 1.4, bevelEnabled: false }), stone, 0, 10.2, 2.1, 0, g);
+  sign(14, 1.5, (G, W, H) => { G.fillStyle = '#16140f'; G.fillRect(0, 0, W, H); txt(G, 'HALL OF FAME', W * .3, H * .52, 'd', H * .7, c, .1, 'center', W * .5); txt(G, 'PLAYER · STUDENT · CADET', W * .74, H * .52, 'm', H * .26, '#efe6d2', .12, 'center', W * .44); }, 0, 9.3, 3.52, 0, g);
   const gold = mat(col, { metalness: 1, roughness: .22, envMapIntensity: 1.2 });
   const cup = [new THREE.Vector2(0, 0), new THREE.Vector2(.45, 0), new THREE.Vector2(.45, .1), new THREE.Vector2(.12, .2), new THREE.Vector2(.1, .8), new THREE.Vector2(.5, 1.1), new THREE.Vector2(.6, 1.7), new THREE.Vector2(.55, 1.72), new THREE.Vector2(.45, 1.15), new THREE.Vector2(0, 1.05)];
   [[-4.6, 'U19', 'NATIONAL BADMINTON'], [0, '9.75', 'CGPA · TOP 5%'], [4.6, '₹5.5L', 'MU SCHOLARSHIP']].forEach(([x, big, small]) => { box(1.6, 1.2, 1.6, stone, x, 1.6, 4.6, g, true); add(new THREE.LatheGeometry(cup, 32), gold, x, 2.2, 4.6, 0, g, true); sign(2.4, 1.1, numTile(big, small, c), x, 1.6, 5.42, 0, g); });
