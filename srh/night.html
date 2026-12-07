@@ -51,7 +51,7 @@
   <a class="back" href="./#fixtures">← Back to the plan</a>
   <div class="ttl"><span class="eb">Concept walkthrough</span><b>An Orange Army Night</b></div>
 </div>
-<p class="note">Concept for illustration: the venue, layout and partners are not booked or confirmed. Uppal photos: Naren.Ayinala (CC BY 4.0), Sukeeshv and Phanidharvaranasi (CC BY-SA 4.0), via Wikimedia Commons. Screen: SA20 Final 2026, photo SA20.</p>
+<p class="note">Concept for illustration: the venue, layout and partners are not booked or confirmed. Uppal photos: Naren.Ayinala (CC BY 4.0), Sukeeshv and Phanidharvaranasi (CC BY-SA 4.0), via Wikimedia Commons. Screen: SA20 broadcast frames (SA20 / Willow), used for illustration.</p>
 <p class="hint">Drag to look around</p>
 <div id="hsw"></div>
 <div class="panel" role="region" aria-live="polite">
@@ -75,11 +75,11 @@ const $ = s => document.querySelector(s);
 await Promise.race([Promise.all(['400 64px Anton', '600 40px "Bricolage Grotesque"', '400 20px "Space Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 const loadImg = (src, cors) => new Promise(res => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; setTimeout(() => res(null), 8000); });
 const WM = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
-const [CREST, JERSEY, ST1, ST2, ST3, MATCH] = await Promise.all([
+const [CREST, JERSEY, ST1, ST2, ST3, MATCH, LIVE] = await Promise.all([
   loadImg('media/night/srh-crest.webp'), loadImg('media/night/jersey-front.webp'),
   loadImg(WM + '0/03/Rajiv_Gandhi_International_Cricket_Stadium.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium.jpg', true),
   loadImg(WM + '4/44/Rajiv_Gandhi_International_Cricket_Stadium_Uppal_Hyderabad.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium_Uppal_Hyderabad.jpg', true),
-  loadImg(WM + '2/2a/Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg', true), loadImg('media/night/sec-final-2026.webp')]);
+  loadImg(WM + '2/2a/Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg', true), loadImg('media/night/sec-final-2026.webp'), loadImg('media/night/sec-live-six.webp')]);
 
 const MOB = innerWidth < 761 || matchMedia('(pointer:coarse)').matches;
 const cv = $('#c');
@@ -172,17 +172,19 @@ const screenLight = new THREE.PointLight(0x9be0b0, 55, 20, 1.4); screenLight.pos
 
 /* ---------- STOP 2: big screen + crests ---------- */
 box(10.2, 5.9, .3, mat(0x050505, { roughness: .4 }), 0, 3.05, -9.7);
-sign(9.6, 5.4, (g, W, H) => {
+/* the screen cycles like a broadcast: a live frame, then the 2026 title */
+function screenDraw(P, lower) { return (g, W, H) => {
   g.fillStyle = '#0b2a16'; g.fillRect(0, 0, W, H);
-  const P = MATCH || ST1;
   if (P) { const r = Math.max(W / P.width, H / P.height); g.drawImage(P, (W - P.width * r) / 2, (H - P.height * r) / 2, P.width * r, P.height * r); }
-  /* broadcast lower third */
-  g.fillStyle = 'rgba(8,6,5,.86)'; g.fillRect(W * .03, H * .8, W * .62, H * .13); g.fillStyle = ORs; g.fillRect(W * .03, H * .8, W * .012, H * .13);
-  txt(g, 'SUNRISERS EASTERN CAPE · SA20 CHAMPIONS', W * .06, H * .845, 'd', H * .055, '#fff', .03, 'left', W * .57);
-  txt(g, 'WATCHED TOGETHER IN HYDERABAD', W * .06, H * .9, 'b', H * .032, '#ffb07a', .1, 'left', W * .57);
-  g.fillStyle = 'rgba(8,6,5,.75)'; g.fillRect(W * .86, H * .84, W * .11, H * .06); g.fillStyle = '#e8352b'; g.beginPath(); g.arc(W * .878, H * .87, H * .012, 0, Math.PI * 2); g.fill();
-  txt(g, 'ON SCREEN', W * .918, H * .87, 'b', H * .026, '#fff', .08, 'center', W * .07);
-}, 0, 3.05, -9.53, 0, 1.25);
+  if (lower) {
+    g.fillStyle = 'rgba(8,6,5,.86)'; g.fillRect(W * .03, H * .8, W * .62, H * .13); g.fillStyle = ORs; g.fillRect(W * .03, H * .8, W * .012, H * .13);
+    txt(g, 'SUNRISERS EASTERN CAPE · SA20 CHAMPIONS', W * .06, H * .845, 'd', H * .055, '#fff', .03, 'left', W * .57);
+    txt(g, 'WATCHED TOGETHER IN HYDERABAD', W * .06, H * .9, 'b', H * .032, '#ffb07a', .1, 'left', W * .57);
+  }
+}; }
+const screenMesh = sign(9.6, 5.4, screenDraw(LIVE || MATCH || ST1, !LIVE), 0, 3.05, -9.53, 0, 1.25);
+const screenTex = [screenMesh.material.map];
+if (LIVE && MATCH) { const ppm = Math.min(512, 1024 / 9.6); screenTex.push(tex(g => screenDraw(MATCH, true)(g, ppm * 9.6, ppm * 5.4), ppm * 9.6, ppm * 5.4)); }
 box(9.6, .08, .12, glow(OR, 2.5), 0, .3, -9.5);
 for (const sx of [-1, 1]) sign(3.4, 2.56, (g, W, H) => crest(g, W / 2, H / 2, W * .96), sx * 8.3, 3.5, -9.78, 0, 1.2);
 add(new THREE.PlaneGeometry(3.2, 2.4), new THREE.MeshBasicMaterial({ map: tex((g, W, H) => crest(g, W / 2, H / 2, W), 800, 600), transparent: true, opacity: .3, depthWrite: false }), 0, .015, 7).rotation.x = -Math.PI / 2;
@@ -407,6 +409,7 @@ function frame(now) {
   tgt.copy(cam.position).add(dir.setLength(len)); cam.lookAt(tgt);
   const s = now / 1000;
   people.forEach((p, i) => { if (p.cheer) p.g.position.y = Math.abs(Math.sin(s * 3 + i)) * .1; });
+  if (screenTex.length > 1) { const k = Math.floor(s / 7) % 2; if (screenMesh.material.map !== screenTex[k]) { screenMesh.material.map = screenTex[k]; screenMesh.material.needsUpdate = true; } }
   stamp.position.y = 1.07 + Math.max(0, Math.sin(s * 2.2)) * .25;
   passport.rotation.y = s * .55 + Math.PI; passport.position.y = 1.85 + Math.sin(s * 1.3) * .04;
   composer ? composer.render() : R.render(S, cam);
