@@ -103,9 +103,9 @@ const DISP = px => `400 ${px}px Anton, Impact, sans-serif`, BODY = (px, w = 600)
 function txt(g, s, x, y, font, col, ls = 0, align = 'center') { g.font = font; g.fillStyle = col; g.textAlign = align; g.textBaseline = 'middle'; try { g.letterSpacing = ls + 'px'; } catch (_) {} g.fillText(s, x, y); try { g.letterSpacing = '0px'; } catch (_) {} }
 function fitDisp(g, s, maxW, px) { g.font = DISP(px); while (g.measureText(s).width > maxW && px > 10) { px -= 2; g.font = DISP(px); } return px; }
 function crest(g, x, y, w) { if (CREST) g.drawImage(CREST, x - w / 2, y - w * .376, w, w * .752); }
-/* a sign: wm x hm metres, 512 px per metre of width */
+/* a sign: wm x hm metres; longest side drawn at 1024 px (2048 with the 2x), enough to stay sharp without heavy textures */
 function sign(wm, hm, draw, x, y, z, ry = 0) {
-  const W = 512 * wm, H = 512 * hm; const t = tex((g) => draw(g, W, H), W, H);
+  const ppm = Math.min(512, 1024 / Math.max(wm, hm)), W = ppm * wm, H = ppm * hm; const t = tex((g) => draw(g, W, H), W, H);
   return add(new THREE.PlaneGeometry(wm, hm), new THREE.MeshBasicMaterial({ map: t, transparent: true }), x, y, z, ry);
 }
 const panelBg = (g, W, H, border = true) => { g.fillStyle = '#0d0b0a'; g.fillRect(0, 0, W, H); if (border) { g.strokeStyle = ORs; g.lineWidth = Math.min(W, H) * .035; g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, W - g.lineWidth, H - g.lineWidth); } };
@@ -129,7 +129,7 @@ for (let i = 0; i < 9; i++) box(.9, .02, .12, mat(OR, { emissive: OR, emissiveIn
 /* bunting: orange and black flags strung across the room */
 const flagGeo = new THREE.BufferGeometry(); flagGeo.setAttribute('position', new THREE.Float32BufferAttribute([-.22, 0, 0, .22, 0, 0, 0, -.42, 0], 3)); flagGeo.computeVertexNormals();
 const flagO = new THREE.MeshBasicMaterial({ color: OR, side: THREE.DoubleSide }), flagK = new THREE.MeshBasicMaterial({ color: 0x151515, side: THREE.DoubleSide }), flagW = new THREE.MeshBasicMaterial({ color: 0xf3ece2, side: THREE.DoubleSide });
-for (const z of [-6.5, -2, 2.5, 7]) { for (let i = 0; i < 46; i++) { const x = -14 + i * .62, sag = .55 * Math.sin(Math.PI * i / 45); const f = add(flagGeo, [flagO, flagK, flagO, flagW][i % 4], x, 5.5 - sag, z); f.rotation.y = .08; } }
+for (const z of [-7.2, 1.5, 8.2]) { for (let i = 0; i < 46; i++) { const x = -14 + i * .62, sag = .3 * Math.sin(Math.PI * i / 45); const f = add(flagGeo, [flagO, flagK, flagO, flagW][i % 4], x, 5.85 - sag, z); f.rotation.y = .08; } }
 
 /* ---------- lights ---------- */
 S.add(new THREE.HemisphereLight(0xffe4d2, 0x1a120d, .6));
@@ -142,13 +142,13 @@ box(10.2, 5.9, .3, mat(0x050505), 0, 3.05, -9.75);
 const screen = sign(9.6, 5.4, (g, W, H) => {
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0e2a17'); gr.addColorStop(1, '#1f5a2c'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   g.fillStyle = '#2f7a3d'; g.beginPath(); g.ellipse(W / 2, H * .64, W * .44, H * .31, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#c9b98a'; g.fillRect(W / 2 - 22, H * .45, 44, H * .36);
-  g.fillStyle = 'rgba(0,0,0,.75)'; g.fillRect(0, 0, W, H * .17); g.fillStyle = ORs; g.fillRect(0, H * .17, W, 8);
-  g.fillStyle = '#e8352b'; g.beginPath(); g.arc(60, H * .085, 15, 0, Math.PI * 2); g.fill();
-  txt(g, 'LIVE · SA20', 90, H * .085, BODY(40, 700), '#fff', 3, 'left');
-  txt(g, 'SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W / 2 + 120, H * .085, DISP(fitDisp(g, 'SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W * .66, 96)), '#fff', 3);
-  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(W * .28, H * .86, W * .44, H * .1);
-  txt(g, 'WATCHED TOGETHER IN HYDERABAD', W / 2, H * .91, BODY(48, 700), '#ffb07a', 6);
+  g.fillStyle = '#c9b98a'; g.fillRect(W / 2 - W * .006, H * .45, W * .012, H * .36);
+  g.fillStyle = 'rgba(0,0,0,.78)'; g.fillRect(0, 0, W, H * .17); g.fillStyle = ORs; g.fillRect(0, H * .17, W, H * .012);
+  g.fillStyle = '#e8352b'; g.beginPath(); g.arc(W * .03, H * .085, H * .022, 0, Math.PI * 2); g.fill();
+  txt(g, 'LIVE · SA20', W * .05, H * .085, BODY(Math.round(H * .05), 700), '#fff', 1, 'left');
+  txt(g, 'SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W * .58, H * .085, DISP(fitDisp(g, 'SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W * .72, Math.round(H * .1))), '#fff', 1);
+  g.fillStyle = 'rgba(0,0,0,.62)'; g.fillRect(W * .26, H * .855, W * .48, H * .11);
+  txt(g, 'WATCHED TOGETHER IN HYDERABAD', W / 2, H * .91, BODY(Math.round(H * .05), 700), '#ffb07a', 2);
 }, 0, 3.05, -9.58);
 box(9.6, .12, .2, led, 0, .25, -9.5);
 for (const sx of [-1, 1]) { sign(3.4, 2.56, (g, W, H) => { crest(g, W / 2, H / 2, W * .96); }, sx * 8.3, 3.5, -9.82); }
@@ -241,12 +241,12 @@ sign(6.6, 4, (g, W, H) => {
   g.fillStyle = '#100c0a'; g.fillRect(0, 0, W, H);
   for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) { const x = (c + .5 + (r % 2) * .5) * W / 9, y = (r + .5) * H / 6; g.globalAlpha = .55; crest(g, x, y, W / 12); g.globalAlpha = 1; }
   g.fillStyle = 'rgba(10,8,7,.82)'; g.fillRect(W * .1, H * .33, W * .8, H * .34); g.strokeStyle = ORs; g.lineWidth = 6; g.strokeRect(W * .1, H * .33, W * .8, H * .34);
-  txt(g, 'ONE ORANGE ARMY', W / 2, H * .46, DISP(fitDisp(g, 'ONE ORANGE ARMY', W * .72, H * .17)), '#fff', 8);
-  txt(g, 'HYDERABAD × EASTERN CAPE × LEEDS', W / 2, H * .59, BODY(Math.round(H * .05), 700), ORs, 8);
+  txt(g, 'ONE ORANGE ARMY', W / 2, H * .46, DISP(fitDisp(g, 'ONE ORANGE ARMY', W * .72, H * .17)), '#fff', 3);
+  txt(g, 'HYDERABAD × EASTERN CAPE × LEEDS', W / 2, H * .59, BODY(Math.round(H * .05), 700), ORs, 3);
 }, -14.82, 2.45, -4.2, Math.PI / 2);
 const blk = mat(0x111111);
 box(.3, 4.2, .3, blk, -12.2, 2.1, -7.7); box(.3, 4.2, .3, blk, -12.2, 2.1, -.7); box(.3, .7, 7.3, mat(OR, { emissive: OR, emissiveIntensity: .35 }), -12.2, 4.35, -4.2);
-sign(6.8, .55, (g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); txt(g, 'ORANGE ARMY PHOTO BOOTH', W / 2, H / 2, DISP(Math.round(H * .62)), '#fff', 10); }, -12.03, 4.35, -4.2, Math.PI / 2);
+sign(6.8, .55, (g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); txt(g, 'ORANGE ARMY PHOTO BOOTH', W / 2, H / 2, DISP(Math.round(H * .62)), '#fff', 3); }, -12.03, 4.35, -4.2, Math.PI / 2);
 /* camera on a tripod + ring light + props */
 const cam3 = new THREE.Group(); cam3.position.set(-8.6, 0, -4.2); S.add(cam3);
 for (let i = 0; i < 3; i++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.45, 6), blk); const a = i * Math.PI * 2 / 3; lg.position.set(Math.cos(a) * .22, .7, Math.sin(a) * .22); lg.rotation.set(Math.sin(a) * .3, 0, -Math.cos(a) * .3); cam3.add(lg); }
