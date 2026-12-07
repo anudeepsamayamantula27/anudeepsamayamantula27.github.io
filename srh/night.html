@@ -7,10 +7,12 @@
 <meta name="description" content="A 3D concept walkthrough of a One Orange Army Night: Sunrisers Eastern Cape on the big screen in Hyderabad, and a Passport that turns loyalty into tickets and jerseys.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="media/logos/srh-logo-sm.webp">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{--or:#f26522;--bg:#0b0a0a;--ink:#f4efe8}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
   canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
   canvas#c:active{cursor:grabbing}
   .top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,3vw,28px);background:linear-gradient(180deg,rgba(11,10,10,.85),rgba(11,10,10,0));z-index:5;pointer-events:none}
@@ -18,11 +20,11 @@
   .back{color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;padding:9px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
   .back:hover{border-color:var(--or)}
   .ttl{text-align:right}
-  .eb{display:block;font:600 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
-  .ttl b{display:block;font:800 clamp(18px,2.2vw,26px)/1.1 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-top:3px}
+  .eb{display:block;font:400 10.5px/1.2 "Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+  .ttl b{display:block;font:400 clamp(20px,2.3vw,28px)/1.1 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;margin-top:3px}
   .panel{position:fixed;left:50%;bottom:clamp(12px,3vh,26px);transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:rgba(14,12,11,.82);backdrop-filter:blur(10px);border:1px solid rgba(242,101,34,.4);border-radius:18px;padding:16px 18px 14px;z-index:5;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-  .cnt{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--or)}
-  .panel h2{margin:7px 0 6px;font:800 clamp(22px,2.6vw,30px)/1.05 Impact,"Arial Black",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  .cnt{font:400 11px/1 "Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--or)}
+  .panel h2{margin:8px 0 6px;font:400 clamp(24px,2.6vw,32px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
   .panel p{margin:0;font-size:clamp(14px,1.25vw,16px);line-height:1.45;color:#ddd6ce;min-height:3.2em}
   .panel p b{color:var(--or)}
   .panel a{color:var(--or);font-weight:700}
@@ -64,6 +66,8 @@
 import * as THREE from 'three';
 
 const $ = s => document.querySelector(s);
+/* draw signs only after the site fonts are ready, so wall text uses Anton / Bricolage, not a heavy fallback */
+await Promise.race([Promise.all(['400 64px Anton', '600 40px "Bricolage Grotesque"', '400 20px "Space Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 const MOB = innerWidth < 761;
 const cv = $('#c');
 let R;
@@ -86,18 +90,19 @@ function add(geo, m, x, y, z, ry = 0) { const o = new THREE.Mesh(geo, m); o.posi
 const box = (w, h, d, m, x, y, z, ry) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, ry);
 
 /* ---------- canvas textures for signs ---------- */
+const ANISO = R.capabilities.getMaxAnisotropy();
 function tex(draw, w = 1024, h = 512) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  const k = 2; const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d'); g.scale(k, k); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t;
 }
-const F = (wt, px) => `${wt} ${px}px Impact, "Arial Black", system-ui, sans-serif`;
+const F = (wt, px) => px < 44 ? `600 ${px}px "Bricolage Grotesque", system-ui, sans-serif` : `400 ${px}px Anton, Impact, sans-serif`;
 function textSign(lines, { bg = '#0d0b0a', border = '#f26522', w = 1024, h = 512 } = {}) {
   return tex((g, W, H) => {
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     if (border) { g.strokeStyle = border; g.lineWidth = H * .035; g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, W - g.lineWidth, H - g.lineWidth); }
     const tot = lines.reduce((a, l) => a + l[1] * H * 1.15, 0); let y = (H - tot) / 2;
     g.textAlign = 'center'; g.textBaseline = 'top';
-    for (const [t, sz, col, wt] of lines) { g.font = F(wt || 800, Math.round(sz * H)); g.fillStyle = col || '#fff'; g.fillText(t, W / 2, y); y += sz * H * 1.15; }
+    for (const [t, sz, col, wt] of lines) { const px = Math.round(sz * H); g.font = F(wt || 400, px); try { g.letterSpacing = (px < 44 ? px * .08 : px * .02) + 'px'; } catch (_) {} g.fillStyle = col || '#fff'; g.fillText(t, W / 2, y); y += sz * H * 1.15; }
   }, w, h);
 }
 function plane(t, w, h, x, y, z, ry = 0, basic = true) {
