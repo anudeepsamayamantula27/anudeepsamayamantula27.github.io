@@ -814,6 +814,8 @@
   /* ============================ 7. GALLERY + LOGOS ============================ */
   var GAL = [
     ['media/photos/uppal-srh-kid.webp', 'At Uppal for a Sunrisers game, about 11 years ago', ''],
+    ['media/photos/uppal-friend.webp', 'At Uppal with a friend, Sunrisers headband on', 'wide', '50% 45%'],
+    ['media/photos/uppal-kid-night.webp', 'At Uppal in the Sunrisers jersey, under the lights', '', '50% 40%'],
     ['media/photos/sport-india-2026.webp', 'Sport India Conference 2026, Vision 2036 panel, Bharat Mandapam', 'wide', '50% 40%'],
     ['media/photos/neel-shah.webp', 'With Neel Shah, CEO of Dream Sports Foundation, after his session at Masters’ Union', '', '50% 15%'],
     ['media/photos/viren-rasquinha.webp', 'With Viren Rasquinha, former India hockey captain, at Masters’ Union', ''],
@@ -860,7 +862,7 @@
   (function () {
     var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;
     /* wide photos only, so every frame shows the whole moment (6 Dec) */
-    var REEL = [['media/photos/uppal-srh-kid.webp', '50% 45%'], ['media/photos/sport-india-2026.webp', '50% 50%'], ['media/projects/hyrox-delhi/thumb.webp', '50% 50%'], ['media/projects/ipl-auction-draft/thumb.webp', '50% 50%'], ['media/photos/smg-auction-team.webp', '50% 55%'], ['media/photos/iamgame-awards.webp?v=1795955506', '50% 40%'], ['media/projects/titans-esports/thumb.webp', '50% 35%'], ['media/projects/hyrox-delhi/course.webp', '50% 60%'], ['media/projects/hyrox-delhi/finish.webp', '50% 50%'], ['media/projects/hyrox-delhi/letters.webp', '50% 60%']];
+    var REEL = [['media/photos/uppal-srh-kid.webp', '50% 45%'], ['media/photos/uppal-friend.webp', '50% 45%'], ['media/photos/sport-india-2026.webp', '50% 50%'], ['media/projects/hyrox-delhi/thumb.webp', '50% 50%'], ['media/projects/ipl-auction-draft/thumb.webp', '50% 50%'], ['media/photos/smg-auction-team.webp', '50% 55%'], ['media/photos/iamgame-awards.webp?v=1795955506', '50% 40%'], ['media/projects/titans-esports/thumb.webp', '50% 35%'], ['media/projects/hyrox-delhi/course.webp', '50% 60%'], ['media/projects/hyrox-delhi/finish.webp', '50% 50%'], ['media/projects/hyrox-delhi/letters.webp', '50% 60%']];
     var N = REEL.length, DS = 0.085, U0 = 0.5, U1 = 1.08 + (N - 1) * DS;
     world.innerHTML = REEL.map(function (r) { return '<div class="rf"><img src="' + r[0] + '" alt="" decoding="async" style="object-position:' + r[1] + '"></div>'; }).join('');
     var fr = $$('.rf', world); reel.classList.add('reel-on');
