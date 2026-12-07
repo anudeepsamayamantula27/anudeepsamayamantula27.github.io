@@ -474,14 +474,14 @@ const suit = { el: $('#suit'), on: false };
   const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 36 : 28; cam.updateProjectionMatrix(); };
   addEventListener('resize', size); size();
   new IntersectionObserver(e => suit.on = e[0].isIntersecting).observe(suit.el);
-  const setLook = () => { const ac = new THREE.Color(css('--ac')); ringM.color.copy(ac).multiplyScalar(1.6); if (model) { model.userData.joint.color.copy(ac); model.userData.joint.emissive.copy(ac).multiplyScalar(.25); } Object.values(anchors).forEach(a => { if (a.patch && a.big) { a.patch.material.map = patchTex(a.big, a.small); a.patch.material.needsUpdate = true; } if (a.acc) a.acc.forEach(m => m.color.copy(ac)); }); };
+  const setLook = () => { const ac = new THREE.Color(css('--ac')); ringM.color.copy(ac).multiplyScalar(1.6); if (model) { model.userData.joint.emissive.copy(ac).multiplyScalar(.18); } Object.values(anchors).forEach(a => { if (a.emis) { a.emis.emissive.copy(ac); a.emis.emissiveIntensity = 1.2; } if (a.patch && a.big) { a.patch.material.map = patchTex(a.big, a.small); a.patch.material.needsUpdate = true; } if (a.acc) a.acc.forEach(m => m.color.copy(ac)); }); };
   addEventListener('lookchange', setLook);
   (async () => {
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     let g; try { g = await new GLTFLoader().loadAsync('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/Xbot.glb'); } catch (e) { $('#sload').textContent = 'The 3D suit could not load. Tap the patches list instead.'; return; }
     model = g.scene; pivot.add(model);
-    const suitM = new THREE.MeshPhysicalMaterial({ color: 0x1a1d26, metalness: .55, roughness: .32, clearcoat: .7, clearcoatRoughness: .25 });
-    const joint = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .8, roughness: .3, emissive: 0x000000 }); model.userData.joint = joint;
+    const suitM = new THREE.MeshPhysicalMaterial({ color: 0x141821, metalness: .35, roughness: .42, clearcoat: .55, clearcoatRoughness: .3, sheen: .4, sheenColor: new THREE.Color(0x5a6a8a) });
+    const joint = new THREE.MeshStandardMaterial({ color: 0x2b2f38, metalness: .9, roughness: .28, emissive: 0x000000 }); model.userData.joint = joint;
     let surface = null; model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (/Surface/.test(o.name)) { o.material = suitM; surface = o; } else o.material = joint; } });
     mixer = new THREE.AnimationMixer(model); const idle = g.animations.find(a => a.name === 'idle'); if (idle) mixer.clipAction(idle).play(); mixer.update(.4); model.updateMatrixWorld(true);
     const bone = n => model.getObjectByName('mixamorig' + n), wp = o => o.getWorldPosition(new THREE.Vector3());
@@ -500,13 +500,15 @@ const suit = { el: $('#suit'), on: false };
     addPatch('elbow', 'RightForeArm', v(0, .02, 0), v(-.55, 0, -.83).normalize(), .068);
     addPatch('knee', 'LeftLeg', v(0, .05, 0), v(0, 0, 1), .075);
     addPatch('back', 'Spine1', v(0, .05, 0), v(0, 0, -1), .11);
-    /* glasses on the face */
+    /* visor across the eyes: the 'glasses' = vision */
     { const head = bone('Head'), le = wp(bone('LeftEye')), re = wp(bone('RightEye')), mid = le.clone().add(re).multiplyScalar(.5), front = surf(mid.clone(), v(0, 0, 1));
-      const gl = new THREE.Group(), frame = new THREE.MeshStandardMaterial({ color: 0x0d0d0f, metalness: .8, roughness: .25 }), lens = new THREE.MeshPhysicalMaterial({ color: 0x223044, metalness: .2, roughness: .05, transparent: true, opacity: .75, clearcoat: 1 }), accM = glow();
-      const half = Math.max(.032, Math.abs(le.x - re.x) / 2);
-      for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.CircleGeometry(.026, 32), lens); l.scale.y = .8; l.position.set(s * half, 0, .004); gl.add(l); const f = new THREE.Mesh(new THREE.TorusGeometry(.027, .0035, 8, 40), frame); f.scale.y = .8; f.position.set(s * half, 0, .004); gl.add(f); const arm = new THREE.Mesh(new THREE.BoxGeometry(.003, .004, .11), frame); arm.position.set(s * (half + .026), .004, -.05); gl.add(arm); }
-      const br = new THREE.Mesh(new THREE.BoxGeometry(half * 2 - .05, .004, .004), accM); br.position.set(0, .008, .004); gl.add(br);
-      gl.position.set(mid.x, mid.y + .004, front.z + .012); model.add(gl); head.attach(gl); anchors.glasses = { obj: gl, n0: v(0, 0, 1), y0: mid.y, acc: [accM] }; }
+      const accM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .0, metalness: .4, roughness: .15 });
+      const depth = front.z - mid.z, rad = Math.max(.07, depth + .012);
+      const visor = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, .032, 48, 1, true, -1.05, 2.1), new THREE.MeshPhysicalMaterial({ color: 0x0b0d12, metalness: .9, roughness: .08, clearcoat: 1, side: THREE.DoubleSide }));
+      const glowStrip = new THREE.Mesh(new THREE.CylinderGeometry(rad + .002, rad + .002, .006, 48, 1, true, -1.0, 2.0), accM);
+      const gl = new THREE.Group(); gl.add(visor, glowStrip); gl.position.set(mid.x, mid.y + .006, mid.z); model.add(gl); head.attach(gl);
+      const tip = new THREE.Object3D(); tip.position.set(mid.x, mid.y + .006, front.z + .02); model.add(tip); head.attach(tip);
+      anchors.glasses = { obj: tip, n0: v(0, 0, 1), y0: mid.y, acc: [accM], emis: accM }; }
     /* watch on the left wrist */
     { const fa = bone('LeftForeArm'), hand = bone('LeftHand'), pa = wp(fa), ph = wp(hand), axis = ph.clone().sub(pa).normalize(), pos = pa.clone().lerp(ph, .86);
       const w = new THREE.Group(), band = new THREE.Mesh(new THREE.TorusGeometry(.04, .011, 12, 40), new THREE.MeshStandardMaterial({ color: 0x0e0f12, roughness: .5 })), accM = glow();
@@ -515,10 +517,10 @@ const suit = { el: $('#suit'), on: false };
       w.add(band, face); w.position.copy(pos); w.quaternion.setFromUnitVectors(v(0, 0, 1), axis); const out = v(1, 0, .2).normalize(); /* turn the dial outward */ w.rotateZ(Math.atan2(out.x, out.z)); model.add(w); fa.attach(w);
       anchors.watch = { obj: face, n0: v(.7, 0, .7).normalize(), y0: pos.y, acc: [accM] }; }
     /* belt round the hips */
-    { const hips = bone('Hips'), hp = wp(hips), y = hp.y + .03, c = v(hp.x, y, hp.z); const rx = surf(c.clone(), v(1, 0, 0)).x - c.x, rz = surf(c.clone(), v(0, 0, 1)).z - c.z, rzb = c.z - surf(c.clone(), v(0, 0, -1)).z;
+    { const hips = bone('Hips'), hp = wp(hips), y = hp.y + .03, c = v(hp.x, y, hp.z); const rz = Math.min(.14, surf(c.clone(), v(0, 0, 1)).z - c.z), rzb = Math.min(.14, c.z - surf(c.clone(), v(0, 0, -1)).z), rx = .16;
       const pts = []; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, s = Math.sin(a); pts.push(v(Math.cos(a) * (rx + .012), 0, s * ((s > 0 ? rz : rzb) + .012))); }
       const beltM = new THREE.MeshStandardMaterial({ color: 0x5a1717, roughness: .55 }), accM = glow();
-      const belt = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, .02, 8, true), beltM); belt.scale.y = 1.6; belt.position.copy(c);
+      const belt = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, .02, 8, true), beltM); belt.scale.y = 1.4; belt.position.copy(c);
       const buckle = new THREE.Mesh(new THREE.BoxGeometry(.07, .05, .014), accM); buckle.position.set(c.x, y, c.z + rz + .03);
       model.add(belt, buckle); hips.attach(belt); hips.attach(buckle); anchors.belt = { obj: buckle, n0: v(0, 0, 1), y0: y, acc: [accM] }; }
     setLook(); $('#sload').remove();
