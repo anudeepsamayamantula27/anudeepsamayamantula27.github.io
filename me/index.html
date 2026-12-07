@@ -54,10 +54,11 @@ html[data-look=cream] .cta{color:#fff}
 .hero-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 55%,var(--bg2),var(--bg) 70%)}
 #ring{position:absolute;inset:0;width:100%;height:100%}
 .hero-copy{position:relative;z-index:2;text-align:center;pointer-events:none;will-change:transform,opacity}
-.hero-copy .h1{margin:0;font:400 clamp(44px,7.4vw,112px)/.95 var(--sans);font-weight:500;letter-spacing:-.03em}
+.hero-copy{max-width:min(560px,74vw)}
+.hero-copy .h1{margin:0;font:400 clamp(38px,5.1vw,80px)/.98 var(--sans);font-weight:500;letter-spacing:-.03em;text-shadow:0 4px 40px var(--bg)}
 .hero-copy .h1 .serif{display:block;font-size:1.06em;letter-spacing:-.01em}
 .hero-copy .h1 b{font-weight:700;color:var(--ac)}
-.hero-copy p{margin:18px auto 0;color:var(--mut);max-width:520px;font-size:clamp(14px,1.2vw,16px);line-height:1.5}
+.hero-copy p{margin:16px auto 0;color:var(--mut);max-width:400px;font-size:clamp(13px,1.05vw,15px);line-height:1.5;text-shadow:0 2px 20px var(--bg)}
 .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--mut)}
 .scrollcue i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--ac),transparent);animation:cue 1.8s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -68,6 +69,18 @@ html[data-look=cream] .cta{color:#fff}
 .big{margin:0;font:400 clamp(46px,8vw,120px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em}
 .lede{max-width:620px;color:var(--mut);font-size:clamp(16px,1.35vw,19px);line-height:1.55;margin:22px 0 0}
 /* persona split */
+/* then / now */
+.duo{display:flex;gap:14px;height:min(86vh,820px);margin-top:42px}
+.pn{position:relative;flex:1;margin:0;border-radius:28px;overflow:hidden;background:var(--bg2);transition:flex 1s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pn.on{flex:2.1}
+.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s;filter:grayscale(.85) brightness(.7)}
+.pn.on img{filter:none;transform:scale(1.03)}
+.pn:after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.8));pointer-events:none}
+.pn figcaption{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;color:#fff}
+.pn figcaption .mono{color:var(--ac2)}
+.pn figcaption b{display:block;font:400 clamp(34px,4vw,64px)/.95 var(--disp);text-transform:uppercase;margin-top:8px}
+.pn figcaption small{display:block;max-width:360px;margin-top:10px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(10px);transition:.6s .2s}
+.pn.on figcaption small{opacity:.9;transform:none}
 .split{position:relative;height:min(92vh,880px);margin-top:42px;border-radius:28px;overflow:hidden;background:var(--bg2);cursor:ew-resize;touch-action:pan-y;user-select:none}
 .split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .split .b{clip-path:inset(0 0 0 var(--x,50%))}
@@ -82,8 +95,8 @@ html[data-look=cream] .cta{color:#fff}
 .objs-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--c0);transition:background .7s ease}
 #obj{position:absolute;inset:0;width:100%;height:100%}
 .objs-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:2;width:min(520px,44vw)}
-.ch{position:absolute;left:0;top:0;transform:translateY(-50%);opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.ch.on{opacity:1;pointer-events:auto}
+.ch{position:absolute;left:0;top:0;transform:translateY(calc(-50% + 24px));opacity:0;transition:opacity .15s,transform .15s;pointer-events:none}
+.ch.on{opacity:1;transform:translateY(-50%);pointer-events:auto;transition:opacity .5s .12s,transform .7s .12s cubic-bezier(.2,.8,.2,1)}
 .ch .n{color:var(--ac)}
 .ch h3{margin:12px 0 0;font:400 clamp(50px,7vw,108px)/.9 var(--disp);text-transform:uppercase}
 .ch h3 .serif{display:block;font-size:.78em;line-height:1.05;color:var(--ac)}
@@ -154,11 +167,13 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
 [data-rv]{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 [data-rv].in{opacity:1;transform:none}
 @media (max-width:860px){
+  .ch{transform:translateY(24px)}.ch.on{transform:none}
   .links{display:none}.grid{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}.time{grid-template-columns:1fr 1fr}.time div{padding-bottom:18px}
   .objs-copy{left:var(--pad);right:var(--pad);top:auto;bottom:30px;transform:none;width:auto}
   .ch{top:auto;bottom:0;transform:none}.ch h3{font-size:clamp(40px,11vw,64px)}.ch p{font-size:14.5px}.chips div{min-width:0;padding:9px 12px}.chips b{font-size:24px}
   .objs-dots{right:14px}.fr{left:-115px;top:-78px;width:230px;height:156px;padding:15px 6px}.fr:before,.fr:after{height:6px;top:4px}.fr:after{top:auto;bottom:4px}
 }
+@media (max-width:860px){.duo{flex-direction:column;height:auto}.pn{height:46vh;flex:none!important}.pn img{filter:none}.pn figcaption small{opacity:.9;transform:none}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.wk{aspect-ratio:4/4.4}.split{height:72vh}.split .tag b{font-size:20px}}
 @media (prefers-reduced-motion:reduce){[data-rv]{opacity:1;transform:none}}
 </style>
@@ -179,7 +194,7 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
     <canvas id="ring" aria-hidden="true"></canvas>
     <div class="hero-copy" id="hcopy">
       <h1 class="h1"><span class="serif">I’m Anudeep.</span>A sports <b>marketer.</b></h1>
-      <p>Fan growth, partnerships and Founder’s Office. Three years in research consulting, now at Masters’ Union, Sports Management &amp; Gaming.</p>
+      <p>Fan growth, partnerships, Founder’s Office. Ex-research consultant, now at Masters’ Union.</p>
     </div>
     <div class="scrollcue mono">Scroll<i></i></div>
   </div>
@@ -190,13 +205,9 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
   <p class="eyebrow mono" data-rv>Two shirts, one player</p>
   <h2 class="big" data-rv>The fan who <span class="ac">does the work.</span></h2>
   <p class="lede" data-rv>I grew up in the stands at Uppal in Hyderabad. Then I spent three years writing market research for global clients. Now I build fan businesses: research first, then events, then revenue.</p>
-  <div class="split" id="split" data-rv>
-    <img class="a" src="img/riser.webp" alt="Anudeep in a fan jersey, arms crossed">
-    <img class="b" src="img/pro.webp" alt="Anudeep in a blazer, arms crossed">
-    <div class="shade"></div>
-    <div class="bar"></div>
-    <div class="tag t1 mono">The fan<b>Since a kid</b></div>
-    <div class="tag t2 mono">The professional<b>3 yrs research</b></div>
+  <div class="duo" id="duo" data-rv>
+    <figure class="pn on" tabindex="0"><img src="img/riser.webp" alt="Anudeep as a kid at a cricket stadium, in a fan jersey and headband" style="object-position:72% 40%"><figcaption><span class="mono">Then · Hyderabad</span><b>The fan</b><small>In the stands as a kid, headband on. That’s where I learned what fans feel.</small></figcaption></figure>
+    <figure class="pn" tabindex="0"><img src="img/pro.webp" alt="Anudeep in a blazer, arms crossed" style="object-position:52% 14%"><figcaption><span class="mono">Now · Masters’ Union</span><b>The professional</b><small>Three years of research consulting, now building fan businesses for a living.</small></figcaption></figure>
   </div>
 </section>
 
@@ -290,7 +301,7 @@ const hero = { el: $('#hero'), on: true };
   const card = (img) => { const c = document.createElement('canvas'), k = 2, w = 300 * k, h = 204 * k; c.width = w; c.height = h; const g = c.getContext('2d');
     g.beginPath(); g.roundRect(0, 0, w, h, 26); g.clip(); if (img) { const r = Math.max(w / img.width, h / img.height); g.drawImage(img, (w - img.width * r) / 2, (h - img.height * r) * .4, img.width * r, img.height * r); } else { g.fillStyle = '#222'; g.fillRect(0, 0, w, h); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const rings = [{ r: 4.1, n: 18, s: 1, sp: .05, z: 0 }, { r: 2.85, n: 12, s: .72, sp: -.08, z: -.6 }];
+  const rings = [{ r: 4.5, n: 20, s: 1, sp: .05, z: 0 }, { r: 3.55, n: 16, s: .7, sp: -.07, z: -.9 }];
   const cards = [];
   const imgsP = Promise.all(RING_PICS.map(k => loadImg('img/' + k + '.webp')));
   imgsP.then(imgs => {
@@ -307,7 +318,7 @@ const hero = { el: $('#hero'), on: true };
   const setLook = () => { pm.color.set(css('--ac')); }; setLook(); addEventListener('lookchange', setLook);
   let mx = 0, my = 0, tx = 0, ty = 0, pS = 0;
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
-  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 62 : 40; cam.updateProjectionMatrix(); };
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 74 : w / h < 1.2 ? 52 : 42; cam.updateProjectionMatrix(); };
   addEventListener('resize', size); size();
   new IntersectionObserver(e => hero.on = e[0].isIntersecting).observe(hero.el);
   const copy = $('#hcopy');
@@ -324,14 +335,9 @@ const hero = { el: $('#hero'), on: true };
   };
 }
 
-/* ================= 2 · SPLIT ================= */
-{
-  const sp = $('#split'); let x = 50, tx = 50, user = false, vis = false;
-  const set = e => { const r = sp.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width * 100, 4, 96); user = true; };
-  sp.addEventListener('pointermove', set); sp.addEventListener('pointerdown', set);
-  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(sp);
-  window.splitTick = t => { if (!vis) return; if (!user) tx = 50 + Math.sin(t / 1400) * 28; x = lerp(x, tx, .12); sp.style.setProperty('--x', x.toFixed(2) + '%'); };
-}
+/* ================= 2 · THEN / NOW ================= */
+{ const ps = $$('#duo .pn'); const pick = p => ps.forEach(x => x.classList.toggle('on', x === p));
+  ps.forEach(p => { p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(p); }); p.addEventListener('click', () => pick(p)); p.addEventListener('focus', () => pick(p)); }); }
 
 /* ================= 3 · OBJECTS (MELT-style) ================= */
 const CH = [
@@ -382,11 +388,12 @@ const objs = { el: $('#play'), on: false };
   /* c) finisher medal */
   const medal = new THREE.Group();
   { const faceT = tex(800, 800, (g, w, h) => { const gr = g.createRadialGradient(w * .4, h * .35, 40, w / 2, h / 2, w / 2); gr.addColorStop(0, '#fff3c4'); gr.addColorStop(.6, '#d9a93a'); gr.addColorStop(1, '#8a6413'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(90,60,10,.6)'; g.lineWidth = 10; g.beginPath(); g.arc(w / 2, h / 2, w * .42, 0, Math.PI * 2); g.stroke(); g.fillStyle = 'rgba(70,45,5,.85)'; g.textAlign = 'center'; g.font = '400 150px Anton'; g.fillText('FINISHER', w / 2, h * .56); g.font = '400 40px "Space Mono"'; g.fillText('DELHI · 2026', w / 2, h * .7); g.font = '400 40px "Space Mono"'; g.fillText('10,500 ATHLETES', w / 2, h * .32); });
+    faceT.center.set(.5, .5); faceT.rotation = Math.PI / 2;
     const gold = M(0xd8a83a, { metalness: 1, roughness: .28 });
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, .14, 96), [gold, new THREE.MeshStandardMaterial({ map: faceT, metalness: .9, roughness: .32 }), new THREE.MeshStandardMaterial({ map: faceT, metalness: .9, roughness: .32 })]); disc.rotation.x = Math.PI / 2; medal.add(disc);
     const rim2 = new THREE.Mesh(new THREE.TorusGeometry(1.15, .06, 16, 96), gold); medal.add(rim2);
     const loop = new THREE.Mesh(new THREE.TorusGeometry(.16, .04, 12, 32), gold); loop.position.y = 1.3; medal.add(loop);
-    const rib = acM({ roughness: .6, side: THREE.DoubleSide }); for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.PlaneGeometry(.5, 2.4, 1, 8), rib); const p = r.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -Math.pow((p.getY(i) + 1.2) / 2.4, 2) * .6); r.geometry.computeVertexNormals(); r.position.set(s * .32, 2.5, -.18); r.rotation.z = s * -.32; medal.add(r); }
+    const rib = acM({ roughness: .6, side: THREE.DoubleSide }); for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.PlaneGeometry(.5, 2.4, 1, 8), rib); const p = r.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -Math.pow((p.getY(i) + 1.2) / 2.4, 2) * .6); r.geometry.computeVertexNormals(); r.position.set(s * .3, 2.2, -.18); r.rotation.z = s * -.32; r.scale.y = .8; medal.add(r); }
     medal.position.y = -.35; medal.scale.setScalar(.92); sh(medal); }
   /* d) controller */
   const ctrl = new THREE.Group();
@@ -397,7 +404,7 @@ const objs = { el: $('#play'), on: false };
     const dpad = M(0x2c2e35, { roughness: .4 }); const d1 = new THREE.Mesh(new RoundedBoxGeometry(.52, .17, .1, 2, .03), dpad), d2 = d1.clone(); d2.rotation.z = Math.PI / 2; [d1, d2].forEach(d => { d.position.set(-1.15, -.08, .38); ctrl.add(d); });
     for (const x of [-.48, .48]) { const base = new THREE.Mesh(new THREE.CylinderGeometry(.24, .26, .12, 32), M(0x101114, { roughness: .5 })); base.rotation.x = Math.PI / 2; base.position.set(x, -.42, .38); ctrl.add(base); const cap = new THREE.Mesh(new THREE.SphereGeometry(.22, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), acM({ roughness: .5 })); cap.rotation.x = Math.PI / 2; cap.position.set(x, -.42, .44); ctrl.add(cap); }
     const strip = new THREE.Mesh(new RoundedBoxGeometry(.9, .07, .05, 2, .02), new THREE.MeshBasicMaterial({ color: 0xffffff })); strip.position.set(0, .35, .38); accentMats.push(strip.material); ctrl.add(strip);
-    ctrl.rotation.x = -.55; ctrl.position.y = -.1; ctrl.scale.setScalar(1.05); sh(ctrl); }
+    ctrl.rotation.x = -.35; ctrl.position.y = -.1; ctrl.scale.setScalar(1.05); sh(ctrl); }
   /* e) shopping bag */
   const bag = new THREE.Group();
   { const bw = 1.8, bh = 2.1, bd = .9; const sideT = tex(600, 700, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .03})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } g.fillStyle = 'rgba(0,0,0,.62)'; g.textAlign = 'center'; g.font = '400 92px Anton'; g.fillText('BUILT', w / 2, h * .45); g.fillText('FROM ZERO', w / 2, h * .6); g.font = '400 26px "Space Mono"'; g.fillText('₹5L+ IN 6 WEEKS', w / 2, h * .72); });
@@ -407,7 +414,7 @@ const objs = { el: $('#play'), on: false };
     const inner = new THREE.Mesh(new THREE.PlaneGeometry(bw * .98, bd * .98), M(0x111111, { roughness: 1 })); inner.rotation.x = -Math.PI / 2; inner.position.y = bh / 2 - .25; bag.add(inner);
     for (const z of [-bd / 2 - .005, bd / 2 + .005]) { const h = new THREE.Mesh(new THREE.TorusGeometry(.38, .035, 12, 40, Math.PI), M(0x1b1b1e, { roughness: .6 })); h.position.set(0, bh / 2, z); bag.add(h); }
     const tissue = new THREE.Mesh(new THREE.ConeGeometry(.6, .7, 6, 1, true), M(0xf4efe6, { roughness: .9, side: THREE.DoubleSide })); tissue.position.y = bh / 2 + .1; tissue.rotation.z = .2; bag.add(tissue);
-    bag.rotation.y = -.5; bag.position.y = -.4; sh(bag); }
+    bag.rotation.y = -.35; bag.position.y = -.4; sh(bag); }
   const OBJ = [shuttle, reports, medal, ctrl, bag]; OBJ.forEach(o => { o.visible = false; o.userData.base = { y: o.position.y, s: o.scale.x, rx: o.rotation.x, ry: o.rotation.y, rz: o.rotation.z }; S.add(o); });
   const setLook = () => { const ac = new THREE.Color(css('--ac')); accentMats.forEach(m => m.color.copy(ac)); const cream = document.documentElement.dataset.look === 'cream'; key.intensity = cream ? 2.6 : 2.2; floor.material.opacity = cream ? .22 : .35; };
   setLook(); addEventListener('lookchange', setLook);
@@ -425,7 +432,7 @@ const objs = { el: $('#play'), on: false };
       const vis = Math.abs(d) < .78; o.visible = vis; if (!vis) return;
       const out = clamp((Math.abs(d) - .32) / .46, 0, 1), e = out * out * (3 - 2 * out);
       o.scale.setScalar(b.s * (1 - e * .85)); o.position.y = b.y + Math.sin(t / 900 + k) * .06 - e * Math.sign(d) * 1.6;
-      o.rotation.y = b.ry + d * 2.6 + mx * .6 + (RM ? 0 : t / 6000); o.rotation.x = b.rx + e * .6 * Math.sign(d); o.rotation.z = b.rz; });
+      o.rotation.y = b.ry + d * 1.4 + mx * .5 + (RM ? 0 : Math.sin(t / 2600 + k) * .32); o.rotation.x = b.rx + e * .6 * Math.sign(d); o.rotation.z = b.rz; });
     R.render(S, cam);
   };
 }
@@ -486,7 +493,7 @@ const film = { el: $('#ground'), on: false };
 }
 
 /* one loop for everything */
-function frame(t) { hero.tick && hero.tick(t); window.splitTick && splitTick(t); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
+function frame(t) { hero.tick && hero.tick(t); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
 </body>
