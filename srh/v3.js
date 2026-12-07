@@ -25,26 +25,24 @@
   (function () {
     var sec = document.getElementById('uppal'); if (!sec) return;
     var fills = sec.querySelectorAll('.fl'), num = document.getElementById('up-n'), TARGET = 63;
-    var active = false, raf = 0, last = -1;
-    function paint() {
-      raf = 0;
-      /* not pinned any more (trackpad momentum made the pinned band feel stuck, then jump): animate as it travels up the screen */
-      var r = sec.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (innerHeight * 0.9 - r.top) / (innerHeight * 0.8)));
-      if (Math.abs(p - last) < 0.002) return; last = p;
-      var lights = Math.min(1, p / 0.45), seats = Math.min(1, Math.max(0, (p - 0.3) / 0.45));
+    function paint(p) {
+      var lights = Math.min(1, p / 0.45), seats = Math.min(1, Math.max(0, (p - 0.3) / 0.7));
       for (var i = 0; i < fills.length; i++) fills[i].classList.toggle('on', lights >= (i + 1) / fills.length - 0.001);
-      var pct = Math.round(seats * TARGET);
-      sec.style.setProperty('--fill', (seats * TARGET) + '%');
+      var e = 1 - Math.pow(1 - seats, 2), pct = Math.round(e * TARGET);
+      sec.style.setProperty('--fill', (e * TARGET) + '%');
       sec.style.setProperty('--lit', lights.toFixed(2));
       num.textContent = pct + '%';
       sec.classList.toggle('done', seats >= 1);
     }
-    function onScroll() { if (active && !raf) raf = requestAnimationFrame(paint); }
-    if (RM) { for (var i = 0; i < fills.length; i++) fills[i].classList.add('on'); sec.style.setProperty('--fill', TARGET + '%'); sec.style.setProperty('--lit', '1'); num.textContent = TARGET + '%'; sec.classList.add('done'); return; }
-    new IntersectionObserver(function (es) { active = es[0].isIntersecting; if (active) onScroll(); }, { rootMargin: '100px 0px' }).observe(sec);
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', function () { last = -1; onScroll(); }, { passive: true });
+    if (RM) { paint(1); return; }
+    paint(0);
+    /* timed, not scroll-tied (7 Dec): starts when the stadium drawing is mostly on screen, so the count is always seen */
+    var art = sec.querySelector('.up-art') || sec;
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return; o.disconnect();
+      var t0 = performance.now(), D = 2600;
+      (function step(t) { var k = Math.min(1, (t - t0) / D); paint(k); if (k < 1) requestAnimationFrame(step); })(t0);
+    }, { threshold: 0.6 }).observe(art);
   })();
 
   /* ===== orange reading bar along the top: fills as you scroll the page (6 Dec) ===== */
