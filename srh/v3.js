@@ -813,7 +813,6 @@
   var GAL = [
     ['media/photos/uppal-srh-kid.webp', 'At Uppal for a Sunrisers game, about 11 years ago', ''],
     ['media/photos/uppal-friend.webp', 'At Uppal with a friend, Sunrisers headband on', 'wide', '50% 45%'],
-    ['media/photos/uppal-kid-night.webp', 'At Uppal in the Sunrisers jersey, under the lights', '', '50% 40%'],
     ['media/photos/sport-india-2026.webp', 'Sport India Conference 2026, Vision 2036 panel, Bharat Mandapam', 'wide', '50% 40%'],
     ['media/photos/neel-shah.webp', 'With Neel Shah, CEO of Dream Sports Foundation, after his session at Masters’ Union', '', '50% 15%'],
     ['media/photos/viren-rasquinha.webp', 'With Viren Rasquinha, former India hockey captain, at Masters’ Union', ''],
