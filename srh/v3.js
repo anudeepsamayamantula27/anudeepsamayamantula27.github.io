@@ -47,6 +47,31 @@
     addEventListener('resize', function () { last = -1; onScroll(); }, { passive: true });
   })();
 
+  /* ===== Then vs Now (7 Dec): hover (laptops) or drag (phones) moves the divider; one sweep when it first shows ===== */
+  (function () {
+    var card = $('#tvn-card'); if (!card) return;
+    var h = $('.tvn-handle', card), x = 50, raf = 0, dragging = false, swept = false;
+    function set(v) { x = Math.max(0, Math.min(100, v)); if (!raf) raf = requestAnimationFrame(function () { raf = 0; card.style.setProperty('--x', x + '%'); h.setAttribute('aria-valuenow', Math.round(x)); }); }
+    function fromEvent(e) { var r = card.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+    var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    card.addEventListener('pointerdown', function (e) { dragging = true; swept = true; card.classList.add('drag'); try { card.setPointerCapture(e.pointerId); } catch (_) {} fromEvent(e); });
+    card.addEventListener('pointermove', function (e) { if (dragging || (fine && swept)) fromEvent(e); });
+    function up() { dragging = false; card.classList.remove('drag'); }
+    card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+    h.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { set(x - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(x + 5); e.preventDefault(); } });
+    if (RM) return;
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return; o.disconnect();
+      var t0 = performance.now(), D = 2200;
+      (function step(t) {
+        if (swept) return;
+        var k = Math.min(1, (t - t0) / D), v = k < 0.4 ? 50 + 38 * Math.sin(k / 0.4 * Math.PI / 2) : k < 0.8 ? 88 - 76 * ((k - 0.4) / 0.4) : 12 + 38 * ((k - 0.8) / 0.2);
+        card.style.setProperty('--x', v + '%');
+        if (k < 1) requestAnimationFrame(step); else { swept = true; x = 50; }
+      })(t0);
+    }, { threshold: 0.6 }).observe(card);
+  })();
+
   /* ===== orange reading bar along the top: fills as you scroll the page (6 Dec) ===== */
   (function () {
     var bar = document.createElement('div'); bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);

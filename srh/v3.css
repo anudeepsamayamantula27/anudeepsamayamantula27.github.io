@@ -1499,3 +1499,25 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .uppal{height:auto}
 .up-stick{position:relative;top:auto;height:auto;min-height:min(100vh,780px);padding:90px var(--pad) 60px}
 @media (max-width:760px){.uppal{height:auto}.up-stick{min-height:0;padding:70px var(--pad) 40px}}
+
+/* ===== Then vs Now (7 Dec) ===== */
+.tvn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(56px,8vw,110px) var(--pad);background:#07070a}
+.tvn-copy h2{font-size:clamp(40px,5.4vw,84px);line-height:.95;margin:10px 0 18px}
+.tvn-p{font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#d8d2cb;max-width:30ch;margin:0}
+.tvn-hint{margin-top:22px;font-size:11px;letter-spacing:.16em;color:var(--or)}
+.tvn-card{position:relative;width:100%;max-width:480px;justify-self:center;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(242,101,34,.35);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tvn-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.tvn-now{object-position:50% 18%}
+.tvn-then{object-position:100% 40%;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.tvn-handle{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;padding:0;border:0;background:var(--or);box-shadow:0 0 18px rgba(242,101,34,.8);cursor:ew-resize}
+.tvn-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--or);color:#fff;font:700 18px/46px system-ui,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5);letter-spacing:-2px}
+.tvn-handle:focus-visible span{outline:3px solid #fff;outline-offset:2px}
+.tvn-tag{position:absolute;top:14px;padding:6px 10px;border-radius:999px;font-size:10.5px;letter-spacing:.14em;background:rgba(10,10,11,.7);color:#fff;backdrop-filter:blur(4px);pointer-events:none}
+.tvn-t1{left:14px}.tvn-t2{right:14px;background:var(--or)}
+@media (max-width:760px){
+  .tvn{grid-template-columns:1fr;padding:56px var(--pad) 64px;gap:26px}
+  .tvn-card{max-width:none}
+}
+/* line the two faces up (centre ~50%/38%, same size) */
+.tvn-then{object-position:70% 40%;transform-origin:50% 45%;transform:translateY(-7%) scale(1.15)}
+.tvn-now{transform-origin:56% 24%;transform:translate(0%,7.5%) scale(1.33)}
