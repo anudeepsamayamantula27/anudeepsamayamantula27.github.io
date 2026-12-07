@@ -16,16 +16,13 @@
 <link rel="preload" href="fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/srh/fonts/fonts.css">
 <script>window.goatcounter={path:function(p){return p.replace(/([?&])v=\d+&?/,'$1').replace(/[?&]$/,'');}};
-(function(){var q=new URLSearchParams(location.search).get('look'),s;try{s=localStorage.getItem('ag-look')}catch(_){};var l=q||s;if(/^(red|blue|orange|cream)$/.test(l||''))document.documentElement.dataset.look=l;})();</script>
+</script>
 <script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 @font-face{font-family:'DM Sans';src:url(fonts/dmsans.woff) format('woff');font-weight:100 1000;font-display:swap}
 @font-face{font-family:'Crimson';src:url(fonts/crimson-italic.woff) format('woff');font-style:italic;font-weight:400;font-display:swap}
 :root{--disp:Anton,Impact,sans-serif;--serif:Crimson,Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,sans-serif;--mono:'Space Mono',ui-monospace,monospace;--pad:clamp(18px,4vw,56px)}
-html[data-look=red]{--bg:#0a0405;--bg2:#150708;--ink:#f6ebe7;--mut:#b39a94;--ac:#ff3b2f;--ac2:#ff9a8a;--line:rgba(255,80,60,.18);--card:rgba(255,255,255,.035);--c0:#1c0607;--c1:#140405;--c2:#240809;--c3:#170506;--c4:#0f0304;--glow:rgba(255,40,30,.35)}
-html[data-look=blue]{--bg:#040817;--bg2:#08102a;--ink:#ecf1ff;--mut:#8f9cc0;--ac:#3f7dff;--ac2:#8fd3ff;--line:rgba(90,140,255,.2);--card:rgba(255,255,255,.04);--c0:#071538;--c1:#05203f;--c2:#0c1240;--c3:#062a3d;--c4:#0b0b2e;--glow:rgba(60,120,255,.4)}
 html[data-look=orange]{--bg:#0a0a0b;--bg2:#131314;--ink:#f4efe8;--mut:#a39c95;--ac:#f26522;--ac2:#ffb37a;--line:rgba(242,101,34,.2);--card:rgba(255,255,255,.04);--c0:#1b1009;--c1:#121213;--c2:#1f1409;--c3:#0f1013;--c4:#18110c;--glow:rgba(242,101,34,.35)}
-html[data-look=cream]{--bg:#f1ebe0;--bg2:#e8e0d2;--ink:#151311;--mut:#6c645b;--ac:#e0482b;--ac2:#1f6f5c;--line:rgba(21,19,17,.14);--card:rgba(255,255,255,.55);--c0:#f4d6c0;--c1:#dbe6d8;--c2:#f3e0b0;--c3:#d6dbef;--c4:#f0cfcb;--glow:rgba(224,72,43,.25)}
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);scroll-behavior:auto}
 body{margin:0;font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg);transition:background .6s,color .6s}
@@ -43,7 +40,6 @@ img{display:block;max-width:100%}
 .links a{font:600 13px/1 var(--sans);text-decoration:none;padding:9px 14px;border-radius:999px;color:var(--mut);transition:.25s}
 .links a:hover{color:var(--ink);background:var(--card)}
 .cta{font:700 13px/1 var(--sans);text-decoration:none;padding:12px 18px;border-radius:999px;background:var(--ac);color:#fff;white-space:nowrap;box-shadow:0 10px 30px -10px var(--glow)}
-html[data-look=cream] .cta{color:#fff}
 /* look switcher (review only) */
 .looks{position:fixed;left:var(--pad);bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line)}
 .looks span{font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-right:2px}
@@ -122,7 +118,6 @@ html[data-look=cream] .cta{color:#fff}
 .wk h4{margin:8px 0 0;font:600 clamp(18px,1.5vw,22px)/1.2 var(--sans);letter-spacing:-.01em}
 .wk .res{display:flex;align-items:baseline;gap:10px;margin-top:12px}
 .wk .res b{font:400 clamp(34px,3vw,46px)/1 var(--disp);color:var(--ac2)}
-html[data-look=cream] .wk .res b{color:#ffd9c9}
 .wk .res span{font-size:13px;opacity:.85;line-height:1.3}
 .wk .go{position:absolute;top:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;font-size:18px;transition:.3s}
 .wk:hover .go{background:var(--ac)}
@@ -205,6 +200,57 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
 .xl span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink);margin-top:6px}
 @media (max-width:860px){.fx-row{grid-template-columns:1fr}.fx{height:auto;width:100%;aspect-ratio:.9}.suit-grid{grid-template-columns:1fr}.suit-stage{height:70vh;order:-1}.scard{min-height:0}.xl{width:150px}.xl b{font-size:20px}.xl span{font-size:12px}.xb-head{top:80px;right:var(--pad)}}
 
+/* rolling role word */
+.roll{display:inline-block;height:1.08em;overflow:hidden;vertical-align:bottom;position:relative}
+.roll span{display:block;color:var(--ac);font-weight:700;transition:transform .7s cubic-bezier(.7,0,.2,1);white-space:nowrap}
+/* name wall (cut-out in front of a giant name) */
+.wall{position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) var(--pad) clamp(60px,8vw,110px);background:var(--bg)}
+.wall-name{position:absolute;left:50%;top:clamp(40px,7vw,90px);transform:translateX(-50%);font:400 clamp(120px,24vw,400px)/.82 var(--disp);text-transform:uppercase;color:var(--ac);white-space:nowrap;letter-spacing:-.01em;will-change:transform}
+.wall-in{position:relative;display:grid;grid-template-columns:1fr minmax(260px,420px) 1fr;align-items:end;gap:24px;min-height:min(86vh,820px)}
+.wall-cut{position:relative;z-index:2;align-self:end}
+.wall-cut img{width:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.wall-l{z-index:3;align-self:center}
+.wall-l h2{margin:0;font:400 clamp(40px,5vw,78px)/.92 var(--disp);text-transform:uppercase}
+.wall-l h2 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--ac)}
+.wall-l p{color:var(--mut);margin:16px 0 0;max-width:340px;line-height:1.55}
+.wall-r{z-index:3;align-self:center;display:grid;gap:12px}
+.stat{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(20px);opacity:0;transition:.8s cubic-bezier(.2,.8,.2,1)}
+.stat.hot{background:var(--ac);border-color:var(--ac)}
+.stat.hot b,.stat.hot small{color:#fff}
+.stat b{display:block;font:400 clamp(36px,3.4vw,52px)/1 var(--disp);color:var(--ac)}
+.stat small{display:block;color:var(--mut);margin-top:6px;font-size:13.5px}
+.wall.in .stat{transform:none;opacity:1}
+.wall.in .stat:nth-child(2){transition-delay:.12s}.wall.in .stat:nth-child(3){transition-delay:.24s}.wall.in .stat:nth-child(4){transition-delay:.36s}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px;perspective:1600px}
+.door{position:relative;height:min(62vh,520px);border-radius:180px 180px 14px 14px;background:#0d0d0f;border:1px solid var(--line);overflow:hidden;cursor:pointer;outline:none}
+.door .in{position:absolute;inset:0;padding:30px 22px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%)}
+.door .in h4{margin:0;font:400 clamp(26px,2.2vw,34px)/1 var(--disp);text-transform:uppercase}
+.door .in p{color:var(--mut);font-size:14px;line-height:1.5;margin:10px 0 0}
+.door .in b{display:block;font:400 34px/1 var(--disp);color:var(--ac);margin-top:14px}
+.door .in small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.door .leaf{position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.6,0,.2,1);background:linear-gradient(160deg,#2a1a10,#130c08 60%);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);box-shadow:inset 0 0 0 14px #160e09,inset 0 0 0 15px color-mix(in srgb,var(--ac) 25%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backface-visibility:hidden}
+.door .leaf .plate{font:400 15px/1 var(--mono);letter-spacing:.2em;padding:10px 14px;border-radius:8px;background:var(--ac);color:#fff}
+.door .leaf .ttl{font:400 clamp(22px,1.9vw,30px)/1 var(--disp);text-transform:uppercase;text-align:center;padding:0 18px}
+.door .leaf .knob{position:absolute;right:22px;top:56%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd2b0,var(--ac) 60%,#6b2a0b);box-shadow:0 0 18px var(--glow)}
+.door .leaf .hint{position:absolute;bottom:22px;font:400 10px/1 var(--mono);letter-spacing:.2em;color:var(--mut)}
+.door:hover .leaf,.door.open .leaf{transform:rotateY(-105deg)}
+/* back in time */
+.tt{position:relative;height:420vh}
+.tt-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:0 var(--pad)}
+.tt-year{font:400 clamp(130px,22vw,330px)/.8 var(--disp);color:var(--ac);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tt-l .mono{color:var(--mut)}
+.tt-l h2{margin:0 0 10px;font:400 clamp(30px,3vw,46px)/1 var(--sans);font-weight:600;letter-spacing:-.02em}
+.tt-card{position:relative;min-height:240px}
+.tt-c{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateY(24px);transition:opacity .15s,transform .15s}
+.tt-c.on{opacity:1;transform:none;transition:opacity .5s .1s,transform .7s .1s cubic-bezier(.2,.8,.2,1)}
+.tt-c b{display:block;font:400 clamp(34px,3.4vw,54px)/.95 var(--disp);text-transform:uppercase}
+.tt-c p{color:var(--mut);font-size:16px;line-height:1.55;margin:12px 0 0;max-width:440px}
+.tt-c .chips div{min-width:120px}
+.tt-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;height:2px;background:var(--line)}
+.tt-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ac);width:0}
+@media (max-width:860px){.wall-in{grid-template-columns:1fr;min-height:0}.wall-cut{max-width:340px;margin:0 auto;order:2}.wall-l{order:1}.wall-r{order:3;grid-template-columns:1fr 1fr}.doors{grid-template-columns:1fr 1fr}.door{height:340px}.tt-stage{grid-template-columns:1fr;align-content:center;gap:10px}.tt-year{font-size:clamp(110px,34vw,180px)}.tt-card{min-height:260px}}
+
 /* reveal */
 [data-rv]{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 [data-rv].in{opacity:1;transform:none}
@@ -224,10 +270,9 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
 <body>
 <nav class="nav">
   <a class="logo" href="#top" aria-label="Anudeep Gupta, back to top">AG</a>
-  <div class="links"><a href="#story">Story</a><a href="#suit">The suit</a><a href="#play">Positions</a><a href="#work">Work</a><a href="#ground">On the ground</a><a href="#talk">Contact</a></div>
+  <div class="links"><a href="#story">Story</a><a href="#suit">The suit</a><a href="#play">Positions</a><a href="#work">Work</a><a href="#doors">For you</a><a href="#numbers">Timeline</a><a href="#talk">Contact</a></div>
   <a class="cta" href="https://calendar.app.google/GHTx8vktZ8kw6CNe8" target="_blank" rel="noopener">Book a call</a>
 </nav>
-<div class="looks" aria-label="Choose a look"><span>Look</span><button data-l="red" style="background:#ff3b2f" title="Cinematic red"></button><button data-l="blue" style="background:#3f7dff" title="Electric blue"></button><button data-l="orange" style="background:#f26522" title="Black and orange"></button><button data-l="cream" style="background:#efe5d4;box-shadow:inset 0 0 0 5px #e0482b" title="Warm editorial"></button></div>
 
 <main id="top">
 <!-- 1 · hero: name inside a turning ring of photos -->
@@ -235,10 +280,25 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
   <div class="hero-stage">
     <canvas id="ring" aria-hidden="true"></canvas>
     <div class="hero-copy" id="hcopy">
-      <h1 class="h1"><span class="serif">I’m Anudeep.</span>A sports <b>marketer.</b></h1>
+      <h1 class="h1"><span class="serif">I’m Anudeep.</span>I’m a <span class="roll" id="roll"><span>sports marketer.</span><span>fan builder.</span><span>event operator.</span><span>esports organiser.</span><span>founder.</span></span></h1>
       <p>Fan growth, partnerships, Founder’s Office. Ex-research consultant, now at Masters’ Union.</p>
     </div>
     <div class="scrollcue mono">Scroll<i></i></div>
+  </div>
+</section>
+
+<!-- 1b · name wall -->
+<section class="wall" id="wall">
+  <div class="wall-name" id="wname">Anudeep</div>
+  <div class="wall-in">
+    <div class="wall-l"><p class="eyebrow mono">Hyderabad → Gurugram</p><h2>Sports marketing <em>&amp;</em> fan growth.</h2><p>I find out what fans actually do, then build the plan, the event and the numbers around it.</p></div>
+    <div class="wall-cut"><img src="img/cutout.webp" alt="Anudeep, arms crossed, in an orange cricket jersey"></div>
+    <div class="wall-r">
+      <div class="stat hot"><b>3 yrs</b><small>research consulting, 55+ reports</small></div>
+      <div class="stat"><b>10,500</b><small>athletes at HYROX Delhi; I ran the MU zone</small></div>
+      <div class="stat"><b>353</b><small>fans surveyed for one idea</small></div>
+      <div class="stat"><b>1 of 8</b><small>SMG core committee, from ~500 students</small></div>
+    </div>
   </div>
 </section>
 
@@ -302,6 +362,19 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
   </div>
 </section>
 
+<!-- 6b · what I'd do for you, behind the doors -->
+<section class="sec" id="doors">
+  <p class="eyebrow mono" data-rv>What I can do for your team</p>
+  <h2 class="big" data-rv>Magic happens <span class="serif ac">behind the doors.</span></h2>
+  <p class="lede" data-rv>Hover or tap a door.</p>
+  <div class="doors" id="drs">
+    <div class="door" tabindex="0"><div class="in"><h4>Fan growth</h4><p>Find out how fans really follow you, then design the community, events and content that keep them all year.</p><b>353</b><small>fans surveyed in a week</small></div><div class="leaf"><span class="plate">01</span><span class="ttl">Fan growth</span><i class="knob"></i><span class="hint">OPEN</span></div></div>
+    <div class="door" tabindex="0"><div class="in"><h4>Go-to-market</h4><p>Launch a product, a jersey or a season: who buys, where, at what price, and how we’ll know it worked.</p><b>₹5L+</b><small>store sales in 6 weeks, from zero</small></div><div class="leaf"><span class="plate">02</span><span class="ttl">Go-to-market</span><i class="knob"></i><span class="hint">OPEN</span></div></div>
+    <div class="door" tabindex="0"><div class="in"><h4>Research &amp; strategy</h4><p>Market sizing, competitor teardown and go-to-market, written so a decision-maker can act on page one.</p><b>55+</b><small>market reports at TBRC</small></div><div class="leaf"><span class="plate">03</span><span class="ttl">Research &amp; strategy</span><i class="knob"></i><span class="hint">OPEN</span></div></div>
+    <div class="door" tabindex="0"><div class="in"><h4>Founder’s Office</h4><p>Own the messy middle: turn a goal into a plan, run the pilot, track the numbers, fix what breaks.</p><b>2</b><small>businesses built from zero</small></div><div class="leaf"><span class="plate">04</span><span class="ttl">Founder’s Office</span><i class="knob"></i><span class="hint">OPEN</span></div></div>
+  </div>
+</section>
+
 <!-- 5 · film strip -->
 <section class="film" id="ground">
   <div class="film-stage" id="fstage">
@@ -310,17 +383,12 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
   </div>
 </section>
 
-<!-- 6 · numbers + journey -->
-<section class="sec" id="numbers">
-  <p class="eyebrow mono" data-rv>The record</p>
-  <h2 class="big" data-rv>Numbers that <span class="serif ac">held up.</span></h2>
-  <div class="nums" id="liq"></div>
-  <div class="time" data-rv>
-    <div><span class="mono ac">2017</span><b>Class X</b><small>A perfect 10/10, one of 9 in the school</small></div>
-    <div><span class="mono ac">2019–22</span><b>ICFAI BBA</b><small>CGPA 9.75, top 5% of 650+; ran esports for TITANS IBS</small></div>
-    <div><span class="mono ac">2022–25</span><b>TBRC</b><small>Associate consultant; 55+ reports, a new $10K product</small></div>
-    <div><span class="mono ac">2026</span><b>Masters’ Union</b><small>Sports Management &amp; Gaming, founding cohort; ₹5.5L scholarship</small></div>
-    <div><span class="mono ac">Now</span><b>Your team?</b><small>Full-time or internship: marketing, partnerships, fan growth, Founder’s Office</small></div>
+<!-- 7 · let's go back in time -->
+<section class="tt" id="numbers">
+  <div class="tt-stage">
+    <div class="tt-l"><p class="mono">Let’s go back in time</p><div class="tt-year" id="tty">2026</div></div>
+    <div class="tt-card" id="ttc"></div>
+    <div class="tt-bar"><i id="ttb"></i></div>
   </div>
 </section>
 
@@ -339,11 +407,6 @@ html[data-look=cream] .wk .res b{color:#ffd9c9}
 </main>
 <footer class="foot"><span>© 2026 Anudeep Gupta Samayamantula. Designed and built by a Hyderabadi.</span><span>Also see: <a href="/srh/">my plan for the Sunrisers group →</a></span></footer>
 
-<script>
-/* look switcher */
-(function(){var bs=document.querySelectorAll('.looks button');function mark(){var l=document.documentElement.dataset.look;bs.forEach(function(b){b.classList.toggle('on',b.dataset.l===l);});}
-bs.forEach(function(b){b.onclick=function(){document.documentElement.dataset.look=b.dataset.l;try{localStorage.setItem('ag-look',b.dataset.l)}catch(_){};var u=new URL(location);u.searchParams.set('look',b.dataset.l);history.replaceState(null,'',u);mark();dispatchEvent(new Event('lookchange'));};});mark();})();
-</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -733,12 +796,31 @@ const film = { el: $('#ground'), on: false };
       f.style.transform = `translate3d(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px,${q.z.toFixed(0)}px) rotateY(${q.ry.toFixed(1)}deg) rotateZ(${q.rz.toFixed(1)}deg)`; f.style.opacity = o.toFixed(2); } };
 }
 
-/* ================= 6 · LIQUID NUMBERS ================= */
+/* ================= rolling role word ================= */
+{ const r = $('#roll'); if (r) { const items = [...r.children]; let i = 0; const h = () => r.getBoundingClientRect().height;
+  setInterval(() => { if (RM) return; i = (i + 1) % items.length; items.forEach(s => s.style.transform = `translateY(${-i * h()}px)`); }, 2300); } }
+/* ================= name wall ================= */
+const wall = { el: $('#wall') };
+{ const nm = $('#wname'); new IntersectionObserver(e => { if (e[0].isIntersecting) wall.el.classList.add('in'); }, { threshold: .25 }).observe(wall.el);
+  wall.tick = () => { const r = wall.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = (innerHeight - r.top) / (innerHeight + r.height); nm.style.transform = `translateX(calc(-50% + ${(k - .5) * -14}vw))`; }; }
+/* ================= doors ================= */
+$$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.addEventListener('click', t); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }); });
+/* ================= back in time ================= */
+const tt = { el: $('#numbers') };
 {
-  const L = [['3 yrs', 'research consulting at TBRC', 62], ['55+', 'market reports written and QC’d', 78], ['9.75', 'CGPA at ICFAI, top 5% of 650+', 92], ['U19', 'national badminton for Telangana', 70]];
-  const box = $('#liq'); box.innerHTML = L.map(([b, s, f]) => `<div class="liq" style="--f:${f}%"><div class="w"></div><b>${b}</b><span>${s}</span></div>`).join('');
-  const lo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); lo.unobserve(e.target); } }), { threshold: .4 });
-  $$('.liq').forEach(x => lo.observe(x));
+  const Y = [
+    [2026, 'Masters’ Union', 'Founding cohort of Sports Management & Gaming, on a ₹5.5L scholarship. Ran the MU zone at HYROX Delhi, built The Better Store, co-founding Voltix.', [['10,500', 'athletes at HYROX'], ['₹5L+', 'store sales in 6 weeks']]],
+    [2025, 'Research, shipped', 'Wrapped nearly 3 years at The Business Research Company: 55+ reports and a database I proposed that became a new product.', [['55+', 'market reports'], ['12 × $10K', 'clients for my product']]],
+    [2022, 'Graduated, hired', 'BBA from ICFAI Business School, top 5% of 650+, then straight into research consulting as an associate consultant.', [['9.75', 'CGPA'], ['7 → 2–3', 'days per report, later']]],
+    [2020, 'In-game leader', 'Led TITANS IBS: 1st in a Valorant tournament, 2nd in Counter-Strike, then, as event coordinator, ran 10+ tournaments.', [['1st', 'Valorant'], ['9 → 40', 'sign-ups per event']]],
+    [2019, 'Business school', 'Class XII at 90.5%, then ICFAI Business School on a merit scholarship.', [['90.5%', 'Class XII'], ['₹3.3L', 'merit scholarship']]],
+    [2017, 'The start', 'A perfect 10/10 in Class X, one of nine with a perfect score, while playing national-level badminton and training in Kung Fu.', [['10/10', 'Class X CGPA'], ['U19', 'national badminton']]]
+  ];
+  const card = $('#ttc'); card.innerHTML = Y.map(([y, h, p, c]) => `<div class="tt-c"><b>${h}</b><p>${p}</p><div class="chips">${c.map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join('')}</div></div>`).join('');
+  const cs = $$('#ttc .tt-c'), yr = $('#tty'), bar = $('#ttb'); let cur = -1, shown = 2026, pS = 0;
+  tt.tick = () => { const r = tt.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; pS = lerp(pS, prog(tt.el), ek(.14));
+    const f = pS * (Y.length - .001), i = Math.floor(f); if (i !== cur) { cur = i; cs.forEach((c, k) => c.classList.toggle('on', k === i)); }
+    const target = Y[i][0], next = Y[Math.min(Y.length - 1, i + 1)][0], frac = clamp((f - i - .7) / .3, 0, 1); shown = Math.round(lerp(target, next, frac)); yr.textContent = shown; bar.style.width = (pS * 100).toFixed(1) + '%'; };
 }
 
 /* ================= 7 · LETTERS THAT TURN TO THE CURSOR ================= */
@@ -751,7 +833,7 @@ const film = { el: $('#ground'), on: false };
 
 /* one loop for everything */
 let lastT = 0;
-function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
+function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); wall.tick && wall.tick(); tt.tick && tt.tick(); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
 </body>
