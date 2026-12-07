@@ -1513,3 +1513,5 @@ html.xfer-pre::after{content:"";position:fixed;inset:0;z-index:10000;background:
 html.xfer-leaving main{transition:transform .62s cubic-bezier(.65,0,.25,1),filter .62s;transform:perspective(1400px) translateZ(-180px) rotateY(7deg);filter:brightness(.55)}
 html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 @keyframes xfer-arr{from{transform:perspective(1400px) translateZ(-200px) rotateY(-7deg);opacity:.35}to{transform:none;opacity:1}}
+.ts-acts{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:760px){.ts-acts{width:100%}.ts-acts .btn{flex:1 1 100%;justify-content:center;text-align:center}}
