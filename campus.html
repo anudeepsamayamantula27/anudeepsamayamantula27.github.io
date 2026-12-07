@@ -427,6 +427,7 @@ function frame(now) {
   HS.forEach((b, i) => { tmp.copy(STOPS[i].v.mark).project(cam); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.02 && Math.abs(tmp.y) < 1.02 && i !== cur; b.style.opacity = vis ? .92 : 0; b.style.pointerEvents = vis ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px,${(-tmp.y * .5 + .5) * innerHeight}px)`; });
   requestAnimationFrame(frame);
 }
+window.__c = { R, S, cam, get composer() { return composer; }, set composer(v) { composer = v; } };
 ui();
 S.traverse(o => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) R.initTexture(m.map); }); });
 (R.compileAsync ? R.compileAsync(S, cam) : Promise.resolve(R.compile(S, cam))).catch(() => {}).then(() => {
