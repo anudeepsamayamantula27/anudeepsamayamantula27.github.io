@@ -67,7 +67,7 @@ const $ = s => document.querySelector(s);
 const MOB = innerWidth < 761;
 const cv = $('#c');
 let R;
-try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !MOB, powerPreference: 'high-performance' }); }
+try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !MOB, powerPreference: 'high-performance', preserveDrawingBuffer: true }); }
 catch (e) { $('#load').innerHTML = 'This browser can’t show 3D. <a href="./#fixtures" style="color:#fff;margin-left:8px">Back to the plan</a>'; throw e; }
 R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 2));
 R.setSize(innerWidth, innerHeight);
@@ -264,6 +264,7 @@ function frame(now) {
   HS.forEach((b, i) => { tmp.copy(STOPS[i].mark).project(cam); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05; b.style.opacity = vis ? (i === cur ? 1 : .85) : 0; b.style.pointerEvents = vis ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px,${(-tmp.y * .5 + .5) * innerHeight}px)`; });
   requestAnimationFrame(frame);
 }
+window.__night = { R, S, cam };
 ui(); requestAnimationFrame(t => { go(0); frame(t); setTimeout(() => $('#load').classList.add('gone'), 350); });
 </script>
 </body>
