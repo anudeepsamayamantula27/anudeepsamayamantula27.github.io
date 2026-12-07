@@ -66,8 +66,11 @@
 import * as THREE from 'three';
 
 const $ = s => document.querySelector(s);
-/* draw signs only after the site fonts are ready, so wall text uses Anton / Bricolage, not a heavy fallback */
+/* site fonts first, so every sign is drawn in Anton / Bricolage */
 await Promise.race([Promise.all(['400 64px Anton', '600 40px "Bricolage Grotesque"', '400 20px "Space Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const [CREST, JERSEY, UP1, UP2, UP3] = await Promise.all(['media/night/srh-crest.webp', 'media/night/jersey-front.webp', 'media/night/uppal-1.webp', 'media/night/uppal-2.webp', 'media/night/uppal-3.webp'].map(loadImg));
+
 const MOB = innerWidth < 761;
 const cv = $('#c');
 let R;
@@ -81,156 +84,209 @@ R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
 const S = new THREE.Scene();
 S.background = new THREE.Color(0x0b0a0a);
 S.fog = new THREE.Fog(0x0b0a0a, 26, 52);
-const cam = new THREE.PerspectiveCamera(MOB ? 72 : 56, innerWidth / innerHeight, 0.1, 120);
+const cam = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.1, 120);
 
-const OR = 0xf26522;
+const OR = 0xf26522, ORs = '#f26522';
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .82, metalness: 0 }, o));
 const glow = c => new THREE.MeshBasicMaterial({ color: c });
 function add(geo, m, x, y, z, ry = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.y = ry; S.add(o); return o; }
 const box = (w, h, d, m, x, y, z, ry) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, ry);
 
-/* ---------- canvas textures for signs ---------- */
+/* ---------- textures: canvas is always the same shape as the sign, drawn at 2x, so text is sharp, not stretched ---------- */
 const ANISO = R.capabilities.getMaxAnisotropy();
-function tex(draw, w = 1024, h = 512) {
-  const k = 2; const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d'); g.scale(k, k); draw(g, w, h);
+function tex(draw, w, h) {
+  const k = 2, c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext('2d'); g.scale(k, k); draw(g, w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t;
 }
-const F = (wt, px) => px < 44 ? `600 ${px}px "Bricolage Grotesque", system-ui, sans-serif` : `400 ${px}px Anton, Impact, sans-serif`;
-function textSign(lines, { bg = '#0d0b0a', border = '#f26522', w = 1024, h = 512 } = {}) {
-  return tex((g, W, H) => {
-    g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    if (border) { g.strokeStyle = border; g.lineWidth = H * .035; g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, W - g.lineWidth, H - g.lineWidth); }
-    const tot = lines.reduce((a, l) => a + l[1] * H * 1.15, 0); let y = (H - tot) / 2;
-    g.textAlign = 'center'; g.textBaseline = 'top';
-    for (const [t, sz, col, wt] of lines) { const px = Math.round(sz * H); g.font = F(wt || 400, px); try { g.letterSpacing = (px < 44 ? px * .08 : px * .02) + 'px'; } catch (_) {} g.fillStyle = col || '#fff'; g.fillText(t, W / 2, y); y += sz * H * 1.15; }
-  }, w, h);
+const DISP = px => `400 ${px}px Anton, Impact, sans-serif`, BODY = (px, w = 600) => `${w} ${px}px "Bricolage Grotesque", system-ui, sans-serif`;
+function txt(g, s, x, y, font, col, ls = 0, align = 'center') { g.font = font; g.fillStyle = col; g.textAlign = align; g.textBaseline = 'middle'; try { g.letterSpacing = ls + 'px'; } catch (_) {} g.fillText(s, x, y); try { g.letterSpacing = '0px'; } catch (_) {} }
+function fitDisp(g, s, maxW, px) { g.font = DISP(px); while (g.measureText(s).width > maxW && px > 10) { px -= 2; g.font = DISP(px); } return px; }
+function crest(g, x, y, w) { if (CREST) g.drawImage(CREST, x - w / 2, y - w * .376, w, w * .752); }
+/* a sign: wm x hm metres, 512 px per metre of width */
+function sign(wm, hm, draw, x, y, z, ry = 0) {
+  const W = 512 * wm, H = 512 * hm; const t = tex((g) => draw(g, W, H), W, H);
+  return add(new THREE.PlaneGeometry(wm, hm), new THREE.MeshBasicMaterial({ map: t, transparent: true }), x, y, z, ry);
 }
-function plane(t, w, h, x, y, z, ry = 0, basic = true) {
-  return add(new THREE.PlaneGeometry(w, h), basic ? new THREE.MeshBasicMaterial({ map: t }) : mat(0xffffff, { map: t }), x, y, z, ry);
-}
+const panelBg = (g, W, H, border = true) => { g.fillStyle = '#0d0b0a'; g.fillRect(0, 0, W, H); if (border) { g.strokeStyle = ORs; g.lineWidth = Math.min(W, H) * .035; g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, W - g.lineWidth, H - g.lineWidth); } };
 
 /* ---------- the room: 30 x 20 m, 6 m high ---------- */
-const floorT = tex((g, W, H) => { g.fillStyle = '#1b1715'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 2; for (let i = 0; i <= W; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.stroke(); } for (let j = 0; j <= H; j += 64) { g.beginPath(); g.moveTo(0, j); g.lineTo(W, j); g.stroke(); } }, 1024, 1024);
+const floorT = tex((g, W, H) => { g.fillStyle = '#1b1715'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 2; for (let i = 0; i <= W; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.stroke(); } for (let j = 0; j <= H; j += 64) { g.beginPath(); g.moveTo(0, j); g.lineTo(W, j); g.stroke(); } }, 512, 512);
 floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(3, 2);
 add(new THREE.PlaneGeometry(30, 20), mat(0xffffff, { map: floorT, roughness: .55 }), 0, 0, 0).rotation.x = -Math.PI / 2;
 const wallM = mat(0x16120f);
 box(30, 6, .3, wallM, 0, 3, -10); box(.3, 6, 20, wallM, -15, 3, 0); box(.3, 6, 20, wallM, 15, 3, 0); box(30, 6, .3, wallM, 0, 3, 10);
 add(new THREE.PlaneGeometry(30, 20), mat(0x0e0c0b), 0, 6, 0).rotation.x = Math.PI / 2;
-/* orange LED strips along the top of the walls + an orange walkway */
+/* Orange Army stripes along the bottom of every wall */
+const stripeT = tex((g, W, H) => { g.fillStyle = '#121010'; g.fillRect(0, 0, W, H); g.fillStyle = ORs; for (let x = -H; x < W + H; x += 46) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + 20, H); g.lineTo(x + 20 + H, 0); g.lineTo(x + H, 0); g.closePath(); g.fill(); } g.fillStyle = ORs; g.fillRect(0, 0, W, 4); }, 1024, 64);
+stripeT.wrapS = THREE.RepeatWrapping;
+function stripe(len, x, z, ry) { const t = stripeT.clone(); t.needsUpdate = true; t.repeat.set(len / 8, 1); add(new THREE.PlaneGeometry(len, .5), new THREE.MeshBasicMaterial({ map: t }), x, .25, z, ry); }
+stripe(30, 0, -9.84, 0); stripe(30, 0, 9.84, Math.PI); stripe(20, -14.84, 0, Math.PI / 2); stripe(20, 14.84, 0, -Math.PI / 2);
+/* LED strips + walkway */
 const led = glow(OR);
 box(30, .08, .08, led, 0, 5.7, -9.8); box(30, .08, .08, led, 0, 5.7, 9.8); box(.08, .08, 20, led, -14.8, 5.7, 0); box(.08, .08, 20, led, 14.8, 5.7, 0);
 for (let i = 0; i < 9; i++) box(.9, .02, .12, mat(OR, { emissive: OR, emissiveIntensity: .5 }), -9 + i * 2.2, .011, 8.2 - i * .35);
+/* bunting: orange and black flags strung across the room */
+const flagGeo = new THREE.BufferGeometry(); flagGeo.setAttribute('position', new THREE.Float32BufferAttribute([-.22, 0, 0, .22, 0, 0, 0, -.42, 0], 3)); flagGeo.computeVertexNormals();
+const flagO = new THREE.MeshBasicMaterial({ color: OR, side: THREE.DoubleSide }), flagK = new THREE.MeshBasicMaterial({ color: 0x151515, side: THREE.DoubleSide }), flagW = new THREE.MeshBasicMaterial({ color: 0xf3ece2, side: THREE.DoubleSide });
+for (const z of [-6.5, -2, 2.5, 7]) { for (let i = 0; i < 46; i++) { const x = -14 + i * .62, sag = .55 * Math.sin(Math.PI * i / 45); const f = add(flagGeo, [flagO, flagK, flagO, flagW][i % 4], x, 5.5 - sag, z); f.rotation.y = .08; } }
 
 /* ---------- lights ---------- */
-S.add(new THREE.HemisphereLight(0xffe4d2, 0x1a120d, .55));
-const amb = new THREE.AmbientLight(0xffffff, .18); S.add(amb);
-[[-10, 5, 6, 0xffb27a], [0, 5, 0, 0xffd2b0], [10, 5, -1, 0xffb27a], [-11, 5, -3, 0xffc9a0], [9, 5, 7, 0xffb27a], [0, 5, -6, 0xff8a4a]].forEach(([x, y, z, c]) => { const l = new THREE.PointLight(c, 38, 16, 1.6); l.position.set(x, y, z); S.add(l); });
+S.add(new THREE.HemisphereLight(0xffe4d2, 0x1a120d, .6));
+S.add(new THREE.AmbientLight(0xffffff, .18));
+[[-10, 5, 6, 0xffb27a], [0, 5, 0, 0xffd2b0], [10, 5, -1, 0xffb27a], [-11, 5, -3, 0xffc9a0], [9, 5, 7, 0xffb27a], [0, 5, -6, 0xff8a4a], [-11, 4, 2, 0xffc9a0]].forEach(([x, y, z, c]) => { const l = new THREE.PointLight(c, 38, 16, 1.6); l.position.set(x, y, z); S.add(l); });
 const screenLight = new THREE.PointLight(0x9fd8a8, 30, 18, 1.5); screenLight.position.set(0, 3, -7.5); S.add(screenLight);
 
-/* ---------- STOP 2: the big screen ---------- */
-box(11, 6.3, .3, mat(0x050505), 0, 3.3, -9.75);
-const screenT = tex((g, W, H) => {
+/* ---------- STOP 2: the big screen + SRH crests either side ---------- */
+box(10.2, 5.9, .3, mat(0x050505), 0, 3.05, -9.75);
+const screen = sign(9.6, 5.4, (g, W, H) => {
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0e2a17'); gr.addColorStop(1, '#1f5a2c'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#2f7a3d'; g.beginPath(); g.ellipse(W / 2, H * .66, W * .44, H * .32, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#c9b98a'; g.fillRect(W / 2 - 18, H * .46, 36, H * .38);
-  g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(0, 0, W, H * .2);
-  g.fillStyle = '#f26522'; g.fillRect(0, H * .2, W, 8);
-  g.textAlign = 'left'; g.textBaseline = 'middle';
-  g.fillStyle = '#e8352b'; g.beginPath(); g.arc(46, H * .1, 12, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#fff'; g.font = F(800, 30); g.fillText('LIVE · SA20', 70, H * .1);
-  g.textAlign = 'center'; g.font = F(800, 46); g.fillText('SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W / 2 + 60, H * .1);
-  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(W * .3, H * .86, W * .4, H * .1);
-  g.fillStyle = '#ffb07a'; g.font = F(700, 32); g.fillText('WATCHED TOGETHER IN HYDERABAD', W / 2, H * .91);
-}, 2048, 1152);
-plane(screenT, 10.4, 5.85, 0, 3.3, -9.58);
-box(10.4, .12, .2, led, 0, .35, -9.5);
+  g.fillStyle = '#2f7a3d'; g.beginPath(); g.ellipse(W / 2, H * .64, W * .44, H * .31, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#c9b98a'; g.fillRect(W / 2 - 22, H * .45, 44, H * .36);
+  g.fillStyle = 'rgba(0,0,0,.75)'; g.fillRect(0, 0, W, H * .17); g.fillStyle = ORs; g.fillRect(0, H * .17, W, 8);
+  g.fillStyle = '#e8352b'; g.beginPath(); g.arc(60, H * .085, 15, 0, Math.PI * 2); g.fill();
+  txt(g, 'LIVE · SA20', 90, H * .085, BODY(40, 700), '#fff', 3, 'left');
+  txt(g, 'SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W / 2 + 120, H * .085, DISP(fitDisp(g, 'SUNRISERS EASTERN CAPE  vs  PRETORIA CAPITALS', W * .66, 96)), '#fff', 3);
+  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(W * .28, H * .86, W * .44, H * .1);
+  txt(g, 'WATCHED TOGETHER IN HYDERABAD', W / 2, H * .91, BODY(48, 700), '#ffb07a', 6);
+}, 0, 3.05, -9.58);
+box(9.6, .12, .2, led, 0, .25, -9.5);
+for (const sx of [-1, 1]) { sign(3.4, 2.56, (g, W, H) => { crest(g, W / 2, H / 2, W * .96); }, sx * 8.3, 3.5, -9.82); }
+/* glowing crest decal on the floor by the entrance walkway */
+add(new THREE.PlaneGeometry(3.2, 2.4), new THREE.MeshBasicMaterial({ map: tex((g, W, H) => crest(g, W / 2, H / 2, W), 800, 600), transparent: true, opacity: .32, depthWrite: false }), 0, .013, 7).rotation.x = -Math.PI / 2;
 
-/* ---------- STOP 3: the crowd (bean bags + fans facing the screen) ---------- */
+/* ---------- STOP 3: the crowd ---------- */
 const skins = [0x8d5a3c, 0x6e4430, 0xa06a48, 0x7c4e35, 0x5e3a28];
-const jersey = mat(OR, { roughness: .7 }), jerseyB = mat(0x141414), bagM = mat(0xc4501a, { roughness: .95 }), bagM2 = mat(0x2b2420, { roughness: .95 });
+const jersey = mat(OR, { roughness: .7 }), blackM = mat(0x141414), bagM = mat(0xc4501a, { roughness: .95 }), bagM2 = mat(0x2b2420, { roughness: .95 });
+const flagT = tex((g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); g.fillStyle = '#111'; g.fillRect(0, H * .78, W, H * .22); crest(g, W / 2, H * .4, W * .7); }, 300, 200);
 const fans = [];
-function fan(x, z, seated = true, cheer = false, ry = Math.PI, col = jersey) {
+function fan(x, z, seated = true, cheer = false, ry = Math.PI, col = jersey, flag = false) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry;
   const y0 = seated ? .55 : 1.0;
   if (seated) { const b = new THREE.Mesh(new THREE.SphereGeometry(.55, 16, 12), Math.random() < .7 ? bagM : bagM2); b.scale.set(1, .5, 1); b.position.y = .26; g.add(b); }
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(.24, .5, 4, 10), col); body.position.y = y0 + .4; g.add(body);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(.13, .035, 6, 16), blackM); collar.rotation.x = Math.PI / 2; collar.position.y = y0 + .8; g.add(collar);
   const head = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 12), mat(skins[(Math.random() * skins.length) | 0], { roughness: .6 })); head.position.y = y0 + .98; g.add(head);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.175, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), jerseyB); hair.position.y = y0 + 1.0; g.add(hair);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.172, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2.4), blackM); hair.position.y = y0 + 1.0; g.add(hair);
   if (!seated) { const leg = new THREE.Mesh(new THREE.CapsuleGeometry(.1, .62, 3, 6), mat(0x2a2a30)); leg.position.set(-.1, .42, 0); g.add(leg); const l2 = leg.clone(); l2.position.x = .1; g.add(l2); }
-  const arms = [];
-  for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .42, 3, 6), col); a.position.set(s * .32, y0 + .5, 0); if (cheer) { a.position.y = y0 + .95; a.rotation.z = s * -.35; } else a.rotation.z = s * .15; g.add(a); arms.push(a); }
-  S.add(g); fans.push({ g, cheer, ph: Math.random() * 6, base: y0 }); return g;
+  for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .42, 3, 6), col); a.position.set(s * .32, y0 + .5, 0); if (cheer) { a.position.y = y0 + .95; a.rotation.z = s * -.35; } else a.rotation.z = s * .15; g.add(a); }
+  if (flag) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1.1, 6), mat(0xdddddd)); st.position.set(.42, y0 + 1.25, 0); g.add(st); const fl = new THREE.Mesh(new THREE.PlaneGeometry(.6, .4), new THREE.MeshBasicMaterial({ map: flagT, side: THREE.DoubleSide })); fl.position.set(.73, y0 + 1.6, 0); g.add(fl); }
+  S.add(g); fans.push({ g, cheer }); return g;
 }
-const rows = [[-1.2, 5], [.6, 6], [2.4, 6]];
-rows.forEach(([z, n], r) => { for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 1.55 + (r % 2 ? .4 : 0); fan(x, z - 2.6, true, (i + r) % 4 === 0); } });
-/* the front rail and two standing fans by the screen */
-fan(-3.8, -5.6, false, true); fan(3.6, -5.4, false, false);
+[[-1.2, 5], [.6, 6], [2.4, 6]].forEach(([z, n], r) => { for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 1.55 + (r % 2 ? .4 : 0); fan(x, z - 2.6, true, (i + r) % 4 === 0, Math.PI, jersey, (i + r) % 5 === 2); } });
+fan(-3.8, -5.6, false, true, Math.PI, jersey, true); fan(3.6, -5.4, false, false);
 
-/* ---------- STOP 1: entrance + check-in desk ---------- */
+/* ---------- STOP 1: entrance, welcome board, check-in desk ---------- */
 box(.25, 3.2, .25, mat(0x2a2522), -13.2, 1.6, 9.6); box(.25, 3.2, .25, mat(0x2a2522), -9.8, 1.6, 9.6); box(3.65, .25, .25, led, -11.5, 3.2, 9.6);
+sign(7.2, 2.4, (g, W, H) => {
+  panelBg(g, W, H); crest(g, H * .62, H * .5, H * 1.05);
+  const x0 = H * 1.22, wTxt = W - x0 - H * .25;
+  txt(g, 'ONE ORANGE ARMY NIGHT', x0 + wTxt / 2, H * .4, DISP(fitDisp(g, 'ONE ORANGE ARMY NIGHT', wTxt, H * .4)), '#fff', 4);
+  txt(g, 'SUNRISERS EASTERN CAPE · LIVE IN HYDERABAD', x0 + wTxt / 2, H * .72, BODY(Math.round(H * .095), 700), ORs, 5);
+}, -14.83, 3.55, 5.6, Math.PI / 2);
 box(3.2, 1.05, .9, mat(0x1d1917), -10.5, .53, 6.2);
-plane(textSign([['CHECK IN', .32, '#fff'], ['GET YOUR ORANGE ARMY PASSPORT', .14, '#f26522']], { border: false, bg: '#141110' }), 3.1, .95, -10.5, .55, 6.66);
+sign(3.1, .95, (g, W, H) => { g.fillStyle = '#141110'; g.fillRect(0, 0, W, H); txt(g, 'CHECK IN', W / 2, H * .4, DISP(Math.round(H * .44)), '#fff', 6); txt(g, 'GET YOUR ORANGE ARMY PASSPORT', W / 2, H * .78, BODY(Math.round(H * .13), 700), ORs, 4); }, -10.5, .55, 6.66);
 for (let i = 0; i < 5; i++) box(.26, .03, .36, mat(OR, { roughness: .5 }), -11.6 + i * .5, 1.07, 6.1, (i - 2) * .12);
-plane(textSign([['ONE', .22, '#fff'], ['ORANGE', .22, '#f26522'], ['ARMY', .22, '#fff'], ['NIGHT', .22, '#f26522']], { w: 512, h: 1024 }), 1.3, 2.6, -13.6, 1.5, 6.8, Math.PI / 3);
-fan(-10.4, 5.2, false, false, 0, mat(0x2a2a30)); /* host behind the desk */
-fan(-12.4, 7.0, false, false, Math.PI * .8); fan(-8.7, 6.9, false, true, -Math.PI * .75);
+/* welcome standee */
+box(.06, 2.6, .06, mat(0x333333), -13.4, 1.3, 7.9);
+sign(1.5, 2.4, (g, W, H) => { panelBg(g, W, H); crest(g, W / 2, H * .3, W * .82); txt(g, 'WELCOME,', W / 2, H * .62, DISP(Math.round(H * .1)), '#fff', 4); txt(g, 'ORANGE ARMY', W / 2, H * .75, DISP(fitDisp(g, 'ORANGE ARMY', W * .84, H * .12)), ORs, 3); txt(g, 'TONIGHT: SEC vs PC', W / 2, H * .88, BODY(Math.round(H * .045), 700), '#ddd', 3); }, -13.4, 1.6, 7.95, Math.PI * .72);
+fan(-10.4, 5.2, false, false, 0, mat(0x2a2a30));
+fan(-12.4, 7.0, false, false, Math.PI * .8); fan(-8.7, 6.9, false, true, -Math.PI * .75, jersey, true);
+/* wall of fans: real photos from Uppal */
+const frames = [[UP1, 1.6, 1.2], [UP2, 1.6, 1.2], [UP3, 1.3, 1.2]];
+let fz = 3.7; frames.forEach(([img, w, h], i) => {
+  box(.06, h + .16, w + .16, mat(0x0d0d0d), -14.8, 2.5, fz);
+  if (img) sign(w, h, (g, W, H) => { const r = Math.max(W / img.width, H / img.height), dw = img.width * r, dh = img.height * r; g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh); }, -14.76, 2.5, fz, Math.PI / 2);
+  fz -= w + .45;
+});
+sign(4.6, .42, (g, W, H) => { txt(g, 'THE ORANGE ARMY AT UPPAL', W / 2, H / 2, DISP(Math.round(H * .62)), '#fff', 5); }, -14.76, 3.45, 2.2, Math.PI / 2);
 
-/* ---------- STOP 4: food corner + official merch rail (right wall) ---------- */
+/* ---------- STOP 4: official SRH jerseys + Hyderabadi bites (right wall) ---------- */
 box(1.3, 1.05, 6, mat(0x1d1917), 13.6, .53, -2.5);
 box(1.4, .06, 6.1, mat(0x3a2f28, { roughness: .4 }), 13.6, 1.08, -2.5);
-plane(textSign([['HYDERABADI BITES', .26, '#fff'], ['CHAI · SNACKS · MATCH-NIGHT COMBOS', .12, '#f26522']]), 5.2, 1.6, 14.84, 3.4, -2.5, -Math.PI / 2);
-for (let i = 0; i < 7; i++) { const cup = add(new THREE.CylinderGeometry(.08, .065, .18, 12), mat(i % 2 ? 0xf3ece2 : OR), 13.4 + (i % 2) * .3, 1.2, -4.8 + i * .75); }
+sign(5.6, 1.9, (g, W, H) => {
+  panelBg(g, W, H);
+  /* Charminar silhouette */
+  g.fillStyle = ORs; const cx = H * .55, base = H * .86, hw = H * .3;
+  g.fillRect(cx - hw, base - H * .34, hw * 2, H * .34); g.fillStyle = '#0d0b0a'; g.beginPath(); g.arc(cx, base, hw * .55, Math.PI, 0); g.fill(); g.fillStyle = ORs;
+  for (const s of [-1, 1]) { g.fillRect(cx + s * hw - H * .05, base - H * .66, H * .1, H * .66); g.beginPath(); g.arc(cx + s * hw, base - H * .66, H * .06, 0, Math.PI * 2); g.fill(); }
+  g.fillRect(cx - hw, base - H * .4, hw * 2, H * .05);
+  const x0 = H * 1.05, wT = W - x0 - H * .2;
+  txt(g, 'HYDERABADI BITES', x0 + wT / 2, H * .42, DISP(fitDisp(g, 'HYDERABADI BITES', wT, H * .34)), '#fff', 4);
+  txt(g, 'IRANI CHAI · OSMANIA BISCUITS · MATCH-NIGHT COMBOS', x0 + wT / 2, H * .7, BODY(fitBody(g, 'IRANI CHAI · OSMANIA BISCUITS · MATCH-NIGHT COMBOS', wT, H * .09)), ORs, 3);
+}, 14.83, 3.4, -2.5, -Math.PI / 2);
+function fitBody(g, s, maxW, px) { g.font = BODY(px, 700); while (g.measureText(s).width > maxW && px > 8) { px -= 1; g.font = BODY(px, 700); } return px; }
+for (let i = 0; i < 7; i++) add(new THREE.CylinderGeometry(.08, .065, .18, 12), mat(i % 2 ? 0xf3ece2 : OR), 13.4 + (i % 2) * .3, 1.2, -4.8 + i * .75);
 for (let i = 0; i < 3; i++) add(new THREE.CylinderGeometry(.3, .3, .04, 20), mat(0xe9e1d6), 13.7, 1.13, -4 + i * 1.6);
-/* merch rail */
-box(.08, 2.1, .08, mat(0x888888, { metalness: .6, roughness: .3 }), 12.6, 1.05, 3.4); box(.08, 2.1, .08, mat(0x888888, { metalness: .6, roughness: .3 }), 12.6, 1.05, 7.4); box(.06, .06, 4.1, mat(0x888888, { metalness: .6, roughness: .3 }), 12.6, 2.1, 5.4);
-const shirtT = tex((g, W, H) => { g.fillStyle = '#f26522'; g.beginPath(); g.moveTo(W * .3, 0); g.lineTo(W * .7, 0); g.lineTo(W, H * .2); g.lineTo(W * .85, H * .38); g.lineTo(W * .78, H * .3); g.lineTo(W * .78, H); g.lineTo(W * .22, H); g.lineTo(W * .22, H * .3); g.lineTo(W * .15, H * .38); g.lineTo(0, H * .2); g.closePath(); g.fill(); g.fillStyle = '#111'; g.beginPath(); g.moveTo(W * .38, 0); g.lineTo(W * .62, 0); g.lineTo(W * .5, H * .12); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 10; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(W * .25, H * (.35 + k * .1)); g.lineTo(W * .75, H * (.3 + k * .1)); g.stroke(); } }, 256, 300);
-for (let i = 0; i < 6; i++) { const s = add(new THREE.PlaneGeometry(.7, .82), new THREE.MeshStandardMaterial({ map: shirtT, transparent: true, side: THREE.DoubleSide, roughness: .8 }), 12.6, 1.62, 3.8 + i * .7, -Math.PI / 2 + .25); }
-plane(textSign([['OFFICIAL MERCH', .26, '#fff'], ['TRY IT ON TONIGHT', .14, '#f26522']]), 3.6, 1.1, 14.84, 3.3, 5.4, -Math.PI / 2);
-fan(11.9, -1.2, false, false, Math.PI / 2); fan(11.8, .2, false, false, Math.PI / 2 + .3); fan(11.6, 5.6, false, false, -Math.PI / 2 + Math.PI);
+/* jersey rail with the real SRH kit */
+const steel = mat(0x888888, { metalness: .6, roughness: .3 });
+box(.08, 2.3, .08, steel, 12.8, 1.15, 3.2); box(.08, 2.3, .08, steel, 12.8, 1.15, 7.6); box(.06, .06, 4.5, steel, 12.8, 2.3, 5.4);
+const jerseyT = tex((g, W, H) => {
+  g.beginPath(); g.moveTo(W * .34, 0); g.lineTo(W * .66, 0); g.lineTo(W, H * .16); g.lineTo(W * .9, H * .4); g.lineTo(W * .79, H * .33); g.lineTo(W * .79, H); g.lineTo(W * .21, H); g.lineTo(W * .21, H * .33); g.lineTo(W * .1, H * .4); g.lineTo(0, H * .16); g.closePath(); g.save(); g.clip();
+  g.fillStyle = ORs; g.fillRect(0, 0, W, H);
+  if (JERSEY) g.drawImage(JERSEY, W * .21 - W * .05, H * .02, W * .68, H * .98);
+  g.restore(); g.fillStyle = '#111'; g.beginPath(); g.moveTo(W * .36, 0); g.lineTo(W * .64, 0); g.lineTo(W * .5, H * .1); g.closePath(); g.fill();
+}, 300, 340);
+const jMat = new THREE.MeshStandardMaterial({ map: jerseyT, transparent: true, side: THREE.DoubleSide, roughness: .75 });
+for (let i = 0; i < 6; i++) { add(new THREE.PlaneGeometry(.78, .88), jMat, 12.7, 1.78, 3.65 + i * .72, -Math.PI / 2 + .2); add(new THREE.TorusGeometry(.06, .01, 6, 12, Math.PI), steel, 12.8, 2.27, 3.65 + i * .72, Math.PI / 2); }
+sign(4.6, 1.3, (g, W, H) => { panelBg(g, W, H); crest(g, H * .62, H * .5, H * 1.05); const x0 = H * 1.22, wT = W - x0 - H * .2; txt(g, 'OFFICIAL SRH JERSEYS', x0 + wT / 2, H * .42, DISP(fitDisp(g, 'OFFICIAL SRH JERSEYS', wT, H * .4)), '#fff', 4); txt(g, 'TRY ONE ON TONIGHT', x0 + wT / 2, H * .74, BODY(Math.round(H * .13), 700), ORs, 5); }, 14.83, 3.4, 5.4, -Math.PI / 2);
+/* a mannequin in the kit */
+const man = new THREE.Group(); man.position.set(11.6, 0, 7.9); man.rotation.y = -Math.PI * .65; S.add(man);
+const mt = new THREE.Mesh(new THREE.CylinderGeometry(.3, .26, .8, 16, 1, true), new THREE.MeshStandardMaterial({ map: jerseyT, side: THREE.DoubleSide, roughness: .75 })); mt.position.y = 1.45; man.add(mt);
+const mp = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.05, 8), steel); mp.position.y = .52; man.add(mp);
+fan(11.9, -1.2, false, false, Math.PI / 2); fan(11.8, .2, false, false, Math.PI / 2 + .3); fan(11.4, 5.4, false, false, Math.PI / 2 + .4);
 
-/* ---------- STOP 5: photo wall (left wall) ---------- */
-const wallT = tex((g, W, H) => {
-  g.fillStyle = '#0d0b0a'; g.fillRect(0, 0, W, H); g.font = F(800, 34); g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let r = 0; r < 12; r++) for (let c = 0; c < 6; c++) { g.fillStyle = (r + c) % 2 ? 'rgba(242,101,34,.22)' : 'rgba(255,255,255,.08)'; g.fillText('ONE ORANGE ARMY', (c + (r % 2 ? .5 : 0)) * W / 5, r * H / 11 + 20); }
-  g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(W * .12, H * .34, W * .76, H * .32);
-  g.fillStyle = '#fff'; g.font = F(800, 120); g.fillText('HYDERABAD', W / 2, H * .44); g.fillStyle = '#f26522'; g.font = F(800, 64); g.fillText('× EASTERN CAPE × LEEDS', W / 2, H * .57);
-}, 1600, 1000);
-plane(wallT, 6.4, 4, -14.82, 2.4, -3.5, Math.PI / 2);
-const ring = add(new THREE.TorusGeometry(.55, .05, 10, 40), glow(0xfff1e0), -10.8, 1.9, -1.2, -Math.PI / 2.6); box(.05, 1.4, .05, mat(0x333333), -10.8, .7, -1.2);
-fan(-13.4, -4.1, false, true, Math.PI / 2); fan(-13.5, -2.9, false, false, Math.PI / 2);
+/* ---------- STOP 5: photo booth (left wall) ---------- */
+sign(6.6, 4, (g, W, H) => {
+  g.fillStyle = '#100c0a'; g.fillRect(0, 0, W, H);
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) { const x = (c + .5 + (r % 2) * .5) * W / 9, y = (r + .5) * H / 6; g.globalAlpha = .55; crest(g, x, y, W / 12); g.globalAlpha = 1; }
+  g.fillStyle = 'rgba(10,8,7,.82)'; g.fillRect(W * .1, H * .33, W * .8, H * .34); g.strokeStyle = ORs; g.lineWidth = 6; g.strokeRect(W * .1, H * .33, W * .8, H * .34);
+  txt(g, 'ONE ORANGE ARMY', W / 2, H * .46, DISP(fitDisp(g, 'ONE ORANGE ARMY', W * .72, H * .17)), '#fff', 8);
+  txt(g, 'HYDERABAD × EASTERN CAPE × LEEDS', W / 2, H * .59, BODY(Math.round(H * .05), 700), ORs, 8);
+}, -14.82, 2.45, -4.2, Math.PI / 2);
+const blk = mat(0x111111);
+box(.3, 4.2, .3, blk, -12.2, 2.1, -7.7); box(.3, 4.2, .3, blk, -12.2, 2.1, -.7); box(.3, .7, 7.3, mat(OR, { emissive: OR, emissiveIntensity: .35 }), -12.2, 4.35, -4.2);
+sign(6.8, .55, (g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); txt(g, 'ORANGE ARMY PHOTO BOOTH', W / 2, H / 2, DISP(Math.round(H * .62)), '#fff', 10); }, -12.03, 4.35, -4.2, Math.PI / 2);
+/* camera on a tripod + ring light + props */
+const cam3 = new THREE.Group(); cam3.position.set(-8.6, 0, -4.2); S.add(cam3);
+for (let i = 0; i < 3; i++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.45, 6), blk); const a = i * Math.PI * 2 / 3; lg.position.set(Math.cos(a) * .22, .7, Math.sin(a) * .22); lg.rotation.set(Math.sin(a) * .3, 0, -Math.cos(a) * .3); cam3.add(lg); }
+const body3 = new THREE.Mesh(new THREE.BoxGeometry(.28, .2, .18), blk); body3.position.y = 1.5; cam3.add(body3);
+const lens = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .16, 16), mat(0x222222)); lens.rotation.z = Math.PI / 2; lens.position.set(-.2, 1.5, 0); cam3.add(lens);
+add(new THREE.TorusGeometry(.5, .045, 10, 40), glow(0xfff1e0), -9.4, 1.85, -1.6, Math.PI / 2.4); box(.05, 1.4, .05, mat(0x333333), -9.4, .7, -1.6);
+box(.9, .8, .6, mat(0x1d1917), -9.6, .4, -6.9); for (let i = 0; i < 3; i++) { const p = add(new THREE.PlaneGeometry(.45, .3), new THREE.MeshBasicMaterial({ map: flagT, side: THREE.DoubleSide }), -9.9 + i * .3, 1.05, -6.9); p.rotation.z = (i - 1) * .3; }
+fan(-13.3, -4.9, false, true, Math.PI / 2, jersey, true); fan(-13.4, -3.5, false, true, Math.PI / 2);
 
-/* ---------- STOP 6: Passport stamp desk (front right, by the exit) ---------- */
+/* ---------- STOP 6: Passport stamp desk ---------- */
 box(2.8, 1.05, 1, mat(0x1d1917), 10.5, .53, 7.4);
 const passT = tex((g, W, H) => {
-  g.fillStyle = '#f3ece2'; g.fillRect(0, 0, W, H); g.fillStyle = '#f26522'; g.fillRect(0, 0, W, 90);
-  g.fillStyle = '#fff'; g.font = F(800, 50); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ORANGE ARMY PASSPORT', W / 2, 46);
-  const st = [['SEC', 'NIGHT 1', true], ['SEC', 'NIGHT 2', false], ['LDS', 'NIGHT 1', false], ['SRH', 'REDEEM AT UPPAL', false]];
-  st.forEach(([a, b, done], i) => { const x = W * (.14 + i * .24), y = H * .58; g.lineWidth = 7; g.strokeStyle = done ? '#f26522' : '#b9aea2'; g.setLineDash(done ? [] : [14, 10]); g.beginPath(); g.arc(x, y, 92, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
-    if (done) { g.fillStyle = 'rgba(242,101,34,.18)'; g.beginPath(); g.arc(x, y, 88, 0, Math.PI * 2); g.fill(); g.save(); g.translate(x, y); g.rotate(-.25); g.fillStyle = '#f26522'; g.font = F(800, 34); g.fillText('STAMPED', 0, 0); g.restore(); }
-    else { g.fillStyle = '#7d736a'; g.font = F(800, 40); g.fillText(a, x, y - 10); g.font = F(700, 20); g.fillText(b, x, y + 26); } });
-}, 1600, 560);
-plane(passT, 2.2, .77, 10.5, 1.075, 7.3, 0).rotation.x = -Math.PI / 2;
+  g.fillStyle = '#f3ece2'; g.fillRect(0, 0, W, H); g.fillStyle = ORs; g.fillRect(0, 0, W, H * .17); crest(g, H * .12, H * .085, H * .2);
+  txt(g, 'ORANGE ARMY PASSPORT', W / 2, H * .085, DISP(Math.round(H * .1)), '#fff', 6);
+  [['SEC', 'NIGHT 1', true], ['SEC', 'NIGHT 2', false], ['LDS', 'NIGHT 1', false], ['SRH', 'REDEEM AT UPPAL', false]].forEach(([a, b, done], i) => {
+    const x = W * (.14 + i * .24), y = H * .6, r = H * .27; g.lineWidth = 6; g.strokeStyle = done ? ORs : '#b9aea2'; g.setLineDash(done ? [] : [12, 9]); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+    if (done) { g.fillStyle = 'rgba(242,101,34,.18)'; g.beginPath(); g.arc(x, y, r - 4, 0, Math.PI * 2); g.fill(); g.save(); g.translate(x, y); g.rotate(-.25); txt(g, 'STAMPED', 0, 0, DISP(Math.round(r * .42)), ORs, 3); g.restore(); }
+    else { txt(g, a, x, y - r * .18, DISP(Math.round(r * .48)), '#7d736a', 2); txt(g, b, x, y + r * .32, BODY(Math.round(r * .18), 700), '#7d736a', 1); }
+  });
+}, 1100, 385);
+add(new THREE.PlaneGeometry(2.2, .77), new THREE.MeshBasicMaterial({ map: passT }), 10.5, 1.075, 7.3).rotation.x = -Math.PI / 2;
 const stamp = new THREE.Group(); stamp.position.set(11.6, 1.07, 7.6); S.add(stamp);
 const part = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; stamp.add(o); };
-part(new THREE.CylinderGeometry(.16, .16, .1, 20), mat(OR), .06);
-part(new THREE.CylinderGeometry(.06, .08, .32, 12), mat(0x2a1a12), .27);
-part(new THREE.SphereGeometry(.11, 14, 10), mat(0x2a1a12), .47);
-plane(textSign([['STAMP YOUR PASSPORT', .2, '#fff'], ['4 NIGHTS → TICKET PRIORITY + MERCH DISCOUNT AT UPPAL', .095, '#f26522']]), 4.2, 1.2, 10.5, 3.2, 9.82, Math.PI);
-fan(10.4, 8.4, false, false, Math.PI, mat(0x2a2a30)); fan(8.4, 6.6, false, true, Math.PI * .7); fan(12.6, 6.9, false, false, -Math.PI * .7);
+part(new THREE.CylinderGeometry(.16, .16, .1, 20), mat(OR), .06); part(new THREE.CylinderGeometry(.06, .08, .32, 12), mat(0x2a1a12), .27); part(new THREE.SphereGeometry(.11, 14, 10), mat(0x2a1a12), .47);
+sign(5.4, 1.5, (g, W, H) => { panelBg(g, W, H); crest(g, H * .6, H * .5, H); const x0 = H * 1.15, wT = W - x0 - H * .2; txt(g, 'STAMP YOUR PASSPORT', x0 + wT / 2, H * .4, DISP(fitDisp(g, 'STAMP YOUR PASSPORT', wT, H * .38)), '#fff', 4); txt(g, '4 NIGHTS → TICKET PRIORITY + MERCH DISCOUNT AT UPPAL', x0 + wT / 2, H * .72, BODY(fitBody(g, '4 NIGHTS → TICKET PRIORITY + MERCH DISCOUNT AT UPPAL', wT, H * .1)), ORs, 2); }, 10.5, 3.3, 9.82, Math.PI);
+fan(10.4, 8.4, false, false, Math.PI, mat(0x2a2a30)); fan(8.4, 6.6, false, true, Math.PI * .7, jersey, true); fan(12.6, 6.9, false, false, -Math.PI * .7);
 
 /* ---------- the tour ---------- */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const STOPS = [
-  { h: 'Check in', p: 'Fans book a free spot and get an <b>Orange Army Passport</b> at the door. Fans per Night and Passport sign-ups are the first two numbers I’d track.', pos: V(-6.6, 1.8, 9.3), at: V(-10.8, 1.0, 6.1), mark: V(-10.5, 1.6, 6.3) },
-  { h: 'Eastern Cape, live', p: 'Sunrisers Eastern Cape’s SA20 match on the big screen, so Hyderabad’s Orange Army has a reason to meet <b>between IPL seasons</b>. 98% of the fans I surveyed already know the team.', pos: V(0, 2.0, 4.6), at: V(0, 3.1, -9.6), mark: V(0, 5.0, -9.4) },
+  { h: 'Check in', p: 'Fans book a free spot and get an <b>Orange Army Passport</b> at the door. Fans per Night and Passport sign-ups are the first two numbers I’d track.', pos: V(-6.4, 1.9, 9.2), at: V(-11.6, 1.6, 5.6), mark: V(-10.5, 1.6, 6.3) },
+  { h: 'Eastern Cape, live', p: 'Sunrisers Eastern Cape’s SA20 match on the big screen, so Hyderabad’s Orange Army has a reason to meet <b>between IPL seasons</b>. 98% of the fans I surveyed already know the team.', pos: V(0, 2.0, 4.6), at: V(0, 3.0, -9.6), mark: V(0, 5.3, -9.4) },
   { h: 'The Orange Army, together', p: '<b>61%</b> of the Hyderabad fans I surveyed rated a local watch-along 4–5 out of 5. People say yes more easily than they turn up, so the pilot has to prove it.', pos: V(6.2, 2.6, 1.6), at: V(-.6, .9, -3.6), mark: V(0, 1.9, -3.2) },
-  { h: 'Food and official merch', p: 'Hyderabadi bites, and a rail of official jerseys to try on: <b>75%</b> of the fans I surveyed own no official merch.', pos: V(3.2, 2.1, 1.4), at: V(13.6, 1.7, 1.4), mark: V(13.2, 2.4, 1.4) },
-  { h: 'The photo wall', p: 'Every Night makes content for the club. Follows and reel views are two of the <b>five numbers</b> I’d report after each Night.', pos: V(-6.2, 1.8, -1.0), at: V(-14.8, 2.1, -3.4), mark: V(-14.6, 3.9, -3.5) },
-  { h: 'Stamp your Passport', p: 'Every Night stamps the Passport. The stamps unlock <b>ticket priority and an official-merch discount</b> at the IPL opener at Uppal. 4 Nights, 17 Jan – 21 Feb 2027. <a href="case.html">Read the full plan →</a>', pos: V(7.2, 2.6, 3.2), at: V(10.6, 1.1, 7.6), mark: V(10.5, 1.9, 7.4) }
+  { h: 'Official jerseys and Hyderabadi bites', p: 'Irani chai and Osmania biscuits, and a rail of official SRH jerseys to try on: <b>75%</b> of the fans I surveyed own no official merch.', pos: V(3.2, 2.1, 2.2), at: V(13.6, 1.8, 2.0), mark: V(13.2, 2.5, 1.4) },
+  { h: 'The photo booth', p: 'An Orange Army booth with the SRH backdrop: every Night makes content for the club. Follows and reel views are two of the <b>five numbers</b> I’d report after each Night.', pos: V(-4.6, 2.0, -1.2), at: V(-14.8, 2.2, -4.2), mark: V(-12.2, 4.9, -4.2) },
+  { h: 'Stamp your Passport', p: 'Every Night stamps the Passport. The stamps unlock <b>ticket priority and an official-merch discount</b> at the IPL opener at Uppal. 4 Nights, 17 Jan – 21 Feb 2027. <a href="case.html">Read the full plan →</a>', pos: V(7.2, 2.6, 3.2), at: V(10.6, 1.4, 8.4), mark: V(10.5, 1.9, 7.4) }
 ];
 let cur = 0, from = { p: V(), t: V() }, to = { p: V(), t: V() }, t0 = -1, D = 1700, firstGo = true;
 const look = V(), tgt = V(); let yaw = 0, pitch = 0, yawT = 0, pitchT = 0;
-cam.position.set(0, 5.4, 8.6); look.set(0, 1.5, -4); /* opening swoop from above the room */
+cam.position.set(0, 5.4, 8.6); look.set(0, 1.5, -4);
 
 const dots = $('#dots'); STOPS.forEach((s, i) => { const d = document.createElement('i'); d.title = s.h; d.onclick = () => go(i); dots.appendChild(d); });
 const hsw = $('#hsw'); const HS = STOPS.map((s, i) => { const b = document.createElement('button'); b.className = 'hs'; b.type = 'button'; b.textContent = i + 1; b.title = s.h; b.onclick = () => go(i); hsw.appendChild(b); return b; });
@@ -245,13 +301,12 @@ $('#prev').onclick = () => go(cur - 1);
 $('#next').onclick = () => { if (cur === STOPS.length - 1) location.href = './#fixtures'; else go(cur + 1); };
 addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 
-/* drag to look around (small range, eases back toward the stop's view on the next move) */
 let dragging = false, lx = 0, ly = 0;
 cv.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove', e => { if (!dragging) return; yawT = Math.max(-.7, Math.min(.7, yawT - (e.clientX - lx) * .004)); pitchT = Math.max(-.3, Math.min(.3, pitchT - (e.clientY - ly) * .003)); lx = e.clientX; ly = e.clientY; });
 const up = () => dragging = false; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
-/* keep the same sideways view on tall screens, and lift the scene above the info panel */
+/* same sideways view on tall screens; scene lifted above the info panel */
 function fit() {
   const a = innerWidth / innerHeight; cam.aspect = a;
   const hf = 78 * Math.PI / 180; cam.fov = a >= 1.25 ? 56 : Math.min(88, 2 * Math.atan(Math.tan(hf / 2) / a) * 180 / Math.PI);
@@ -269,10 +324,9 @@ function frame(now) {
   dir.applyAxisAngle(V(0, 1, 0), yaw); const side = V().crossVectors(dir, V(0, 1, 0)).normalize(); dir.applyAxisAngle(side, pitch);
   tgt.copy(cam.position).add(dir.setLength(len)); cam.lookAt(tgt);
   const s = now / 1000;
-  for (const f of fans) { if (f.cheer) f.g.position.y = Math.abs(Math.sin(s * 3 + f.ph)) * .12; }
+  fans.forEach((f, i) => { if (f.cheer) f.g.position.y = Math.abs(Math.sin(s * 3 + i)) * .12; });
   stamp.position.y = 1.07 + Math.max(0, Math.sin(s * 2.2)) * .25;
   R.render(S, cam);
-  /* hotspots follow their 3D points */
   HS.forEach((b, i) => { tmp.copy(STOPS[i].mark).project(cam); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05; b.style.opacity = vis ? (i === cur ? 1 : .85) : 0; b.style.pointerEvents = vis ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px,${(-tmp.y * .5 + .5) * innerHeight}px)`; });
   requestAnimationFrame(frame);
 }
