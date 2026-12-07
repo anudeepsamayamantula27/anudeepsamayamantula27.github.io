@@ -201,7 +201,7 @@
       "year": "2026",
       "role": "Idea, research and pilot plan",
       "type": "Concept",
-      "summary": "The Orange Army watches, but too few fans buy. In my survey of 247 SRH fans, 98% already know Eastern Cape and Leeds, yet 37% have never been to Uppal and 75% own no official merch. The plan: Orange Army Nights for Eastern Cape and Leeds games in Hyderabad, and a Passport whose stamps unlock ticket priority and an official-merch discount at the IPL opener.",
+      "summary": "The Orange Army watches, but too few fans buy. In my survey of 247 SRH fans, 98% already know Eastern Cape and Leeds, yet 37% have never been to Uppal and 75% own no official merch. The plan: Orange Army Nights in Hyderabad that follow the Sunrisers year, Leeds then Eastern Cape then SRH’s IPL away games, and a Passport stamped at every Night that earns rewards at the Nights. If SRH joins, a full card earns ticket priority at Uppal.",
       "result": "A 4-Night pilot in SA20 2027 at about ₹22K–78K plus a host; ~₹34L a year if it scales (my estimate)",
       "thumbnail": "projects/one-orange-army/thumb.webp",
       "has_page": true,
@@ -508,7 +508,7 @@
         "Tested my own hypothesis first: designed and ran the fan survey, cleaned out about 20,000 bot entries, and split the answers by team and city.",
         "Mapped the three seasons against India's clock: South Africa is 3.5 hours behind IST, and Hundred men's games (2:30–6:30 pm UK) land at about 7–11 pm in India.",
         "Designed Orange Army Nights: watch-alongs for Eastern Cape and Leeds matches at Hyderabad venues and campuses, run like a home game with a big screen, chants and a host.",
-        "Designed the Orange Army Passport: a card stamped at every Night, whose stamps unlock ticket priority and an official-merch discount at the IPL opener.",
+        "Designed the Orange Army Passport: one card for the Sunrisers year, stamped at Leeds Nights (August), Eastern Cape Nights (January–February) and SRH’s IPL away games (March–May).",
         "Costed a pilot from published rate guides: LED walls at ₹5K–15K a day and nano creators at ₹2K–8K a reel."
       ],
       "decisions": [
@@ -521,8 +521,8 @@
           "why": "Hyderabad venues such as The Game Palacio in HITEC City already run SRH screenings, so the pilot asks them to do the same for Eastern Cape games instead of building anything new."
         },
         {
-          "choice": "Reward fans with tickets and official merch",
-          "why": "Passport stamps unlock ticket priority and an official-merch discount at the IPL opener, so following the other two teams turns into ticket and jersey sales at Uppal."
+          "choice": "Reward fans at the Nights, and leave Uppal perks to SRH",
+          "why": "An independent pilot can’t promise tickets at Uppal, so stamps earn rewards at the Nights: priority seats and fan collectibles. If SRH adopts the Passport, a full card earns ticket priority at Uppal."
         }
       ],
       "results": [
@@ -543,7 +543,7 @@
         }
       ],
       "learned": "SA20 is already looking for Indian fans: league-wide TV viewership grew 37% in season 3, and the league held an SA20 India Day in Mumbai. The Sunrisers can own that demand in Hyderabad.",
-      "next": "Read the pilot numbers in March 2027, then decide whether to run Leeds Nights in July and launch the paid membership before IPL 2028.",
+      "next": "Read the pilot numbers in March 2027. If they work, run the full Orange Army year in calendar order: Leeds Nights in August 2027, Eastern Cape in January 2028, then IPL 2028, and launch the paid membership.",
       "images": [
         "projects/one-orange-army/thumb.webp"
       ],

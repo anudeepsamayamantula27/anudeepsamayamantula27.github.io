@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Walk through an Orange Army Night · Anudeep Gupta</title>
-<meta name="description" content="A 3D concept walkthrough of a One Orange Army Night: Sunrisers Eastern Cape on the big screen in Hyderabad, and a Passport that turns loyalty into tickets and jerseys.">
+<meta name="description" content="A 3D concept walkthrough of a One Orange Army Night: Sunrisers Eastern Cape on the big screen in Hyderabad, and one Passport stamped across the Sunrisers year: Leeds, Eastern Cape, then the IPL.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="media/logos/srh-logo-sm.webp">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -296,17 +296,17 @@ box(2.8, 1.05, 1, mat(0x161311, { roughness: .4, metalness: .2 }), 10.5, .53, 7.
 function passPage(stamps) { return tex((g, W, H) => {
   g.fillStyle = '#f3ece2'; g.fillRect(0, 0, W, H); g.fillStyle = ORs; g.fillRect(0, 0, W, H * .17); crest(g, H * .12, H * .085, H * .2);
   txt(g, 'ORANGE ARMY PASSPORT', W / 2, H * .085, 'd', H * .1, '#fff', .05, 'center', W * .7);
-  [['SEC', 'NIGHT 1'], ['SEC', 'NIGHT 2'], ['LDS', 'NIGHT 1'], ['SRH', 'REDEEM AT UPPAL']].forEach(([a, b], i) => {
-    const x = W * (.14 + i * .24), y = H * .6, r = H * .27, done = i < stamps; g.lineWidth = H * .016; g.strokeStyle = done ? ORs : '#b9aea2'; g.setLineDash(done ? [] : [H * .03, H * .025]); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
-    if (done) { g.fillStyle = 'rgba(242,101,34,.16)'; g.beginPath(); g.arc(x, y, r * .97, 0, Math.PI * 2); g.fill(); g.save(); g.translate(x, y); g.rotate(-.25); txt(g, 'STAMPED', 0, -r * .12, 'd', r * .42, ORs, .04, 'center', r * 1.7); txt(g, a + ' · ' + b, 0, r * .3, 'b', r * .16, ORs, .04, 'center', r * 1.6); g.restore(); }
+  [['LDS', 'THE HUNDRED · AUG'], ['SEC', 'SA20 · JAN–FEB'], ['SRH', 'IPL · MAR–MAY']].forEach(([a, b], i) => {
+    const x = W * (.2 + i * .3), y = H * .6, r = H * .27, done = i < stamps; g.lineWidth = H * .016; g.strokeStyle = done ? ORs : '#b9aea2'; g.setLineDash(done ? [] : [H * .03, H * .025]); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+    if (done) { g.fillStyle = 'rgba(242,101,34,.16)'; g.beginPath(); g.arc(x, y, r * .97, 0, Math.PI * 2); g.fill(); g.save(); g.translate(x, y); g.rotate(-.25); txt(g, a, 0, -r * .15, 'd', r * .5, ORs, .04, 'center', r * 1.6); txt(g, 'STAMPED', 0, r * .3, 'b', r * .17, ORs, .12, 'center', r * 1.6); g.restore(); }
     else { txt(g, a, x, y - r * .18, 'd', r * .5, '#7d736a', .02, 'center', r * 1.6); txt(g, b, x, y + r * .34, 'b', r * .17, '#7d736a', .02, 'center', r * 1.75); }
   });
 }, 1100, 385); }
-add(new THREE.PlaneGeometry(2.2, .77), mat(0xcfc8bd, { map: passPage(1), roughness: .9, envMapIntensity: .3 }), 10.5, 1.075, 7.3).rotation.x = -Math.PI / 2;
+add(new THREE.PlaneGeometry(2.2, .77), mat(0xcfc8bd, { map: passPage(2), roughness: .9, envMapIntensity: .3 }), 10.5, 1.075, 7.3).rotation.x = -Math.PI / 2;
 const stamp = new THREE.Group(); stamp.position.set(11.6, 1.07, 7.6); S.add(stamp);
 const part = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; o.castShadow = true; stamp.add(o); };
 part(new THREE.CylinderGeometry(.16, .16, .1, 24), mat(OR, { roughness: .4 }), .06); part(new THREE.CylinderGeometry(.06, .08, .32, 16), mat(0x3a2414, { roughness: .35 }), .27); part(new THREE.SphereGeometry(.11, 18, 12), mat(0x3a2414, { roughness: .35 }), .47);
-sign(5.4, 1.5, crestBoard('STAMP YOUR PASSPORT', 'ONE STAMP EVERY NIGHT'), 10.5, 3.3, 9.78, Math.PI);
+sign(5.4, 1.5, crestBoard('STAMP YOUR PASSPORT', 'LEEDS → SA20 → IPL'), 10.5, 3.3, 9.78, Math.PI);
 person(10.4, 8.4, { seated: false, ry: Math.PI, shirt: tee[0] }); person(4.9, 8.6, { seated: false, cheer: true, flag: true, ry: Math.PI * .9 }); person(12.6, 6.9, { seated: false, ry: -Math.PI * .7 });
 
 /* ---------- STOP 7: the Passport, as a 3D card ---------- */
@@ -316,17 +316,23 @@ const coverT = tex((g, W, H) => {
   crest(g, W / 2, H * .34, W * .72);
   txt(g, 'ORANGE ARMY', W / 2, H * .62, 'd', H * .085, '#fff', .06, 'center', W * .86); txt(g, 'PASSPORT', W / 2, H * .71, 'd', H * .085, '#1a0d06', .12, 'center', W * .86);
   g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, H * .82, W, H * .18);
-  txt(g, 'ONE ORANGE ARMY · HYDERABAD', W / 2, H * .87, 'b', H * .03, '#fff', .12, 'center', W * .86); txt(g, 'MEMBER NO. 0001  ·  SA20 2027', W / 2, H * .93, 'b', H * .026, '#ffd6bd', .1, 'center', W * .86);
+  txt(g, 'ONE ORANGE ARMY · HYDERABAD', W / 2, H * .87, 'b', H * .03, '#fff', .12, 'center', W * .86); txt(g, 'MEMBER NO. 0001  ·  LEEDS → SA20 → IPL', W / 2, H * .93, 'b', H * .026, '#ffd6bd', .1, 'center', W * .86);
 }, 600, 850);
 const backT = tex((g, W, H) => {
-  g.fillStyle = '#f3ece2'; g.fillRect(0, 0, W, H); txt(g, 'STAMPS', W / 2, H * .08, 'd', H * .06, '#1a0d06', .1, 'center', W * .8);
-  [['SEC', 'NIGHT 1', 1], ['SEC', 'NIGHT 2', 1], ['LDS', 'NIGHT 1', 0], ['SRH', 'REDEEM AT UPPAL', 0]].forEach(([a, b, d], i) => {
-    const x = W * (i % 2 ? .72 : .28), y = H * (i < 2 ? .3 : .6), r = W * .17; g.lineWidth = 5; g.strokeStyle = d ? ORs : '#b9aea2'; g.setLineDash(d ? [] : [14, 10]); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
-    if (d) { g.fillStyle = 'rgba(242,101,34,.15)'; g.beginPath(); g.arc(x, y, r * .96, 0, Math.PI * 2); g.fill(); g.save(); g.translate(x, y); g.rotate(-.25); txt(g, 'STAMPED', 0, -r * .1, 'd', r * .38, ORs, .04, 'center', r * 1.7); txt(g, a + ' · ' + b, 0, r * .3, 'b', r * .16, ORs, .03, 'center', r * 1.6); g.restore(); }
-    else { txt(g, a, x, y - r * .15, 'd', r * .45, '#8a8077', .02, 'center', r * 1.6); txt(g, b, x, y + r * .32, 'b', r * .16, '#8a8077', .02, 'center', r * 1.75); }
+  g.fillStyle = '#f3ece2'; g.fillRect(0, 0, W, H); txt(g, 'ONE ORANGE ARMY YEAR', W / 2, H * .075, 'd', H * .05, '#1a0d06', .08, 'center', W * .84);
+  g.strokeStyle = '#cbbfb2'; g.lineWidth = 4; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(W * .5, H * .17); g.lineTo(W * .5, H * .7); g.stroke(); g.setLineDash([]);
+  [['LDS', 'THE HUNDRED · AUG', 1], ['SEC', 'SA20 · JAN–FEB', 1], ['SRH', 'IPL · MAR–MAY', 0]].forEach(([a, b, d], i) => {
+    const x = W * (i === 1 ? .66 : .34), y = H * (.24 + i * .2), r = W * .15;
+    g.fillStyle = '#f3ece2'; g.beginPath(); g.arc(x, y, r * 1.05, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 5; g.strokeStyle = d ? ORs : '#b9aea2'; g.setLineDash(d ? [] : [14, 10]); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+    g.save(); g.translate(x, y); g.rotate(d ? -.22 : 0);
+    if (d) { g.fillStyle = 'rgba(242,101,34,.15)'; g.beginPath(); g.arc(0, 0, r * .96, 0, Math.PI * 2); g.fill(); }
+    txt(g, a, 0, -r * .14, 'd', r * .5, d ? ORs : '#8a8077', .03, 'center', r * 1.6); txt(g, d ? 'STAMPED' : b, 0, r * .34, 'b', r * .17, d ? ORs : '#8a8077', .06, 'center', r * 1.7);
+    g.restore();
+    txt(g, d ? b : 'NEXT', i === 1 ? W * .3 : W * .72, y, 'b', H * .022, '#7d736a', .08, 'center', W * .3);
   });
   g.fillStyle = ORs; g.fillRect(W * .08, H * .8, W * .84, H * .12);
-  txt(g, '4 STAMPS = TICKET PRIORITY + MERCH DISCOUNT', W / 2, H * .835, 'b', H * .028, '#fff', .06, 'center', W * .8); txt(g, 'AT THE IPL OPENER, UPPAL', W / 2, H * .885, 'b', H * .028, '#fff', .06, 'center', W * .8);
+  txt(g, 'EVERY STAMP EARNS A REWARD AT THE NIGHTS', W / 2, H * .835, 'b', H * .026, '#fff', .06, 'center', W * .8); txt(g, 'FULL CARD + SRH ON BOARD = TICKET PRIORITY AT UPPAL', W / 2, H * .885, 'b', H * .026, '#fff', .06, 'center', W * .8);
 }, 600, 850);
 const edge = mat(0xe9dccd, { roughness: .9 });
 const passport = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.7, .09), [edge, edge, edge, edge, mat(0xe6e0d8, { map: coverT, roughness: .5, metalness: .05, envMapIntensity: .3 }), mat(0xd4cdc3, { map: backT, roughness: .9, envMapIntensity: .3 })]);
@@ -365,8 +371,8 @@ const STOPS = [
   { h: 'The Orange Army, together', p: '<b>61%</b> of the Hyderabad fans I surveyed rated a local watch-along 4–5 out of 5. People say yes more easily than they turn up, so the pilot has to prove it.', pos: V(6.4, 2.5, 1.6), at: V(-.8, .9, -3.8), mark: V(2.4, 1.7, -1.4) },
   { h: 'Official jerseys and Hyderabadi bites', p: 'Irani chai and Osmania biscuits, and a rail of official SRH jerseys to try on: <b>75%</b> of the fans I surveyed own no official merch.', pos: V(3.2, 2.1, 2.2), at: V(13.6, 1.8, 2.0), mark: V(13.2, 2.6, 1.4) },
   { h: 'The photo booth', p: 'An Orange Army booth with the SRH backdrop: every Night makes content for the club. Follows and reel views are two of the <b>five numbers</b> I’d report after each Night.', pos: V(-4.6, 2.0, -1.2), at: V(-14.8, 2.2, -4.2), mark: V(-12.2, 4.9, -4.2) },
-  { h: 'Stamp your Passport', p: 'One stamp for every Night. <b>Fans per Night</b> and <b>stamps redeemed</b> show whether loyalty turns into action.', pos: V(7.2, 2.6, 3.2), at: V(10.6, 1.4, 8.4), mark: V(10.5, 2.0, 7.4) },
-  { h: 'Your Orange Army Passport', p: 'Stamped at Eastern Cape and Leeds Nights, then redeemed at Uppal for <b>ticket priority and an official-merch discount</b> at the IPL opener. If the 4 Nights work, it becomes a paid membership across all three Sunrisers teams. <a href="case.html">Read the full plan →</a>', pos: V(7, 1.95, 6.15), at: V(7, 1.75, 8.55), mark: V(7, 2.95, 8.55) }
+  { h: 'Stamp your Passport', p: 'One stamp for every Night, and a reward on the spot: a priority seat at the next Night or a fan collectible. <b>Fans per Night</b> and <b>stamps redeemed</b> show whether loyalty turns into action.', pos: V(7.2, 2.6, 3.2), at: V(10.6, 1.4, 8.4), mark: V(10.5, 2.0, 7.4) },
+  { h: 'Your Orange Army Passport', p: 'One card for the Sunrisers year, in calendar order: <b>Leeds</b> in August, <b>Eastern Cape</b> in January–February, then <b>SRH’s IPL away games</b>. If SRH adopts it, a full card earns <b>ticket priority at Uppal</b>, and later a paid membership across all three teams. <a href="case.html">Read the full plan →</a>', pos: V(7, 1.95, 6.15), at: V(7, 1.75, 8.55), mark: V(7, 2.95, 8.55) }
 ];
 let cur = 0, from = { p: V(), t: V() }, to = { p: V(), t: V() }, t0 = -1, D = 1700, firstGo = true;
 const look = V(), tgt = V(); let yaw = 0, pitch = 0, yawT = 0, pitchT = 0;
