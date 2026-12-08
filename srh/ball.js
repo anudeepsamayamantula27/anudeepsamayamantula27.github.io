@@ -39,15 +39,20 @@ if (sec && cv) {
     fl.rotation.x = -Math.PI / 2; fl.position.y = -1.35; fl.receiveShadow = true; S.add(fl);
 
     const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-    /* orange leather with grain and a gold "Orange Army" stamp, like the maker's mark on a match ball */
-    const leatherT = tex(1024, 512, (g, w, h) => {
+    /* orange leather with grain, the SRH crest in a white outline and a small gold "Orange Army" stamp.
+       The texture wraps each half of the ball, so it is drawn twice as wide as tall to look round on the leather. */
+    const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 512;
+    const drawLeather = crest => {
+      const g = lc.getContext('2d'), w = lc.width, h = lc.height;
       const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ff7a2e'); gr.addColorStop(1, '#e2531a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '90,20,0' : '255,200,150'},${Math.random() * .08})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
-      g.save(); g.translate(w * .25, h * .5); g.fillStyle = 'rgba(255,200,70,.95)'; g.textAlign = 'center';
-      g.font = '700 30px Anton, Impact, sans-serif'; g.fillText('ORANGE ARMY', 0, -8);
-      g.font = '700 15px "Space Mono", monospace'; g.fillText('★ ONE ORANGE ARMY · 3 TEAMS ★', 0, 18);
-      g.strokeStyle = 'rgba(255,200,70,.9)'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, 2, 120, 40, 0, 0, Math.PI * 2); g.stroke(); g.restore();
-    });
+      if (crest) { const ch = 176, cw = ch * crest.width / crest.height * 2; g.globalAlpha = .96; g.drawImage(crest, w * .5 - cw / 2, h * .5 - ch / 2 - 22, cw, ch); g.globalAlpha = 1; }
+      g.save(); g.translate(w * .5, h * .5 + 96); g.scale(2, 1); g.fillStyle = 'rgba(255,205,80,.95)'; g.textAlign = 'center';
+      g.font = '700 15px Anton, Impact, sans-serif'; g.fillText('ONE ORANGE ARMY', 0, 0); g.restore();
+    };
+    drawLeather(null);
+    const leatherT = new THREE.CanvasTexture(lc); leatherT.colorSpace = THREE.SRGBColorSpace; leatherT.anisotropy = 8;
+    const crestImg = new Image(); crestImg.onload = () => { drawLeather(crestImg); leatherT.needsUpdate = true; }; crestImg.src = 'media/logos/srh-outline.png';
     const yarnT = tex(512, 512, (g, w, h) => { g.fillStyle = '#efe6d6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${150 + Math.random() * 60 | 0},${120 + Math.random() * 50 | 0},${90 + Math.random() * 40 | 0},.6)`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h, a = (Math.random() - .5) * .8; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * 60, w * .7, y - a * 60, w, y + a * 30); g.stroke(); } });
     const corkT = tex(256, 256, (g, w, h) => { g.fillStyle = '#9a5a2e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,30,10' : '200,140,90'},${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4, 0, Math.PI * 2); g.fill(); } });
 
@@ -59,7 +64,8 @@ if (sec && cv) {
     const seam = new THREE.Group(), stitchM = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: .55 });
     seam.add(new THREE.Mesh(new THREE.TorusGeometry(r * 1.003, .024, 10, 120), new THREE.MeshStandardMaterial({ color: 0x1a0a05, roughness: .5 })));
     for (const off of [-.055, .055]) for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, st = new THREE.Mesh(new THREE.BoxGeometry(.015, .046, .013), stitchM); st.position.set(Math.cos(a) * r * 1.012, Math.sin(a) * r * 1.012, off); st.rotation.z = a + (off > 0 ? .5 : -.5); seam.add(st); }
-    seam.rotation.y = Math.PI / 2;
+    /* the seam sits where the two halves join, so it never runs across the crest */
+    seam.rotation.y = 0;
     const yarn = new THREE.Mesh(new THREE.SphereGeometry(r * .8, 64, 32), new THREE.MeshStandardMaterial({ map: yarnT, roughness: .9 }));
     const core = new THREE.Mesh(new THREE.SphereGeometry(r * .42, 48, 24), new THREE.MeshStandardMaterial({ map: corkT, roughness: .85, emissive: 0xf26522, emissiveIntensity: 0 }));
     [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
