@@ -127,11 +127,15 @@ if (sec && cv) {
       R.render(S, cam);
       const ks = [eL, eS, eY, eC];
       if (!narrow) {
+        /* each label sits under its piece; if two would touch, push the later one right (and pull the row back in from the edge) */
+        const xs = [], ys = [];
         [[halfL, .64], [seam, .78], [yarn, .82], [core, .5]].forEach(([m, dy], i) => {
           m.getWorldPosition(tmp); tmp.y -= dy * fitS / .92; tmp.project(cam);
-          const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H;
-          LB[i].style.transform = `translate(${(x - 6).toFixed(1)}px,${y.toFixed(1)}px)`;
+          xs[i] = (tmp.x * .5 + .5) * W - 6; ys[i] = (-tmp.y * .5 + .5) * H;
         });
+        for (let i = 1; i < 4; i++) xs[i] = Math.max(xs[i], xs[i - 1] + 214);
+        const over = xs[3] + 205 - (W - 16); if (over > 0) for (let i = 0; i < 4; i++) xs[i] -= over;
+        LB.forEach((b, i) => { b.style.transform = `translate(${xs[i].toFixed(1)}px,${ys[i].toFixed(1)}px)`; });
       }
       LB.forEach((b, i) => b.classList.toggle('on', ks[i] > .8));
       if (on && (Math.abs(pT - pS) > .0005 || !RM)) raf = requestAnimationFrame(frame);
