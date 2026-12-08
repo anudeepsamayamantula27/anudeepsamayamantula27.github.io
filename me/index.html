@@ -275,7 +275,7 @@ function frame(t) {
   if (spin && !RM && ready) yawT += DT * .35;
   yaw = lerp(yaw, yawT, ek(.08)); zoom = lerp(zoom, zoomT, ek(.07)); lookY = lerp(lookY, lookYT, ek(.07));
   pivot.rotation.y = yaw;
-  const far = MOB() ? 5.2 : 4.5, near = MOB() ? 3.4 : 2.5, pull = lerp(1.6, 0, ie);
+  const far = MOB() ? 5.2 : 4.85, near = MOB() ? 3.4 : 2.5, pull = lerp(1.6, 0, ie);
   const dist = lerp(far + pull, near, zoom); cam.position.set(0, lerp(1.2, lookY + .1, zoom), dist); cam.lookAt(0, lerp(.98, lookY, zoom), 0);
   beam.material.opacity = .05 + Math.sin(t / 900) * .015;
   R.render(S, cam);
