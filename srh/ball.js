@@ -93,8 +93,8 @@ if (sec && cv) {
       const boxes = [[hd.right - sr.left + 30, Math.max(90, hd.top - sr.top), W - 70, H - 190], [hd.left - sr.left, hd.bottom - sr.top + 14, W - 70, H - 175]];
       let best = null;
       boxes.forEach(([x0, y0, x1, y1]) => {
-        const a = toWorld(x0, y0), b = toWorld(x1, y1), wU = b.x - a.x, hU = a.y - b.y;   /* the open ball spans about 9.8 x 2.4 units at scale 1 */
-        const sc = Math.min(.85, wU / 9.8, hU / 2.4);
+        const a = toWorld(x0, y0), b = toWorld(x1, y1), wU = b.x - a.x, hU = a.y - b.y;   /* the open ball spans about 11 x 2.4 units at scale 1 */
+        const sc = Math.min(.85, wU / 11, hU / 2.4);
         if (!best || sc > best.s) best = { s: sc, x: (a.x + b.x) / 2 + .15 * sc, y: (a.y + b.y) / 2 };
       });
       fitS = Math.max(.42, best.s); fitX = best.x; fitY = best.y;
@@ -120,11 +120,11 @@ if (sec && cv) {
         seam.position.set(0, .2 * eS, -1.2 * eS); seam.rotation.x = eS * .5;
         yarn.position.set(-.62 * eY, -.05 * eY, .3 * eY); core.position.set(.7 * eC, -.12 * eC, .7 * eC);
       } else {
-        halfL.position.set(-spread * 1.78 * eL, 0, 0); halfR.position.set(spread * 1.82 * eL, 0, 0);
+        halfL.position.set(-spread * 2.05 * eL, 0, 0); halfR.position.set(spread * 2.05 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
-        seam.position.set(-spread * .86 * eS, -eS * .18, -eS * .3); seam.rotation.x = eS * .5;
+        seam.position.set(-spread * .98 * eS, -eS * .18, -eS * .3); seam.rotation.x = eS * .5;
         /* yarn comes forward in the middle, the core rolls out to the right, so the labels read 01 to 04 left to right */
-        yarn.position.set(spread * .12 * eY, -eY * .05, eY * .35); core.position.set(spread * .98 * eC, -eC * .3, 0);
+        yarn.position.set(spread * .1 * eY, -eY * .05, eY * .3); core.position.set(spread * 1.12 * eC, -eC * .3, 0);
       }
       core.material.emissiveIntensity = eC * .55;
       core.scale.setScalar(1 + eC * .12);
