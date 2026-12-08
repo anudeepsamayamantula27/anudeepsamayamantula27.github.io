@@ -196,7 +196,7 @@ const patchTex = (big, small) => tex(256, 256, (g, w, h) => {
   g.fillStyle = AC; g.font = '700 19px "Space Mono"'; g.fillText(small, w / 2, h * .7); });
 
 const Y = new THREE.Vector3(0, 1, 0);
-const anchors = {}; let model = null, mixer = null, spin = true, idleT = 0, ready = false;
+const anchors = {}; let OFF = [22, -18]; let model = null, mixer = null, spin = true, idleT = 0, ready = false;
 let yawT = 0, yaw = 0, zoom = 0, zoomT = 0, lookY = 1.0, lookYT = 1.0, intro = RM ? 1 : 0, readyT = 0;
 function pick(i) { cur = (i + HOT.length) % HOT.length; card(cur); const a = anchors[HOT[cur].id]; if (!a) return; spin = false; idleT = performance.now();
   const n = a.n0, target = -Math.atan2(n.x, n.z), d = ((target - yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; yawT = yaw + d; zoomT = 1; lookYT = a.y0; }
@@ -289,7 +289,7 @@ function setupXbot(g) {
   const loader = new GLTFLoader(); let g = null, hero = false;
   try { const r = await fetch(HERO, { method: 'HEAD', cache: 'no-store' }); if (r.ok) { g = await loader.loadAsync(HERO); hero = true; } } catch (e) { g = null; }
   if (!g) { try { g = await loader.loadAsync(XBOT); } catch (e) { $('#sload').textContent = 'The 3D suit could not load. Use the patch buttons instead.'; return; } }
-  if (hero) setupHero(g); else setupXbot(g);
+  if (hero) { setupHero(g); OFF = [0, 0]; /* buttons sit right on the suit's plates */ } else setupXbot(g);
   /* every part of the suit is built by the rising scan */
   model.traverse(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.clippingPlanes = [clip]; m.clipShadows = true; }); });
   R.compile(S, cam);
@@ -320,7 +320,7 @@ function frame(t) {
   const W = stage.clientWidth, H = stage.clientHeight; cam.getWorldDirection(camDir);
   HOT.forEach((h, i) => { const a = anchors[h.id], b = HS[i]; if (!a || intro < 1) { b.style.opacity = 0; b.style.pointerEvents = 'none'; return; }
     a.obj.getWorldPosition(tmp); nW.copy(a.n0).applyAxisAngle(Y, yaw); const facing = nW.dot(camDir) < -.15;
-    tmp.project(cam); b.style.opacity = facing ? 1 : 0; b.style.pointerEvents = facing ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * W + 22}px,${(-tmp.y * .5 + .5) * H - 18}px)`; });
+    tmp.project(cam); b.style.opacity = facing ? 1 : 0; b.style.pointerEvents = facing ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * W + OFF[0]}px,${(-tmp.y * .5 + .5) * H + OFF[1]}px)`; });
 }
 requestAnimationFrame(frame);
 </script>
