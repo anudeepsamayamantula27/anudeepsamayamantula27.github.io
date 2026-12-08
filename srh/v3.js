@@ -31,7 +31,7 @@
       var e = 1 - Math.pow(1 - seats, 2), pct = Math.round(e * TARGET);
       sec.style.setProperty('--fill', (e * TARGET) + '%');
       sec.style.setProperty('--lit', lights.toFixed(2));
-      num.textContent = TARGET + '%';
+      num.textContent = pct + '%';   /* counts up with the seats filling (9 Dec) */
       sec.classList.toggle('done', seats >= 1);
     }
     if (RM) { paint(1); return; }
