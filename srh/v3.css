@@ -1532,3 +1532,30 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 
 /* 9 Dec: sample sizes under the thesis stats */
 .ts-n-note{margin:10px 0 0;font-size:11px;letter-spacing:.04em;color:var(--dim);text-transform:none}
+/* 9 Dec: thesis intro, the Orange Army ball comes apart */
+.tball{position:relative;height:260vh;background:#07070a}
+.tb-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(70% 60% at 50% 58%,rgba(242,101,34,.16),transparent 70%),radial-gradient(120% 90% at 50% 60%,#121216,#07070a 75%)}
+#tbc{position:absolute;inset:0;width:100%;height:100%}
+.tb-head{position:absolute;left:var(--pad);top:clamp(88px,12vh,130px);z-index:2;max-width:560px}
+.tb-head h2{font:400 clamp(44px,6.4vw,96px)/.92 var(--disp);text-transform:uppercase;margin:10px 0 14px}
+.tb-head .lede{color:var(--mut);max-width:36em}
+.tb-labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tbl{position:absolute;left:0;top:0;width:200px;opacity:0;transition:opacity .45s ease;pointer-events:none;color:var(--tx);text-decoration:none}
+.tbl.on{opacity:1;pointer-events:auto}
+.tbl i{display:block;width:1px;height:40px;background:var(--or);margin:0 0 8px}
+.tbl small{display:block;font:700 11px var(--mono);letter-spacing:.14em;color:var(--fire)}
+.tbl b{display:block;font:400 26px/1 var(--disp);text-transform:uppercase;color:var(--or);margin:4px 0 6px}
+.tbl span{display:block;font-size:13.5px;line-height:1.4;color:var(--mut)}
+.tbl:hover b{color:var(--fire)}
+.tb-narrow .tb-labels{inset:auto 0 0 0;padding:0 var(--pad) 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.tb-narrow .tbl{position:relative;width:auto;transform:none!important;opacity:.25}
+.tb-narrow .tbl.on{opacity:1}
+.tb-narrow .tbl i{height:2px;width:28px;margin-bottom:6px}
+.tb-narrow .tbl b{font-size:20px}
+.tb-narrow .tbl span{font-size:12px}
+.tb-narrow .tb-head{top:76px}
+.tb-narrow .tb-head h2{font-size:clamp(40px,12vw,64px)}
+.tb-narrow .tb-head .lede{font-size:14px}
+.tball.tb-flat{height:auto}.tball.tb-flat .tb-stage{position:relative;height:auto;padding:100px var(--pad) 40px}
+.tball.tb-flat .tb-head{position:relative;left:auto;top:auto}
+@media (prefers-reduced-motion:reduce){.tball{height:auto}.tb-stage{position:relative;height:100vh}}
