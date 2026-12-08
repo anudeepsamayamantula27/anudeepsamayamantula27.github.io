@@ -157,6 +157,9 @@ button{font:inherit;color:inherit}
   .right{position:relative;right:auto;top:auto;transform:none;width:auto;margin:16px var(--pad) 0}
   .hint{display:none}
   .hs span{display:none}
+  .hs{width:20px;height:20px;margin:-10px 0 0 -10px}
+  .hs:before{inset:5px}
+  .hs.cur:before{inset:4px}
 }
 @media (min-width:861px){.stage{position:absolute;inset:0}}
 @media (prefers-reduced-motion:reduce){.reveal{clip-path:none}.reveal.run,.scan.run,.floor i,.hs:after,.status i{animation:none}}
@@ -233,8 +236,8 @@ const HOT = [
 ];
 /* plate centres on each cut-out, in pixels of that image (measured) */
 const SPOTS = {
-  front: { w: 527, h: 1424, s: { glasses: [272, 118], badge: [339, 333], shoulder: [454, 318], pocket: [85, 315], elbow: [40, 533], watch: [494, 703], belt: [268, 604], knee: [378, 988] } },
-  side: { w: 275, h: 1429, s: { glasses: [104, 118], badge: [80, 343], shoulder: [202, 316], watch: [149, 704], belt: [94, 606], knee: [104, 986] } },
+  front: { w: 527, h: 1424, s: { glasses: [322, 116], badge: [339, 333], shoulder: [454, 318], pocket: [85, 315], elbow: [40, 533], watch: [494, 703], belt: [268, 604], knee: [378, 988] } },
+  side: { w: 275, h: 1429, s: { glasses: [66, 118], badge: [80, 343], shoulder: [202, 316], watch: [149, 704], belt: [94, 606], knee: [104, 986] } },
   back: { w: 557, h: 1424, s: { back: [281, 299], shoulder: [98, 309], pocket: [405, 309], elbow: [512, 525], watch: [28, 692], belt: [281, 586] } }
 };
 const VIEWS = ['front', 'side', 'back'];
