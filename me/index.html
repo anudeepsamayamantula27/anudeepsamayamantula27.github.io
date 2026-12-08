@@ -55,10 +55,10 @@ button{font:inherit;color:inherit}
 .view.on{opacity:1;transform:translateX(-50%) scaleX(1);pointer-events:auto}
 .view img{display:block;height:100%;width:auto;filter:drop-shadow(0 0 22px rgba(255,106,26,.28)) drop-shadow(0 30px 40px rgba(0,0,0,.6));user-select:none;-webkit-user-drag:none}
 .reveal{clip-path:inset(100% 0 0 0)}
-.reveal.go{animation:rise 2.2s cubic-bezier(.6,.05,.2,1) .25s forwards}
+.reveal.run{animation:rise 2.2s cubic-bezier(.6,.05,.2,1) .25s forwards}
 @keyframes rise{to{clip-path:inset(0 0 0 0)}}
 .scan{position:absolute;left:-12%;right:-12%;height:2px;bottom:0;z-index:3;background:linear-gradient(90deg,transparent,var(--ac),#fff,var(--ac),transparent);box-shadow:0 0 22px 4px rgba(255,106,26,.7);opacity:0;pointer-events:none}
-.scan.go{animation:scan 2.2s cubic-bezier(.6,.05,.2,1) .25s forwards}
+.scan.run{animation:scan 2.2s cubic-bezier(.6,.05,.2,1) .25s forwards}
 @keyframes scan{0%{bottom:0;opacity:1}92%{opacity:1}100%{bottom:100%;opacity:0}}
 
 /* hotspots */
@@ -159,7 +159,7 @@ button{font:inherit;color:inherit}
   .hs span{display:none}
 }
 @media (min-width:861px){.stage{position:absolute;inset:0}}
-@media (prefers-reduced-motion:reduce){.reveal{clip-path:none}.reveal.go,.scan.go,.floor i,.hs:after,.status i{animation:none}}
+@media (prefers-reduced-motion:reduce){.reveal{clip-path:none}.reveal.run,.scan.run,.floor i,.hs:after,.status i{animation:none}}
 </style>
 </head>
 <body>
@@ -274,7 +274,7 @@ if (!RM && matchMedia('(pointer:fine)').matches) addEventListener('pointermove',
 /* entrance: scan builds the suit, then the plates light up */
 const img0 = $('.view.on img');
 const start = () => { if (RM) { img0.classList.remove('reveal'); sel.classList.add('live'); return; }
-  img0.classList.add('go'); $('#scan').classList.add('go'); $('#stt').textContent = 'Suiting up'; setTimeout(() => { sel.classList.add('live'); $('#stt').textContent = 'Suit online'; }, 2500); };
+  img0.classList.add('run'); $('#scan').classList.add('run'); $('#stt').textContent = 'Suiting up'; setTimeout(() => { sel.classList.add('live'); $('#stt').textContent = 'Suit online'; }, 2500); };
 img0.complete ? start() : img0.addEventListener('load', start, { once: true });
 
 /* embers */
