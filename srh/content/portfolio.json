@@ -505,7 +505,7 @@
       "my_role": "Independent concept: the idea, the research and the pilot plan",
       "dates": "Nov 2026",
       "what_i_did": [
-        "Tested my own hypothesis first: designed and ran the fan survey, cleaned out about 20,000 bot entries, and split the answers by team and city.",
+        "Tested my own hypothesis first: designed and ran the fan survey, cleaned the data, and split the answers by team and city.",
         "Mapped the three seasons against India's clock: South Africa is 3.5 hours behind IST, and The Hundred's women's games (3 pm UK) start about 7:30 pm in India, while the men's (6:30 pm UK) start at 11 pm. So Leeds Nights follow Leeds Women, 2025 champions (as Northern Superchargers) and 2026 finalists.",
         "Designed Orange Army Nights: watch-alongs for Eastern Cape and Leeds matches at Hyderabad venues and campuses, run like a home game with a big screen, chants and a host.",
         "Designed the Orange Army Passport: one card for the Sunrisers year, stamped at Leeds Women Nights (August), Eastern Cape Nights (January–February) and SRH’s IPL away games (March–May).",
@@ -548,7 +548,7 @@
         "projects/one-orange-army/thumb.webp"
       ],
       "hypothesis": "My first guess was that Hyderabad fans didn't know, or didn't care, that SRH's owners also run Eastern Cape and Leeds. If that were true, the fix would be awareness. So I tested it before building anything.",
-      "method": "A 3-minute anonymous survey I designed, shared by SRH fan accounts on X and by Reddit communities (mods' permission first), 23–28 Nov 2026. 353 real responses, 247 from SRH fans, 142 of them living in Hyderabad. About 20,000 automated bot entries were filtered out.",
+      "method": "A 3-minute anonymous survey I designed, shared by SRH fan accounts on X and by Reddit communities (mods' permission first), 23–28 Nov 2026. 353 real responses, 247 from SRH fans, 142 of them living in Hyderabad.",
       "findings": [
         {
           "value": "98%",

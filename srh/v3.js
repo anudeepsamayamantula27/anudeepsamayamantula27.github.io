@@ -349,7 +349,7 @@
   var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=11', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
   var portfolioP = null;
   function openPage(slug, back) {
-    portfolioP = portfolioP || fetch('content/portfolio.json?v=1796754479').then(function (r) { return r.json(); });
+    portfolioP = portfolioP || fetch('content/portfolio.json?v=1796754782').then(function (r) { return r.json(); });
     portfolioP.then(function (d) {
       var p = (d.projects || []).filter(function (x) { return x.slug === slug; })[0], pg = (d.project_pages || {})[slug] || {};
       if (!p) return;
