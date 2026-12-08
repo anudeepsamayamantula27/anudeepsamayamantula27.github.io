@@ -136,7 +136,7 @@ if (sec && cv) {
       const kBail = sm(seg(p, .42, .62)), kOff = sm(seg(p, .43, .66)), kMid = sm(seg(p, .42, .64)), kLeg = sm(seg(p, .45, .7));
 
       /* camera: low and side-on at the batting end, easing in a touch as the wicket falls */
-      if (narrow) { camPos.set(4.6, 2.3, 7.2 - kHit * .6); camLook.set(-.1, 1.0, -2.5); }
+      if (narrow) { camPos.set(4.4, 2.9, 6.6 - kHit * .6); camLook.set(.35, .2, -1.4); }
       else { camPos.set(5.4, 2.1, 6.4 - kHit * .5); camLook.set(-1.9, 1.05, -2.2); }
       cam.position.copy(camPos); cam.lookAt(camLook);
       const rk = narrow + ':' + W; if (rk !== restKey) { restKey = rk; const c0 = camPos.clone(); camPos.z += kHit * (narrow ? .6 : .5); REST = restFor(); camPos.copy(c0); }
