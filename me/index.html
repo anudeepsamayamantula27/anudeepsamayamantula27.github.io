@@ -220,13 +220,14 @@ const HERO_SPOTS = {
   pocket: [-.134, .785, V3(-.6, 0, .8), 'Right shoulder'], elbow: [-.172, .627, V3(-.8, 0, .6), 'Elbow plate'], watch: [.164, .50, V3(.6, 0, .8), 'Watch'],
   belt: [0, .58, V3(0, 0, 1), 'Belt'], knee: [.079, .29, V3(0, 0, 1), 'Knee plate'], back: [0, .78, V3(0, 0, -1), 'Back plate']
 };
+let heroWrap = null, heroMats = [];
 function setupHero(g) {
-  model = g.scene; const H = 1.8;
-  model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.anisotropy = 8; }); } });
+  model = g.scene; const H = 1.8; const yaw0 = pivot.rotation.y; pivot.rotation.y = 0; pivot.updateMatrixWorld(true);
+  model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.anisotropy = 8; if (m.emissiveMap) { m.emissive = new THREE.Color(0xffffff); heroMats.push(m); } }); } });
   mixer = new THREE.AnimationMixer(model);
   const clip0 = g.animations.find(a => /idle|breath|stand/i.test(a.name)) || g.animations[0]; if (clip0) mixer.clipAction(clip0).play(); mixer.update(.3);
   /* stand it on the disc, 1.8 units tall, centred */
-  const wrap = new THREE.Group(); wrap.add(model); wrap.rotation.y = FACE * Math.PI / 180; pivot.add(wrap); wrap.updateMatrixWorld(true);
+  const wrap = heroWrap = new THREE.Group(); wrap.add(model); wrap.rotation.y = FACE * Math.PI / 180; pivot.add(wrap); wrap.updateMatrixWorld(true);
   let box = new THREE.Box3().setFromObject(model, true); model.scale.multiplyScalar(H / Math.max(1e-6, box.max.y - box.min.y)); wrap.updateMatrixWorld(true);
   box = new THREE.Box3().setFromObject(model, true); const c = box.getCenter(V3()); model.position.x -= c.x; model.position.z -= c.z; model.position.y -= box.min.y; wrap.updateMatrixWorld(true);
   const meshes = [], bones = []; model.traverse(o => { if (o.isMesh) meshes.push(o); if (o.isBone) bones.push(o); });
@@ -236,10 +237,13 @@ function setupHero(g) {
     const dir = dir0.clone().normalize().applyAxisAngle(Y, 0), base = V3(fx * H, fy * H, 0);
     ray.set(base.clone().addScaledVector(dir, 2), dir.clone().negate()); const hit = ray.intersectObjects(meshes, false)[0];
     const p = hit ? hit.point : base.clone().addScaledVector(dir, .12);
-    const o = new THREE.Object3D(); o.position.copy(p).addScaledVector(dir, .01); pivot.add(o); const b = near(p); if (b) b.attach(o);
+    const o = new THREE.Object3D(); o.position.copy(p).addScaledVector(dir, .01); pivot.add(o); const b = near(p); if (b) b.attach(o); else wrap.attach(o);
     anchors[id] = { obj: o, n0: dir, y0: p.y }; const h = HOT.find(x => x.id === id); if (h) h.label = label;
   }
-  card(cur);
+  /* the generated suit has no back plate: add the Founder badge there */
+  { const a = anchors.back; if (a) { const m = new THREE.Mesh(new THREE.CircleGeometry(.085, 48), new THREE.MeshStandardMaterial({ map: patchTex(...PT.back), roughness: .6, metalness: .2, polygonOffset: true, polygonOffsetFactor: -4 }));
+    const wpos = a.obj.getWorldPosition(V3()); m.position.copy(wpos); m.lookAt(wpos.clone().add(a.n0)); pivot.add(m); a.obj.parent.attach(m); } }
+  pivot.rotation.y = yaw0; card(cur);
 }
 function setupXbot(g) {
     model = g.scene; pivot.add(model);
@@ -309,6 +313,8 @@ function frame(t) {
     const r = .34 + Math.sin(sh * 2.4) * .04; scanRing.scale.setScalar(r / .36); scanDisc.scale.setScalar(r / .36);
     if (model && model.userData.joint) model.userData.joint.emissiveIntensity = lerp(.55, .07, clamp((intro - .6) / .4, 0, 1)); }
   if (mixer) mixer.update(DT);
+  if (heroWrap && !RM) { heroWrap.position.y = .012 + Math.sin(t / 1300) * .012; heroWrap.rotation.z = Math.sin(t / 2100) * .006; }
+  if (heroMats.length) { const gI = intro < 1 ? lerp(3, 1.4, ie) : 1.3 + Math.sin(t / 700) * .35; heroMats.forEach(m => m.emissiveIntensity = gI); }
   if (!spin && !drag && performance.now() - idleT > 9000) { spin = true; zoomT = 0; lookYT = 1.0; }
   if (spin && !RM && ready) yawT += DT * .35;
   yaw = lerp(yaw, yawT, ek(.08)); zoom = lerp(zoom, zoomT, ek(.07)); lookY = lerp(lookY, lookYT, ek(.07));
