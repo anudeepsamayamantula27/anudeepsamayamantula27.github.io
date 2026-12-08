@@ -1531,4 +1531,4 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .fx>.night1{max-width:1180px;margin:18px auto 0}
 
 /* 9 Dec: sample sizes under the thesis stats */
-.ts-n-note{margin:10px 0 0;font-size:11px;letter-spacing:.06em;color:var(--dim)}
+.ts-n-note{margin:10px 0 0;font-size:11px;letter-spacing:.04em;color:var(--dim);text-transform:none}
