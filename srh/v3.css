@@ -1540,7 +1540,9 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .tb-head h2{font:400 clamp(40px,5vw,72px)/.92 var(--disp);text-transform:uppercase;margin:10px 0 12px}
 .tb-head .lede{color:var(--mut);max-width:36em}
 .tb-labels{position:absolute;inset:0;z-index:3;pointer-events:none}
-.tbl{position:absolute;left:0;top:0;width:200px;opacity:0;transition:opacity .45s ease;pointer-events:none;color:var(--tx);text-decoration:none}
+.tbl{position:absolute;left:0;top:0;width:210px;opacity:0;transition:opacity .45s ease;pointer-events:none;color:var(--tx);text-decoration:none;padding:10px 12px 12px;border-radius:12px;background:rgba(8,8,10,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(242,101,34,.35)}
+.tbl i{display:none}
+.tbl span{color:#cfcac4}
 .tbl.on{opacity:1;pointer-events:auto}
 .tbl i{display:block;width:1px;height:40px;background:var(--or);margin:0 0 8px}
 .tbl small{display:block;font:700 11px var(--mono);letter-spacing:.14em;color:var(--fire)}

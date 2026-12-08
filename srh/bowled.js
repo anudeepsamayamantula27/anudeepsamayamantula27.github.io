@@ -123,7 +123,7 @@ if (sec && cv) {
       const right = new THREE.Vector3(-away.z, 0, away.x);
       const C = new THREE.Vector3(camLook.x, 0, camLook.z).addScaledVector(away, narrow ? -1.1 : -1.3);
       const sp = narrow ? [-1.55, -.52, .52, 1.55] : [-2.5, -.85, .85, 2.5], th = Math.atan2(-away.z, away.x);
-      return sp.map((k, i) => ({ pos: C.clone().addScaledVector(right, k), q: qLie(th, [.25, -.15, .2, .9][i]) }));
+      return sp.map((k, i) => ({ pos: C.clone().addScaledVector(right, k), q: i < 3 ? qLie(th, [.25, -.15, .2][i]) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), th + Math.PI / 2 + .3) }));
     };
     let REST = null, restKey = '';
 
@@ -144,7 +144,7 @@ if (sec && cv) {
 
       /* the ball */
       if (p < .42) { ballAt(kBall, v); ball.position.copy(v); ball.visible = kBall > 0; bm.rotation.x -= .25; }
-      else { const u = sm(kHit); ball.position.set(lerp(HIT.x, -.6, u), lerp(HIT.y, ballR, Math.min(1, u * 1.6)) + Math.sin(Math.PI * Math.min(1, u * 1.6)) * .35, lerp(HIT.z, 3.2, u)); ball.visible = true; }
+      else { const u = sm(kHit); ball.position.set(lerp(HIT.x, -2.4, u), lerp(HIT.y, ballR, Math.min(1, u * 1.6)) + Math.sin(Math.PI * Math.min(1, u * 1.6)) * .35, lerp(HIT.z, 9, u)); ball.visible = u < .85; }
       ball.rotation.y = kBall * 30;
       trail.forEach((tr, i) => { const kk = kBall - (i + 1) * .018; if (p < .42 && kk > 0) { ballAt(kk, tr.position); tr.material.opacity = .35 * (1 - i / trail.length) * Math.min(1, kBall * 4); } else tr.material.opacity = 0; });
 
