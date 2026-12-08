@@ -52,7 +52,7 @@ if (sec && cv) {
     };
     drawLeather(null);
     const leatherT = new THREE.CanvasTexture(lc); leatherT.colorSpace = THREE.SRGBColorSpace; leatherT.anisotropy = 8;
-    const crestImg = new Image(); crestImg.onload = () => { drawLeather(crestImg); leatherT.needsUpdate = true; }; crestImg.src = 'media/logos/srh-outline.png';
+    const crestImg = new Image(); crestImg.onload = () => { drawLeather(crestImg); leatherT.needsUpdate = true; }; crestImg.src = 'media/logos/srh-outline.webp';
     const yarnT = tex(512, 512, (g, w, h) => { g.fillStyle = '#efe6d6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${150 + Math.random() * 60 | 0},${120 + Math.random() * 50 | 0},${90 + Math.random() * 40 | 0},.6)`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h, a = (Math.random() - .5) * .8; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * 60, w * .7, y - a * 60, w, y + a * 30); g.stroke(); } });
     const corkT = tex(256, 256, (g, w, h) => { g.fillStyle = '#9a5a2e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,30,10' : '200,140,90'},${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4, 0, Math.PI * 2); g.fill(); } });
 
@@ -155,6 +155,10 @@ if (sec && cv) {
       out.labels = LB.map(b => { const q = b.getBoundingClientRect(); return [Math.round(q.left - sr.left), Math.round(q.top - sr.top), Math.round(q.right - sr.left), Math.round(q.bottom - sr.top), b.classList.contains('on') ? 1 : 0]; });
       out.W = W; out.H = H; return out;
     };
+    /* warm-up (9 Dec): compile the shaders and draw one frame while the page is idle near the top,
+       so the first frame of the ball doesn't stutter (~175 ms) in the middle of someone's scroll */
+    const warm = () => { try { R.compile(S, cam); const was = on; on = false; frame(0); on = was; } catch (e) {} };
+    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2000);
     new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '150px' }).observe(sec);
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
   }
