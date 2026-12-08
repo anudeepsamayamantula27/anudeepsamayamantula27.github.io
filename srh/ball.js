@@ -56,11 +56,13 @@ if (sec && cv) {
     const yarnT = tex(512, 512, (g, w, h) => { g.fillStyle = '#efe6d6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${150 + Math.random() * 60 | 0},${120 + Math.random() * 50 | 0},${90 + Math.random() * 40 | 0},.6)`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h, a = (Math.random() - .5) * .8; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * 60, w * .7, y - a * 60, w, y + a * 30); g.stroke(); } });
     const corkT = tex(256, 256, (g, w, h) => { g.fillStyle = '#9a5a2e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,30,10' : '200,140,90'},${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4, 0, Math.PI * 2); g.fill(); } });
 
-    const leatherM = new THREE.MeshPhysicalMaterial({ map: leatherT, roughness: .34, clearcoat: .9, clearcoatRoughness: .25, side: THREE.DoubleSide });
+    const leatherM = new THREE.MeshPhysicalMaterial({ map: leatherT, roughness: .34, clearcoat: .9, clearcoatRoughness: .25, side: THREE.FrontSide });
+    /* plain leather inside, so an opened half never shows the crest backwards */
+    const innerM = new THREE.MeshStandardMaterial({ color: 0xc9541c, roughness: .8, side: THREE.BackSide });
     const ball = new THREE.Group(); S.add(ball);
     const r = 1;
-    const halfL = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 32, 0, Math.PI), leatherM);
-    const halfR = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 32, Math.PI, Math.PI), leatherM);
+    const shell = (a) => { const geo = new THREE.SphereGeometry(r, 64, 32, a, Math.PI), g = new THREE.Group(); g.add(new THREE.Mesh(geo, leatherM), new THREE.Mesh(geo, innerM)); return g; };
+    const halfL = shell(0), halfR = shell(Math.PI);
     const seam = new THREE.Group(), stitchM = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: .55 });
     seam.add(new THREE.Mesh(new THREE.TorusGeometry(r * 1.003, .024, 10, 120), new THREE.MeshStandardMaterial({ color: 0x1a0a05, roughness: .5 })));
     for (const off of [-.055, .055]) for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, st = new THREE.Mesh(new THREE.BoxGeometry(.015, .046, .013), stitchM); st.position.set(Math.cos(a) * r * 1.012, Math.sin(a) * r * 1.012, off); st.rotation.z = a + (off > 0 ? .5 : -.5); seam.add(st); }
@@ -80,8 +82,21 @@ if (sec && cv) {
     });
 
     let W = 1, H = 1, narrow = false, nS = .7, nY = -.2;
-    const size = () => { W = stage.clientWidth; H = stage.clientHeight; narrow = W < 861; R.setSize(W, H, false); cam.aspect = W / H; cam.fov = narrow ? 40 : 30; const asp = W / H; nS = asp < .75 ? .56 : .72; nY = asp < .75 ? -.05 : -.35; cam.updateProjectionMatrix(); sec.classList.toggle('tb-narrow', narrow); };
-    addEventListener('resize', size); size();
+    /* the free area to the right of the headline, in world units on the z = 0 plane */
+    const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3();
+    const toWorld = (sx, sy) => { ray.setFromCamera(new THREE.Vector2(sx / W * 2 - 1, -(sy / H) * 2 + 1), cam); ray.ray.intersectPlane(plane, hit); return hit.clone(); };
+    let fitS = .9, fitX = 0, fitY = -.4;
+    const fit = () => {
+      if (narrow) return; cam.updateMatrixWorld();
+      const hd = sec.querySelector('.tb-head').getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      const x0 = hd.right - sr.left + 30, x1 = W - 70, y0 = Math.max(90, hd.top - sr.top), y1 = H - 190;
+      const a = toWorld(x0, y0), b = toWorld(x1, y1);
+      const wU = b.x - a.x, hU = a.y - b.y;   /* the open ball spans about 8.6 units wide and 2.4 tall at scale 1 */
+      fitS = Math.max(.45, Math.min(.85, wU / 8.6, hU / 2.4));
+      fitX = (a.x + b.x) / 2 + .15 * fitS; fitY = (a.y + b.y) / 2;
+    };
+    const size = () => { W = stage.clientWidth; H = stage.clientHeight; narrow = W < 861; R.setSize(W, H, false); cam.aspect = W / H; cam.fov = narrow ? 40 : 30; const asp = W / H; nS = asp < .75 ? .56 : .72; nY = asp < .75 ? -.05 : -.35; cam.updateProjectionMatrix(); sec.classList.toggle('tb-narrow', narrow); fit(); };
+    addEventListener('resize', size); size(); if (document.fonts) document.fonts.ready.then(size); addEventListener('load', size);
 
     const prog = () => { const b = sec.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight), 0, 1); };
     let on = false, raf = 0, pS = RM ? 1 : 0;
@@ -94,7 +109,7 @@ if (sec && cv) {
       const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);
       const spread = narrow ? 1.0 : 2.1, idle = RM ? 0 : t / 5200;
       ball.rotation.y = idle * (1 - eL) + eL * .35; ball.rotation.x = .25 * (1 - eL);
-      ball.position.set(narrow ? 0 : .35, (narrow ? nY : -.6) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : .92);
+      ball.position.set(narrow ? 0 : fitX, (narrow ? nY : fitY) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : fitS);
       if (narrow) {
         halfL.position.set(-1.75 * eL, 0, 0); halfR.position.set(1.75 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
@@ -113,7 +128,7 @@ if (sec && cv) {
       const ks = [eL, eS, eY, eC];
       if (!narrow) {
         [[halfL, .64], [seam, .78], [yarn, .82], [core, .5]].forEach(([m, dy], i) => {
-          m.getWorldPosition(tmp); tmp.y -= dy; tmp.project(cam);
+          m.getWorldPosition(tmp); tmp.y -= dy * fitS / .92; tmp.project(cam);
           const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H;
           LB[i].style.transform = `translate(${(x - 6).toFixed(1)}px,${y.toFixed(1)}px)`;
         });
