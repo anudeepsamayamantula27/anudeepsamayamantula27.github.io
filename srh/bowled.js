@@ -122,7 +122,7 @@ if (sec && cv) {
       const away = camLook.clone().sub(camPos); away.y = 0; away.normalize();
       const right = new THREE.Vector3(-away.z, 0, away.x);
       const C = new THREE.Vector3(camLook.x, 0, camLook.z).addScaledVector(away, narrow ? -1.1 : -1.3);
-      const sp = narrow ? [-1.55, -.52, .52, 1.55] : [-2.75, -1.1, .55, 2.2], th = Math.atan2(-away.z, away.x);
+      const sp = narrow ? [-1.05, -.35, .35, 1.05] : [-2.75, -1.1, .55, 2.2], th = Math.atan2(-away.z, away.x);
       return sp.map((k, i) => ({ pos: C.clone().addScaledVector(right, k), q: i < 3 ? qLie(th, [.25, -.15, .2][i]) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), th + Math.PI / 2 + .3) }));
     };
     let REST = null, restKey = '';
@@ -136,7 +136,7 @@ if (sec && cv) {
       const kBail = sm(seg(p, .42, .62)), kOff = sm(seg(p, .43, .66)), kMid = sm(seg(p, .42, .64)), kLeg = sm(seg(p, .45, .7));
 
       /* camera: low and side-on at the batting end, easing in a touch as the wicket falls */
-      if (narrow) { camPos.set(4.4, 2.9, 6.6 - kHit * .6); camLook.set(.35, .2, -1.4); }
+      if (narrow) { camPos.set(5.2, 3.1, 7.6 - kHit * .6); camLook.set(-.15, 1.15, -.3); }
       else { camPos.set(5.4, 2.1, 6.4 - kHit * .5); camLook.set(-1.9, 1.05, -2.2); }
       cam.position.copy(camPos); cam.lookAt(camLook);
       const rk = narrow + ':' + W; if (rk !== restKey) { restKey = rk; const c0 = camPos.clone(); camPos.z += kHit * (narrow ? .6 : .5); REST = restFor(); camPos.copy(c0); }
