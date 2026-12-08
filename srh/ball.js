@@ -88,7 +88,7 @@ if (sec && cv) {
       const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);
       const spread = narrow ? 1.0 : 2.1, idle = RM ? 0 : t / 5200;
       ball.rotation.y = idle * (1 - eL) + eL * .35; ball.rotation.x = .25 * (1 - eL);
-      ball.position.y = (narrow ? nY : 0) + (RM ? 0 : Math.sin(t / 1400) * .05); ball.scale.setScalar(narrow ? nS : 1);
+      ball.position.set(narrow ? 0 : .35, (narrow ? nY : -.42) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : .92);
       if (narrow) {
         halfL.position.set(-1.75 * eL, 0, 0); halfR.position.set(1.75 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
@@ -97,15 +97,15 @@ if (sec && cv) {
       } else {
         halfL.position.set(-spread * 1.5 * eL, 0, 0); halfR.position.set(spread * 1.5 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
-        seam.position.set(-spread * .78 * eS, eS * .35, 0); seam.rotation.x = eS * .5;
-        yarn.position.set(spread * .78 * eY, 0, 0); core.position.set(0, -eC * .05, eC * .8);
+        seam.position.set(-spread * .78 * eS, eS * .1, -eS * .3); seam.rotation.x = eS * .5;
+        yarn.position.set(spread * .82 * eY, 0, 0); core.position.set(-eC * .3, -eC * .05, eC * .8);
       }
       core.material.emissiveIntensity = eC * .55;
       core.scale.setScalar(1 + eC * .12);
       R.render(S, cam);
       const ks = [eL, eS, eY, eC];
       if (!narrow) {
-        [[halfL, .95], [seam, -1.25], [yarn, .9], [core, .62]].forEach(([m, dy], i) => {
+        [[halfL, .8], [seam, .95], [yarn, .85], [core, .55]].forEach(([m, dy], i) => {
           m.getWorldPosition(tmp); tmp.y -= dy; tmp.project(cam);
           const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H;
           LB[i].style.transform = `translate(${(x - 6).toFixed(1)}px,${y.toFixed(1)}px)`;
