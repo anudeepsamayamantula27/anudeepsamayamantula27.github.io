@@ -1526,3 +1526,5 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .night1 em:empty{display:none}
 .night1 i{font-style:normal;font-weight:700;color:var(--fire);margin-left:auto}
 .night1:hover{background:rgba(242,101,34,.16)}
+.night1 i{white-space:nowrap}
+.count b:empty{display:none}
