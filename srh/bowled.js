@@ -1,6 +1,6 @@
 /* Thesis intro (9 Dec): one delivery, clean bowled. Scroll bowls the ball down the pitch; it hits the
-   stumps, the LED bails flash and fly, and the three stumps go over. Each piece is one part of the case:
-   bails = the problem, off stump = the test, middle stump = what fans said, leg stump = the plan.
+   stumps, the LED bails flash and fly, and the three stumps go over. The four pieces come to rest side by side,
+   left to right: leg stump = the problem, middle = the test, off stump = what fans said, bails = the plan.
    Everything is a function of scroll, so scrolling back rebuilds the wicket. */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -114,15 +114,23 @@ if (sec && cv) {
     const prog = () => { const b = sec.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight), 0, 1); };
     let on = false, raf = 0, pS = RM ? 1 : 0;
     const v = new THREE.Vector3(), tmp = new THREE.Vector3();
-    /* resting places for the four pieces after the hit (x, z) */
-    const REST = narrow => narrow
-      ? { bails: [.55, 1.6], off: [1.05, .9], mid: [.05, 1.35], leg: [-1.0, .95] }
-      : { bails: [1.9, 2.0], off: [.95, 1.1], mid: [-.15, 1.6], leg: [-1.35, 1.0] };
+    /* resting places: the pieces land in a row across the screen, lying away from the camera,
+       so each one is short on screen and has room for its label underneath */
+    const qZ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2), qI = new THREE.Quaternion();
+    const qLie = (th, extra) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), th + extra).multiply(qZ);
+    const restFor = () => {
+      const away = camLook.clone().sub(camPos); away.y = 0; away.normalize();
+      const right = new THREE.Vector3(-away.z, 0, away.x);
+      const C = new THREE.Vector3(camLook.x, 0, camLook.z).addScaledVector(away, narrow ? -1.1 : -1.3);
+      const sp = narrow ? [-1.55, -.52, .52, 1.55] : [-2.5, -.85, .85, 2.5], th = Math.atan2(-away.z, away.x);
+      return sp.map((k, i) => ({ pos: C.clone().addScaledVector(right, k), q: qLie(th, [.25, -.15, .2, .9][i]) }));
+    };
+    let REST = null, restKey = '';
 
     function frame(t) {
       raf = 0;
       const pT = RM ? 1 : prog(); pS += (pT - pS) * .14;
-      const p = pS, rest = REST(narrow);
+      const p = pS;
       /* 0.04–0.42 the delivery, 0.42 the hit, 0.42–0.72 the wicket goes, 0.72+ labels */
       const kBall = seg(p, .04, .42), kHit = seg(p, .42, .72);
       const kBail = sm(seg(p, .42, .62)), kOff = sm(seg(p, .43, .66)), kMid = sm(seg(p, .42, .64)), kLeg = sm(seg(p, .45, .7));
@@ -131,6 +139,8 @@ if (sec && cv) {
       if (narrow) { camPos.set(4.6, 2.3, 7.2 - kHit * .6); camLook.set(-.1, 1.0, -2.5); }
       else { camPos.set(5.4, 2.1, 6.4 - kHit * .5); camLook.set(-1.9, 1.05, -2.2); }
       cam.position.copy(camPos); cam.lookAt(camLook);
+      const rk = narrow + ':' + W; if (rk !== restKey) { restKey = rk; const c0 = camPos.clone(); camPos.z += kHit * (narrow ? .6 : .5); REST = restFor(); camPos.copy(c0); }
+      const [rLeg, rMid, rOff, rBail] = REST;
 
       /* the ball */
       if (p < .42) { ballAt(kBall, v); ball.position.copy(v); ball.visible = kBall > 0; bm.rotation.x -= .25; }
@@ -141,23 +151,23 @@ if (sec && cv) {
       /* the bails: pop up, spin, land behind the stumps; the LEDs flash on the hit */
       const flashK = p >= .42 ? Math.max(0, 1 - (p - .42) / .06) : 0;
       bailM.emissiveIntensity = .15 + flashK * 2.6 + kBail * .5; flash.intensity = flashK * 18;
-      bails.position.set(lerp(0, rest.bails[0], kBail), lerp(H + .05, .06, kBail) + Math.sin(Math.PI * kBail) * 1.9, lerp(0, rest.bails[1], kBail));
-      bails.rotation.set(kBail * 7.5, kBail * 2.2, kBail * 5.3);
+      bails.position.set(lerp(0, rBail.pos.x, kBail), lerp(H + .05, .05, kBail) + Math.sin(Math.PI * kBail) * 1.9, lerp(0, rBail.pos.z, kBail));
+      bails.quaternion.copy(qI).slerp(rBail.q, kBail); if (kBail > 0 && kBail < 1) bails.rotateX(Math.sin(Math.PI * kBail) * 6);
 
       /* the stumps: knocked back and over, each in its own direction, coming to rest on the grass */
-      const fall = (g, k, x0, r, tilt) => {
-        g.position.set(lerp(x0, r[0], k), Math.sin(Math.PI * k) * .25, lerp(0, r[1], k));
-        g.rotation.set(k * Math.PI / 2 * .97, k * tilt * .6, -k * tilt);
+      const fall = (g, k, x0, r, spin) => {
+        g.position.set(lerp(x0, r.pos.x, k), lerp(0, RAD, k) + Math.sin(Math.PI * k) * .45, lerp(0, r.pos.z, k));
+        g.quaternion.copy(qI).slerp(r.q, k); if (k > 0 && k < 1) g.rotateX(Math.sin(Math.PI * k) * spin);
       };
-      fall(off, kOff, GAP, rest.off, .5); fall(mid, kMid, 0, rest.mid, .05); fall(leg, kLeg, -GAP, rest.leg, -.55);
+      fall(leg, kLeg, -GAP, rLeg, 1.2); fall(mid, kMid, 0, rMid, -.8); fall(off, kOff, GAP, rOff, 1.0);
 
       R.render(S, cam);
 
       /* labels */
-      const ks = [kBail, kOff, kMid, kLeg], pieces = [bails, off, mid, leg], ready = p > .7;
+      const ks = [kLeg, kMid, kOff, kBail], ready = p > .7;
       if (!narrow) {
-        pieces.forEach((g, i) => {
-          g.getWorldPosition(tmp); if (i > 0) tmp.add(new THREE.Vector3(0, 0, .2)); tmp.y = 0; tmp.project(cam);
+        REST.forEach((r, i) => {
+          tmp.copy(r.pos); tmp.y = 0; tmp.project(cam);
           const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * Hh;
           LB[i].style.transform = `translate(${(x - 6).toFixed(1)}px,${(y + 14).toFixed(1)}px)`;
         });
