@@ -50,6 +50,7 @@ img{display:block;max-width:100%}
 #ring{position:absolute;inset:0;width:100%;height:100%}
 .hero-copy{position:relative;z-index:2;text-align:center;pointer-events:none;will-change:transform,opacity}
 .hero-copy{max-width:min(560px,74vw)}
+.hero-copy:before{content:"";position:absolute;left:50%;top:50%;width:150%;height:190%;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(10,10,11,.92),rgba(10,10,11,.7) 55%,transparent);pointer-events:none}
 .hero-copy .h1{margin:0;font:400 clamp(38px,5.1vw,80px)/.98 var(--sans);font-weight:500;letter-spacing:-.03em;text-shadow:0 4px 40px var(--bg)}
 .hero-copy .h1 .serif{display:block;font-size:1.06em;letter-spacing:-.01em}
 .hero-copy .h1 b{font-weight:700;color:var(--ac)}
@@ -109,7 +110,8 @@ img{display:block;max-width:100%}
 .wk{position:relative;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;text-decoration:none;background:#0c0c0d;isolation:isolate;--mx:50%;--my:40%;--r:0px}
 .wk .bp,.wk .col{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wk .bp{filter:grayscale(1) contrast(1.25) brightness(.55)}
-.wk .tint{position:absolute;inset:0;background:var(--ac);mix-blend-mode:multiply;opacity:.55}
+.wk .tint{position:absolute;inset:0;background:#000;opacity:.25}
+.wk.fit .bp,.wk.fit .col{object-fit:contain;object-position:50% 30%;background:#111}
 .wk .gridl{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
 .wk .col{-webkit-mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 60%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 60%,transparent 100%)}
 .wk .info{position:absolute;inset:auto 0 0;padding:22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82) 45%);z-index:2}
@@ -125,10 +127,10 @@ img{display:block;max-width:100%}
 .film{position:relative;height:320vh}
 .film-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;display:grid;place-items:center}
 .film-world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.fr{position:absolute;left:-190px;top:-128px;width:380px;height:256px;padding:22px 8px;border-radius:6px;opacity:0;will-change:transform,opacity;background:#0b0b0c;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1.5px var(--ac);backface-visibility:hidden}
-.fr:before,.fr:after{content:"";position:absolute;left:10px;right:10px;height:9px;background:repeating-linear-gradient(90deg,var(--ac) 0 12px,transparent 12px 24px);opacity:.85;border-radius:2px}
+.fr{position:absolute;left:-190px;top:-128px;width:380px;height:256px;padding:22px 8px;border-radius:6px;opacity:0;will-change:transform,opacity;background:#0b0b0c;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.22);backface-visibility:hidden}
+.fr:before,.fr:after{content:"";position:absolute;left:10px;right:10px;height:9px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 12px,transparent 12px 24px);opacity:.5;border-radius:2px}
 .fr:before{top:6px}.fr:after{bottom:6px}
-.fr img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.fr img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:2px}
 .film-head{position:relative;z-index:2;text-align:center;pointer-events:none}
 .film-head .big{text-shadow:0 6px 40px var(--bg)}
 /* numbers */
@@ -159,7 +161,8 @@ img{display:block;max-width:100%}
 .foot a{color:var(--ink)}
 /* true split: faces aligned */
 .fx{position:relative;margin:42px auto 0;height:min(72vh,660px);aspect-ratio:.9;max-width:100%;border-radius:28px;overflow:hidden;background:#0b0b0c;cursor:ew-resize;touch-action:pan-y;user-select:none}
-.fx img{position:absolute;max-width:none;pointer-events:none}
+.fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fx .pa{object-position:22% 50%}.fx .pb{object-position:50% 20%}
 .fx .pb{clip-path:inset(0 0 0 var(--x,50%))}
 .fx:after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:2;pointer-events:none}
 .fx .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--ac);box-shadow:0 0 30px var(--glow);z-index:3}
@@ -224,15 +227,15 @@ img{display:block;max-width:100%}
 /* doors */
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px;perspective:1600px}
 .door{position:relative;height:min(62vh,520px);border-radius:180px 180px 14px 14px;background:#0d0d0f;border:1px solid var(--line);overflow:hidden;cursor:pointer;outline:none}
-.door .in{position:absolute;inset:0;padding:30px 22px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%)}
+.door .in{position:absolute;inset:0;padding:30px 22px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(80% 60% at 50% 30%,rgba(255,255,255,.07),transparent 70%)}
 .door .in h4{margin:0;font:400 clamp(26px,2.2vw,34px)/1 var(--disp);text-transform:uppercase}
 .door .in p{color:var(--mut);font-size:14px;line-height:1.5;margin:10px 0 0}
 .door .in b{display:block;font:400 34px/1 var(--disp);color:var(--ac);margin-top:14px}
 .door .in small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
-.door .leaf{position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.6,0,.2,1);background:linear-gradient(160deg,#2a1a10,#130c08 60%);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);box-shadow:inset 0 0 0 14px #160e09,inset 0 0 0 15px color-mix(in srgb,var(--ac) 25%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backface-visibility:hidden}
-.door .leaf .plate{font:400 15px/1 var(--mono);letter-spacing:.2em;padding:10px 14px;border-radius:8px;background:var(--ac);color:#fff}
+.door .leaf{position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.6,0,.2,1);background:linear-gradient(160deg,#26262a,#141416 60%);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);box-shadow:inset 0 0 0 14px #160e09,inset 0 0 0 15px color-mix(in srgb,var(--ac) 25%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backface-visibility:hidden}
+.door .leaf .plate{font:400 15px/1 var(--mono);letter-spacing:.2em;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
 .door .leaf .ttl{font:400 clamp(22px,1.9vw,30px)/1 var(--disp);text-transform:uppercase;text-align:center;padding:0 18px}
-.door .leaf .knob{position:absolute;right:22px;top:56%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd2b0,var(--ac) 60%,#6b2a0b);box-shadow:0 0 18px var(--glow)}
+.door .leaf .knob{position:absolute;right:22px;top:56%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#bdbdc2 55%,#55555b);box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .door .leaf .hint{position:absolute;bottom:22px;font:400 10px/1 var(--mono);letter-spacing:.2em;color:var(--mut)}
 .door:hover .leaf,.door.open .leaf{transform:rotateY(-105deg)}
 /* back in time */
@@ -308,14 +311,14 @@ img{display:block;max-width:100%}
     <div>
       <p class="eyebrow mono" data-rv>Two shirts, one player</p>
       <h2 class="big" data-rv>The player who <span class="ac">does the work.</span></h2>
-      <p class="lede" data-rv>Esports jersey on match night, blazer in the boardroom. Same person, same instinct: know the fans, then build something they’ll pay for.</p>
+      <p class="lede" data-rv>Event tee on the ground, blazer in the boardroom. Same person, same instinct: know the fans, then build something they’ll pay for.</p>
       <p class="mono" style="color:var(--mut);margin-top:22px" data-rv>Move across the photo →</p>
     </div>
     <div class="fx" id="fx" data-rv>
-      <img class="pa" src="img/titans-selfie.webp" alt="Anudeep in his TITANS IBS esports jersey">
+      <img class="pa" src="img/hyrox-tee.webp" alt="Anudeep at HYROX Delhi in an event tee">
       <img class="pb" src="img/blazer.webp" alt="Anudeep in a blazer, hands clasped">
       <div class="bar"></div>
-      <div class="tag t1 mono">The player<b>Game face on</b></div>
+      <div class="tag t1 mono">On the ground<b>Event tee on</b></div>
       <div class="tag t2 mono">The professional<b>Blazer on</b></div>
     </div>
   </div>
@@ -426,7 +429,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('[data-rv]').forEach(el => io.observe(el));
 
 /* ================= 1 · HERO RING ================= */
-const RING_PICS = ['organiser', 'viren', 'auction', 'pbks', 'gamer', 'awards', 'neel', 'f_stall', 'hudle', 'smgnight', 'iamguest', 'panja', 'titans-selfie', 'jsw', 'player', 'conclave', 'nimish', 'f_pitch', 'pro'];
+const RING_PICS = ['organiser', 'viren', 'auction', 'pbks', 'gamer', 'awards', 'neel', 'f_stall', 'hudle', 'smgnight', 'iamguest', 'panja', 'jsw', 'player', 'conclave', 'nimish', 'f_pitch', 'pro'];
 const hero = { el: $('#hero'), on: true };
 {
   const cv = $('#ring');
@@ -436,15 +439,15 @@ const hero = { el: $('#hero'), on: true };
   const root = new THREE.Group(); S.add(root);
   const W = 1.5, H = 1.02;
   const card = (img) => { const c = document.createElement('canvas'), k = 2, w = 300 * k, h = 204 * k; c.width = w; c.height = h; const g = c.getContext('2d');
-    g.beginPath(); g.roundRect(0, 0, w, h, 26); g.clip(); if (img) { const r = Math.max(w / img.width, h / img.height); g.drawImage(img, (w - img.width * r) / 2, (h - img.height * r) * .4, img.width * r, img.height * r); } else { g.fillStyle = '#222'; g.fillRect(0, 0, w, h); }
+    g.beginPath(); g.roundRect(0, 0, w, h, 26); g.clip(); if (img) { const r = Math.max(w / img.width, h / img.height); g.drawImage(img, (w - img.width * r) / 2, (h - img.height * r) * .22, img.width * r, img.height * r); } else { g.fillStyle = '#222'; g.fillRect(0, 0, w, h); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const rings = [{ r: 4.5, n: 20, s: 1, sp: .05, z: 0 }, { r: 3.55, n: 16, s: .7, sp: -.07, z: -.9 }];
+  const rings = [{ r: 5.6, n: 22, s: 1, sp: .05, z: 0 }, { r: 4.5, n: 18, s: .72, sp: -.07, z: -1.2 }];
   const cards = [];
   const imgsP = Promise.all(RING_PICS.map(k => loadImg('img/' + k + '.webp')));
   imgsP.then(imgs => {
     let idx = 0;
     rings.forEach(rg => { const g = new THREE.Group(); g.userData = rg; root.add(g);
-      for (let i = 0; i < rg.n; i++) { const a = i / rg.n * Math.PI * 2; const m = new THREE.Mesh(new THREE.PlaneGeometry(W * rg.s, H * rg.s), new THREE.MeshBasicMaterial({ map: card(imgs[idx++ % imgs.length]), transparent: true, toneMapped: false, side: THREE.DoubleSide }));
+      for (let i = 0; i < rg.n; i++) { const a = i / rg.n * Math.PI * 2; const m = new THREE.Mesh(new THREE.PlaneGeometry(W * rg.s, H * rg.s), new THREE.MeshBasicMaterial({ map: card(imgs[idx++ % imgs.length]), transparent: false, alphaTest: .5, toneMapped: false, side: THREE.DoubleSide }));
         m.position.set(Math.cos(a) * rg.r, Math.sin(a) * rg.r, rg.z); m.rotation.z = a - Math.PI / 2; m.userData.a = a; g.add(m); cards.push(m); }
     });
   });
@@ -476,10 +479,8 @@ const hero = { el: $('#hero'), on: true };
 {
   const fx = $('#fx'), pa = fx.querySelector('.pa'), pb = fx.querySelector('.pb');
   /* face landmarks measured on the source photos: eye centre and eye-to-chin length, in pixels */
-  const A = { w: 750, h: 1000, ex: 382, ey: 305, fc: 220 }, Bf = { w: 733, h: 1100, ex: 370, ey: 178, fc: 117 };
-  const place = () => { const W = fx.clientWidth, H = fx.clientHeight, F = .27 * H, cx = .5 * W, cy = .3 * H;
-    for (const [img, L] of [[pa, A], [pb, Bf]]) { const s = F / L.fc; Object.assign(img.style, { width: L.w * s + 'px', height: L.h * s + 'px', left: cx - L.ex * s + 'px', top: cy - L.ey * s + 'px' }); } };
-  addEventListener('resize', place); new ResizeObserver(place).observe(fx); place();
+  
+  /* both photos fill the frame; no face alignment needed */
   let x = 50, tx = 50, user = false, vis = false;
   const set = e => { const r = fx.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width * 100, 3, 97); user = true; };
   fx.addEventListener('pointermove', set); fx.addEventListener('pointerdown', set);
@@ -503,11 +504,12 @@ const suit = { el: $('#suit'), on: false };
   ];
   const cv = $('#suitc'), stage = cv.parentElement;
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-  R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1;
+  R.setPixelRatio(Math.min(devicePixelRatio * 1.25, MOB ? 2 : 2.5)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.18;
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
   const cam = new THREE.PerspectiveCamera(28, 1, .05, 50);
-  const key = new THREE.SpotLight(0xffffff, 60, 12, .55, .6, 1.4); key.position.set(2.2, 4.2, 3.2); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0004; S.add(key, key.target);
+  const key = new THREE.SpotLight(0xffffff, 60, 12, .55, .6, 1.4); key.position.set(2.2, 4.2, 3.2); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; S.add(key, key.target);
+  const fill = new THREE.DirectionalLight(0xfff1e6, 1.1); fill.position.set(-.6, 1.6, 4); S.add(fill);
   const rimA = new THREE.DirectionalLight(0xffffff, 3), rimB = new THREE.DirectionalLight(0x8fb6ff, 1.6); rimA.position.set(-3, 2.5, -3); rimB.position.set(3, 1.5, -2.5); S.add(rimA, rimB, new THREE.HemisphereLight(0xffffff, 0x222222, .35));
   const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: .35 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
   const ringM = new THREE.MeshBasicMaterial({ toneMapped: false }), ring = new THREE.Mesh(new THREE.RingGeometry(.62, .66, 96), ringM); ring.rotation.x = -Math.PI / 2; ring.position.y = .004; S.add(ring);
@@ -550,7 +552,7 @@ const suit = { el: $('#suit'), on: false };
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     let g; try { g = await new GLTFLoader().loadAsync('img/hero.glb'); } catch (e) { $('#sload').textContent = 'The 3D suit could not load. Use Next patch instead.'; return; }
     model = g.scene; const H = 1.8;
-    model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.anisotropy = 8; if (m.emissiveMap) { m.emissive = new THREE.Color(0xffffff); heroMats.push(m); } }); } });
+    model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { [m.map, m.normalMap, m.roughnessMap, m.emissiveMap].forEach(x => { if (x) x.anisotropy = R.capabilities.getMaxAnisotropy(); }); if (m.emissiveMap) { m.emissive = new THREE.Color(0xffffff); heroMats.push(m); } }); } });
     mixer = new THREE.AnimationMixer(model);
     const wrap = heroWrap = new THREE.Group(); wrap.add(model); pivot.rotation.y = 0; pivot.add(wrap); wrap.updateMatrixWorld(true);
     let box = new THREE.Box3().setFromObject(model, true); model.scale.multiplyScalar(H / Math.max(1e-6, box.max.y - box.min.y)); wrap.updateMatrixWorld(true);
@@ -579,7 +581,7 @@ const suit = { el: $('#suit'), on: false };
     if (spin && !RM) yawT += DT * .35;
     yaw = lerp(yaw, yawT, ek(.08)); zoom = lerp(zoom, zoomT, ek(.07)); lookY = lerp(lookY, lookYT, ek(.07));
     pivot.rotation.y = yaw;
-    const dist = lerp(MOB ? 5.4 : 4.6, MOB ? 3.6 : 2.6, zoom); cam.position.set(0, lerp(1.25, lookY + .1, zoom), dist); cam.lookAt(0, lerp(.98, lookY, zoom), 0);
+    const dist = lerp(MOB ? 4.9 : 4.0, MOB ? 3.3 : 2.3, zoom); cam.position.set(0, lerp(1.25, lookY + .1, zoom), dist); cam.lookAt(0, lerp(.98, lookY, zoom), 0);
     ring.rotation.z += DT * .3;
     R.render(S, cam);
     const W = stage.clientWidth, H = stage.clientHeight; cam.getWorldDirection(camDir);
@@ -672,7 +674,7 @@ const objs = { el: $('#play'), on: false };
 
   /* a) shuttlecock */
   const shuttle = new THREE.Group();
-  { const cork = new THREE.Mesh(new THREE.SphereGeometry(.62, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M(0xf3efe6, { roughness: .7 })); cork.rotation.x = Math.PI; cork.position.y = -.9; shuttle.add(cork);
+  { const cork = new THREE.Mesh(new THREE.SphereGeometry(.62, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M(0xf3efe6, { roughness: .7 })); cork.position.y = -.9; shuttle.add(cork); const cap = new THREE.Mesh(new THREE.CircleGeometry(.62, 48), M(0xf3efe6, { roughness: .7 })); cap.rotation.x = -Math.PI / 2; cap.position.y = -.9; shuttle.add(cap);
     const band = new THREE.Mesh(new THREE.CylinderGeometry(.625, .625, .22, 48, 1, true), acM({ roughness: .4 })); band.position.y = -.8; shuttle.add(band);
     const featherT = tex(1024, 512, (g, w, h) => { g.clearRect(0, 0, w, h); const n = 16; for (let i = 0; i < n; i++) { const x = (i + .5) * w / n, fw = w / n * .92; g.fillStyle = 'rgba(255,255,255,.96)'; g.beginPath(); g.moveTo(x - fw * .12, h); g.lineTo(x - fw * .5, h * .18); g.quadraticCurveTo(x, -h * .02, x + fw * .5, h * .18); g.lineTo(x + fw * .12, h); g.closePath(); g.fill(); g.strokeStyle = 'rgba(160,150,140,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, h); g.lineTo(x, h * .06); g.stroke(); for (let k = 0; k < 14; k++) { g.strokeStyle = 'rgba(190,180,170,.25)'; g.beginPath(); const y = h * (.2 + k * .055); g.moveTo(x, y); g.lineTo(x - fw * .45, y - 18); g.moveTo(x, y); g.lineTo(x + fw * .45, y - 18); g.stroke(); } } });
     const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.25, .56, 1.9, 64, 1, true), new THREE.MeshStandardMaterial({ map: featherT, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .8 })); skirt.position.y = .2; shuttle.add(skirt);
@@ -743,17 +745,17 @@ const objs = { el: $('#play'), on: false };
 const WORK = [
   ['/srh/media/photos/uppal-crowd.jpg', 'Concept · Sunrisers group', 'One Orange Army: keep fans all year', '353', 'IPL fans surveyed; a costed 4-Night pilot', '/srh/'],
   ['/srh/media/projects/nivia-india-jersey/jersey.webp', 'NIVIA · live challenge', 'Launching India’s football jersey', 'Top 3', 'of 15 teams, with a ₹50L launch plan', '/srh/case.html?p=nivia-india-jersey'],
-  ['/srh/media/projects/gostops-off-season/batch-night.webp', 'goSTOPS · live challenge', 'Filling hostels in the off-season', 'Top 5', 'of 93 teams; occupancy 27.5% → 43.8%', '/srh/case.html?p=gostops-off-season'],
+  ['fit:/srh/media/projects/gostops-off-season/batch-night.webp', 'goSTOPS · live challenge', 'Filling hostels in the off-season', 'Top 5', 'of 93 teams; occupancy 27.5% → 43.8%', '/srh/case.html?p=gostops-off-season'],
   ['/srh/media/projects/hyrox-delhi/course.webp', 'HYROX Delhi · on ground', 'Running the Masters’ Union zone', '10,500', 'athletes; wrong time tags 100 → 0', ''],
-  ['p_one8', 'one8 × Masters’ Union', 'The one8 Proving Ground', '₹6L', '90-day pilot plan; results awaited', ''],
+  ['/srh/media/photos/one8-prashant-kohli.webp', 'one8 × Masters’ Union', 'The one8 Proving Ground', '₹6L', '90-day pilot plan; results awaited', ''],
   ['/srh/media/projects/better-store/stall-customer.webp', 'The Better Store · founder', 'A store from a campus stall', '₹5L+', 'sales in 6 weeks; ₹1L profit', ''],
-  ['/srh/media/projects/titans-esports/thumb.webp', 'TITANS IBS · esports', 'Match nights that grew', '9 → 40', 'sign-ups per event, 10+ tournaments', ''],
-  ['/srh/media/projects/pepperfry-shopper/thumb.webp', 'Masters’ Union · research', 'Pepperfry: beyond the showroom', '#6', 'of 19 brands, with fixes to reach 77.5', ''],
-  ['p_astralis', 'Masters’ Union · strategy', 'The Astralis Paradox', 'DKK 5.4M', 'annual EBITDA loss, and a turnaround', '']
+  ['/srh/media/photos/titans-jersey.jpg', 'TITANS IBS · esports', 'Match nights that grew', '9 → 40', 'sign-ups per event, 10+ tournaments', ''],
+  ['fit:/srh/media/projects/pepperfry-shopper/thumb.webp', 'Masters’ Union · research', 'Pepperfry: beyond the showroom', '#6', 'of 19 brands, with fixes to reach 77.5', ''],
+  ['fit:p_astralis', 'Masters’ Union · strategy', 'The Astralis Paradox', 'DKK 5.4M', 'annual EBITDA loss, and a turnaround', '']
 ];
 {
   const g = $('#grid');
-  g.innerHTML = WORK.map(([img, org, t, big, s, href], i) => `<a class="wk" data-rv ${href ? `href="${href}"` : 'role="article"'}><img class="bp" src="${img.includes('/') ? img : 'img/' + img + '.webp'}" alt="" loading="lazy"><div class="tint"></div><div class="gridl"></div><img class="col" src="${img.includes('/') ? img : 'img/' + img + '.webp'}" alt="${t}" loading="lazy"><span class="lab mono">${String(i + 1).padStart(2, '0')}</span>${href ? '<span class="go">↗</span>' : ''}<div class="info"><span class="org mono">${org}</span><h4>${t}</h4><div class="res"><b>${big}</b><span>${s}</span></div></div></a>`).join('');
+  g.innerHTML = WORK.map(([img0, org, t, big, s, href], i) => { const fit = img0.startsWith('fit:'), img = img0.replace('fit:', ''); return `<a class="wk${fit ? ' fit' : ''}" data-rv ${href ? `href="${href}"` : 'role="article"'}><img class="bp" src="${img.includes('/') ? img : 'img/' + img + '.webp'}" alt="" loading="lazy"><div class="tint"></div><div class="gridl"></div><img class="col" src="${img.includes('/') ? img : 'img/' + img + '.webp'}" alt="${t}" loading="lazy"><span class="lab mono">${String(i + 1).padStart(2, '0')}</span>${href ? '<span class="go">↗</span>' : ''}<div class="info"><span class="org mono">${org}</span><h4>${t}</h4><div class="res"><b>${big}</b><span>${s}</span></div></div></a>`; }).join('');
   $$('#grid .wk').forEach(w => { io.observe(w); let r = 0, tr = 0, raf = 0;
     const loop = () => { r = lerp(r, tr, .16); w.style.setProperty('--r', r.toFixed(1) + 'px'); raf = Math.abs(r - tr) > .5 ? requestAnimationFrame(loop) : 0; };
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
