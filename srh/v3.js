@@ -859,8 +859,9 @@
   (function () {
     var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;
     /* wide photos only, so every frame shows the whole moment (6 Dec) */
-    var REEL = [['media/photos/uppal-srh-kid.webp', '50% 45%'], ['media/photos/uppal-friend.webp', '50% 45%'], ['media/photos/sport-india-2026.webp', '50% 50%'], ['media/projects/hyrox-delhi/thumb.webp', '50% 50%'], ['media/projects/ipl-auction-draft/thumb.webp', '50% 50%'], ['media/photos/smg-auction-team.webp', '50% 55%'], ['media/photos/iamgame-awards.webp?v=1795955506', '50% 40%'], ['media/photos/one8-stage.webp', '50% 50%'], ['media/projects/hyrox-delhi/course.webp', '50% 60%'], ['media/projects/hyrox-delhi/finish.webp', '50% 50%'], ['media/projects/hyrox-delhi/letters.webp', '50% 60%']];
-    var N = REEL.length, DS = 0.085, U0 = 0.5, U1 = 1.08 + (N - 1) * DS;
+    /* the reel shows the same photos as the gallery grid below it, so nothing swaps when the frames land (8 Dec) */
+    var REEL = GAL.slice(0, 12).map(function (g) { return [g[0], g[3] || '50% 22%']; });
+    var N = REEL.length, DS = 0.085, U0 = 0.5, U1 = 1.0 + (N - 1) * DS; /* last frame lands as the section ends, so the stage is never empty */
     world.innerHTML = REEL.map(function (r) { return '<div class="rf"><img src="' + r[0] + '" alt="" decoding="async" style="object-position:' + r[1] + '"></div>'; }).join('');
     var fr = $$('.rf', world); reel.classList.add('reel-on');
     var W, H, A, B, on = false, raf = 0;

@@ -45,7 +45,7 @@ img{display:block;max-width:100%}
 .looks button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .looks button.on{border-color:var(--ink)}
 /* hero */
-.hero{position:relative;height:230vh}
+.hero{position:relative;height:170vh}
 .hero-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 55%,var(--bg2),var(--bg) 70%)}
 #ring{position:absolute;inset:0;width:100%;height:100%}
 .hero-copy{position:relative;z-index:2;text-align:center;pointer-events:none;will-change:transform,opacity}
@@ -53,6 +53,8 @@ img{display:block;max-width:100%}
 .hero-copy:before{content:"";position:absolute;left:50%;top:50%;width:150%;height:190%;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(10,10,11,.92),rgba(10,10,11,.7) 55%,transparent);pointer-events:none}
 .hero-copy .h1{margin:0;font:400 clamp(38px,5.1vw,80px)/.98 var(--sans);font-weight:500;letter-spacing:-.03em;text-shadow:0 4px 40px var(--bg)}
 .hero-copy .h1 .serif{display:block;font-size:1.06em;letter-spacing:-.01em}
+.hero-copy .open{display:inline-flex;align-items:center;gap:8px;margin-top:14px!important;padding:9px 14px;border-radius:999px;background:rgba(10,10,11,.85);border:1px solid var(--line);color:var(--ink)!important;font-size:10.5px!important;letter-spacing:.14em;line-height:1.4!important;max-width:none!important}
+.hero-copy .open i{width:7px;height:7px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f;flex:none}
 .hero-copy .h1 b{font-weight:700;color:var(--ac)}
 .hero-copy p{margin:16px auto 0;color:var(--mut);max-width:400px;font-size:clamp(13px,1.05vw,15px);line-height:1.5;text-shadow:0 2px 20px var(--bg)}
 .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--mut)}
@@ -87,10 +89,11 @@ img{display:block;max-width:100%}
 .split .t1{left:24px}.split .t2{right:24px;text-align:right}
 .split .shade{position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
 /* objects (MELT-style) */
-.objs{position:relative;height:560vh}
+.objs{position:relative;height:430vh}
 .objs-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--c0);transition:background .7s ease}
 #obj{position:absolute;inset:0;width:100%;height:100%}
 .objs-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:2;width:min(520px,44vw)}
+.objs .chips{display:none}
 .ch{position:absolute;left:0;top:0;transform:translateY(calc(-50% + 24px));opacity:0;transition:opacity .15s,transform .15s;pointer-events:none}
 .ch.on{opacity:1;transform:translateY(-50%);pointer-events:auto;transition:opacity .5s .12s,transform .7s .12s cubic-bezier(.2,.8,.2,1)}
 .ch .n{color:var(--ac)}
@@ -124,7 +127,7 @@ img{display:block;max-width:100%}
 .wk:hover .go{background:var(--ac)}
 .wk .lab{position:absolute;top:18px;left:18px;z-index:2;color:#fff;opacity:.8}
 /* film */
-.film{position:relative;height:320vh}
+.film{position:relative;height:230vh}
 .film-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;display:grid;place-items:center}
 .film-world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .fr{position:absolute;left:-190px;top:-128px;width:380px;height:256px;padding:22px 8px;border-radius:6px;opacity:0;will-change:transform,opacity;background:#0b0b0c;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.22);backface-visibility:hidden}
@@ -192,7 +195,7 @@ img{display:block;max-width:100%}
 .snav span{margin-left:auto;color:var(--mut)}
 .suit-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);z-index:1}
 /* exploded ball */
-.xb{position:relative;height:360vh}
+.xb{position:relative;height:250vh}
 .xb-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(80% 70% at 50% 55%,var(--bg2),var(--bg) 75%)}
 #xbc{position:absolute;inset:0;width:100%;height:100%}
 .xb-head{position:absolute;left:var(--pad);top:clamp(90px,12vh,130px);z-index:2;max-width:520px}
@@ -230,6 +233,7 @@ img{display:block;max-width:100%}
 .door .in{position:absolute;inset:0;padding:30px 22px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(80% 60% at 50% 30%,rgba(255,255,255,.07),transparent 70%)}
 .door .in h4{margin:0;font:400 clamp(26px,2.2vw,34px)/1 var(--disp);text-transform:uppercase}
 .door .in p{color:var(--mut);font-size:14px;line-height:1.5;margin:10px 0 0}
+.door .in b,.door .in small{display:none}
 .door .in b{display:block;font:400 34px/1 var(--disp);color:var(--ac);margin-top:14px}
 .door .in small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
 .door .leaf{position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.6,0,.2,1);background:linear-gradient(160deg,#26262a,#141416 60%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 0 0 14px #111113,inset 0 0 0 15px rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backface-visibility:hidden}
@@ -273,7 +277,7 @@ img{display:block;max-width:100%}
 <body>
 <nav class="nav">
   <a class="logo" href="#top" aria-label="Anudeep Gupta, back to top">AG</a>
-  <div class="links"><a href="#story">Story</a><a href="#suit">The suit</a><a href="#play">Positions</a><a href="#work">Work</a><a href="#doors">For you</a><a href="#numbers">Timeline</a><a href="#talk">Contact</a></div>
+  <div class="links"><a href="#story">Story</a><a href="#suit">The suit</a><a href="#play">Roles</a><a href="#work">Work</a><a href="#doors">For you</a><a href="#talk">Contact</a></div>
   <a class="cta" href="https://calendar.app.google/GHTx8vktZ8kw6CNe8" target="_blank" rel="noopener">Book a call</a>
 </nav>
 
@@ -283,8 +287,9 @@ img{display:block;max-width:100%}
   <div class="hero-stage">
     <canvas id="ring" aria-hidden="true"></canvas>
     <div class="hero-copy" id="hcopy">
-      <h1 class="h1"><span class="serif">I’m Anudeep.</span>I’m a <span class="roll" id="roll"><span>sports marketer.</span><span>fan builder.</span><span>event operator.</span><span>esports organiser.</span><span>founder.</span></span></h1>
-      <p>Fan growth, partnerships, Founder’s Office. Ex-research consultant, now at Masters’ Union.</p>
+      <h1 class="h1"><span class="serif">I’m Anudeep.</span>I’m a <span class="roll" id="roll"><span>sports marketer.</span><span>fan builder.</span><span>Founder’s Office hire.</span></span></h1>
+      <p>Ex-research consultant, now at Masters’ Union.</p>
+      <p class="open mono"><i></i>Open to internships and roles in sports marketing, fan growth and Founder’s Office · Gurugram / Hyderabad</p>
     </div>
     <div class="scrollcue mono">Scroll<i></i></div>
   </div>
@@ -329,8 +334,8 @@ img{display:block;max-width:100%}
   <div class="suit-grid">
     <div class="suit-copy">
       <p class="eyebrow mono">The suit</p>
-      <h2 class="big">Every patch <span class="serif ac">is earned.</span></h2>
-      <p class="lede" style="font-size:16px">Spin the suit. Tap a patch, the watch, the belt or the glasses to see what it stands for.</p>
+      <h2 class="big">Every plate <span class="serif ac">is earned.</span></h2>
+      <p class="lede" style="font-size:16px">Spin the suit. Tap a plate, the visor, the watch or the belt to see what it stands for.</p>
       <div class="scard" id="scard"><span class="mono k" id="sk"></span><h3 id="sh"></h3><p id="sp"></p><div class="chips" id="sc"></div>
         <div class="snav"><button type="button" id="sprev" aria-label="Previous patch">←</button><button type="button" class="fire" id="snext">Next patch →</button><span class="mono" id="sn"></span></div></div>
     </div>
@@ -386,14 +391,6 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- 7 · let's go back in time -->
-<section class="tt" id="numbers">
-  <div class="tt-stage">
-    <div class="tt-l"><p class="mono">Let’s go back in time</p><div class="tt-year" id="tty">2026</div></div>
-    <div class="tt-card" id="ttc"></div>
-    <div class="tt-bar"><i id="ttb"></i></div>
-  </div>
-</section>
 
 <!-- 7 · let's talk -->
 <section class="sec talk" id="talk">
@@ -492,15 +489,15 @@ const hero = { el: $('#hero'), on: true };
 const suit = { el: $('#suit'), on: false };
 {
   const HOT = [
-    { id: 'glasses', label: 'Glasses', k: 'Vision', h: 'Founder’s Office', p: 'I like owning the whole problem: the research, the plan, the numbers and the launch. That’s the Founder’s Office role I’m aiming for, next to someone building a sports business.', c: [['End to end', 'research → plan → launch'], ['2', 'businesses from zero']] },
-    { id: 'badge', label: 'Chest badge', k: 'IBS', h: 'ICFAI Business School', p: 'BBA, 2019–22, Hyderabad. Top 5% of 650+ students, a merit scholarship, and I ran the esports club’s tournaments on the side.', c: [['9.75', 'CGPA, top 5% of 650+'], ['₹3.3L', 'merit scholarship']] },
-    { id: 'shoulder', label: 'Shoulder patch', k: 'Masters’ Union', h: 'Sports Management & Gaming', p: 'Founding cohort of the PGP in Sports Management & Gaming. Picked for the SMG Club core committee, where I ran an IPL auction for 60 students and lead a 50+ member gaming community.', c: [['₹5.5L', 'Pankaj Bansal scholarship'], ['1 of 8', 'core committee, from ~500']] },
-    { id: 'elbow', label: 'Elbow patch', k: 'Achievement', h: 'HYROX Delhi', p: 'I ran the Masters’ Union zone for three days at a 10,500-athlete event. When AI-read scorecards put wrong times on about 100 finishers, I pushed to switch to official timing data. Errors went to zero.', c: [['10,500', 'athletes'], ['100 → 0', 'wrong time tags']] },
+    { id: 'glasses', label: 'Visor', k: 'Vision', h: 'Founder’s Office', p: 'I like owning the whole problem: the research, the plan, the numbers and the launch. That’s the Founder’s Office role I’m aiming for, next to someone building a sports business.', c: [['End to end', 'research → plan → launch'], ['2', 'businesses from zero']] },
+    { id: 'badge', label: 'Chest plate', k: 'IBS', h: 'ICFAI Business School', p: 'BBA, 2019–22, Hyderabad. Top 5% of 650+ students, a merit scholarship, and I ran the esports club’s tournaments on the side.', c: [['9.75', 'CGPA, top 5% of 650+'], ['₹3.3L', 'merit scholarship']] },
+    { id: 'shoulder', label: 'Left shoulder', k: 'Masters’ Union', h: 'Sports Management & Gaming', p: 'Founding cohort of the PGP in Sports Management & Gaming. Picked for the SMG Club core committee, where I ran an IPL auction for 60 students and lead a 50+ member gaming community.', c: [['₹5.5L', 'Pankaj Bansal scholarship'], ['1 of 8', 'core committee, from ~500']] },
+    { id: 'elbow', label: 'Elbow plate', k: 'Achievement', h: 'HYROX Delhi', p: 'I ran the Masters’ Union zone for three days at a 10,500-athlete event. When AI-read scorecards put wrong times on about 100 finishers, I pushed to switch to official timing data. Errors went to zero.', c: [['3 days', 'running the MU zone'], ['100 → 0', 'wrong time tags']] },
     { id: 'watch', label: 'Watch', k: 'Time well spent', h: '3 years of research', p: 'Associate consultant at The Business Research Company, 2022–25. 55+ market reports; an automated workflow that cut delivery from 7 to 2–3 days; and a database I proposed that became a new product.', c: [['7 → 2–3', 'days per report'], ['12 × $10K', 'clients for my product']] },
-    { id: 'pocket', label: 'Pocket square', k: 'Live briefs', h: 'Brand challenges', p: 'Real briefs from real brands, against the clock: a ₹50L launch plan for NIVIA’s India football jersey, and an off-season plan for goSTOPS hostels.', c: [['Top 3', 'of 15 · NIVIA'], ['Top 5', 'of 93 · goSTOPS']] },
+    { id: 'pocket', label: 'Right shoulder', k: 'Live briefs', h: 'Brand challenges', p: 'Real briefs from real brands, against the clock: a ₹50L launch plan for NIVIA’s India football jersey, and an off-season plan for goSTOPS hostels.', c: [['Top 3', 'of 15 · NIVIA'], ['Top 5', 'of 93 · goSTOPS']] },
     { id: 'belt', label: 'Belt', k: 'The athlete', h: 'Maroon belt', p: 'A maroon belt in Kung Fu, and national-level badminton for Telangana as an under-19. I know match day from the court, not just the stands.', c: [['Maroon', 'belt in Kung Fu'], ['U19', 'national badminton']] },
-    { id: 'knee', label: 'Knee patch', k: 'The gamer', h: 'TITANS IBS', p: 'In-game leader: 1st in a Valorant tournament, 2nd in Counter-Strike. Then event coordinator: 10+ tournaments, and sign-ups up from 9 to 40 per event.', c: [['1st', 'Valorant'], ['9 → 40', 'sign-ups per event']] },
-    { id: 'back', label: 'Back patch', k: 'Founder', h: 'Built from zero', p: 'The Better Store, started at a campus stall, made ₹5L+ in sales and ₹1L profit in 6 weeks, about ₹4L of it on Meesho after I moved us there. Now co-founding Voltix, a focus shot.', c: [['₹5L+', 'in 6 weeks'], ['₹1L', 'profit']] }
+    { id: 'knee', label: 'Knee plate', k: 'The gamer', h: 'TITANS IBS', p: 'In-game leader: 1st in a Valorant tournament, 2nd in Counter-Strike. Then event coordinator: 10+ tournaments, and sign-ups up from 9 to 40 per event.', c: [['1st', 'Valorant'], ['9 → 40', 'sign-ups per event']] },
+    { id: 'back', label: 'Back plate', k: 'Founder', h: 'Built from zero', p: 'The Better Store, started at a campus stall, made ₹5L+ in sales and ₹1L profit in 6 weeks, about ₹4L of it on Meesho after I moved us there. Now co-founding Voltix, a focus shot.', c: [['₹5L+', 'in 6 weeks'], ['₹1L', 'profit']] }
   ];
   const cv = $('#suitc'), stage = cv.parentElement;
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
@@ -594,10 +591,10 @@ const suit = { el: $('#suit'), on: false };
 const xb = { el: $('#apart'), on: false };
 {
   const LAYERS = [
-    { k: 'leather', b: 'Execution', s: 'what people see: HYROX for 10,500 athletes, a ₹50L launch plan' },
+    { k: 'leather', b: 'Execution', s: 'what people see: the event, the launch, the content' },
     { k: 'seam', b: 'The story', s: 'one line that holds it together, so a sponsor or a fan gets it in five seconds' },
-    { k: 'yarn', b: 'Strategy', s: 'segments, pricing and a pilot with go/stop numbers: Top 3 of 15, Top 5 of 93' },
-    { k: 'core', b: 'Research', s: 'the hard centre: 55+ market reports, 353 fans surveyed before I built anything' }
+    { k: 'yarn', b: 'Strategy', s: 'segments, pricing and a small pilot with go/stop numbers' },
+    { k: 'core', b: 'Research', s: 'the hard centre: talk to fans and read the market before building anything' }
   ];
   const cv = $('#xbc'), stage = cv.parentElement;
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
@@ -743,7 +740,7 @@ const objs = { el: $('#play'), on: false };
 
 /* ================= 4 · WORK: flashlight ================= */
 const WORK = [
-  ['/srh/media/photos/uppal-crowd.jpg', 'Concept · Sunrisers group', 'One Orange Army: keep fans all year', '353', 'IPL fans surveyed; a costed 4-Night pilot', '/srh/'],
+  ['/srh/media/photos/uppal-crowd.jpg', 'Fan-growth case · IPL franchise', 'One Orange Army: keep fans all year', '353', 'IPL fans surveyed; a costed 4-Night pilot', '/srh/'],
   ['/srh/media/projects/nivia-india-jersey/jersey.webp', 'NIVIA · live challenge', 'Launching India’s football jersey', 'Top 3', 'of 15 teams, with a ₹50L launch plan', '/srh/case.html?p=nivia-india-jersey'],
   ['fit:/srh/media/projects/gostops-off-season/batch-night.webp', 'goSTOPS · live challenge', 'Filling hostels in the off-season', 'Top 5', 'of 93 teams; occupancy 27.5% → 43.8%', '/srh/case.html?p=gostops-off-season'],
   ['/srh/media/projects/hyrox-delhi/course.webp', 'HYROX Delhi · on ground', 'Running the Masters’ Union zone', '10,500', 'athletes; wrong time tags 100 → 0', ''],
@@ -790,22 +787,6 @@ const wall = { el: $('#wall') };
 /* ================= doors ================= */
 $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.addEventListener('click', t); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }); });
 /* ================= back in time ================= */
-const tt = { el: $('#numbers') };
-{
-  const Y = [
-    [2026, 'Masters’ Union', 'Founding cohort of Sports Management & Gaming, on a ₹5.5L scholarship. Ran the MU zone at HYROX Delhi, built The Better Store, co-founding Voltix.', [['10,500', 'athletes at HYROX'], ['₹5L+', 'store sales in 6 weeks']]],
-    [2025, 'Research, shipped', 'Wrapped nearly 3 years at The Business Research Company: 55+ reports and a database I proposed that became a new product.', [['55+', 'market reports'], ['12 × $10K', 'clients for my product']]],
-    [2022, 'Graduated, hired', 'BBA from ICFAI Business School, top 5% of 650+, then straight into research consulting as an associate consultant.', [['9.75', 'CGPA'], ['7 → 2–3', 'days per report, later']]],
-    [2020, 'In-game leader', 'Led TITANS IBS: 1st in a Valorant tournament, 2nd in Counter-Strike, then, as event coordinator, ran 10+ tournaments.', [['1st', 'Valorant'], ['9 → 40', 'sign-ups per event']]],
-    [2019, 'Business school', 'Class XII at 90.5%, then ICFAI Business School on a merit scholarship.', [['90.5%', 'Class XII'], ['₹3.3L', 'merit scholarship']]],
-    [2017, 'The start', 'A perfect 10/10 in Class X, one of nine with a perfect score, while playing national-level badminton and training in Kung Fu.', [['10/10', 'Class X CGPA'], ['U19', 'national badminton']]]
-  ];
-  const card = $('#ttc'); card.innerHTML = Y.map(([y, h, p, c]) => `<div class="tt-c"><b>${h}</b><p>${p}</p><div class="chips">${c.map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join('')}</div></div>`).join('');
-  const cs = $$('#ttc .tt-c'), yr = $('#tty'), bar = $('#ttb'); let cur = -1, shown = 2026, pS = 0;
-  tt.tick = () => { const r = tt.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; pS = lerp(pS, prog(tt.el), ek(.14));
-    const f = pS * (Y.length - .001), i = Math.floor(f); if (i !== cur) { cur = i; cs.forEach((c, k) => c.classList.toggle('on', k === i)); }
-    const target = Y[i][0], next = Y[Math.min(Y.length - 1, i + 1)][0], frac = clamp((f - i - .7) / .3, 0, 1); shown = Math.round(lerp(target, next, frac)); yr.textContent = shown; bar.style.width = (pS * 100).toFixed(1) + '%'; };
-}
 
 /* ================= 7 · LETTERS THAT TURN TO THE CURSOR ================= */
 {
@@ -817,7 +798,7 @@ const tt = { el: $('#numbers') };
 
 /* one loop for everything */
 let lastT = 0;
-function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); wall.tick && wall.tick(); tt.tick && tt.tick(); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
+function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); wall.tick && wall.tick(); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
 </body>
