@@ -89,11 +89,15 @@ if (sec && cv) {
     const fit = () => {
       if (narrow) return; cam.updateMatrixWorld();
       const hd = sec.querySelector('.tb-head').getBoundingClientRect(), sr = stage.getBoundingClientRect();
-      const x0 = hd.right - sr.left + 30, x1 = W - 70, y0 = Math.max(90, hd.top - sr.top), y1 = H - 190;
-      const a = toWorld(x0, y0), b = toWorld(x1, y1);
-      const wU = b.x - a.x, hU = a.y - b.y;   /* the open ball spans about 8.6 units wide and 2.4 tall at scale 1 */
-      fitS = Math.max(.45, Math.min(.85, wU / 8.6, hU / 2.4));
-      fitX = (a.x + b.x) / 2 + .15 * fitS; fitY = (a.y + b.y) / 2;
+      /* two places it can go: beside the headline (wide screens) or under it (narrower laptops); use whichever fits a bigger ball */
+      const boxes = [[hd.right - sr.left + 30, Math.max(90, hd.top - sr.top), W - 70, H - 190], [hd.left - sr.left, hd.bottom - sr.top + 14, W - 70, H - 175]];
+      let best = null;
+      boxes.forEach(([x0, y0, x1, y1]) => {
+        const a = toWorld(x0, y0), b = toWorld(x1, y1), wU = b.x - a.x, hU = a.y - b.y;   /* the open ball spans about 8.6 x 2.4 units at scale 1 */
+        const sc = Math.min(.85, wU / 8.6, hU / 2.4);
+        if (!best || sc > best.s) best = { s: sc, x: (a.x + b.x) / 2 + .15 * sc, y: (a.y + b.y) / 2 };
+      });
+      fitS = Math.max(.42, best.s); fitX = best.x; fitY = best.y;
     };
     const size = () => { W = stage.clientWidth; H = stage.clientHeight; narrow = W < 861; R.setSize(W, H, false); cam.aspect = W / H; cam.fov = narrow ? 40 : 30; const asp = W / H; nS = asp < .75 ? .56 : .72; nY = asp < .75 ? -.05 : -.35; cam.updateProjectionMatrix(); sec.classList.toggle('tb-narrow', narrow); fit(); };
     addEventListener('resize', size); size(); if (document.fonts) document.fonts.ready.then(size); addEventListener('load', size);
