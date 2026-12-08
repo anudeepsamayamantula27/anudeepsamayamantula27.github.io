@@ -97,7 +97,7 @@ if (sec && cv) {
       } else {
         halfL.position.set(-spread * 1.5 * eL, 0, 0); halfR.position.set(spread * 1.5 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
-        seam.position.set(-spread * .78 * eS, eS * .1, -eS * .3); seam.rotation.x = eS * .5;
+        seam.position.set(-spread * .78 * eS, -eS * .18, -eS * .3); seam.rotation.x = eS * .5;
         yarn.position.set(spread * .82 * eY, 0, 0); core.position.set(-eC * .3, -eC * .05, eC * .8);
       }
       core.material.emissiveIntensity = eC * .55;
