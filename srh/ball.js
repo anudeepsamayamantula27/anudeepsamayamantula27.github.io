@@ -1,0 +1,137 @@
+/* Thesis intro (9 Dec): an Orange Army ball comes apart layer by layer as you scroll.
+   Each layer is one part of the case: leather = the problem, seam = the test,
+   yarn = what fans said, core = the plan. Labels jump to that part of the slides. */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const sec = document.getElementById('tball');
+const cv = document.getElementById('tbc');
+if (sec && cv) {
+  const stage = cv.parentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOB = innerWidth < 761;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const sm = k => k * k * (3 - 2 * k);
+  const seg = (p, a, b) => sm(clamp((p - a) / (b - a), 0, 1));
+
+  const LAYERS = [
+    { n: '01', b: 'The problem', s: 'Watched 4th, valued 5th: SRH can count too few of its fans', go: 0 },
+    { n: '02', b: 'The test', s: '353 IPL fans surveyed in a week, 247 of them SRH', go: 2 },
+    { n: '03', b: 'What fans said', s: 'Loyal, but 37% never at Uppal and 75% with no official merch', go: 3 },
+    { n: '04', b: 'The plan', s: 'One Orange Army: Nights, a Passport, 4 Nights to test it', go: 6 }
+  ];
+
+  let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); }
+  catch (e) { sec.classList.add('tb-flat'); }
+  if (R) {
+    R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2));
+    R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+    R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+    const S = new THREE.Scene();
+    S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+    const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, .7, 9); cam.lookAt(0, -.1, 0);
+    const key = new THREE.DirectionalLight(0xfff1e0, 2.3); key.position.set(3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    const sc = key.shadow.camera; sc.left = sc.bottom = -5; sc.right = sc.top = 5; S.add(key);
+    const rim = new THREE.DirectionalLight(0xff7a2a, 3.2); rim.position.set(-5, 2.5, -4); S.add(rim);
+    const rim2 = new THREE.DirectionalLight(0xffb000, 1.2); rim2.position.set(5, -1, -3); S.add(rim2);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.ShadowMaterial({ opacity: .35 }));
+    fl.rotation.x = -Math.PI / 2; fl.position.y = -1.35; fl.receiveShadow = true; S.add(fl);
+
+    const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+    /* orange leather with grain, the SRH crest in a white outline and a small gold "Orange Army" stamp.
+       The texture wraps each half of the ball, so it is drawn twice as wide as tall to look round on the leather. */
+    const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 512;
+    const drawLeather = crest => {
+      const g = lc.getContext('2d'), w = lc.width, h = lc.height;
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ff7a2e'); gr.addColorStop(1, '#e2531a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '90,20,0' : '255,200,150'},${Math.random() * .08})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+      if (crest) { const ch = 176, cw = ch * crest.width / crest.height * 2; g.globalAlpha = .96; g.drawImage(crest, w * .5 - cw / 2, h * .5 - ch / 2 - 22, cw, ch); g.globalAlpha = 1; }
+      g.save(); g.translate(w * .5, h * .5 + 96); g.scale(2, 1); g.fillStyle = 'rgba(255,205,80,.95)'; g.textAlign = 'center';
+      g.font = '700 15px Anton, Impact, sans-serif'; g.fillText('ONE ORANGE ARMY', 0, 0); g.restore();
+    };
+    drawLeather(null);
+    const leatherT = new THREE.CanvasTexture(lc); leatherT.colorSpace = THREE.SRGBColorSpace; leatherT.anisotropy = 8;
+    const crestImg = new Image(); crestImg.onload = () => { drawLeather(crestImg); leatherT.needsUpdate = true; }; crestImg.src = 'media/logos/srh-outline.png';
+    const yarnT = tex(512, 512, (g, w, h) => { g.fillStyle = '#efe6d6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${150 + Math.random() * 60 | 0},${120 + Math.random() * 50 | 0},${90 + Math.random() * 40 | 0},.6)`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h, a = (Math.random() - .5) * .8; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * 60, w * .7, y - a * 60, w, y + a * 30); g.stroke(); } });
+    const corkT = tex(256, 256, (g, w, h) => { g.fillStyle = '#9a5a2e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,30,10' : '200,140,90'},${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4, 0, Math.PI * 2); g.fill(); } });
+
+    const leatherM = new THREE.MeshPhysicalMaterial({ map: leatherT, roughness: .34, clearcoat: .9, clearcoatRoughness: .25, side: THREE.DoubleSide });
+    const ball = new THREE.Group(); S.add(ball);
+    const r = 1;
+    const halfL = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 32, 0, Math.PI), leatherM);
+    const halfR = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 32, Math.PI, Math.PI), leatherM);
+    const seam = new THREE.Group(), stitchM = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: .55 });
+    seam.add(new THREE.Mesh(new THREE.TorusGeometry(r * 1.003, .024, 10, 120), new THREE.MeshStandardMaterial({ color: 0x1a0a05, roughness: .5 })));
+    for (const off of [-.055, .055]) for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, st = new THREE.Mesh(new THREE.BoxGeometry(.015, .046, .013), stitchM); st.position.set(Math.cos(a) * r * 1.012, Math.sin(a) * r * 1.012, off); st.rotation.z = a + (off > 0 ? .5 : -.5); seam.add(st); }
+    /* the seam sits where the two halves join, so it never runs across the crest */
+    seam.rotation.y = 0;
+    const yarn = new THREE.Mesh(new THREE.SphereGeometry(r * .8, 64, 32), new THREE.MeshStandardMaterial({ map: yarnT, roughness: .9 }));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(r * .42, 48, 24), new THREE.MeshStandardMaterial({ map: corkT, roughness: .85, emissive: 0xf26522, emissiveIntensity: 0 }));
+    [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
+
+    /* labels: anchored to the parts on laptops, a list under the ball on phones */
+    const box = document.getElementById('tbl');
+    const LB = LAYERS.map(l => {
+      const a = document.createElement('a'); a.className = 'tbl'; a.href = '#fixtures';
+      a.innerHTML = `<i></i><small>${l.n}</small><b>${l.b}</b><span>${l.s}</span>`;
+      a.addEventListener('click', e => { e.preventDefault(); const btn = document.querySelector(`#tdeck [data-go="${l.go}"]`); document.getElementById('fixtures').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); if (btn) setTimeout(() => btn.click(), RM ? 0 : 500); });
+      box.appendChild(a); return a;
+    });
+
+    let W = 1, H = 1, narrow = false, nS = .7, nY = -.2;
+    const size = () => { W = stage.clientWidth; H = stage.clientHeight; narrow = W < 861; R.setSize(W, H, false); cam.aspect = W / H; cam.fov = narrow ? 40 : 30; const asp = W / H; nS = asp < .75 ? .56 : .72; nY = asp < .75 ? -.05 : -.35; cam.updateProjectionMatrix(); sec.classList.toggle('tb-narrow', narrow); };
+    addEventListener('resize', size); size();
+
+    const prog = () => { const b = sec.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight), 0, 1); };
+    let on = false, raf = 0, pS = RM ? 1 : 0;
+    const tmp = new THREE.Vector3();
+    function frame(t) {
+      raf = 0;
+      const pT = RM ? 1 : prog(); pS += (pT - pS) * .12;
+      const p = pS;
+      /* one layer at a time: leather opens, then the seam lifts, then the yarn slides, then the core glows */
+      const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);
+      const spread = narrow ? 1.0 : 2.1, idle = RM ? 0 : t / 5200;
+      ball.rotation.y = idle * (1 - eL) + eL * .35; ball.rotation.x = .25 * (1 - eL);
+      ball.position.set(narrow ? 0 : .35, (narrow ? nY : -.6) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : .92);
+      if (narrow) {
+        halfL.position.set(-1.75 * eL, 0, 0); halfR.position.set(1.75 * eL, 0, 0);
+        halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
+        seam.position.set(0, .2 * eS, -1.2 * eS); seam.rotation.x = eS * .5;
+        yarn.position.set(-.62 * eY, -.05 * eY, .3 * eY); core.position.set(.7 * eC, -.12 * eC, .7 * eC);
+      } else {
+        halfL.position.set(-spread * 1.5 * eL, 0, 0); halfR.position.set(spread * 1.5 * eL, 0, 0);
+        halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
+        seam.position.set(-spread * .78 * eS, -eS * .18, -eS * .3); seam.rotation.x = eS * .5;
+        yarn.position.set(spread * .82 * eY, 0, 0); core.position.set(-eC * .3, -eC * .05, eC * .8);
+      }
+      core.material.emissiveIntensity = eC * .55;
+      core.scale.setScalar(1 + eC * .12);
+      R.render(S, cam);
+      const ks = [eL, eS, eY, eC];
+      if (!narrow) {
+        [[halfL, .64], [seam, .78], [yarn, .7], [core, .46]].forEach(([m, dy], i) => {
+          m.getWorldPosition(tmp); tmp.y -= dy; tmp.project(cam);
+          const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H;
+          LB[i].style.transform = `translate(${(x - 6).toFixed(1)}px,${y.toFixed(1)}px)`;
+        });
+      }
+      LB.forEach((b, i) => b.classList.toggle('on', ks[i] > .8));
+      if (on && (Math.abs(pT - pS) > .0005 || !RM)) raf = requestAnimationFrame(frame);
+    }
+    /* layout check: render at a given progress and report where each part lands on screen */
+    window.__tball = (pp, rm) => {
+      pS = pp; const was = on; on = false; frame(0); on = was;
+      const parts = [['leatherL', halfL, 1], ['leatherR', halfR, 1], ['seam', seam, 1.03], ['yarn', yarn, .8], ['core', core, .42 * core.scale.x]];
+      const out = {}; const sr = stage.getBoundingClientRect();
+      parts.forEach(([k, m, rad]) => { m.getWorldPosition(tmp); const c = tmp.clone().project(cam); const e = tmp.clone().add(new THREE.Vector3(rad * ball.scale.x, 0, 0)).project(cam);
+        const x = (c.x * .5 + .5) * W, y = (-c.y * .5 + .5) * H, rr = Math.abs(e.x - c.x) * .5 * W; out[k] = [Math.round(x - rr), Math.round(y - rr), Math.round(x + rr), Math.round(y + rr)]; });
+      const hd = sec.querySelector('.tb-head').getBoundingClientRect(); out.head = [Math.round(hd.left - sr.left), Math.round(hd.top - sr.top), Math.round(hd.right - sr.left), Math.round(hd.bottom - sr.top)];
+      out.labels = LB.map(b => { const q = b.getBoundingClientRect(); return [Math.round(q.left - sr.left), Math.round(q.top - sr.top), Math.round(q.right - sr.left), Math.round(q.bottom - sr.top), b.classList.contains('on') ? 1 : 0]; });
+      out.W = W; out.H = H; return out;
+    };
+    new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '150px' }).observe(sec);
+    addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  }
+}

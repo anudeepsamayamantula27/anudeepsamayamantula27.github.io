@@ -1533,7 +1533,7 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 /* 9 Dec: sample sizes under the thesis stats */
 .ts-n-note{margin:10px 0 0;font-size:11px;letter-spacing:.04em;color:var(--dim);text-transform:none}
 /* 9 Dec: thesis intro, the Orange Army ball comes apart */
-.tball{position:relative;height:260vh;background:#07070a}
+.tball{position:relative;height:200vh;background:#07070a}
 .tb-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(70% 60% at 50% 58%,rgba(242,101,34,.16),transparent 70%),radial-gradient(120% 90% at 50% 60%,#121216,#07070a 75%)}
 #tbc{position:absolute;inset:0;width:100%;height:100%}
 .tb-head{position:absolute;left:var(--pad);top:clamp(88px,12vh,130px);z-index:2;max-width:440px}
