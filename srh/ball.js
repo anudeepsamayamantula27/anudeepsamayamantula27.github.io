@@ -94,7 +94,7 @@ if (sec && cv) {
       const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);
       const spread = narrow ? 1.0 : 2.1, idle = RM ? 0 : t / 5200;
       ball.rotation.y = idle * (1 - eL) + eL * .35; ball.rotation.x = .25 * (1 - eL);
-      ball.position.set(narrow ? 0 : .35, (narrow ? nY : -.36) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : .74);
+      ball.position.set(narrow ? 0 : .35, (narrow ? nY : -.6) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : .92);
       if (narrow) {
         halfL.position.set(-1.75 * eL, 0, 0); halfR.position.set(1.75 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
@@ -104,14 +104,15 @@ if (sec && cv) {
         halfL.position.set(-spread * 1.5 * eL, 0, 0); halfR.position.set(spread * 1.5 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
         seam.position.set(-spread * .78 * eS, -eS * .18, -eS * .3); seam.rotation.x = eS * .5;
-        yarn.position.set(spread * .82 * eY, 0, 0); core.position.set(-eC * .3, -eC * .05, eC * .8);
+        /* yarn comes forward in the middle, the core rolls out to the right, so the labels read 01 to 04 left to right */
+        yarn.position.set(-eY * .15, -eY * .05, eY * .9); core.position.set(spread * .86 * eC, -eC * .3, 0);
       }
       core.material.emissiveIntensity = eC * .55;
       core.scale.setScalar(1 + eC * .12);
       R.render(S, cam);
       const ks = [eL, eS, eY, eC];
       if (!narrow) {
-        [[halfL, .64], [seam, .78], [yarn, .7], [core, .46]].forEach(([m, dy], i) => {
+        [[halfL, .64], [seam, .78], [yarn, .82], [core, .5]].forEach(([m, dy], i) => {
           m.getWorldPosition(tmp); tmp.y -= dy; tmp.project(cam);
           const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H;
           LB[i].style.transform = `translate(${(x - 6).toFixed(1)}px,${y.toFixed(1)}px)`;
