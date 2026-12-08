@@ -31,7 +31,7 @@
       var e = 1 - Math.pow(1 - seats, 2), pct = Math.round(e * TARGET);
       sec.style.setProperty('--fill', (e * TARGET) + '%');
       sec.style.setProperty('--lit', lights.toFixed(2));
-      num.textContent = pct + '%';
+      num.textContent = TARGET + '%';
       sec.classList.toggle('done', seats >= 1);
     }
     if (RM) { paint(1); return; }
@@ -100,8 +100,8 @@
     function countUp(b) {
       if (b.dataset.done) return; b.dataset.done = '1';
       var raw = b.dataset.raw, m = raw.match(/^(\D*?)(\d[\d,]*)(.*)$/); if (!m) return;
-      var pre = m[1], num = parseInt(m[2].replace(/,/g, ''), 10), suf = m[3], comma = m[2].indexOf(',') > -1, t0 = null;
-      (function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1300), v = Math.round(num * (1 - Math.pow(1 - p, 3)));
+      var pre = m[1], num = parseInt(m[2].replace(/,/g, ''), 10), suf = m[3], comma = m[2].indexOf(',') > -1, t0 = null, from = Math.round(num * 0.6);
+      (function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1300), v = Math.round(from + (num - from) * (1 - Math.pow(1 - p, 3)));
         b.textContent = pre + (comma ? v.toLocaleString('en-IN') : v) + suf; if (p < 1) requestAnimationFrame(step); else b.textContent = raw; })(performance.now());
     }
     if (!deck || !('IntersectionObserver' in window) || RM) { cards.forEach(function (li) { li.classList.add('go'); }); return; }
@@ -349,7 +349,7 @@
   var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=11', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
   var portfolioP = null;
   function openPage(slug, back) {
-    portfolioP = portfolioP || fetch('content/portfolio.json').then(function (r) { return r.json(); });
+    portfolioP = portfolioP || fetch('content/portfolio.json?v=1796753613').then(function (r) { return r.json(); });
     portfolioP.then(function (d) {
       var p = (d.projects || []).filter(function (x) { return x.slug === slug; })[0], pg = (d.project_pages || {})[slug] || {};
       if (!p) return;
@@ -841,7 +841,7 @@
       if (b.textContent.indexOf('→') > -1) { b.innerHTML = b.innerHTML.replace(/^(\s*\d+\s*)([\s\S]*)$/, '<span class="tp-a">$1</span><span class="tp-b">$2</span>'); return; }
       b.innerHTML = b.innerHTML.replace(/^([\d,]+)/, function (m) { nums.push(m); return '<span class="tp-n">' + m + '</span>'; });
     });
-    var els = $$('.tp-n', ul); els.forEach(function (n) { n.textContent = '0'; });
+    var els = $$('.tp-n', ul);
     ul.classList.add('tp-ready');
     var done = false;
     function go() {
@@ -849,7 +849,7 @@
       var t0 = performance.now(), D = 1400;
       (function step(t) {
         var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
-        els.forEach(function (n, i) { var to = +nums[i].replace(/,/g, ''), v = Math.round(to * e); n.textContent = nums[i].indexOf(',') > -1 ? v.toLocaleString('en-IN') : v; });
+        els.forEach(function (n, i) { var to = +nums[i].replace(/,/g, ''), fr = Math.round(to * 0.6), v = Math.round(fr + (to - fr) * e); n.textContent = nums[i].indexOf(',') > -1 ? v.toLocaleString('en-IN') : v; });
         if (k < 1) requestAnimationFrame(step); else els.forEach(function (n, i) { n.textContent = nums[i]; });
       })(t0);
     }
@@ -958,7 +958,7 @@
     { k: ['language', 'telugu', 'hindi', 'tamil', 'speak'], a: 'English, Telugu and Hindi, plus some Tamil.' },
     { k: ['why srh', 'why sunrisers', 'sunrisers', 'srh', 'orange army', 'fan'], a: 'I grew up in Hyderabad in the Orange Army; I was at Uppal in a Sunrisers headband about 11 years ago. I want to help the Sunrisers keep fans engaged all year, across Hyderabad, Eastern Cape and Leeds.', href: '#fixtures', link: 'See my idea for SRH' },
     { k: ['survey', 'fans said', 'data', 'research', 'findings', 'results'], a: 'I surveyed 353 IPL fans in Nov 2026, 247 of them SRH fans, via SRH fan accounts on X and Reddit. 98% already knew about Eastern Cape and Leeds, but 37% have never been to the home stadium, 75% own no official merch, and 61% of those living in Hyderabad rated a local watch-along 4 or 5 out of 5.', href: '#fixtures', link: 'See the results' },
-    { k: ['idea', 'thesis', 'plan', 'one orange army', 'proposal'], a: 'One Orange Army: watch-along Nights in Hyderabad through the Sunrisers year, Leeds then Eastern Cape then the IPL, with one Passport stamped across all three.', href: '#fixtures', link: 'Read the idea' },
+    { k: ['idea', 'thesis', 'plan', 'one orange army', 'proposal'], a: 'One Orange Army: watch-along Nights in Hyderabad through the Sunrisers year, Leeds Women (their games start about 7:30 pm in India) then Eastern Cape then the IPL, with one Passport stamped across all three.', href: '#fixtures', link: 'Read the idea' },
     { w: 1.3, k: ['classes', 'student', 'still studying', 'manage', 'attendance', 'online', 'commit full', 'work full', 'how will you', 'how can you', 'balance', 'course end', 'graduate when'], a: 'If I land a full-time role, Masters’ Union lets me take classes online, whether or not the job came through the school, so I can work full-time from day one. Happy to walk you through how I’d balance both on a call.', href: BOOK, link: 'Book a 15-min call' },
     { k: ['available', 'join', 'notice', 'start', 'role', 'hire', 'internship', 'full time', 'full-time', 'looking for', 'opportunit', 'apply', 'vacanc', 'open to', 'open for'], a: 'I’m open to a full-time role starting now: Masters’ Union lets students who land a full-time job take classes online. I can also start an internship now; Masters’ Union allows that at any time, and I’d manage it around my class schedule.' },
     { w: 0.7, k: ['where', 'location', 'based', 'live', 'from', 'hometown', 'city'], a: 'I’m from Hyderabad, and I’m currently in Gurugram for Masters’ Union.' },

@@ -202,7 +202,7 @@
       "role": "Idea, research and pilot plan",
       "type": "Concept",
       "summary": "The Orange Army watches, but too few fans buy. In my survey of 247 SRH fans, 98% already know Eastern Cape and Leeds, yet 37% have never been to Uppal and 75% own no official merch. The plan: Orange Army Nights in Hyderabad that follow the Sunrisers year, Leeds then Eastern Cape then SRH’s IPL away games, and a Passport stamped at every Night that earns rewards at the Nights. If SRH joins, a full card earns ticket priority at Uppal.",
-      "result": "A 4-Night pilot in 2027, across SA20 and SRH’s IPL away games, at about ₹22K–78K plus a host; ~₹34L a year if it scales (my estimate)",
+      "result": "A 4-Night pilot in 2027, across SA20 and SRH’s IPL away games, at about ₹22K–78K plus a host; the prize is 5,000 Hyderabad fans SRH can count and show to sponsors (my target)",
       "thumbnail": "projects/one-orange-army/thumb.webp",
       "has_page": true,
       "tags": [
@@ -224,8 +224,8 @@
           "Nights in the 2027 pilot"
         ],
         [
-          "~₹34L",
-          "a year if it scales, estimate"
+          "5,000",
+          "fans SRH can count, my target"
         ]
       ]
     },
@@ -500,15 +500,15 @@
   ],
   "project_pages": {
     "one-orange-army": {
-      "context": "The Sunrisers group plays in three leagues: Sunrisers Eastern Cape in SA20 (January–February), Sunrisers Hyderabad in the IPL (March–May) and Sunrisers Leeds in The Hundred (August in 2027). Eastern Cape has won 3 titles in 4 seasons. SRH is the 4th most-watched IPL team (about 290M average viewers a match in 2026) but 5th in brand value: $168M, against CSK's $244M.",
-      "problem": "A $76M brand-value gap to CSK. Some of it is history (5 titles against 1). And the money has stalled: Sun TV's cricket income, from SRH and Eastern Cape, fell from ₹659 Cr in FY24 to ₹558 Cr in FY26. Most of a team's income is the league's TV-rights pool, which it can't do much about. What it can grow is sponsorship: CSK's group, which also owns an SA20 team, finished last in IPL 2025 and still grew 3%, on sponsorship, while SRH and Eastern Cape fell 13%. Sponsors pay for fans they can reach and count. SRH fans watch, but too few of them buy tickets or join anything SRH can count.",
+      "context": "The Sunrisers group plays in three leagues: Sunrisers Eastern Cape in SA20 (January–February), Sunrisers Hyderabad in the IPL (March–May) and Sunrisers Leeds in The Hundred (August in 2027). Eastern Cape has won 3 titles in 4 seasons. SRH is the 4th most-watched IPL team (about 290M viewers a match on TV and digital in 2026, by the broadcaster’s count) but 5th in brand value: $168M, against CSK's $244M.",
+      "problem": "A $76M brand-value gap to CSK. Some of it is history (5 titles against 1). And the money has stalled: Sun TV's cricket income, from SRH and Eastern Cape, fell from ₹659 Cr in FY24 to ₹558 Cr in FY26. Most of a team's income is the league's TV-rights pool, which it can't do much about. What it can grow is sponsorship: CSK's group, which also owns an SA20 team, finished last in IPL 2025 and still grew revenue 3%, helped by sponsorship, while SRH and Eastern Cape’s cricket income fell 13%. Sponsors pay for fans they can reach and count. SRH fans watch, but too few of them buy tickets or join anything SRH can count.",
       "my_role": "Independent concept: the idea, the research and the pilot plan",
       "dates": "Nov 2026",
       "what_i_did": [
         "Tested my own hypothesis first: designed and ran the fan survey, cleaned out about 20,000 bot entries, and split the answers by team and city.",
-        "Mapped the three seasons against India's clock: South Africa is 3.5 hours behind IST, and Hundred men's games (2:30–6:30 pm UK) land at about 7–11 pm in India.",
+        "Mapped the three seasons against India's clock: South Africa is 3.5 hours behind IST, and The Hundred's women's games (3 pm UK) start about 7:30 pm in India, while the men's (6:30 pm UK) start at 11 pm. So Leeds Nights follow Leeds Women, 2025 champions (as Northern Superchargers) and 2026 finalists.",
         "Designed Orange Army Nights: watch-alongs for Eastern Cape and Leeds matches at Hyderabad venues and campuses, run like a home game with a big screen, chants and a host.",
-        "Designed the Orange Army Passport: one card for the Sunrisers year, stamped at Leeds Nights (August), Eastern Cape Nights (January–February) and SRH’s IPL away games (March–May).",
+        "Designed the Orange Army Passport: one card for the Sunrisers year, stamped at Leeds Women Nights (August), Eastern Cape Nights (January–February) and SRH’s IPL away games (March–May).",
         "Costed a pilot from published rate guides: LED walls at ₹5K–15K a day and nano creators at ₹2K–8K a reel."
       ],
       "decisions": [
@@ -518,7 +518,7 @@
         },
         {
           "choice": "Start with venues that already screen SRH games",
-          "why": "Hyderabad venues such as The Game Palacio in HITEC City already run SRH screenings, so the pilot asks them to do the same for Eastern Cape games and SRH away games instead of building anything new."
+          "why": "Hyderabad venues such as The Game Palacio in HITEC City already run SRH screenings, so the pilot asks them to do the same for Eastern Cape games and SRH away games instead of building anything new. Screening rights: a home subscription covers personal viewing only, so every Night runs in a free campus room or a venue that already holds a commercial screening licence. For IPL games, Nights plug into the BCCI’s own Fan Parks and licensed cinema screenings (PVR Inox) instead of competing with them."
         },
         {
           "choice": "Reward fans at the Nights, and leave Uppal perks to SRH",
@@ -537,13 +537,13 @@
           "note": "a planning estimate from published rate guides, not quotes"
         },
         {
-          "metric": "a year if it scales (my estimate)",
-          "value": "~₹34L",
-          "note": "5,000 members at ₹500 (₹25L) and 1 in 5 buying an official ₹899 jersey (₹9L); 5,000 is my target, 1 in 5 is my assumption, and jersey sales are gross, before the merch partner’s share"
+          "metric": "Hyderabad fans SRH can name, reach and show to sponsors (my target)",
+          "value": "5,000",
+          "note": "The prize is a fan base sponsors pay to reach. Membership and jerseys could add about ₹34L a year on top: 5,000 members at ₹500 (₹25L) and 1 in 5 buying an official ₹899 jersey (₹9L); 1 in 5 is my assumption, and jersey sales are gross, before the merch partner’s share"
         }
       ],
       "learned": "SA20 is already looking for Indian fans: league-wide TV viewership grew 37% in season 3, and the league held an SA20 India Day in Mumbai. The Sunrisers can own that demand in Hyderabad.",
-      "next": "Read the pilot numbers in May 2027. If they work, run the full Orange Army year in calendar order: Leeds Nights in August 2027, Eastern Cape in January 2028, then IPL 2028, and launch the paid membership.",
+      "next": "Read the pilot numbers in May 2027. If they work, run the full Orange Army year in calendar order: Leeds Women Nights in August 2027, Eastern Cape in January 2028, then IPL 2028, and launch the paid membership.",
       "images": [
         "projects/one-orange-army/thumb.webp"
       ],
@@ -577,8 +577,8 @@
         }
       ],
       "upside": {
-        "value": "~₹34L a year",
-        "text": "If the Passport becomes a paid One Orange Army membership: 5,000 members at ₹500 (₹25L) and 1 in 5 buying an official ₹899 jersey (₹9L). My estimate and my target, not a forecast. The bigger prize is fans who have never been to Uppal becoming ticket buyers, and a fan base SRH can count and show to sponsors."
+        "value": "5,000 fans SRH can count",
+        "text": "The prize is a fan base SRH can name, reach and show to sponsors: 5,000 Hyderabad members (my target), and fans who have never been to Uppal becoming ticket buyers. Membership and jerseys could add about ₹34L a year on top: 5,000 at ₹500 (₹25L) and 1 in 5 buying an official ₹899 jersey (₹9L). My estimate, not a forecast."
       },
       "pilot": [
         [

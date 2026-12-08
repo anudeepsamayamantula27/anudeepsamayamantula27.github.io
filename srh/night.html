@@ -302,7 +302,7 @@ box(2.8, 1.05, 1, mat(0x161311, { roughness: .4, metalness: .2 }), 10.5, .53, 7.
 function passPage(stamps) { return tex((g, W, H) => {
   g.fillStyle = '#f3ece2'; g.fillRect(0, 0, W, H); g.fillStyle = ORs; g.fillRect(0, 0, W, H * .17); crest(g, H * .12, H * .085, H * .2);
   txt(g, 'ORANGE ARMY PASSPORT', W / 2, H * .085, 'd', H * .1, '#fff', .05, 'center', W * .7);
-  [['LDS', 'THE HUNDRED · AUG'], ['SEC', 'SA20 · JAN–FEB'], ['SRH', 'IPL · MAR–MAY']].forEach(([a, b], i) => {
+  [['LDS', 'WOMEN’S HUNDRED · AUG'], ['SEC', 'SA20 · JAN–FEB'], ['SRH', 'IPL · MAR–MAY']].forEach(([a, b], i) => {
     const x = W * (.2 + i * .3), y = H * .6, r = H * .27, done = i < stamps; g.lineWidth = H * .016; g.strokeStyle = done ? ORs : '#b9aea2'; g.setLineDash(done ? [] : [H * .03, H * .025]); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
     if (done) { g.fillStyle = 'rgba(242,101,34,.16)'; g.beginPath(); g.arc(x, y, r * .97, 0, Math.PI * 2); g.fill(); g.save(); g.translate(x, y); g.rotate(-.25); txt(g, a, 0, -r * .15, 'd', r * .5, ORs, .04, 'center', r * 1.6); txt(g, 'STAMPED', 0, r * .3, 'b', r * .17, ORs, .12, 'center', r * 1.6); g.restore(); }
     else { txt(g, a, x, y - r * .18, 'd', r * .5, '#7d736a', .02, 'center', r * 1.6); txt(g, b, x, y + r * .34, 'b', r * .17, '#7d736a', .02, 'center', r * 1.75); }
@@ -327,7 +327,7 @@ const coverT = tex((g, W, H) => {
 const backT = tex((g, W, H) => {
   g.fillStyle = '#f3ece2'; g.fillRect(0, 0, W, H); txt(g, 'ONE ORANGE ARMY YEAR', W / 2, H * .075, 'd', H * .05, '#1a0d06', .08, 'center', W * .84);
   g.strokeStyle = '#cbbfb2'; g.lineWidth = 4; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(W * .5, H * .17); g.lineTo(W * .5, H * .7); g.stroke(); g.setLineDash([]);
-  [['LDS', 'THE HUNDRED · AUG', 1], ['SEC', 'SA20 · JAN–FEB', 1], ['SRH', 'IPL · MAR–MAY', 0]].forEach(([a, b, d], i) => {
+  [['LDS', 'WOMEN’S HUNDRED · AUG', 1], ['SEC', 'SA20 · JAN–FEB', 1], ['SRH', 'IPL · MAR–MAY', 0]].forEach(([a, b, d], i) => {
     const x = W * (i === 1 ? .66 : .34), y = H * (.24 + i * .2), r = W * .15;
     g.fillStyle = '#f3ece2'; g.beginPath(); g.arc(x, y, r * 1.05, 0, Math.PI * 2); g.fill();
     g.lineWidth = 5; g.strokeStyle = d ? ORs : '#b9aea2'; g.setLineDash(d ? [] : [14, 10]); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
@@ -378,7 +378,7 @@ const STOPS = [
   { h: 'Official jerseys and Hyderabadi bites', p: 'Irani chai and Osmania biscuits, and a rail of official SRH jerseys to try on: <b>75%</b> of the fans I surveyed own no official merch.', pos: V(3.2, 2.1, 2.2), at: V(13.6, 1.8, 2.0), mark: V(13.2, 2.6, 1.4) },
   { h: 'The photo booth', p: 'An Orange Army booth with the SRH backdrop: every Night makes content for the club. Follows and reel views are two of the <b>five numbers</b> I’d report after each Night.', pos: V(-4.6, 2.0, -1.2), at: V(-14.8, 2.2, -4.2), mark: V(-12.2, 4.9, -4.2) },
   { h: 'Stamp your Passport', p: 'One stamp for every Night, and a reward on the spot: a priority seat at the next Night or a fan collectible. <b>Fans per Night</b> and <b>stamps redeemed</b> show whether loyalty turns into action.', pos: V(7.2, 2.6, 3.2), at: V(10.6, 1.4, 8.4), mark: V(10.5, 2.0, 7.4) },
-  { h: 'Your Orange Army Passport', p: 'One card for the Sunrisers year, in calendar order: <b>Leeds</b> in August, <b>Eastern Cape</b> in January–February, then <b>SRH’s IPL away games</b>. If SRH adopts it, a full card earns <b>ticket priority at Uppal</b>, and later a paid membership across all three teams. <a href="case.html">Read the full plan →</a>', pos: V(7, 2.0, 5.55), at: V(7, 1.75, 8.55), mark: V(7, 2.95, 8.55) }
+  { h: 'Your Orange Army Passport', p: 'One card for the Sunrisers year, in calendar order: <b>Leeds Women</b> in August (about 7:30 pm in India), <b>Eastern Cape</b> in January–February, then <b>SRH’s IPL away games</b>. If SRH adopts it, a full card earns <b>ticket priority at Uppal</b>, and later a paid membership across all three teams. <a href="case.html">Read the full plan →</a>', pos: V(7, 2.0, 5.55), at: V(7, 1.75, 8.55), mark: V(7, 2.95, 8.55) }
 ];
 let cur = 0, from = { p: V(), t: V() }, to = { p: V(), t: V() }, t0 = -1, D = 1700, firstGo = true;
 const look = V(), tgt = V(); let yaw = 0, pitch = 0, yawT = 0, pitchT = 0;

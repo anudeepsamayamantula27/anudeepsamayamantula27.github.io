@@ -1515,3 +1515,14 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 @keyframes xfer-arr{from{transform:perspective(1400px) translateZ(-200px) rotateY(-7deg);opacity:.35}to{transform:none;opacity:1}}
 .ts-acts{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:760px){.ts-acts{width:100%}.ts-acts .btn{flex:1 1 100%;justify-content:center;text-align:center}}
+
+/* 8 Dec: on phones the name and headline show at once, no intro delay */
+@media (max-width:760px){.intro .hero-copy>*{opacity:1;transform:none}.ready .hero-copy>*{transition:none;transition-delay:0s!important}.ready .h1-b{animation:none}}
+/* 8 Dec: Night #1 sign-up strip on slide 8 */
+.night1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:16px;padding:14px 18px;border:1px solid rgba(242,101,34,.55);border-radius:14px;background:rgba(242,101,34,.08);color:var(--tx);text-decoration:none}
+.night1 .mono{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fire)}
+.night1 b{font-weight:700}
+.night1 em{font-style:normal;color:var(--mut);font-size:14px}
+.night1 em:empty{display:none}
+.night1 i{font-style:normal;font-weight:700;color:var(--fire);margin-left:auto}
+.night1:hover{background:rgba(242,101,34,.16)}
