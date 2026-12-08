@@ -114,6 +114,17 @@ if (sec && cv) {
       LB.forEach((b, i) => b.classList.toggle('on', ks[i] > .8));
       if (on && (Math.abs(pT - pS) > .0005 || !RM)) raf = requestAnimationFrame(frame);
     }
+    /* layout check: render at a given progress and report where each part lands on screen */
+    window.__tball = (pp, rm) => {
+      pS = pp; const was = on; on = false; frame(0); on = was;
+      const parts = [['leatherL', halfL, 1], ['leatherR', halfR, 1], ['seam', seam, 1.03], ['yarn', yarn, .8], ['core', core, .42 * core.scale.x]];
+      const out = {}; const sr = stage.getBoundingClientRect();
+      parts.forEach(([k, m, rad]) => { m.getWorldPosition(tmp); const c = tmp.clone().project(cam); const e = tmp.clone().add(new THREE.Vector3(rad * ball.scale.x, 0, 0)).project(cam);
+        const x = (c.x * .5 + .5) * W, y = (-c.y * .5 + .5) * H, rr = Math.abs(e.x - c.x) * .5 * W; out[k] = [Math.round(x - rr), Math.round(y - rr), Math.round(x + rr), Math.round(y + rr)]; });
+      const hd = sec.querySelector('.tb-head').getBoundingClientRect(); out.head = [Math.round(hd.left - sr.left), Math.round(hd.top - sr.top), Math.round(hd.right - sr.left), Math.round(hd.bottom - sr.top)];
+      out.labels = LB.map(b => { const q = b.getBoundingClientRect(); return [Math.round(q.left - sr.left), Math.round(q.top - sr.top), Math.round(q.right - sr.left), Math.round(q.bottom - sr.top), b.classList.contains('on') ? 1 : 0]; });
+      out.W = W; out.H = H; return out;
+    };
     new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '150px' }).observe(sec);
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
   }
