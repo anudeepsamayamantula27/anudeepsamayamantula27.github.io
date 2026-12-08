@@ -183,6 +183,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
 #cookie-note p{margin:0;flex:1 1 auto;white-space:nowrap}#cookie-note button{border:0;border-radius:999px;padding:7px 14px;font:700 12px system-ui,sans-serif;cursor:pointer}
 #cookie-note .ok{background:#f26522;color:#0a0a0b}#cookie-note .no{background:transparent;color:#a8a8b0;border:1px solid #2a2a2e}
 @media(max-width:600px){#cookie-note{left:12px;right:88px;max-width:none;bottom:12px;flex-wrap:wrap}#cookie-note p{white-space:normal;flex-basis:100%}}</style>
+<style>.c-walk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}.c-walk[hidden]{display:none}.c-walk span{color:var(--mut);font-size:14px}</style>
 </head>
 <body class="ready">
 <a class="skip" href="#main">Skip to content</a>
@@ -204,6 +205,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
       <h1 id="c-title"></h1>
       <p class="c-sum" id="c-sum"></p>
       <div class="c-meta" id="c-meta"></div>
+      <div class="c-walk" id="c-walk" hidden><a class="btn btn-fire" href="night.html">Walk through the Night →</a><span>A 3D tour of one Orange Army Night</span></div>
     </div>
   </section>
   <div class="c-res" id="c-res"></div>
@@ -227,7 +229,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   <section class="sec" id="c-pages-sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">From the deck</p><h2>The <span class="fire">work</span></h2></header><div class="pages" id="c-pages"></div></section>
   <section class="sec" style="padding-top:0">
     <div class="c-learn" data-reveal><p class="eyebrow">What I learned</p><p id="c-learned"></p><p class="eyebrow">What's next</p><p id="c-next"></p></div>
-    <div class="c-end"><a class="btn btn-fire" id="c-pdf" href="#" target="_blank" rel="noopener" hidden>Open the full deck (PDF)</a><a class="btn btn-ghost" href="index.html#room">More match highlights</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/itsanudeepgupta/" target="_blank" rel="noopener">Talk to me on LinkedIn</a></div>
+    <div class="c-end"><a class="btn btn-fire" id="c-pdf" href="#" target="_blank" rel="noopener" hidden>Open the full deck (PDF)</a><a class="btn btn-ghost" id="c-walk2" href="night.html" hidden>Walk through the Night</a><a class="btn btn-ghost" href="index.html#room">More match highlights</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/itsanudeepgupta/" target="_blank" rel="noopener">Talk to me on LinkedIn</a></div>
   </section>
 </main>
 <footer class="ft"><p class="ft-note">© 2026 Anudeep Gupta Samayamantula. All rights reserved. Designed and built by a Hyderabadi.</p><p class="ft-note ft-photo">Not an official Sunrisers site. Estimates are labelled as estimates. Portraits are studio-retouched from my own photos.</p></footer>
@@ -277,6 +279,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
     else $('c-pages-sec').hidden=true;
     $('c-learned').innerHTML=hl(pg.learned||'');$('c-next').innerHTML=hl(pg.next||'');
     if(PDF[slug]){$('c-pdf').href=PDF[slug];$('c-pdf').hidden=false;if(slug==='one-orange-army')$('c-pdf').textContent='Download the one-page plan (PDF)';}
+    if(slug==='one-orange-army'){$('c-walk').hidden=false;$('c-walk2').hidden=false;}
     var C=pg.viz;
     if(C){
       var COL=['#F26522','#FFB000','#8a6a55','#4a3f3a','#2f2a29'],pct=function(a,b){return Math.round(100*a/b)+'%';},sum=function(r){return r.reduce(function(t,x){return t+x[1];},0);};
