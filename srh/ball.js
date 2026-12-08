@@ -73,8 +73,8 @@ if (sec && cv) {
       box.appendChild(a); return a;
     });
 
-    let W = 1, H = 1, narrow = false;
-    const size = () => { W = stage.clientWidth; H = stage.clientHeight; narrow = W < 861; R.setSize(W, H, false); cam.aspect = W / H; cam.fov = narrow ? 44 : 30; cam.updateProjectionMatrix(); sec.classList.toggle('tb-narrow', narrow); };
+    let W = 1, H = 1, narrow = false, nS = .7, nY = -.2;
+    const size = () => { W = stage.clientWidth; H = stage.clientHeight; narrow = W < 861; R.setSize(W, H, false); cam.aspect = W / H; cam.fov = narrow ? 40 : 30; const asp = W / H; nS = asp < .75 ? .56 : .72; nY = asp < .75 ? -.05 : -.35; cam.updateProjectionMatrix(); sec.classList.toggle('tb-narrow', narrow); };
     addEventListener('resize', size); size();
 
     const prog = () => { const b = sec.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight), 0, 1); };
@@ -88,12 +88,12 @@ if (sec && cv) {
       const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);
       const spread = narrow ? 1.0 : 2.1, idle = RM ? 0 : t / 5200;
       ball.rotation.y = idle * (1 - eL) + eL * .35; ball.rotation.x = .25 * (1 - eL);
-      ball.position.y = (narrow ? .55 : 0) + (RM ? 0 : Math.sin(t / 1400) * .05);
+      ball.position.y = (narrow ? nY : 0) + (RM ? 0 : Math.sin(t / 1400) * .05); ball.scale.setScalar(narrow ? nS : 1);
       if (narrow) {
-        halfL.position.set(-1.1 * eL, .95 * eL, 0); halfR.position.set(1.1 * eL, .95 * eL, 0);
+        halfL.position.set(-1.75 * eL, 0, 0); halfR.position.set(1.75 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
-        seam.position.set(0, 1.9 * eS, -.4 * eS); seam.rotation.x = eS * .9;
-        yarn.position.set(-.75 * eY, -.15 * eY, 0); core.position.set(.75 * eC, -.25 * eC, .5 * eC);
+        seam.position.set(0, .2 * eS, -1.2 * eS); seam.rotation.x = eS * .5;
+        yarn.position.set(-.62 * eY, -.05 * eY, .3 * eY); core.position.set(.7 * eC, -.12 * eC, .7 * eC);
       } else {
         halfL.position.set(-spread * 1.5 * eL, 0, 0); halfR.position.set(spread * 1.5 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
