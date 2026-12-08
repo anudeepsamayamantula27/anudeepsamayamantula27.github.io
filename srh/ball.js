@@ -94,7 +94,7 @@ if (sec && cv) {
       const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);
       const spread = narrow ? 1.0 : 2.1, idle = RM ? 0 : t / 5200;
       ball.rotation.y = idle * (1 - eL) + eL * .35; ball.rotation.x = .25 * (1 - eL);
-      ball.position.set(narrow ? 0 : .35, (narrow ? nY : -.6) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : .92);
+      ball.position.set(narrow ? 0 : .35, (narrow ? nY : -.12) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : .92);
       if (narrow) {
         halfL.position.set(-1.75 * eL, 0, 0); halfR.position.set(1.75 * eL, 0, 0);
         halfL.rotation.y = eL * .9; halfR.rotation.y = -eL * .9;
