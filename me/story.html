@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anudeep Gupta · Sports marketing, fan growth, Founder's Office</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="preload" href="img/gamer.webp" as="image"><link rel="preload" href="img/pro.webp" as="image">
+<link rel="stylesheet" href="/srh/fonts/fonts.css">
+<script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:'DM Sans';src:url(fonts/dmsans.woff) format('woff');font-weight:100 1000;font-display:swap}
+@font-face{font-family:'Crimson';src:url(fonts/crimson-italic.woff) format('woff');font-style:italic;font-weight:400;font-display:swap}
+:root{--bg:#080808;--ink:#f4f0ea;--mut:#958f88;--ac:#ff6a1a;--line:rgba(255,255,255,.09);--sans:'DM Sans',system-ui,sans-serif;--serif:Crimson,Georgia,serif;--mono:'Space Mono',ui-monospace,monospace;--pad:clamp(18px,4vw,64px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}body{font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad)}
+.logo{font:900 20px/1 var(--sans);letter-spacing:-.05em}.logo i{color:var(--ac);font-style:normal}
+.cta{font:700 13.5px/1 var(--sans);padding:12px 18px;border-radius:999px;background:var(--ac);color:#fff}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:39;display:grid;gap:10px}
+.rail i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}.rail i.on{background:var(--ac);transform:scale(1.6)}
+
+/* opener: two kits */
+.split{position:relative;height:100vh;height:100svh;overflow:hidden;cursor:ew-resize;--x:50%}
+.split .side{position:absolute;inset:0}
+.split .side img{width:100%;height:100%;object-fit:cover}
+.split .a img{object-position:50% 30%;filter:saturate(1.05) contrast(1.05)}
+.split .b{clip-path:inset(0 0 0 var(--x))}
+.split .b img{object-position:50% 25%}
+.split:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.85));pointer-events:none}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ac);z-index:3;box-shadow:0 0 20px rgba(255,106,26,.8)}
+.bar:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:20px}
+.lab{position:absolute;top:96px;z-index:3;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.lab b{display:block;font:600 20px/1 var(--sans);letter-spacing:-.02em;margin-top:6px}
+.lab.l{left:var(--pad)}.lab.r{right:var(--pad);text-align:right}
+.title{position:absolute;left:var(--pad);right:var(--pad);bottom:6vh;z-index:3}
+.title h1{margin:0;font:600 clamp(52px,8.4vw,140px)/.9 var(--sans);letter-spacing:-.055em}
+.title h1 em{font:italic 400 1em/1 var(--serif);color:var(--ac);letter-spacing:-.01em}
+.title p{margin:16px 0 0;color:#cfc8c0;font-size:17px;max-width:520px;line-height:1.55}
+
+/* chapters */
+.chap{position:relative;height:calc(var(--n) * 100vh)}
+.cstage{position:sticky;top:0;height:100vh;overflow:hidden}
+.ch{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.ch.on{opacity:1}
+.ch .bg{position:absolute;inset:-4%;background-size:cover;background-position:center;transform:scale(1.12);transition:transform 6s ease-out}
+.ch.on .bg{transform:scale(1)}
+.ch:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.1) 80%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 40%)}
+.ch.type .bg{background:radial-gradient(70% 70% at 70% 40%,#2b170b,#0a0909 70%)}
+.ch.type .bg:after{content:attr(data-big);position:absolute;right:6%;top:50%;transform:translateY(-50%);font:600 clamp(160px,28vw,460px)/1 var(--sans);letter-spacing:-.07em;color:rgba(255,106,26,.16)}
+.ctext{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:2;max-width:560px}
+.ctext .k{color:var(--ac)}
+.ctext .num{font:600 14px/1 var(--mono);color:var(--mut);margin-bottom:18px}
+.ctext h2{margin:16px 0 0;font:600 clamp(46px,6.4vw,104px)/.92 var(--sans);letter-spacing:-.05em}
+.ctext h2 em{font:italic 400 1em/1 var(--serif);color:var(--ac);letter-spacing:-.01em}
+.ctext p{margin:20px 0 0;color:#d2cbc3;font-size:17.5px;line-height:1.6}
+.ch .ctext>*{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.ch.on .ctext>*{opacity:1;transform:none}
+.ch.on .ctext>*:nth-child(2){transition-delay:.08s}.ch.on .ctext>*:nth-child(3){transition-delay:.16s}.ch.on .ctext>*:nth-child(4){transition-delay:.24s}.ch.on .ctext>*:nth-child(5){transition-delay:.32s}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips div{padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.chips b{display:block;font:600 26px/1 var(--sans);letter-spacing:-.03em;color:var(--ac)}.chips small{display:block;color:#bdb6ae;font-size:12.5px;margin-top:5px}
+.clink{display:inline-block;margin-top:20px;font-weight:700;border-bottom:1.5px solid var(--ac);padding-bottom:4px}
+.cprog{position:absolute;left:var(--pad);right:var(--pad);bottom:30px;z-index:3;display:flex;gap:8px}
+.cprog i{flex:1;height:2px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.cprog i b{position:absolute;inset:0;background:var(--ac);transform:scaleX(0);transform-origin:left}
+
+/* work index */
+.idx{padding:clamp(100px,12vw,170px) var(--pad);position:relative}
+.idx h2{margin:0 0 40px;font:600 clamp(40px,5vw,80px)/1 var(--sans);letter-spacing:-.045em}
+.idx h2 em{font:italic 400 1em/1 var(--serif);color:var(--ac)}
+.li{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:26px 0;border-top:1px solid var(--line);transition:padding .4s,color .3s;position:relative}
+.li:last-child{border-bottom:1px solid var(--line)}
+.li .n{color:var(--mut)}
+.li h3{margin:0;font:600 clamp(24px,3vw,46px)/1.05 var(--sans);letter-spacing:-.035em;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.li small{display:block;color:var(--mut);font-size:14px;margin-top:8px;max-width:620px;line-height:1.5}
+.li b{font:600 clamp(26px,2.6vw,40px)/1 var(--sans);letter-spacing:-.03em;color:var(--ac);text-align:right}
+.li b span{display:block;font:400 12px/1.3 var(--sans);color:var(--mut);letter-spacing:0;margin-top:4px}
+.li:hover h3{transform:translateX(14px)}
+.li a.cs{position:absolute;inset:0}
+.peek{position:fixed;left:0;top:0;z-index:30;width:320px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 60px -20px #000}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+
+/* film */
+.film{position:relative;height:300vh}
+.fstage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.fhead{padding:0 var(--pad);margin-bottom:34px}
+.fhead h2{margin:0;font:600 clamp(40px,5vw,80px)/1 var(--sans);letter-spacing:-.045em}.fhead h2 em{font:italic 400 1em/1 var(--serif);color:var(--ac)}
+.strip{display:flex;gap:18px;padding:0 var(--pad);will-change:transform}
+.fr{flex:0 0 auto;width:clamp(240px,26vw,380px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;position:relative;background:#141313}
+.fr img{width:100%;height:100%;object-fit:cover}
+.fr span{position:absolute;left:12px;bottom:12px;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.6);font-size:13px;font-weight:600}
+
+.talk{padding:clamp(100px,12vw,170px) var(--pad);text-align:center;border-top:1px solid var(--line)}
+.talk h2{margin:0;font:600 clamp(56px,10vw,170px)/.9 var(--sans);letter-spacing:-.06em}.talk h2 em{font:italic 400 1em/1 var(--serif);color:var(--ac)}
+.talk p{color:var(--mut);font-size:17px;max-width:520px;margin:22px auto 0;line-height:1.55}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.btn{font:700 14px/1 var(--sans);padding:15px 22px;border-radius:999px;border:1px solid var(--line)}.btn.o{background:var(--ac);border-color:var(--ac);color:#fff}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:22px var(--pad);color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:760px){.rail{display:none}.lab{top:76px}.lab b{font-size:16px}.ch:after{background:linear-gradient(0deg,rgba(0,0,0,.92) 10%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.2))}.ctext{top:auto;bottom:70px;transform:none;right:var(--pad)}.ctext p{font-size:15.5px}
+  .li{grid-template-columns:40px 1fr}.li b{grid-column:2;text-align:left}.peek{display:none}}
+@media (prefers-reduced-motion:reduce){.ch .bg{transition:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top">anudeep<i>.</i></a><a class="cta" id="call" target="_blank" rel="noopener">Book a call</a></nav>
+<div class="rail" id="rail"></div>
+
+<header class="split" id="top">
+  <div class="side a"><img src="img/gamer.webp" alt="Anudeep in his TITANS IBS esports jersey, at a match"></div>
+  <div class="side b"><img src="img/pro.webp" alt="Anudeep in a blazer"></div>
+  <div class="bar"></div>
+  <div class="lab l mono">The player<b>Game face on</b></div>
+  <div class="lab r mono">The professional<b>Blazer on</b></div>
+  <div class="title"><p class="mono" style="color:var(--ac);margin:0 0 14px">Anudeep Gupta · Sports marketing · Fan growth · Founder’s Office</p><h1>Two kits. <em>One player.</em></h1><p>I find out what fans actually do, then build the plan, the event and the numbers around it. Scroll for the story.</p></div>
+</header>
+
+<section class="chap" id="chap"><div class="cstage" id="cstage"><div class="cprog" id="cprog"></div></div></section>
+
+<section class="idx" id="work">
+  <p class="mono" style="color:var(--ac)">Index</p>
+  <h2>Everything I’ve <em>shipped.</em></h2>
+  <div id="list"></div>
+</section>
+<div class="peek" id="peek"><img alt=""></div>
+
+<section class="film" id="film"><div class="fstage"><div class="fhead"><p class="mono" style="color:var(--ac)">On the ground</p><h2>In the <em>room.</em></h2></div><div class="strip" id="strip"></div></div></section>
+
+<section class="talk" id="talk">
+  <p class="mono" style="color:var(--ac)">Next chapter</p>
+  <h2>Let’s <em>talk.</em></h2>
+  <p>Fifteen minutes is enough to start. I’ll come with questions about your fans, and an idea or two.</p>
+  <div class="btns"><a class="btn o" id="call2" target="_blank" rel="noopener">Book a 15-min call</a><a class="btn" id="li" target="_blank" rel="noopener">LinkedIn</a><a class="btn" id="mail"></a><a class="btn" id="cv" target="_blank" rel="noopener">Resume</a></div>
+</section>
+<footer class="foot"><span>© 2026 Anudeep Gupta Samayamantula.</span><span>Case study: <a href="/srh/" style="color:var(--ink)">353 IPL fans and a fan-growth pilot →</a></span></footer>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const A = window.AG, $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+['call', 'call2'].forEach(id => $('#' + id).href = A.contact.call); $('#cv').href = A.contact.cv; $('#li').href = A.contact.li; $('#mail').href = 'mailto:' + A.contact.mail; $('#mail').textContent = A.contact.mail;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), prog = e => { const r = e.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); };
+
+/* opener split */
+{ const s = $('#top'); let x = 50, tx = 50, user = false;
+  const set = e => { const r = s.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width * 100, 4, 96); user = true; };
+  s.addEventListener('pointermove', set); s.addEventListener('pointerdown', set);
+  const f = t => { requestAnimationFrame(f); if (scrollY > innerHeight) return; if (!user && !RM) tx = 50 + Math.sin(t / 1600) * 24; x += (tx - x) * .12; s.style.setProperty('--x', x.toFixed(2) + '%'); }; requestAnimationFrame(f); }
+
+/* chapters */
+const CH = [
+  { img: 'img/badminton.webp', k: 'The player', h: 'Built on <em>the court.</em>', p: 'National-level badminton for Telangana, a maroon belt in Kung Fu, and an in-game leader who took TITANS IBS to 1st in a Valorant tournament. I know match day from the inside.', c: [['Telangana', 'national-level badminton'], ['1st', 'Valorant tournament']] },
+  { img: '', big: '55+', k: 'The researcher', h: 'Three years of <em>finding out.</em>', p: 'Associate consultant at The Business Research Company, 2022–25. 55+ market reports, delivery cut from 7 days to 2–3, and a database I proposed that became a new product.', c: [['55+', 'market reports'], ['12 × $10K', 'clients for my product']] },
+  { img: 'img/hyrox.webp', k: 'The operator', h: 'Three days, <em>10,500 athletes.</em>', p: 'I ran the Masters’ Union zone at HYROX Delhi. When AI-read scorecards put wrong times on about 100 finishers, I pushed to switch to official timing data. Errors went to zero.', c: [['10,500', 'athletes'], ['100 → 0', 'wrong time tags']] },
+  { img: 'img/f_stall.webp', k: 'The founder', h: 'From a stall <em>to ₹5L.</em>', p: 'The Better Store started at a campus stall. I moved us to Meesho, and we made ₹5L+ in sales and ₹1L profit in 6 weeks. Now co-founding Voltix, a focus shot.', c: [['₹5L+', 'sales in 6 weeks'], ['₹1L', 'profit']] },
+  { img: 'img/p_ooa.webp', k: 'The fan', h: 'Then I asked <em>353 fans.</em>', p: 'I surveyed 353 IPL fans in a week to test one idea, and my hypothesis didn’t survive the data. What I found became a pilot plan for a franchise group.', c: [['353', 'fans surveyed'], ['98%', 'already knew the sister teams']], link: ['/srh/', 'See the case study →'] }
+];
+{ const sec = $('#chap'), st = $('#cstage'); sec.style.setProperty('--n', CH.length + 1);
+  const chs = CH.map((c, i) => { const d = el('div', 'ch' + (c.img ? '' : ' type')); const bg = el('div', 'bg'); if (c.img) bg.style.backgroundImage = `url(${c.img})`; else bg.dataset.big = c.big;
+    const tx = el('div', 'ctext'); tx.append(el('p', 'num', '0' + (i + 1) + ' / 0' + CH.length), el('p', 'mono k', c.k)); const h = el('h2'); h.innerHTML = c.h; tx.append(h, el('p', '', c.p));
+    const ch = el('div', 'chips'); c.c.forEach(([b, s]) => { const x = el('div'); x.append(el('b', '', b), el('small', '', s)); ch.append(x); }); tx.append(ch);
+    if (c.link) { const a = el('a', 'clink', c.link[1]); a.href = c.link[0]; tx.append(a); }
+    d.append(bg, tx); st.prepend(d); return d; });
+  const bars = CH.map(() => { const i = el('i'); const b = el('b'); i.append(b); $('#cprog').append(i); return b; });
+  const dots = CH.map(() => { const i = el('i'); $('#rail').append(i); return i; });
+  let cur = -1;
+  const f = () => { requestAnimationFrame(f); const r = sec.getBoundingClientRect(); const inView = r.top < innerHeight && r.bottom > 0; $('#rail').style.opacity = inView ? 1 : 0; if (!inView) return;
+    const p = prog(sec), fl = p * CH.length, i = clamp(Math.floor(fl), 0, CH.length - 1); if (i !== cur) { cur = i; chs.forEach((c, k) => c.classList.toggle('on', k === i)); dots.forEach((c, k) => c.classList.toggle('on', k === i)); }
+    bars.forEach((b, k) => b.style.transform = `scaleX(${clamp(fl - k, 0, 1)})`); }; f(); }
+
+/* index with hover peek */
+{ const peek = $('#peek'), pim = peek.querySelector('img'); let px = 0, py = 0, tx = 0, ty = 0;
+  A.work.forEach((w, i) => { const r = el('div', 'li'); r.append(el('span', 'n mono', String(i + 1).padStart(2, '0'))); const mid = el('div'); mid.append(el('h3', '', w.t), el('small', '', w.r)); r.append(mid);
+    const b = el('b', '', w.big); b.append(el('span', '', w.bs)); r.append(b); if (w.link) { const a = el('a', 'cs'); a.href = w.link; a.setAttribute('aria-label', 'Read the case: ' + w.t); r.append(a); }
+    r.addEventListener('pointerenter', () => { if (!w.img) return; pim.src = w.img; peek.classList.add('on'); }); r.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    $('#list').append(r); });
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+  const f = () => { requestAnimationFrame(f); px += (tx - px) * .15; py += (ty - py) * .15; peek.style.left = px + 'px'; peek.style.top = py + 'px'; }; f(); }
+
+/* film strip */
+{ const strip = $('#strip'), sec = $('#film'); A.ground.forEach(([src, cap]) => { const d = el('div', 'fr'); const I = el('img'); I.src = src; I.alt = cap; I.loading = 'lazy'; d.append(I, el('span', '', cap)); strip.append(d); });
+  let s = 0; const f = () => { requestAnimationFrame(f); const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const max = strip.scrollWidth - innerWidth; s += (prog(sec) * max - s) * .12; strip.style.transform = `translateX(${-s}px)`; }; f(); }
+})();
+</script>
+</body>
+</html>
