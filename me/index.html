@@ -274,7 +274,8 @@ if (!RM && matchMedia('(pointer:fine)').matches) addEventListener('pointermove',
 /* entrance: scan builds the suit, then the plates light up */
 const img0 = $('.view.on img');
 const start = () => { if (RM) { img0.classList.remove('reveal'); sel.classList.add('live'); return; }
-  img0.classList.add('run'); $('#scan').classList.add('run'); $('#stt').textContent = 'Suiting up'; setTimeout(() => { sel.classList.add('live'); $('#stt').textContent = 'Suit online'; }, 2500); };
+  img0.classList.add('run'); $('#scan').classList.add('run'); $('#stt').textContent = 'Suiting up';
+  setTimeout(() => { img0.classList.remove('reveal', 'run'); /* drop the clip so every browser repaints the full figure */ sel.classList.add('live'); $('#stt').textContent = 'Suit online'; }, 2550); };
 img0.complete ? start() : img0.addEventListener('load', start, { once: true });
 
 /* embers */
