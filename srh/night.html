@@ -267,7 +267,8 @@ const jerseyT = tex((g, W, H) => {
   g.fillStyle = ORs; g.fillRect(0, 0, W, H); if (JERSEY) g.drawImage(JERSEY, W * .16, H * .02, W * .68, H * .98);
   g.restore(); g.fillStyle = '#111'; g.beginPath(); g.moveTo(W * .36, 0); g.lineTo(W * .64, 0); g.lineTo(W * .5, H * .1); g.closePath(); g.fill();
 }, 300, 340);
-const jMat = mat(0xffffff, { map: jerseyT, transparent: true, alphaTest: .5, side: THREE.DoubleSide, roughness: .7 });
+/* cut-out edges via alphaTest, not transparency: a transparent double-sided material compiles extra shaders the first time it is seen (a 67ms stall at this stop) (9 Dec) */
+const jMat = mat(0xffffff, { map: jerseyT, alphaTest: .5, side: THREE.DoubleSide, roughness: .7 });
 for (let i = 0; i < 6; i++) { const j = add(new THREE.PlaneGeometry(.78, .88), jMat, 12.7, 1.78, 3.65 + i * .72, -Math.PI / 2 + .2); j.castShadow = true; add(new THREE.TorusGeometry(.06, .01, 6, 12, Math.PI), steel, 12.8, 2.27, 3.65 + i * .72, Math.PI / 2); }
 sign(4.6, 1.3, crestBoard('OFFICIAL SRH JERSEYS', 'TRY ONE ON TONIGHT'), 14.78, 3.4, 5.4, -Math.PI / 2);
 const man = new THREE.Group(); man.position.set(11.6, 0, 7.9); man.rotation.y = -Math.PI * .65; S.add(man);
