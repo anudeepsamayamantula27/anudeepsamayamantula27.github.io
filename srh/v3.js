@@ -862,8 +862,7 @@
     var reel = $('#reel'), world = $('#reel-world'); if (!reel || !world || RM) return;
     /* wide photos only, so every frame shows the whole moment (6 Dec) */
     /* the reel shows the same photos as the gallery grid below it, so nothing swaps when the frames land (8 Dec) */
-    /* the reel draws small 380x256 frames, so it uses 760px copies (media/reel/); full-size photos made scrolling back up stall ~100ms (9 Dec) */
-    var REEL = GAL.slice(0, 12).map(function (g) { return ['media/reel/' + g[0].split('?')[0].split('/').pop(), g[3] || '50% 22%']; });
+    var REEL = GAL.slice(0, 12).map(function (g) { return [g[0], g[3] || '50% 22%']; });
     var N = REEL.length, DS = 0.085, U0 = 0.5, U1 = 1.0 + (N - 1) * DS; /* last frame lands as the section ends, so the stage is never empty */
     world.innerHTML = REEL.map(function (r) { return '<div class="rf"><img src="' + r[0] + '" alt="" decoding="async" style="object-position:' + r[1] + '"></div>'; }).join('');
     var fr = $$('.rf', world); reel.classList.add('reel-on');
