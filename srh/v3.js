@@ -291,13 +291,15 @@
   tk.innerHTML = '<div class="tk-g">' + tkHTML + '</div><div class="tk-g" aria-hidden="true">' + tkHTML + '</div>';
 
   var cv = $('#embers'), ctx = cv.getContext('2d'), embers = [], heroVisible = true;
-  function sizeEm() { cv.width = hero.clientWidth * DPR; cv.height = hero.clientHeight * DPR; }
+  function sizeEm() { cv.width = Math.round(hero.clientWidth * DPR); cv.height = Math.round(hero.clientHeight * DPR); }
   function mkEmber(init) {
     var w = hero.clientWidth, h = hero.clientHeight;
     return { x: w * (0.35 + Math.random() * 0.65), y: init ? Math.random() * h : h + 10, vy: 0.4 + Math.random() * 1.3, vx: (Math.random() - .5) * .4, r: .8 + Math.random() * 2.4, a: .3 + Math.random() * .7, ph: Math.random() * 6 };
   }
   if (!RM) {
+    /* re-size whenever the hero itself changes height (fonts, intro reveal), not just on window resize: a stale canvas was stretched ~12% and the embers looked soft (9 Dec) */
     sizeEm(); addEventListener('resize', sizeEm);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (cv.width !== Math.round(hero.clientWidth * DPR) || cv.height !== Math.round(hero.clientHeight * DPR)) sizeEm(); }).observe(hero);
     for (var i = 0; i < (MOBILE ? 40 : 80); i++) embers.push(mkEmber(true));
     var emRun = false, sprite = function (c) { var o = document.createElement('canvas'); o.width = o.height = 96; var g = o.getContext('2d'), rg = g.createRadialGradient(48, 48, 0, 48, 48, 48); rg.addColorStop(0, 'rgba(255,106,26,.55)'); rg.addColorStop(.35, 'rgba(255,106,26,.22)'); rg.addColorStop(1, 'rgba(255,106,26,0)'); g.fillStyle = rg; g.fillRect(0, 0, 96, 96); g.fillStyle = c; g.shadowColor = '#ff6a1a'; g.shadowBlur = 10; g.beginPath(); g.arc(48, 48, 12, 0, 7); g.fill(); return o; }, SPR = { gold: sprite('#ffb000'), org: sprite('#ff7a2a') };
     var emStart = function () { if (!emRun && heroVisible) { emRun = true; requestAnimationFrame(emLoop); } };
