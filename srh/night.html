@@ -433,6 +433,9 @@ ui();
 S.traverse(o => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) R.initTexture(m.map); }); });
 screenTex.forEach(x => R.initTexture(x));
 (R.compileAsync ? R.compileAsync(S, cam) : Promise.resolve(R.compile(S, cam))).catch(() => {}).then(() => {
+  /* warm-up behind the loader: draw everything once with culling off, so every mesh, texture and shader is on the GPU before the first click (stop 4 stalled 50-540ms on first view) (9 Dec) */
+  const culled = []; S.traverse(o => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+  R.render(S, cam); culled.forEach(o => { o.frustumCulled = true; });
   if (composer) composer.render(); else R.render(S, cam);
   requestAnimationFrame(t => { go(0); frame(t); setTimeout(() => $('#load').classList.add('gone'), 350); });
 });
