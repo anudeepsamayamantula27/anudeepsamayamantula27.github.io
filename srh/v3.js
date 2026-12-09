@@ -895,6 +895,9 @@
     addEventListener('resize', function () { size(); tick(); }, { passive: true });
     addEventListener('scroll', tick, { passive: true });
     new IntersectionObserver(function (e) { on = e[0].isIntersecting; tick(); }, { rootMargin: '200px 0px' }).observe(reel);
+    /* decode the reel photos off the main thread a screen or so before the reel arrives, from either direction, so the first frames never stall the scroll (9 Dec) */
+    var imgs = $$('img', world);
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) imgs.forEach(function (im) { if (im.decode) im.decode().catch(function () {}); }); }, { rootMargin: '150% 0px' }).observe(reel);
   })();
 
   io($$('#gal-grid figure'), function (el) { el.classList.add('in'); }, { threshold: .15 });
