@@ -107,7 +107,7 @@ if (sec && cv) {
     const tmp = new THREE.Vector3();
     function frame(t) {
       raf = 0;
-      const pT = RM ? 1 : prog(); pS += (pT - pS) * .12;
+      const pT = RM ? 1 : prog(); pS += (pT - pS) * .08;
       const p = pS;
       /* one layer at a time: leather opens, then the seam lifts, then the yarn slides, then the core glows */
       const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);

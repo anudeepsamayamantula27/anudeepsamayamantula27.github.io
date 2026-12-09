@@ -1434,7 +1434,7 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .fan-btns .ck-wa{width:auto;margin-top:0}
 
 /* ===== gallery film reel (6 Dec) ===== */
-.reel-on{height:340vh;margin:calc(-1 * clamp(64px,8vw,112px)) calc(-1 * var(--pad)) 0}
+.reel-on{height:520vh;margin:calc(-1 * clamp(64px,8vw,112px)) calc(-1 * var(--pad)) 0}
 .reel-on .reel-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;display:grid;place-items:center}
 .reel-on .reel-world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .reel-on .reel-head{position:relative;z-index:2;margin:0;text-align:center;pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.85)}
@@ -1444,7 +1444,7 @@ dialog.case .case-body .case-btns{display:flex;gap:10px;flex-wrap:wrap}
 .rf img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
 .reel:not(.reel-on) .reel-world{display:none}
 @media (max-width:760px){
-  .reel-on{height:280vh}
+  .reel-on{height:420vh}
   .rf{left:-115px;top:-78px;width:230px;height:156px;padding:15px 6px}
   .rf::before,.rf::after{height:6px;left:7px;right:7px;background:repeating-linear-gradient(90deg,#3a3a40 0 8px,transparent 8px 15px)}
   .rf::before{top:5px}.rf::after{bottom:5px}
@@ -1533,7 +1533,8 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 /* 9 Dec: sample sizes under the thesis stats */
 .ts-n-note{margin:10px 0 0;font-size:11px;letter-spacing:.04em;color:var(--dim);text-transform:none}
 /* 9 Dec: thesis intro, the Orange Army ball comes apart */
-.tball{position:relative;height:200vh;background:#07070a}
+.tball{position:relative;height:340vh;background:#07070a}
+@media (max-width:760px){.tball{height:300vh}}
 .tb-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(70% 60% at 50% 58%,rgba(242,101,34,.16),transparent 70%),radial-gradient(120% 90% at 50% 60%,#121216,#07070a 75%)}
 #tbc{position:absolute;inset:0;width:100%;height:100%}
 .tb-head{position:absolute;left:var(--pad);top:clamp(88px,12vh,130px);z-index:2;max-width:440px}

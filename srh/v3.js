@@ -880,7 +880,7 @@
       raf = 0; var r = reel.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, -r.top / (r.height - H)));
       var uT = U0 + (U1 - U0) * p;
-      if (uNow < 0 || !on) uNow = uT; else uNow += (uT - uNow) * 0.1;
+      if (uNow < 0 || !on) uNow = uT; else uNow += (uT - uNow) * 0.07;
       var u = uNow; if (on && Math.abs(uT - uNow) > 0.0008) raf = requestAnimationFrame(draw);
       for (var i = 0; i < N; i++) {
         var s = u - i * DS, f = fr[i];
