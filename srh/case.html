@@ -207,7 +207,6 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
       <p class="c-sum" id="c-sum"></p>
       <div class="c-meta" id="c-meta"></div>
       <div class="c-walk" id="c-walk" hidden><a class="btn btn-fire" href="night.html">Walk through the Night →</a><span>A 3D tour of one Orange Army Night</span></div>
-      <a class="night1" id="c-night1" href="join.html?ref=plan" hidden><span class="mono">Night #1 · dry run</span><b>Masters’ Union, Gurugram · Sat 23 Jan, 9 PM · Eastern Cape vs Joburg Super Kings</b><em id="n1-count"></em><i>Sign up →</i></a>
     </div>
   </section>
   <div class="c-res" id="c-res"></div>
@@ -283,7 +282,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
     else $('c-pages-sec').hidden=true;
     $('c-learned').innerHTML=hl(pg.learned||'');$('c-next').innerHTML=hl(pg.next||'');
     if(PDF[slug]){$('c-pdf').href=PDF[slug];$('c-pdf').hidden=false;if(slug==='one-orange-army')$('c-pdf').textContent='Download the one-page plan (PDF)';}
-    if(slug==='one-orange-army'){$('c-walk').hidden=false;$('c-walk2').hidden=false;$('c-night1').hidden=false;}
+    if(slug==='one-orange-army'){$('c-walk').hidden=false;$('c-walk2').hidden=false;}
     var C=pg.viz;
     if(C){
       var COL=['#F26522','#FFB000','#8a6a55','#4a3f3a','#2f2a29'],pct=function(a,b){return Math.round(100*a/b)+'%';},sum=function(r){return r.reduce(function(t,x){return t+x[1];},0);};
