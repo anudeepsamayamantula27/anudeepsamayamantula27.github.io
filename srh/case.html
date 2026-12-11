@@ -207,7 +207,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
       <p class="c-sum" id="c-sum"></p>
       <div class="c-meta" id="c-meta"></div>
       <div class="c-walk" id="c-walk" hidden><a class="btn btn-fire" href="night.html">Walk through the Night →</a><span>A 3D tour of one Orange Army Night</span></div>
-      <a class="night1" id="c-night1" href="join.html?ref=plan" hidden><span class="mono">Night #1 · dry run</span><b>Gurugram, where I study · Sun 17 Jan · Eastern Cape’s SA20 opener</b><em id="n1-count"></em><i>Sign up →</i></a>
+      <a class="night1" id="c-night1" href="join.html?ref=plan" hidden><span class="mono">Night #1 · dry run</span><b>Masters’ Union, Gurugram · Sat 23 Jan, 9 PM · Eastern Cape vs Joburg Super Kings</b><em id="n1-count"></em><i>Sign up →</i></a>
     </div>
   </section>
   <div class="c-res" id="c-res"></div>
@@ -241,7 +241,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   'use strict';
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var $=function(id){return document.getElementById(id);};
-  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=14','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
+  var PDF={'one-orange-army':'media/docs/one-orange-army.pdf?v=15','nivia-india-jersey':'media/docs/nivia-gtm.pdf','gostops-off-season':'media/docs/gostops-gtm.pdf'};
   function chart(c){
     var fmt=function(v){return (c.fmt||'{v}').replace('{v}',v);},h='';
     if(c.type==='calendar'){var M=['J','F','M','A','M','J','J','A','S','O','N','D'],today={2:'SRH',3:'SRH',4:'SRH'},plan={0:'SEC',1:'SEC',2:'SRH',3:'SRH',4:'SRH',6:'LDS',7:'LDS'};
