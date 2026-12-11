@@ -75,7 +75,6 @@ button[disabled]{opacity:.6;cursor:wait}
         <li><small>Where</small><b>Gurugram · venue sent a week before</b></li>
         <li><small>Entry</small><b>Free · about 20 fans</b></li>
       </ul>
-      <p class="count" id="count" hidden><b id="count-n">0</b><span id="count-t">fans signed up so far</span></p>
     </div>
 
     <form id="f" novalidate>
@@ -118,12 +117,12 @@ button[disabled]{opacity:.6;cursor:wait}
   var t0=Date.now(),q=new URLSearchParams(location.search),src=(q.get('ref')||q.get('utm_source')||'direct').slice(0,60);
   function rpc(fn,body){return fetch(URL_+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
   function ev(n){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'join/'+n,title:n,event:true});}catch(_){}}
-  function showCount(){rpc('night_count',{p_night:NIGHT}).then(function(c){
+  /* public sign-up count removed 11 Dec (Anudeep has ~20 confirmed offline); kept as a no-op */
+  function showCount(){return;rpc('night_count',{p_night:NIGHT}).then(function(c){
     var n=c&&c.signups||0,box=document.getElementById('count');
     if(n<1){document.getElementById('count-n').textContent='';document.getElementById('count-t').textContent='Be the first to sign up.';}
     else{document.getElementById('count-n').textContent=n;document.getElementById('count-t').textContent=(n===1?'fan':'fans')+' signed up so far'+(c.people>n?' ('+c.people+' with friends)':'');}
     box.hidden=false;}).catch(function(){});}
-  showCount();
   var share='https://anudeepgupta.me/srh/join.html?ref=wa';
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Orange Army Night in Gurugram: Sunrisers Eastern Cape vs Pretoria Capitals, SA20 opener. Sun 17 Jan, 7 PM, free. Sign up: '+share);
   var f=document.getElementById('f'),el=f.elements,err=document.getElementById('err'),go=document.getElementById('go');
