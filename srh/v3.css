@@ -1563,3 +1563,10 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 
 /* 9 Dec: the ball intro is the thesis headline now, so the slides follow it closely */
 #fixtures{padding-top:clamp(28px,3vw,44px)}
+/* 11 Dec: sharp floodlight lamps. The cone keeps its soft blur and clip, but now on its own layer (::after),
+   so the lamp (::before) is no longer blurred or clipped into a smudge */
+.beam{background:none;clip-path:none;filter:none}
+.beam::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,244,220,.32),rgba(255,214,160,.08) 45%,transparent 75%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(2px)}
+.beam::before{z-index:1;width:14px;height:14px;margin-left:-7px;background:#fff;box-shadow:0 0 0 2px rgba(255,246,224,.55),0 0 10px 3px rgba(255,236,190,.95),0 0 26px 8px rgba(255,214,160,.45)}
+/* any later re-aim (resize, late layout change) glides instead of snapping */
+.ready .beam{transition:transform .6s var(--ease)}

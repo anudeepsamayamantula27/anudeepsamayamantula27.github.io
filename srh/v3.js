@@ -278,7 +278,11 @@
     setTimeout(function () { hero.classList.add('swapping'); }, 3200);
     setInterval(function () { if (!seen || document.hidden || !hero.classList.contains('swapping')) return; strike(); }, 4500);
   })();
-  function go() { document.body.classList.add('ready'); }
+  function go() {
+    /* wait (max ~0.6 s) for the fonts, so the hero has its final size before the lights are aimed and switched on (11 Dec) */
+    var done = false, fire = function () { if (done) return; done = true; if (window.__aimLights) window.__aimLights(); document.body.classList.add('ready'); };
+    if (document.fonts && document.fonts.ready && !RM) { document.fonts.ready.then(fire); setTimeout(fire, 600); } else fire();
+  }
   if (RM) go();
   else {
     var started = false, start = function () { if (started) return; started = true; setTimeout(go, 150); };
@@ -330,17 +334,20 @@
     if (!beams.length || !heroEl || !img) return;
     var aim = function () {
       if (innerWidth <= 760) { beams.forEach(function (b) { b.style.transform = ''; }); return; }
-      var hr = heroEl.getBoundingClientRect(), ir = img.getBoundingClientRect();
-      if (!ir.width) return;
-      var tx = ir.left + ir.width / 2 - hr.left, ty = ir.top + ir.height * 0.36 - hr.top;
+      /* layout positions, not on-screen ones: the photo's rise-in and mouse parallax used to skew the aim,
+         so the lights snapped onto the photo after it appeared (11 Dec) */
+      var iw = img.offsetWidth, ih = img.offsetHeight;
+      if (!iw) return;
+      var tx = img.offsetLeft + iw / 2, ty = img.offsetTop + ih * 0.36;
       beams.forEach(function (b) {
         var x0 = b.offsetLeft + b.offsetWidth / 2, y0 = b.offsetTop;
         var th = Math.atan2(-(tx - x0), ty - y0) * 180 / Math.PI;
         b.style.transform = 'rotate(' + th.toFixed(1) + 'deg)';
       });
     };
-    aim(); if (!img.complete) img.addEventListener('load', aim);
+    aim(); window.__aimLights = aim; if (!img.complete) img.addEventListener('load', aim);
     addEventListener('load', aim); var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(aim, 120); });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(rz); rz = setTimeout(aim, 60); }).observe(heroEl);
   })();
 
   /* ============================ reveal ============================ */
@@ -869,7 +876,7 @@
     /* the reel shows the same photos as the gallery grid below it, so nothing swaps when the frames land (8 Dec) */
     var REEL = GAL.slice(0, 12).map(function (g) { return [g[0], g[3] || '50% 22%']; });
     var N = REEL.length, DS = 0.085, U0 = 0.5, U1 = 1.0 + (N - 1) * DS; /* last frame lands as the section ends, so the stage is never empty */
-    world.innerHTML = REEL.map(function (r) { return '<div class="rf"><img src="' + r[0] + '" alt="" decoding="async" style="object-position:' + r[1] + '"></div>'; }).join('');
+    world.innerHTML = REEL.map(function (r) { return '<div class="rf"><img data-src="' + r[0] + '" alt="" decoding="async" style="object-position:' + r[1] + '"></div>'; }).join('');
     var fr = $$('.rf', world); reel.classList.add('reel-on');
     var W, H, A, B, on = false, raf = 0;
     var P = 900;
@@ -902,7 +909,9 @@
     new IntersectionObserver(function (e) { on = e[0].isIntersecting; tick(); }, { rootMargin: '200px 0px' }).observe(reel);
     /* decode the reel photos off the main thread a screen or so before the reel arrives, from either direction, so the first frames never stall the scroll (9 Dec) */
     var imgs = $$('img', world);
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) imgs.forEach(function (im) { if (im.decode) im.decode().catch(function () {}); }); }, { rootMargin: '150% 0px' }).observe(reel);
+    /* 11 Dec: the photos only start downloading then too, so they no longer load (~1.3 MB) while the hero intro plays */
+    var fetched = false;
+    new IntersectionObserver(function (e) { if (!e[0].isIntersecting || fetched) return; fetched = true; imgs.forEach(function (im) { im.src = im.getAttribute('data-src'); if (im.decode) im.decode().catch(function () {}); }); }, { rootMargin: '150% 0px' }).observe(reel);
   })();
 
   io($$('#gal-grid figure'), function (el) { el.classList.add('in'); }, { threshold: .15 });

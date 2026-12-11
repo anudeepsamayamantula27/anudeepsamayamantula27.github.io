@@ -1,12 +1,19 @@
 /* Thesis intro (9 Dec): an Orange Army ball comes apart layer by layer as you scroll.
    Each layer is one part of the case: leather = the problem, seam = the test,
    yarn = what fans said, core = the plan. Labels jump to that part of the slides. */
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+/* 11 Dec: three.js is loaded and the scene built only once the hero intro has finished (or when the
+   ball is about two screens away), so the opening animation no longer competes with ~300 ms of setup */
 
 const sec = document.getElementById('tball');
 const cv = document.getElementById('tbc');
 if (sec && cv) {
+  window.__tballBoot = 1;
+  let booted = false;
+  const boot = async () => {
+  if (booted) return; booted = true;
+  let THREE, RoomEnvironment;
+  try { THREE = await import('three'); ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js')); }
+  catch (e) { sec.classList.add('tb-flat'); return; }
   const stage = cv.parentElement;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MOB = innerWidth < 761;
@@ -162,4 +169,11 @@ if (sec && cv) {
     new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '150px' }).observe(sec);
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
   }
+  };
+  /* start when the ball is ~2 screens away, or once the page is idle after the intro, whichever is first */
+  const near = new IntersectionObserver(e => { if (e[0].isIntersecting) { near.disconnect(); boot(); } }, { rootMargin: '200% 0px' });
+  near.observe(sec);
+  const later = () => { if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 }); else boot(); };
+  const afterIntro = () => setTimeout(later, 2600);
+  if (document.readyState === 'complete') afterIntro(); else addEventListener('load', afterIntro, { once: true });
 }
