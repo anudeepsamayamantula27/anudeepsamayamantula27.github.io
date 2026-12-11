@@ -240,7 +240,9 @@
     function crackle(y) {   // one slim jagged line of orange lightning across the figure
       cx.beginPath(); var x = 0; cx.moveTo(0, y);
       while (x < W) { x += (6 + rnd() * 18) * dpr; cx.lineTo(x, y + (rnd() - .5) * 14 * dpr); }
-      cx.strokeStyle = 'rgba(255,186,90,1)'; cx.lineWidth = 1.7 * dpr; cx.shadowColor = '#f26522'; cx.shadowBlur = 10 * dpr; cx.stroke(); cx.shadowBlur = 0;
+      /* glow drawn as a wide soft stroke under a thin bright one: canvas shadowBlur stalled frames on slower laptops (11 Dec) */
+      cx.strokeStyle = 'rgba(242,101,34,.35)'; cx.lineWidth = 7 * dpr; cx.stroke();
+      cx.strokeStyle = 'rgba(255,186,90,1)'; cx.lineWidth = 1.7 * dpr; cx.stroke();
     }
     function paint(from, to, g, m) {
       cx.clearRect(0, 0, W, H);
@@ -275,6 +277,9 @@
       }
       requestAnimationFrame(frame);
     }
+    /* build the photo plates and colour ghosts ahead of the first swap, in idle time, instead of inside its first frames (11 Dec) */
+    function prep() { if (!me.complete || !me2.complete) return; sync(); place(cv); build(); [0, 1].forEach(function (k) { ghost(k, '#F26522'); ghost(k, '#FFB000'); }); }
+    setTimeout(function () { if ('requestIdleCallback' in window) requestIdleCallback(prep, { timeout: 800 }); else prep(); }, 2400);
     setTimeout(function () { hero.classList.add('swapping'); }, 3200);
     setInterval(function () { if (!seen || document.hidden || !hero.classList.contains('swapping')) return; strike(); }, 4500);
   })();

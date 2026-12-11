@@ -174,6 +174,6 @@ if (sec && cv) {
   const near = new IntersectionObserver(e => { if (e[0].isIntersecting) { near.disconnect(); boot(); } }, { rootMargin: '200% 0px' });
   near.observe(sec);
   const later = () => { if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 }); else boot(); };
-  const afterIntro = () => setTimeout(later, 2600);
+  const afterIntro = () => setTimeout(later, 4200);
   if (document.readyState === 'complete') afterIntro(); else addEventListener('load', afterIntro, { once: true });
 }
