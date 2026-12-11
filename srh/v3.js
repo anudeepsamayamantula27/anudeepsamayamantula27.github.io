@@ -350,6 +350,8 @@
   /* projects that used to open their own page now open in the same pop-up */
   var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=11', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
   var portfolioP = null;
+  /* photo strips for project pop-ups (NIVIA presentation day photos added 11 Dec) */
+  var PAGE_PHOTOS = { 'nivia-india-jersey': ['stage', 'problem', 'product', 'fans', 'pitch', 'kits'].map(function (n) { return 'media/projects/nivia-india-jersey/odc/' + n + '.webp'; }) };
   function openPage(slug, back) {
     portfolioP = portfolioP || fetch('content/portfolio.json?v=1796755013').then(function (r) { return r.json(); });
     portfolioP.then(function (d) {
@@ -358,7 +360,7 @@
       var nums = (pg.results || []).slice(0, 3).map(function (r) { return [r.value, r.metric]; });
       var text = p.summary + (pg.problem ? ' ' + pg.problem : '');
       var pdf = CASE_PDF[slug];
-      openCase({ kicker: p.org + (p.year ? ' · ' + p.year : ''), title: p.title, text: text, nums: nums, role: 'My role: ' + (pg.my_role || p.role), img: 'media/' + p.thumbnail, link: pdf && pdf[0], linkText: pdf && pdf[1], back: back });
+      openCase({ kicker: p.org + (p.year ? ' · ' + p.year : ''), title: p.title, text: text, nums: nums, role: 'My role: ' + (pg.my_role || p.role), img: 'media/' + p.thumbnail, imgs: PAGE_PHOTOS[slug], link: pdf && pdf[0], linkText: pdf && pdf[1], back: back });
     });
   }
   var dlg = $('#case');
@@ -829,11 +831,12 @@
     ['media/photos/pro-panja.webp?v=1795955506', 'With Parvinn Dabass, owner of the Pro Panja League', ''],
     ['media/photos/smg-auction-team.webp', 'The SMG Club team after the IPL auction draft, with our guest auctioneer', ''],
     ['media/photos/nivia-jersey.webp?v=2', 'With the India football jersey, NIVIA live challenge', ''],
+    ['media/photos/nivia-odc.webp', 'Presenting Team Desi Threads’ India jersey launch plan to NIVIA (Top 3 of 15)', 'wide', '50% 45%'],
     ['media/photos/nimish-raut.webp', 'With Nimish Raut, Global Head Esports: Partnerships & Special Projects, NODWIN Gaming', '', '50% 18%'],
     ['media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide']
   ];
   /* real sizes up front, so the column layout doesn't reshuffle photos as they load (9 Dec) */
-  var GDIM = {"media/photos/uppal-srh-kid.webp": [1280, 959], "media/photos/sport-india-2026.webp": [1280, 960], "media/photos/neel-shah.webp": [1050, 1400], "media/photos/viren-rasquinha.webp": [960, 1280], "media/photos/hudle-ceo.webp": [960, 1101], "media/photos/pbks-coo.webp": [960, 1280], "media/photos/jsw-ceo.webp": [900, 1200], "media/photos/one8-prashant-kohli.webp": [1100, 1467], "media/photos/iamgame-guest.webp": [960, 1280], "media/photos/iamgame-awards.webp": [720, 588], "media/photos/conclave-guest.webp": [960, 1280], "media/photos/hyrox.webp": [960, 1280], "media/projects/better-store/stall-pratham.webp": [720, 1037], "media/photos/pro-panja.webp": [562, 730], "media/photos/smg-auction-team.webp": [1280, 960], "media/photos/nivia-jersey.webp": [466, 768], "media/photos/nimish-raut.webp": [960, 1280], "media/photos/smg-night.webp": [960, 1280]};
+  var GDIM = {"media/photos/nivia-odc.webp": [1600, 1066], "media/photos/uppal-srh-kid.webp": [1280, 959], "media/photos/sport-india-2026.webp": [1280, 960], "media/photos/neel-shah.webp": [1050, 1400], "media/photos/viren-rasquinha.webp": [960, 1280], "media/photos/hudle-ceo.webp": [960, 1101], "media/photos/pbks-coo.webp": [960, 1280], "media/photos/jsw-ceo.webp": [900, 1200], "media/photos/one8-prashant-kohli.webp": [1100, 1467], "media/photos/iamgame-guest.webp": [960, 1280], "media/photos/iamgame-awards.webp": [720, 588], "media/photos/conclave-guest.webp": [960, 1280], "media/photos/hyrox.webp": [960, 1280], "media/projects/better-store/stall-pratham.webp": [720, 1037], "media/photos/pro-panja.webp": [562, 730], "media/photos/smg-auction-team.webp": [1280, 960], "media/photos/nivia-jersey.webp": [466, 768], "media/photos/nimish-raut.webp": [960, 1280], "media/photos/smg-night.webp": [960, 1280]};
   $('#gal-grid').innerHTML = GAL.map(function (g) { var d = GDIM[g[0].split('?')[0]] || [4, 3]; return '<figure class="' + g[2] + '" data-reveal><img src="' + g[0] + '" alt="' + esc(g[1]) + '" width="' + d[0] + '" height="' + d[1] + '" loading="lazy" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
   /* ===== 60-second version: proof boxes rise in, numbers count up, "7 → 2–3" slides in (6 Dec) ===== */
   (function () {
