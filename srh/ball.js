@@ -14,6 +14,9 @@ if (sec && cv) {
   let THREE, RoomEnvironment;
   try { THREE = await import('three'); ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js')); }
   catch (e) { sec.classList.add('tb-flat'); return; }
+  /* setup is split into short steps with idle gaps between them, so no single step freezes the page (11 Dec) */
+  const idle = () => new Promise(r => 'requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 300 }) : setTimeout(r, 16));
+  await idle();
   const stage = cv.parentElement;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MOB = innerWidth < 761;
@@ -29,6 +32,7 @@ if (sec && cv) {
   ];
 
   let R;
+  await idle();
   try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); }
   catch (e) { sec.classList.add('tb-flat'); }
   if (R) {
@@ -36,6 +40,7 @@ if (sec && cv) {
     R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
     R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     const S = new THREE.Scene();
+    await idle();
     S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
     const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, .7, 9); cam.lookAt(0, -.1, 0);
     const key = new THREE.DirectionalLight(0xfff1e0, 2.3); key.position.set(3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
@@ -45,6 +50,7 @@ if (sec && cv) {
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.ShadowMaterial({ opacity: .35 }));
     fl.rotation.x = -Math.PI / 2; fl.position.y = -1.35; fl.receiveShadow = true; S.add(fl);
 
+    await idle();
     const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
     /* orange leather with grain, the SRH crest in a white outline and a small gold "Orange Army" stamp.
        The texture wraps each half of the ball, so it is drawn twice as wide as tall to look round on the leather. */
@@ -164,7 +170,7 @@ if (sec && cv) {
     };
     /* warm-up (9 Dec): compile the shaders and draw one frame while the page is idle near the top,
        so the first frame of the ball doesn't stutter (~175 ms) in the middle of someone's scroll */
-    const warm = () => { try { R.compile(S, cam); const was = on; on = false; frame(0); on = was; } catch (e) {} };
+    const warm = async () => { try { if (R.compileAsync) await R.compileAsync(S, cam); else R.compile(S, cam); await idle(); const was = on; on = false; frame(0); on = was; } catch (e) {} };
     if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2000);
     new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '150px' }).observe(sec);
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
