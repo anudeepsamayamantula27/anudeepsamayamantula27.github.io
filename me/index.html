@@ -837,7 +837,7 @@ lazy(objs.el, async () => {
   const OBJ = [shuttle, reports, medal, ctrl, bag]; OBJ.forEach(o => { o.visible = false; o.userData.base = { y: o.position.y, s: o.scale.x, rx: o.rotation.x, ry: o.rotation.y, rz: o.rotation.z }; S.add(o); });
   const setLook = () => { const ac = new THREE.Color(css('--ac')); accentMats.forEach(m => m.color.copy(ac)); const cream = ['cream', 'white'].includes(document.documentElement.dataset.look); key.intensity = cream ? 2.6 : 2.2; floor.material.opacity = cream ? .22 : .35; };
   setLook(); addEventListener('lookchange', setLook);
-  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; const narrow = w < 861; cam.setViewOffset(w, h, narrow ? 0 : -w * .2, narrow ? h * .18 : 0, w, h); cam.fov = narrow ? 44 : 32; cam.updateProjectionMatrix(); };
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; const narrow = w < 861; cam.setViewOffset(w, h, narrow ? 0 : -w * .2, narrow ? h * .18 : 0, w, h); cam.fov = narrow ? 52 : 32; cam.updateProjectionMatrix(); };
   addEventListener('resize', size); size();
   new IntersectionObserver(e => objs.on = e[0].isIntersecting, { rootMargin: '100px' }).observe(objs.el);
   let cur = -1, pS = 0, mx = 0, tx = 0; addEventListener('pointermove', e => tx = e.clientX / innerWidth - .5);
