@@ -46,7 +46,7 @@ img{display:block;max-width:100%}
 .looks button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .looks button.on{border-color:var(--ink)}
 /* hero */
-.hero{position:relative;height:170vh}
+.hero{position:relative;height:150vh}
 .hero-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 55%,var(--bg2),var(--bg) 70%)}
 #ring{position:absolute;inset:0;width:100%;height:100%}
 .hero-copy{position:relative;z-index:2;text-align:center;pointer-events:none;will-change:transform,opacity}
@@ -62,7 +62,7 @@ img{display:block;max-width:100%}
 .scrollcue i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--ac),transparent);animation:cue 1.8s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* sections */
-.sec{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
+.sec{position:relative;padding:clamp(76px,9vw,128px) var(--pad)}
 .eyebrow{display:flex;align-items:center;gap:10px;color:var(--ac);margin:0 0 18px}
 .eyebrow:before{content:"";width:28px;height:2px;background:var(--ac)}
 .big{margin:0;font:400 clamp(46px,8vw,120px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em}
@@ -90,7 +90,7 @@ img{display:block;max-width:100%}
 .split .t1{left:24px}.split .t2{right:24px;text-align:right}
 .split .shade{position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
 /* objects (MELT-style) */
-.objs{position:relative;height:430vh}
+.objs{position:relative;height:350vh}
 .objs-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--c0);transition:background .7s ease}
 #obj{position:absolute;inset:0;width:100%;height:100%}
 .objs-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:2;width:min(520px,44vw)}
@@ -196,7 +196,7 @@ img{display:block;max-width:100%}
 .snav span{margin-left:auto;color:var(--mut)}
 .suit-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);z-index:1}
 /* exploded ball */
-.xb{position:relative;height:250vh}
+.xb{position:relative;height:200vh}
 .xb-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(80% 70% at 50% 55%,var(--bg2),var(--bg) 75%)}
 #xbc{position:absolute;inset:0;width:100%;height:100%}
 .xb-head{position:absolute;left:var(--pad);top:clamp(90px,12vh,130px);z-index:2;max-width:520px}
@@ -371,7 +371,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <div class="prog" id="prog" aria-hidden="true"></div>
 <nav class="nav">
   <a class="logo" href="#top" aria-label="Anudeep Gupta, back to top">AG</a>
-  <div class="links"><a href="#play">My path</a><a href="#work">Work</a><a href="#cards">All work</a><a href="#apart">How I work</a><a href="#doors">For you</a><a href="#talk">Contact</a></div>
+  <div class="links"><a href="#play">My path</a><a href="#cards">Work</a><a href="#apart">How I work</a><a href="#suit">What I bring</a><a href="#doors">For you</a><a href="#talk">Contact</a></div>
   <div class="navr"><a class="cta ghost" href="/srh/media/resume.pdf" target="_blank" rel="noopener">Resume</a><a class="cta" href="https://calendar.app.google/GHTx8vktZ8kw6CNe8" target="_blank" rel="noopener">Book a call</a></div>
 </nav>
 
@@ -441,19 +441,11 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
   </div>
 </section>
 
-<!-- 4 · work under a flashlight -->
-<section class="sec" id="work">
-  <p class="eyebrow mono" data-rv>04 · Selected work</p>
-  <h2 class="big" data-rv>Real briefs. <span class="serif ac">Real numbers.</span></h2>
-  <p class="lede" data-rv>Move your cursor over a project to light it up.</p>
-  <div class="grid" id="grid"></div>
-</section>
-
 <!-- 5b · the collection: every project as a trading card -->
 <section class="sec cards" id="cards">
-  <p class="eyebrow mono" data-rv>05 · The collection</p>
+  <p class="eyebrow mono" data-rv>04 · My work</p>
   <h2 class="big" data-rv>Every project, <span class="serif ac">one card.</span></h2>
-  <p class="lede" data-rv>Sixteen cards, one for everything I’ve worked on. Tap a card to flip it: what it was, what I did, and the deck where I can share it.</p>
+  <p class="lede" data-rv>Sixteen cards, one for everything I’ve worked on, best first. Tap a card to flip it: what it was, what I did, and the deck where I can share it.</p>
   <div class="cd-tabs" id="cdtabs" role="tablist" aria-label="Filter projects"></div>
   <div class="cd-grid" id="cdgrid"></div>
 </section>
@@ -462,7 +454,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="xb" id="apart">
   <div class="xb-stage">
     <canvas id="xbc" aria-hidden="true"></canvas>
-    <div class="xb-head"><p class="eyebrow mono">06 · How I build a plan</p><h2 class="big">Take it <span class="serif ac">apart.</span></h2><p class="lede" style="font-size:16px">Every plan I make has the same four layers. Scroll to open it.</p></div>
+    <div class="xb-head"><p class="eyebrow mono">05 · How I build a plan</p><h2 class="big">Take it <span class="serif ac">apart.</span></h2><p class="lede" style="font-size:16px">Every plan I make has the same four layers. Scroll to open it.</p></div>
     <div id="xls"></div>
   </div>
 </section>
@@ -471,7 +463,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="sec suit" id="suit">
   <div class="suit-grid">
     <div class="suit-copy">
-      <p class="eyebrow mono">07 · What I bring</p>
+      <p class="eyebrow mono">06 · What I bring</p>
       <h2 class="big">Every plate <span class="serif ac">is earned.</span></h2>
       <p class="lede" style="font-size:16px">Spin the suit. Tap a plate, the visor, the watch or the belt to see what it stands for.</p>
       <div class="scard" id="scard"><span class="mono k" id="sk"></span><h3 id="sh"></h3><p id="sp"></p><div class="chips" id="sc"></div>
@@ -483,7 +475,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 
 <!-- 6b · what I'd do for you, behind the doors -->
 <section class="sec" id="doors">
-  <p class="eyebrow mono" data-rv>08 · What I can do for your team</p>
+  <p class="eyebrow mono" data-rv>07 · What I can do for your team</p>
   <h2 class="big" data-rv>Magic happens <span class="serif ac">behind the doors.</span></h2>
   <p class="lede" data-rv>Hover or tap a door.</p>
   <div class="doors" id="drs">
@@ -494,17 +486,9 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
   </div>
 </section>
 
-<!-- 5 · film strip -->
-<section class="film" id="ground">
-  <div class="film-stage" id="fstage">
-    <div class="film-world" id="fworld"></div>
-    <div class="film-head"><p class="eyebrow mono" style="justify-content:center">09 · On the ground</p><h2 class="big">In the <span class="ac">room.</span></h2></div>
-  </div>
-</section>
-
 <!-- 7 · let's talk -->
 <section class="sec talk" id="talk">
-  <p class="eyebrow mono" style="justify-content:center">10 · Next match</p>
+  <p class="eyebrow mono" style="justify-content:center">08 · Next match</p>
   <h2 class="letters" id="letters">Let’s talk</h2>
   <p>Fifteen minutes is enough to start. I’ll come with questions about your fans, and an idea or two.</p>
   <div class="btns">
@@ -543,7 +527,7 @@ const warm = (o, R, S, cam) => { const run = async () => { try { if (R.compileAs
   'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 300); };
 
 /* ================= 1 · HERO RING ================= */
-const RING_PICS = ['organiser', 'viren', 'auction', 'pbks', 'gamer', 'awards', 'neel', 'f_stall', 'hudle', 'smgnight', 'iamguest', 'panja', 'jsw', 'player', 'conclave', 'nimish', 'f_pitch', 'pro'];
+const RING_PICS = ['organiser', 'viren', 'auction', 'pbks', 'gamer', 'awards', 'neel', 'f_stall', 'hudle', 'smgnight', 'iamguest', 'panja', 'jsw', 'player', 'conclave', 'nimish', 'f_pitch', 'pro', '/srh/media/photos/nivia-odc.webp', '/srh/media/projects/hyrox-delhi/course.webp', '/srh/media/projects/better-store/stall-team.webp', '/srh/media/photos/titans-jersey.jpg', '/srh/media/photos/one8-prashant-kohli.webp', '/srh/media/projects/hyrox-delhi/classof.webp', '/srh/media/projects/better-store/stall-pitch.webp', '/srh/media/projects/hyrox-delhi/finish.webp'];
 const hero = { el: $('#hero'), on: true };
 {
   const cv = $('#ring');
@@ -555,13 +539,13 @@ const hero = { el: $('#hero'), on: true };
   const card = (img) => { const c = document.createElement('canvas'), k = 2, w = 300 * k, h = 204 * k; c.width = w; c.height = h; const g = c.getContext('2d');
     g.beginPath(); g.roundRect(0, 0, w, h, 26); g.clip(); if (img) { const r = Math.max(w / img.width, h / img.height); g.drawImage(img, (w - img.width * r) / 2, (h - img.height * r) * .22, img.width * r, img.height * r); } else { g.fillStyle = '#222'; g.fillRect(0, 0, w, h); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const rings = [{ r: 5.6, n: 22, s: 1, sp: .05, z: 0 }, { r: 4.5, n: 18, s: .72, sp: -.07, z: -1.2 }];
+  const rings = [{ r: 5.6, n: 18, s: 1.14, sp: .05, z: 0 }, { r: 4.5, n: 8, s: .8, sp: -.07, z: -1.2 }]; /* 26 cards, 26 different photos (12 Dec) */
   const cards = [], cardQ = [];
   /* photos join the ring two per frame, so drawing and uploading 40 cards never freezes the opening (12 Dec) */
   const addCards = () => { for (let k = 0; k < 2 && cardQ.length; k++) { const [g, rg, i, img] = cardQ.shift(); const a = i / rg.n * Math.PI * 2;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(W * rg.s, H * rg.s), new THREE.MeshBasicMaterial({ map: card(img), transparent: false, alphaTest: .5, toneMapped: false, side: THREE.DoubleSide }));
     R.initTexture(m.material.map); m.position.set(Math.cos(a) * rg.r, Math.sin(a) * rg.r, rg.z); m.rotation.z = a - Math.PI / 2; m.userData.a = a; g.add(m); cards.push(m); } };
-  const imgsP = Promise.all(RING_PICS.map(k => loadImg('img/' + k + '.webp')));
+  const imgsP = Promise.all(RING_PICS.map(k => loadImg(k.includes('/') ? k : 'img/' + k + '.webp')));
   imgsP.then(imgs => {
     let idx = 0;
     rings.forEach(rg => { const g = new THREE.Group(); g.userData = rg; root.add(g);
@@ -791,16 +775,16 @@ lazy(objs.el, async () => {
   const acM = (o = {}) => { const m = M(0xffffff, o); accentMats.push(m); return m; };
   const sh = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 
-  /* a) shuttlecock: tall white cork dome on a short body, thin dark band, then the feathers (cork made bigger, 12 Dec) */
+  /* a) shuttlecock: the original shape, cork a little bigger with a rounded top and a thin dark band (12 Dec) */
   const shuttle = new THREE.Group();
   { const corkM = M(0xf6f3ec, { roughness: .62 });
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(.86, 56, 28, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), corkM); dome.position.y = -.98; shuttle.add(dome);
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(.86, .86, .34, 56, 1, true), corkM); body.position.y = -.81; shuttle.add(body);
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(.865, .865, .08, 56, 1, true), M(0x1a1b1f, { roughness: .45 })); band.position.y = -.6; shuttle.add(band);
-    const lid = new THREE.Mesh(new THREE.CircleGeometry(.86, 56), M(0xe9e4da, { roughness: .8 })); lid.rotation.x = -Math.PI / 2; lid.position.y = -.56; shuttle.add(lid);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(.7, 56, 28, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), corkM); dome.position.y = -.955; shuttle.add(dome);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, .16, 56, 1, true), corkM); body.position.y = -.875; shuttle.add(body);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(.705, .705, .05, 56, 1, true), M(0x1a1b1f, { roughness: .45 })); band.position.y = -.77; shuttle.add(band);
+    const lid = new THREE.Mesh(new THREE.CircleGeometry(.7, 56), M(0xe9e4da, { roughness: .8 })); lid.rotation.x = -Math.PI / 2; lid.position.y = -.745; shuttle.add(lid);
     const featherT = tex(1024, 512, (g, w, h) => { g.clearRect(0, 0, w, h); const n = 16; for (let i = 0; i < n; i++) { const x = (i + .5) * w / n, fw = w / n * .92; g.fillStyle = 'rgba(255,255,255,.96)'; g.beginPath(); g.moveTo(x - fw * .12, h); g.lineTo(x - fw * .5, h * .18); g.quadraticCurveTo(x, -h * .02, x + fw * .5, h * .18); g.lineTo(x + fw * .12, h); g.closePath(); g.fill(); g.strokeStyle = 'rgba(160,150,140,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, h); g.lineTo(x, h * .06); g.stroke(); for (let k = 0; k < 14; k++) { g.strokeStyle = 'rgba(190,180,170,.25)'; g.beginPath(); const y = h * (.2 + k * .055); g.moveTo(x, y); g.lineTo(x - fw * .45, y - 18); g.moveTo(x, y); g.lineTo(x + fw * .45, y - 18); g.stroke(); } } });
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.3, .8, 1.9, 64, 1, true), new THREE.MeshStandardMaterial({ map: featherT, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .8 })); skirt.position.y = .39; shuttle.add(skirt);
-    for (const [y, r] of [[-.2, .905], [.42, 1.07]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .022, 8, 64), acM({ roughness: .4 })); ring.rotation.x = Math.PI / 2; ring.position.y = y; shuttle.add(ring); }
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.28, .64, 1.9, 64, 1, true), new THREE.MeshStandardMaterial({ map: featherT, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .8 })); skirt.position.y = .2; shuttle.add(skirt);
+    for (const [y, r] of [[-.35, .775], [.25, .977]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .022, 8, 64), acM({ roughness: .4 })); ring.rotation.x = Math.PI / 2; ring.position.y = y; shuttle.add(ring); }
     shuttle.rotation.z = .35; shuttle.position.y = .2; sh(shuttle); }
   /* b) research reports */
   const reports = new THREE.Group();
@@ -864,45 +848,6 @@ lazy(objs.el, async () => {
   OBJ.forEach(o => o.visible = true); warm(objs, R, S, cam);
 }, 3200);
 
-/* ================= 4 · WORK: flashlight ================= */
-const WORK = [
-  ['/srh/media/projects/one-orange-army/thumb.webp', 'Fan-growth case · IPL franchise', 'One Orange Army: keep fans all year', '353', 'IPL fans surveyed; a costed 4-Night pilot', '/srh/'],
-  ['/srh/media/photos/nivia-odc.webp', 'NIVIA · live challenge', 'Launching India’s football jersey', 'Top 3', 'of 15 teams, with a ₹50L launch plan', '/srh/case.html?p=nivia-india-jersey'],
-  ['/srh/media/projects/gostops-off-season/thumb.webp', 'goSTOPS · live challenge', 'Filling hostels in the off-season', 'Top 5', 'of 93 teams; occupancy 27.5% → 43.8%', '/srh/case.html?p=gostops-off-season'],
-  ['/srh/media/projects/hyrox-delhi/course.webp', 'HYROX Delhi · on ground', 'Running the Masters’ Union zone', '10,500', 'athletes; wrong time tags 100 → 0', ''],
-  ['/srh/media/photos/one8-prashant-kohli.webp', 'one8 × Masters’ Union', 'The one8 Proving Ground', '₹6L', '90-day launch pilot; I led the research, model and deck', ''],
-  ['/srh/media/projects/better-store/stall-customer.webp', 'The Better Store · founder', 'A store from a campus stall', '₹5L+', 'sales in 6 weeks; ₹1L profit', ''],
-  ['/srh/media/photos/titans-jersey.jpg', 'TITANS IBS · esports', 'Match nights that grew', '9 → 40', 'sign-ups per event, 10+ tournaments', ''],
-  ['fit:/srh/media/projects/pepperfry-shopper/thumb.webp', 'Masters’ Union · research', 'Pepperfry: beyond the showroom', '#6', 'of 19 brands, with fixes to reach 77.5', ''],
-  ['fit:p_astralis', 'Masters’ Union · strategy', 'The Astralis Paradox', 'DKK 5.4M', 'annual EBITDA loss, and a turnaround', '']
-];
-{
-  const g = $('#grid');
-  g.innerHTML = WORK.map(([img0, org, t, big, s, href], i) => { const fit = img0.startsWith('fit:'), img = img0.replace('fit:', ''); return `<a class="wk${fit ? ' fit' : ''}" data-rv ${href ? `href="${href}"` : 'role="article"'}><img class="bp" src="${img.includes('/') ? img : 'img/' + img + '.webp'}" alt="" loading="lazy"><div class="tint"></div><div class="gridl"></div><img class="col" src="${img.includes('/') ? img : 'img/' + img + '.webp'}" alt="${t}" loading="lazy"><span class="lab mono">${String(i + 1).padStart(2, '0')}</span>${href ? '<span class="go">↗</span>' : ''}<div class="info"><span class="org mono">${org}</span><h4>${t}</h4><div class="res"><b>${big}</b><span>${s}</span></div></div></a>`; }).join('');
-  $$('#grid .wk').forEach(w => { io.observe(w); let r = 0, tr = 0, raf = 0;
-    const loop = () => { r = lerp(r, tr, .16); w.style.setProperty('--r', r.toFixed(1) + 'px'); raf = Math.abs(r - tr) > .5 ? requestAnimationFrame(loop) : 0; };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    w.addEventListener('pointermove', e => { const b = w.getBoundingClientRect(); w.style.setProperty('--mx', (e.clientX - b.left) + 'px'); w.style.setProperty('--my', (e.clientY - b.top) + 'px'); tr = Math.max(b.width, b.height) * (e.pointerType === 'touch' ? 1.4 : .42); kick(); });
-    w.addEventListener('pointerleave', () => { tr = 0; kick(); });
-    if (MOB) { w.style.setProperty('--r', '2000px'); }
-  });
-}
-
-/* ================= 5 · FILM ================= */
-const film = { el: $('#ground'), on: false };
-{
-  const PICS = ['organiser', 'auction', 'awards', 'smgnight', 'f_stall', 'gamer', 'viren', 'pbks', 'hudle', 'neel', 'panja', 'player'];
-  const world = $('#fworld'); world.innerHTML = PICS.map(k => `<div class="fr"><img src="img/${k}.webp" alt="" loading="lazy"></div>`).join('');
-  const fr = $$('#fworld .fr'), N = fr.length, DS = .085, U0 = .45, U1 = 1.08 + (N - 1) * DS;
-  let W, H, A, B, uNow = -1; const P = 900;
-  const size = () => { W = innerWidth; H = innerHeight; A = W * (W < 861 ? .5 : .44); B = H * (W < 861 ? .3 : .36); }; size(); addEventListener('resize', size);
-  const path = s => { const th = Math.PI * 2 * 1.05 * s + Math.PI * .4, k = Math.pow(s, .85), z = -2300 + 2750 * s, m = (P - z) / P, drop = Math.max(0, s - .72) / .28, X = A * k * Math.cos(th) * (1 - .55 * drop), Y = B * k * Math.sin(th) + H * .55 * drop * drop; return { x: X * m, y: Y * m, z, ry: -X / W * 70, rz: Math.cos(th) * 7 }; };
-  new IntersectionObserver(e => film.on = e[0].isIntersecting, { rootMargin: '200px' }).observe(film.el);
-  film.tick = () => { if (!film.on) return; const uT = U0 + (U1 - U0) * prog(film.el); uNow = uNow < 0 ? uT : lerp(uNow, uT, ek(.1));
-    for (let i = 0; i < N; i++) { const s = uNow - i * DS, f = fr[i]; if (s < 0 || s > 1.04) { f.style.opacity = 0; continue; } const q = path(s), o = Math.min(1, s * 6) * Math.min(1, (1.04 - s) * 8);
-      f.style.transform = `translate3d(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px,${q.z.toFixed(0)}px) rotateY(${q.ry.toFixed(1)}deg) rotateZ(${q.rz.toFixed(1)}deg)`; f.style.opacity = o.toFixed(2); } };
-}
-
 /* ================= rolling role word ================= */
 { const r = $('#roll'); if (r) { const items = [...r.children]; let i = 0;
   /* the box takes the width of the word on show, so "I'm a" always sits right next to it (12 Dec) */
@@ -929,10 +874,10 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
 /* ================= THE COLLECTION: every project as a trading card (12 Dec) ================= */
 {
   const LK = [
-    { t: 'One Orange Army', g: 'Fan growth', c: 'case', img: '/srh/media/projects/one-orange-army/thumb.webp', p: 'A fan-growth plan for the Sunrisers group: surveyed 353 IPL fans in a week, then costed a pilot of watch-along Nights.', big: '353', s: 'fans surveyed', href: '/srh/', l: 'Plan' },
-    { t: 'NIVIA × Indian Football', g: 'Live challenge', c: 'live', img: '/srh/media/photos/nivia-odc.webp', p: 'A ₹50L launch plan for India’s football jersey across fans, Gen Z and grassroots players.', big: 'Top 3', s: 'of 15 teams', href: '/srh/media/docs/nivia-gtm.pdf', l: 'Deck' },
-    { t: 'goSTOPS off-season', g: 'Live challenge', c: 'live', img: '/srh/media/projects/gostops-off-season/thumb.webp', p: 'An off-season plan to fill hostels from July to September. I presented it for our team.', big: 'Top 5', s: 'of 93 teams', href: '/srh/media/docs/gostops-gtm.pdf', l: 'Deck' },
-    { t: 'one8 Proving Ground', g: 'Live challenge', c: 'live', img: '/srh/media/photos/one8-prashant-kohli.webp', p: 'A ₹6L, 90-day launch pilot for a training shoe. I led the research, athlete poll, P&L and deck.', big: '₹6L', s: 'pilot, 90 days', href: '/srh/media/docs/one8-proving-ground.pdf', l: 'Deck' },
+    { t: 'One Orange Army', g: 'Fan growth', c: 'case', img: '/srh/media/projects/one-orange-army/thumb.webp', p: 'A fan-growth plan for the Sunrisers group: surveyed 353 IPL fans in a week, then costed a pilot of watch-along Nights.', big: '353', s: 'fans surveyed', href: '/srh/', l: 'Open my Sunrisers plan (separate site)' },
+    { t: 'NIVIA × Indian Football', g: 'Live challenge', c: 'live', img: '/srh/media/photos/nivia-odc.webp', p: 'A ₹50L launch plan for India’s football jersey across fans, Gen Z and grassroots players.', big: 'Top 3', s: 'of 15 teams', href: 'docs/nivia-gtm.pdf', l: 'Deck' },
+    { t: 'goSTOPS off-season', g: 'Live challenge', c: 'live', img: '/srh/media/projects/gostops-off-season/thumb.webp', p: 'An off-season plan to fill hostels from July to September. I presented it for our team.', big: 'Top 5', s: 'of 93 teams', href: 'docs/gostops-gtm.pdf', l: 'Deck' },
+    { t: 'one8 Proving Ground', g: 'Live challenge', c: 'live', img: '/srh/media/photos/one8-prashant-kohli.webp', p: 'A ₹6L, 90-day launch pilot for a training shoe. I led the research, athlete poll, P&L and deck.', big: '₹6L', s: 'pilot, 90 days', href: 'docs/one8-proving-ground.pdf', l: 'Deck' },
     { t: 'Oohlala Stories', g: 'Live challenge', c: 'live', img: '/srh/media/projects/oohlala/thumb.webp', p: 'Read a D2C brand’s GA4 data and built its growth plan. I did the whole deck.', big: 'Top 5', s: 'of 30 teams' },
     { t: 'TBRC green hydrogen database', g: 'Research consulting', c: 'work', txt: '$10K', p: 'My idea at The Business Research Company: a 600+ project database that TBRC turned into a new product.', big: '12', s: 'clients at $10K each' },
     { t: '55+ market reports', g: 'Research consulting', c: 'work', txt: '55+', p: 'Reports across 10 industries and 5 regions. Delivery cut from 7 to 2–3 business days.', big: '7 → 2–3', s: 'days to deliver' },
@@ -942,7 +887,7 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
     { t: 'TITANS IBS esports', g: 'Esports', c: 'events', img: '/srh/media/photos/titans-jersey.jpg', p: 'In-game leader, then event coordinator: 10+ tournaments for 250+ players.', big: '9 → 40', s: 'sign-ups per event' },
     { t: 'The Better Store', g: 'Founder', c: 'build', img: '/srh/media/projects/better-store/stall-customer.webp', p: 'A store started at a campus stall; moved sales to Meesho when ads burned too much cash.', big: '₹5L+', s: 'sales in 6 weeks' },
     { t: 'Voltix', g: 'Co-founder', c: 'build', txt: 'V', p: 'A focus-shot startup in Masters’ Union’s Venture Initiation Program. I lead marketing, pricing and go-to-market.', big: '2026', s: 'concept to launch plan' },
-    { t: 'Pepperfry', g: 'Consumer research', c: 'study', img: '/srh/media/projects/pepperfry-shopper/thumb.webp', p: 'Mystery shopping, customer interviews and an experience score across 19 furniture brands.', big: '#6', s: 'of 19 brands', href: '/srh/media/docs/pepperfry-odc.pdf', l: 'Deck' },
+    { t: 'Pepperfry', g: 'Consumer research', c: 'study', img: '/srh/media/projects/pepperfry-shopper/thumb.webp', p: 'Mystery shopping, customer interviews and an experience score across 19 furniture brands.', big: '#6', s: 'of 19 brands', href: 'docs/pepperfry-odc.pdf', l: 'Deck' },
     { t: 'The Astralis Paradox', g: 'Esports strategy', c: 'study', img: 'img/p_astralis.webp', p: 'Why an esports org lost DKK 5.4M a year, and an asset-light, creator-led way back. Solo project.', big: 'DKK 5.4M', s: 'yearly EBITDA loss' },
     { t: 'Vaadyle', g: 'Built by me', c: 'build', txt: '♪', p: 'A daily Indian-music guessing game I designed and built.', big: 'Live', s: 'vaadyle.vercel.app', href: 'https://vaadyle.vercel.app', l: 'Play' }
   ];
@@ -952,7 +897,7 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
     <div class="cd-f"><div class="art${k.txt ? ' txt' : ''}"${k.img ? ` data-bg="${k.img}"` : ''}>${k.txt ? esc(k.txt) : ''}<div class="cst"><b>${esc(k.big)}</b><small>${esc(k.s)}</small></div><span class="no">${String(i + 1).padStart(2, '0')}</span></div>
       <div class="nm"><b>${esc(k.t)}</b><small class="mono">${esc(k.g)}</small></div><i class="shine"></i></div>
     <div class="cd-b"><span class="back mono">↺ Flip back</span><small class="mono">${esc(k.g)}</small><b>${esc(k.t)}</b><p>${esc(k.p)}</p>
-      <div class="res"><i>${esc(k.big)}</i><span>${esc(k.s)}</span></div>${k.href ? `<a href="${k.href}"${/^https?:|\.pdf$/.test(k.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(k.l === 'Deck' ? 'Open the deck' : k.l === 'Plan' ? 'Read the plan' : k.l)} →</a>` : ''}</div>
+      <div class="res"><i>${esc(k.big)}</i><span>${esc(k.s)}</span></div>${k.href ? `<a href="${k.href}"${/^https?:|\.pdf$/.test(k.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(k.l === 'Deck' ? 'Open the deck (PDF)' : k.l)} ↗</a>` : ''}</div>
   </div></div>`).join('');
   const cds = $$('#cdgrid .cd');
   new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); $$('#cdgrid [data-bg]').forEach(d => d.style.backgroundImage = `url("${d.dataset.bg}")`); }, { rootMargin: '700px 0px' }).observe($('#cdgrid'));
@@ -987,7 +932,7 @@ if (!MOB && !RM) $$('.btn, .cta').forEach(b => { b.addEventListener('pointermove
 
 /* one loop for everything */
 let lastT = 0;
-function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); wall.tick && wall.tick(); objs.tick && objs.tick(t); film.tick && film.tick(); requestAnimationFrame(frame); }
+function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); wall.tick && wall.tick(); objs.tick && objs.tick(t); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
 </body>
