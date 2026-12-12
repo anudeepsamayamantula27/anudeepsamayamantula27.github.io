@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0b">
+<title>Teleprompter · SRH video CV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0a0a0b;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+#cam,#play{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#cam{transform:scaleX(-1)}
+#play{display:none}
+/* script box, right under the front camera */
+#prompt{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 18px 14px;background:linear-gradient(#000e,#000c 80%,#0000);z-index:5}
+#bar{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.chip{border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:999px;padding:7px 12px;font:600 13px/1 system-ui;min-width:38px}
+.chip.on{background:#f26522;border-color:#f26522}
+#clipname{font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ff9a62;margin:2px 0 6px}
+#win{height:var(--h,34vh);overflow:hidden;position:relative;mask-image:linear-gradient(#000 70%,#0000);-webkit-mask-image:linear-gradient(#000 70%,#0000)}
+#txt{font-weight:700;font-size:var(--fs,26px);line-height:1.32;will-change:transform}
+#txt .hi{color:#ff9a62}
+/* bottom controls */
+#ctl{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(#0000,#000b 40%);z-index:5}
+.side{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:76px}
+.side label{font:600 11px system-ui;color:#ffffffb0}
+.small{border:1px solid #ffffff40;background:#ffffff1a;color:#fff;border-radius:12px;padding:9px 12px;font:600 14px system-ui}
+#rec{width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:#e5322d;box-shadow:0 0 0 3px #0005}
+#rec.going{border-radius:22px;width:66px;height:66px;margin:6px;background:#e5322d}
+#time{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 112px);font:700 15px ui-monospace,monospace;background:#e5322d;padding:4px 10px;border-radius:8px;display:none;z-index:6}
+#count{position:fixed;inset:0;display:none;place-items:center;font:800 140px system-ui;color:#fff;text-shadow:0 6px 30px #000;z-index:7;pointer-events:none}
+/* review */
+#rev{position:fixed;left:0;right:0;bottom:0;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px);display:none;gap:10px;flex-direction:column;background:linear-gradient(#0000,#000d 30%);z-index:8}
+#rev .row{display:flex;gap:10px}
+#rev button{flex:1;border:0;border-radius:14px;padding:16px;font:700 16px system-ui;color:#fff}
+#save{background:#f26522}#retake{background:#ffffff26}
+#rev p{font:500 13px/1.4 system-ui;color:#ffffffc0;text-align:center}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#0a0a0b;z-index:9;padding:28px;text-align:center}
+#start h1{font:800 26px/1.15 system-ui;margin-bottom:10px}
+#start h1 b{color:#f26522}
+#start p{color:#ffffffb8;font:400 15px/1.5 system-ui;margin-bottom:18px}
+#start ol{text-align:left;color:#ffffffd0;font:400 14px/1.55 system-ui;margin:0 auto 22px;max-width:330px;padding-left:20px}
+#go{background:#f26522;color:#fff;border:0;border-radius:14px;padding:16px 28px;font:700 17px system-ui}
+#err{color:#ff8a80;margin-top:14px;font:500 14px/1.4 system-ui}
+#takes{font:600 12px system-ui;color:#ffffffa0;text-align:center}
+</style></head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<video id="play" playsinline controls></video>
+
+<div id="prompt">
+  <div id="bar"></div>
+  <div id="clipname"></div>
+  <div id="win"><div id="txt"></div></div>
+</div>
+
+<div id="count">3</div>
+<div id="time">0:00</div>
+
+<div id="ctl">
+  <div class="side"><label>Text size</label><div style="display:flex;gap:6px"><button class="small" id="fsm">A−</button><button class="small" id="fsp">A+</button></div></div>
+  <button id="rec" aria-label="Record"></button>
+  <div class="side"><label>Scroll speed</label><div style="display:flex;gap:6px"><button class="small" id="spm">−</button><button class="small" id="spp">+</button></div><div id="takes"></div></div>
+</div>
+
+<div id="rev">
+  <p id="revnote">Watch it back. Happy? Save it to your phone, then send it to Claude.</p>
+  <div class="row"><button id="retake">Retake</button><button id="save">Save video</button></div>
+</div>
+
+<div id="start">
+  <div>
+    <h1>SRH video CV<br><b>teleprompter</b></h1>
+    <p>The lines show at the top, right under your front camera.</p>
+    <ol>
+      <li>Phone upright at eye level, about an arm's length away. Light in front of you.</li>
+      <li>Pick a clip, tap the red button, wait for 3-2-1.</li>
+      <li>The text scrolls as you speak. Look at the lens, not your face.</li>
+      <li>Tap stop, watch it back, then Save video. 2–3 takes per clip.</li>
+    </ol>
+    <button id="go">Turn on camera</button>
+    <div id="err"></div>
+  </div>
+</div>
+
+<script>
+const CLIPS=[
+ {k:'1A',n:'Clip 1 · the problem',t:'Hi, I’m Anudeep, <span class="hi">Hyderabad ka ladka</span>, Orange Army since day one! Here’s what bugs me: Sunrisers is the <span class="hi">fourth most-watched</span> team in the IPL, but only the <span class="hi">fifth most valuable</span>. Ekdum not fair! I know why, and I’ve already built the plan to fix it. Give me sixty seconds.'},
+ {k:'1B',n:'Clip 1 · the problem (full Hyderabadi)',t:'<span class="hi">Kya bolre, Orange Army!</span> I’m Anudeep, born and raised in Hyderabad. Sunrisers is the <span class="hi">fourth most-watched</span> team in the whole IPL, but only <span class="hi">fifth in value</span>? Nakko, this is not on! I know why, and I’ve already built the plan to fix it. Sixty seconds do, bata deta hoon.'},
+ {k:'2',n:'Clip 2 · TBRC',t:'For three years I was a research consultant at TBRC. I wrote <span class="hi">55-plus market reports</span>, and a database I proposed became a product that <span class="hi">12 clients</span> bought at ten thousand dollars each.'},
+ {k:'3',n:'Clip 3 · on the ground',t:'At HYROX Delhi, <span class="hi">10,500 athletes</span> over three days, I ran the Masters’ Union zone, and wrong finish times went from about a hundred to <span class="hi">zero</span>. I built a store out of a campus stall: <span class="hi">five lakh rupees</span> in sales in six weeks. And in live brand challenges, I finished <span class="hi">Top 3 of 15</span> for NIVIA and <span class="hi">Top 5 of 93</span> for goSTOPS.'},
+ {k:'4',n:'Clip 4 · now',t:'Now I’m doing an MBA in Sports Management and Gaming at Masters’ Union, and I picked the <span class="hi">one team</span> I most want to work for.'},
+ {k:'5',n:'Clip 5 · the plan and the ask',t:'I surveyed <span class="hi">353 fans</span>, wrote the plan for one Orange Army across Hyderabad, Eastern Cape and Leeds, and on <span class="hi">23 January</span> I’m running the first fan night to test it. The full plan is at <span class="hi">anudeepgupta.me/srh</span>. I’d love to build it with you.'}
+];
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('tp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tp_'+k,JSON.stringify(v))}catch(e){}}};
+let cur=store.get('clip',0), fs=store.get('fs',26), speed=store.get('speed',1), takes=store.get('takes',{});
+let stream, rec, chunks=[], t0=0, raf=0, tick=0, blob=null, mime='', lock=null;
+
+function drawBar(){ $('#bar').innerHTML=CLIPS.map((c,i)=>`<button class="chip${i===cur?' on':''}" data-i="${i}">${c.k}</button>`).join('');
+  $('#bar').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ if(rec&&rec.state==='recording')return; cur=+b.dataset.i; store.set('clip',cur); show(); }); }
+function show(){ drawBar(); const c=CLIPS[cur]; $('#clipname').textContent=c.n; $('#txt').innerHTML=c.t; $('#txt').style.transform='translateY(0)';
+  document.documentElement.style.setProperty('--fs',fs+'px'); const n=takes[c.k]||0; $('#takes').textContent=n?`${n} saved`:''; }
+$('#fsm').onclick=()=>{fs=Math.max(18,fs-2);store.set('fs',fs);show()};
+$('#fsp').onclick=()=>{fs=Math.min(40,fs+2);store.set('fs',fs);show()};
+$('#spm').onclick=()=>{speed=Math.max(.4,+(speed-.15).toFixed(2));store.set('speed',speed)};
+$('#spp').onclick=()=>{speed=Math.min(2.5,+(speed+.15).toFixed(2));store.set('speed',speed)};
+
+$('#go').onclick=async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    $('#cam').srcObject=stream; $('#start').style.display='none'; show(); wake();
+  }catch(e){ $('#err').textContent='Camera or mic was blocked. Allow both for this site in your browser settings, then reload. ('+e.name+')'; }
+};
+async function wake(){ try{ lock=await navigator.wakeLock.request('screen'); }catch(e){} }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&stream) wake(); });
+
+function pickMime(){ const c=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(const m of c){ if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)) return m; } return ''; }
+
+$('#rec').onclick=async()=>{
+  if(rec&&rec.state==='recording'){ rec.stop(); return; }
+  // countdown
+  const cd=$('#count'); cd.style.display='grid';
+  for(const n of [3,2,1]){ cd.textContent=n; await new Promise(r=>setTimeout(r,800)); }
+  cd.style.display='none';
+  mime=pickMime(); chunks=[];
+  try{ rec=new MediaRecorder(stream, mime?{mimeType:mime,videoBitsPerSecond:8e6}:undefined); }catch(e){ rec=new MediaRecorder(stream); }
+  mime=rec.mimeType||mime||'video/webm';
+  rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  rec.onstop=done;
+  rec.start(500); t0=performance.now(); $('#rec').classList.add('going'); $('#time').style.display='block';
+  $('#txt').style.transform='translateY(0)';
+  // scroll: wait 1.2 s, then move at a reading pace that depends on font size
+  const startAt=t0+1200, txt=$('#txt'), win=$('#win');
+  const loop=now=>{ const s=(now-t0)/1000; $('#time').textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+    if(now>startAt){ const max=Math.max(0,txt.scrollHeight-win.clientHeight*0.55); const px=Math.min(max,(now-startAt)/1000*fs*0.95*speed); txt.style.transform=`translateY(${-px}px)`; }
+    raf=requestAnimationFrame(loop); };
+  raf=requestAnimationFrame(loop);
+};
+function done(){
+  cancelAnimationFrame(raf); $('#rec').classList.remove('going'); $('#time').style.display='none';
+  blob=new Blob(chunks,{type:mime.split(';')[0]});
+  const p=$('#play'); p.src=URL.createObjectURL(blob); p.style.display='block'; $('#cam').style.display='none';
+  $('#prompt').style.display='none'; $('#ctl').style.display='none'; $('#rev').style.display='flex'; p.play().catch(()=>{});
+}
+function back(){ const p=$('#play'); p.pause(); if(p.src) URL.revokeObjectURL(p.src); p.removeAttribute('src'); p.style.display='none';
+  $('#cam').style.display='block'; $('#prompt').style.display='block'; $('#ctl').style.display='flex'; $('#rev').style.display='none'; show(); }
+$('#retake').onclick=back;
+$('#save').onclick=async()=>{
+  const c=CLIPS[cur], n=(takes[c.k]||0)+1, ext=mime.includes('mp4')?'mp4':'webm';
+  const name=`srh-clip${c.k}-take${n}.${ext}`, file=new File([blob],name,{type:blob.type});
+  let ok=false;
+  try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); ok=true; } }catch(e){ if(e.name==='AbortError') return; }
+  if(!ok){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000); }
+  takes[c.k]=n; store.set('takes',takes);
+  $('#revnote').textContent=`Saved as ${name}. Do another take, or pick the next clip.`;
+  setTimeout(back,1400);
+};
+show();
+</script>
+</body></html>
