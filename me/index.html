@@ -592,7 +592,7 @@ $$('[data-rv]').forEach(el => io.observe(el));
 /* load a 3D scene only when its section is ~1.5 screens away, or in idle time after the opening (12 Dec) */
 const idle = () => new Promise(r => 'requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 400 }) : setTimeout(r, 16)); /* one small step per idle moment (12 Dec) */
 const lazy = (el, fn, idleAt) => { let done = false; const go = () => { if (done) return; done = true; ob.disconnect(); fn(); };
-  const ob = new IntersectionObserver(e => { if (e[0].isIntersecting) go(); }, { rootMargin: '150% 0px' }); ob.observe(el);
+  const ob = new IntersectionObserver(e => { if (e[0].isIntersecting) go(); }, { rootMargin: '260% 0px' }); ob.observe(el);
   setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : go()), idleAt); };
 const warm = (o, R, S, cam) => { const run = async () => { try { if (R.compileAsync) await R.compileAsync(S, cam); const was = o.on; o.on = true; o.tick && o.tick(performance.now()); o.on = was; } catch (e) {} };
   'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 300); };
@@ -765,7 +765,7 @@ lazy(suit.el, async () => {
     HOT.forEach((h, i) => { const a = anchors[h.id], b = HS[i]; if (!a) { b.style.opacity = 0; return; } a.obj.getWorldPosition(tmp); nW.copy(a.n0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw); const facing = nW.dot(camDir) < -.15;
       tmp.project(cam); b.style.opacity = facing ? 1 : 0; b.style.pointerEvents = facing ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * W}px,${(-tmp.y * .5 + .5) * H}px)`; });
   };
-}, 11000);
+}, 7500);
 
 /* ================= 5 · TAKE IT APART: exploded cricket ball ================= */
 const xb = { el: $('#apart'), on: false };
@@ -830,7 +830,7 @@ lazy(xb.el, async () => {
     LG.forEach((g, k) => g.classList.toggle('on', e > .55 + k * .1));
   };
   warm(xb, R, S, cam);
-}, 8500);
+}, 5500);
 
 /* ================= 3 · OBJECTS (MELT-style) ================= */
 const CH = [
@@ -932,7 +932,7 @@ lazy(objs.el, async () => {
     R.render(S, cam);
   };
   OBJ.forEach(o => o.visible = true); warm(objs, R, S, cam);
-}, 6000);
+}, 3500);
 
 /* ================= rolling role word ================= */
 { const r = $('#roll'); if (r) { const items = [...r.children]; let i = 0;
