@@ -312,7 +312,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .cd-f{display:flex;flex-direction:column;padding:10px}
 .cd-f .art{position:relative;flex:1;border-radius:12px;overflow:hidden;background:#ecebe6 center/cover no-repeat}
 .cd-f .art.txt{display:grid;place-items:center;background:radial-gradient(90% 80% at 50% 110%,color-mix(in srgb,var(--ac) 30%,#fff),#fff 70%);font:400 64px/1 var(--disp);color:var(--ac)}
-.cd-f .cst{position:absolute;left:10px;top:10px;padding:8px 10px 7px;border-radius:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.cd-f .cst{position:absolute;left:10px;bottom:10px;padding:8px 10px 7px;border-radius:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
 .cd-f .cst b{display:block;font:400 26px/.95 var(--disp);color:var(--ac)}
 .cd-f .cst small{display:block;font:700 9px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:3px;max-width:110px}
 .cd-f .no{position:absolute;right:10px;top:10px;font:400 11px/1 var(--mono);letter-spacing:.14em;padding:6px 8px;border-radius:6px;background:var(--ink);color:var(--bg)}
@@ -347,6 +347,9 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .hero-copy .open{white-space:nowrap;line-height:1!important;padding:10px 16px!important;gap:10px!important}
 .hero-copy .open span{display:block;line-height:1.2}
 @media (max-width:640px){.hero-copy .open{white-space:normal;text-align:left;align-items:flex-start!important;line-height:1.5!important}.hero-copy .open i{margin-top:4px}}
+.xl{background:color-mix(in srgb,var(--bg2) 90%,transparent);padding:0 12px 10px;border-radius:12px;box-shadow:0 14px 30px -20px rgba(20,28,60,.45);backdrop-filter:blur(6px)}
+.xl i{margin-left:-12px}
+.xb-lede{transition:opacity .2s}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
 /* odometer numbers */
@@ -457,7 +460,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="xb" id="apart">
   <div class="xb-stage">
     <canvas id="xbc" aria-hidden="true"></canvas>
-    <div class="xb-head"><p class="eyebrow mono">05 · How I build a plan</p><h2 class="big">Take it <span class="serif ac">apart.</span></h2><p class="lede" style="font-size:16px">Every plan I make has the same four layers. Scroll to open it.</p></div>
+    <div class="xb-head"><p class="eyebrow mono">05 · How I build a plan</p><h2 class="big">Take it <span class="serif ac">apart.</span></h2><p class="lede xb-lede" style="font-size:16px">Every plan I make has the same four layers. Scroll to open it.</p></div>
     <div id="xls"></div>
   </div>
 </section>
@@ -734,10 +737,13 @@ lazy(xb.el, async () => {
   addEventListener('resize', size); size();
   new IntersectionObserver(e => xb.on = e[0].isIntersecting, { rootMargin: '100px' }).observe(xb.el);
   let pS = 0; const sm = k => k * k * (3 - 2 * k), tmp = new THREE.Vector3();
+  const xbLede = $('.xb-lede');
+  S.position.y = -.25; /* the opened ball sits a little lower, clear of the heading */
   xb.tick = t => {
     if (!xb.on) return;
     pS = lerp(pS, prog(xb.el), ek(.12));
     const e = sm(clamp((pS - .18) / .5, 0, 1)), narrow = stage.clientWidth < 861, spread = narrow ? 1.25 : 2.1;
+    if (xbLede) xbLede.style.opacity = String(clamp(1 - e * 2.2, 0, 1)); /* the hint fades as the ball opens, so nothing sits on top of it (12 Dec) */
     ball.rotation.y = (RM ? 0 : t / 5000) * (1 - e) + e * .35; ball.rotation.x = .25 * (1 - e); ball.position.y = Math.sin(t / 1400) * .05;
     halfL.position.set(-spread * 1.5 * e, 0, 0); halfR.position.set(spread * 1.5 * e, 0, 0); halfL.rotation.y = e * .9; halfR.rotation.y = -e * .9;
     seam.position.set(-spread * .78 * e, e * .25, 0); seam.rotation.x = e * .5;
