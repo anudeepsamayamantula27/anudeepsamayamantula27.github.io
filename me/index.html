@@ -537,13 +537,16 @@ const hero = { el: $('#hero'), on: true };
     g.beginPath(); g.roundRect(0, 0, w, h, 26); g.clip(); if (img) { const r = Math.max(w / img.width, h / img.height); g.drawImage(img, (w - img.width * r) / 2, (h - img.height * r) * .22, img.width * r, img.height * r); } else { g.fillStyle = '#222'; g.fillRect(0, 0, w, h); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const rings = [{ r: 5.6, n: 22, s: 1, sp: .05, z: 0 }, { r: 4.5, n: 18, s: .72, sp: -.07, z: -1.2 }];
-  const cards = [];
+  const cards = [], cardQ = [];
+  /* photos join the ring two per frame, so drawing and uploading 40 cards never freezes the opening (12 Dec) */
+  const addCards = () => { for (let k = 0; k < 2 && cardQ.length; k++) { const [g, rg, i, img] = cardQ.shift(); const a = i / rg.n * Math.PI * 2;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(W * rg.s, H * rg.s), new THREE.MeshBasicMaterial({ map: card(img), transparent: false, alphaTest: .5, toneMapped: false, side: THREE.DoubleSide }));
+    R.initTexture(m.material.map); m.position.set(Math.cos(a) * rg.r, Math.sin(a) * rg.r, rg.z); m.rotation.z = a - Math.PI / 2; m.userData.a = a; g.add(m); cards.push(m); } };
   const imgsP = Promise.all(RING_PICS.map(k => loadImg('img/' + k + '.webp')));
   imgsP.then(imgs => {
     let idx = 0;
     rings.forEach(rg => { const g = new THREE.Group(); g.userData = rg; root.add(g);
-      for (let i = 0; i < rg.n; i++) { const a = i / rg.n * Math.PI * 2; const m = new THREE.Mesh(new THREE.PlaneGeometry(W * rg.s, H * rg.s), new THREE.MeshBasicMaterial({ map: card(imgs[idx++ % imgs.length]), transparent: false, alphaTest: .5, toneMapped: false, side: THREE.DoubleSide }));
-        m.position.set(Math.cos(a) * rg.r, Math.sin(a) * rg.r, rg.z); m.rotation.z = a - Math.PI / 2; m.userData.a = a; g.add(m); cards.push(m); }
+      for (let i = 0; i < rg.n; i++) cardQ.push([g, rg, i, imgs[idx++ % imgs.length]]);
     });
   });
   /* dust for depth */
@@ -558,6 +561,7 @@ const hero = { el: $('#hero'), on: true };
   new IntersectionObserver(e => hero.on = e[0].isIntersecting).observe(hero.el);
   const copy = $('#hcopy');
   hero.tick = (t) => {
+    if (cardQ.length) addCards();
     if (!hero.on) return;
     const p = prog(hero.el); pS = lerp(pS, p, ek(.12));
     mx = lerp(mx, tx, .06); my = lerp(my, ty, .06);
