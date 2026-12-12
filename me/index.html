@@ -861,6 +861,7 @@ lazy(objs.el, async () => {
   const acM = (o = {}) => { const m = M(0xffffff, o); accentMats.push(m); return m; };
   const sh = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 
+  await idle(); /* build one object per idle moment (12 Dec) */
   /* a) shuttlecock: the original shape, cork a little bigger with a rounded top and a thin dark band (12 Dec) */
   const shuttle = new THREE.Group();
   { const corkM = M(0xf6f3ec, { roughness: .62 });
@@ -872,6 +873,7 @@ lazy(objs.el, async () => {
     const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.3, .54, 2.4, 64, 1, true), new THREE.MeshStandardMaterial({ map: featherT, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .8 })); skirt.position.y = .2; shuttle.add(skirt);
     for (const [y, r] of [[-.45, .714], [.3, .952]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .022, 8, 64), acM({ roughness: .4 })); ring.rotation.x = Math.PI / 2; ring.position.y = y; shuttle.add(ring); }
     shuttle.rotation.z = .35; shuttle.position.y = .32; sh(shuttle); }
+  await idle(); /* build one object per idle moment (12 Dec) */
   /* b) research reports */
   const reports = new THREE.Group();
   { const coverT = (title, sub, dark) => tex(512, 700, (g, w, h) => { g.fillStyle = dark ? '#15161a' : '#f4efe6'; g.fillRect(0, 0, w, h); g.fillStyle = css('--ac'); g.fillRect(0, 0, w, 16); g.fillStyle = dark ? '#f4efe6' : '#15161a'; g.font = '400 64px Anton'; g.fillText(title, 40, 150); g.font = '600 24px "DM Sans"'; g.globalAlpha = .7; g.fillText(sub, 40, 200); g.globalAlpha = 1; const bars = [.35, .55, .48, .72, .9]; bars.forEach((b, i) => { g.fillStyle = i === 4 ? css('--ac') : (dark ? '#3b3d45' : '#c9c1b4'); g.fillRect(40 + i * 86, h - 120 - b * 300, 60, b * 300); }); g.fillStyle = dark ? '#6d6f78' : '#8f877c'; g.font = '400 18px "Space Mono"'; g.fillText('MARKET REPORT · 2024', 40, h - 60); });
@@ -881,6 +883,7 @@ lazy(objs.el, async () => {
       const b = new THREE.Mesh(new RoundedBoxGeometry(2.2, .38, 3, 4, .04), [pages, pages, cov, pages, pages, pages]); b.position.set(x, y, z); b.rotation.y = ry; reports.add(b); });
     const bars = new THREE.Group(); [.5, .8, .65, 1.15].forEach((h, i) => { const m = new THREE.Mesh(new RoundedBoxGeometry(.32, h, .32, 3, .05), i === 3 ? acM({ roughness: .35 }) : M(0x2b2d33, { roughness: .4, metalness: .3 })); m.position.set(-.6 + i * .42, .53 + h / 2, -.3); bars.add(m); }); reports.add(bars);
     reports.rotation.x = .28; reports.position.y = -.35; sh(reports); }
+  await idle(); /* build one object per idle moment (12 Dec) */
   /* c) finisher medal */
   const medal = new THREE.Group();
   { const faceT = tex(800, 800, (g, w, h) => { const gr = g.createRadialGradient(w * .4, h * .35, 40, w / 2, h / 2, w / 2); gr.addColorStop(0, '#fff3c4'); gr.addColorStop(.6, '#d9a93a'); gr.addColorStop(1, '#8a6413'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(90,60,10,.6)'; g.lineWidth = 10; g.beginPath(); g.arc(w / 2, h / 2, w * .42, 0, Math.PI * 2); g.stroke(); g.fillStyle = 'rgba(70,45,5,.85)'; g.textAlign = 'center'; g.font = '400 150px Anton'; g.fillText('FINISHER', w / 2, h * .56); g.font = '400 40px "Space Mono"'; g.fillText('DELHI · 2026', w / 2, h * .7); g.font = '400 40px "Space Mono"'; g.fillText('10,500 ATHLETES', w / 2, h * .32); });
@@ -891,6 +894,7 @@ lazy(objs.el, async () => {
     const loop = new THREE.Mesh(new THREE.TorusGeometry(.16, .04, 12, 32), gold); loop.position.y = 1.3; medal.add(loop);
     const rib = acM({ roughness: .6, side: THREE.DoubleSide }); for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.PlaneGeometry(.5, 2.4, 1, 8), rib); const p = r.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -Math.pow((p.getY(i) + 1.2) / 2.4, 2) * .6); r.geometry.computeVertexNormals(); r.position.set(s * .3, 2.2, -.18); r.rotation.z = s * -.32; r.scale.y = .8; medal.add(r); }
     medal.position.y = -.35; medal.scale.setScalar(.92); sh(medal); }
+  await idle(); /* build one object per idle moment (12 Dec) */
   /* d) controller */
   const ctrl = new THREE.Group();
   { const s = new THREE.Shape(); s.moveTo(-1.1, .55); s.bezierCurveTo(-.5, .75, .5, .75, 1.1, .55); s.bezierCurveTo(1.6, .45, 2.0, -.2, 1.9, -.75); s.bezierCurveTo(1.82, -1.15, 1.35, -1.2, 1.1, -.85); s.bezierCurveTo(.9, -.6, .6, -.45, 0, -.45); s.bezierCurveTo(-.6, -.45, -.9, -.6, -1.1, -.85); s.bezierCurveTo(-1.35, -1.2, -1.82, -1.15, -1.9, -.75); s.bezierCurveTo(-2.0, -.2, -1.6, .45, -1.1, .55);
@@ -901,6 +905,7 @@ lazy(objs.el, async () => {
     for (const x of [-.48, .48]) { const base = new THREE.Mesh(new THREE.CylinderGeometry(.24, .26, .12, 32), M(0x101114, { roughness: .5 })); base.rotation.x = Math.PI / 2; base.position.set(x, -.42, .38); ctrl.add(base); const cap = new THREE.Mesh(new THREE.SphereGeometry(.22, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), acM({ roughness: .5 })); cap.rotation.x = Math.PI / 2; cap.position.set(x, -.42, .44); ctrl.add(cap); }
     const strip = new THREE.Mesh(new RoundedBoxGeometry(.9, .07, .05, 2, .02), new THREE.MeshBasicMaterial({ color: 0xffffff })); strip.position.set(0, .35, .38); accentMats.push(strip.material); ctrl.add(strip);
     ctrl.rotation.x = -.35; ctrl.position.y = -.1; ctrl.scale.setScalar(1.05); sh(ctrl); }
+  await idle(); /* build one object per idle moment (12 Dec) */
   /* e) shopping bag */
   const bag = new THREE.Group();
   { const bw = 1.8, bh = 2.1, bd = .9; const sideT = tex(600, 700, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .03})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } g.fillStyle = 'rgba(0,0,0,.62)'; g.textAlign = 'center'; g.font = '400 92px Anton'; g.fillText('BUILT', w / 2, h * .45); g.fillText('FROM ZERO', w / 2, h * .6); g.font = '400 26px "Space Mono"'; g.fillText('₹5L+ IN 6 WEEKS', w / 2, h * .72); });
