@@ -590,6 +590,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('[data-rv]').forEach(el => io.observe(el));
 
 /* load a 3D scene only when its section is ~1.5 screens away, or in idle time after the opening (12 Dec) */
+const idle = () => new Promise(r => 'requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 400 }) : setTimeout(r, 16)); /* one small step per idle moment (12 Dec) */
 const lazy = (el, fn, idleAt) => { let done = false; const go = () => { if (done) return; done = true; ob.disconnect(); fn(); };
   const ob = new IntersectionObserver(e => { if (e[0].isIntersecting) go(); }, { rootMargin: '150% 0px' }); ob.observe(el);
   setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : go()), idleAt); };
@@ -681,7 +682,7 @@ lazy(suit.el, async () => {
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   R.setPixelRatio(Math.min(devicePixelRatio * 1.25, MOB ? 2 : 2.5)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .96;
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-  const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+  const S = new THREE.Scene(); await idle(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; await idle();
   const cam = new THREE.PerspectiveCamera(28, 1, .05, 50);
   const key = new THREE.SpotLight(0xffffff, 46, 12, .55, .6, 1.4); key.position.set(2.2, 4.2, 3.2); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; S.add(key, key.target);
   const fill = new THREE.DirectionalLight(0xfff1e6, 1.1); fill.position.set(-.6, 1.6, 4); S.add(fill);
@@ -728,6 +729,7 @@ lazy(suit.el, async () => {
     let g; try { g = await new GLTFLoader().loadAsync('img/hero.glb?v=3'); } catch (e) { $('#sload').textContent = 'The 3D suit could not load. Use Next patch instead.'; return; }
     model = g.scene; const H = 1.8;
     model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.envMapIntensity = .55; [m.map, m.normalMap, m.roughnessMap, m.emissiveMap].forEach(x => { if (x) x.anisotropy = R.capabilities.getMaxAnisotropy(); }); if (m.emissiveMap) { m.emissive = new THREE.Color(0xffffff); heroMats.push(m); } }); } });
+    { const tx = new Set(); model.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => [m.map, m.normalMap, m.roughnessMap, m.metalnessMap, m.emissiveMap].forEach(t => t && tx.add(t))); }); for (const t of tx) { await idle(); R.initTexture(t); } await idle(); }
     mixer = new THREE.AnimationMixer(model);
     const wrap = heroWrap = new THREE.Group(); wrap.add(model); pivot.rotation.y = 0; pivot.add(wrap); wrap.updateMatrixWorld(true);
     let box = new THREE.Box3().setFromObject(model, true); model.scale.multiplyScalar(H / Math.max(1e-6, box.max.y - box.min.y)); wrap.updateMatrixWorld(true);
@@ -777,7 +779,7 @@ lazy(xb.el, async () => {
   const cv = $('#xbc'), stage = cv.parentElement;
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-  const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+  const S = new THREE.Scene(); await idle(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; await idle();
   const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, .8, 9); cam.lookAt(0, 0, 0);
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); const sc = key.shadow.camera; sc.left = sc.bottom = -5; sc.right = sc.top = 5; S.add(key);
   const rim = new THREE.DirectionalLight(0xffffff, 1.6); rim.position.set(-5, 2, -4); S.add(rim);
@@ -848,7 +850,7 @@ lazy(objs.el, async () => {
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   R.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.6 : 2)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-  const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
+  const S = new THREE.Scene(); await idle(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; await idle();
   const cam = new THREE.PerspectiveCamera(32, 1, .1, 100); cam.position.set(0, .6, 9.5); cam.lookAt(0, .2, 0);
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 7, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; const sc = key.shadow.camera; sc.left = sc.bottom = -4; sc.right = sc.top = 4; S.add(key);
   const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(-5, 3, -4); S.add(rim);
