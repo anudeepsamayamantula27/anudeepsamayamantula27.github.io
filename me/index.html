@@ -334,6 +334,16 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 @media (max-width:760px){.cd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cd-f .nm b{font-size:16px}.cd-f .cst b{font-size:20px}.cd-b{padding:14px 12px}.cd-b p{font-size:12.5px}.cd-b b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.cd-flip,.cd{transition:none}}
 @media (max-width:640px){.hero-copy{max-width:86vw}.cd-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad) * -1);padding-right:var(--pad)}.cd-tabs button{flex:none}.cd-tabs::-webkit-scrollbar{display:none}}
+.said{padding:0 var(--pad) clamp(70px,9vw,120px)}
+.said-in{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1240px;margin:0 auto}
+.qt{position:relative;margin:0;padding:34px 30px 26px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 24px 50px -36px rgba(20,28,60,.4)}
+.qt:before{content:"“";position:absolute;left:22px;top:-26px;font:400 110px/1 var(--serif);font-style:italic;color:var(--ac)}
+.qt blockquote{margin:0;font:400 clamp(19px,1.7vw,24px)/1.4 var(--serif);font-style:italic;color:var(--ink)}
+.qt figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.qt figcaption b{display:block;font:700 15px/1.2 var(--sans)}
+.qt figcaption span{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
+.qt:nth-child(2){transition-delay:.12s}
+@media (max-width:860px){.said-in{grid-template-columns:1fr}}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
 /* odometer numbers */
@@ -391,6 +401,14 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
       <div class="stat"><b>353</b><small>fans surveyed for one idea</small></div>
       <div class="stat"><b>1 of 8</b><small>SMG core committee, from ~500 students</small></div>
     </div>
+  </div>
+</section>
+
+<!-- 1c · what colleagues say -->
+<section class="said" id="said" aria-label="What colleagues say">
+  <div class="said-in">
+    <figure class="qt" data-rv><blockquote>“Super dependable, quick to learn, and always brought a positive vibe to the team. Took on challenges without hesitation and delivered every time.”</blockquote><figcaption><b>Suprateek Giri</b><span>Senior Research Analyst, TBRC · worked with me for almost three years</span></figcaption></figure>
+    <figure class="qt" data-rv><blockquote>“I particularly appreciated his ability to turn intricate data into clear, impactful reports, often identifying subtle patterns that others might overlook.”</blockquote><figcaption><b>Dinesh Thakur</b><span>Senior Consultant, TBRC · worked with me on research reports</span></figcaption></figure>
   </div>
 </section>
 
