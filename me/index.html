@@ -368,6 +368,43 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 @media (max-width:760px){.cd{flex-basis:178px}.cd-nav{display:none}}
 .cd-grid{perspective:1100px;perspective-origin:50% 45%}
 .cd{transition:transform .25s ease-out!important}
+.cd-f .art.txt{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 10px,transparent 10px 20px),radial-gradient(90% 70% at 50% 100%,rgba(234,90,18,.45),transparent 70%),linear-gradient(160deg,#1d1e23,#0f1013);color:#ff8a4c}
+.cd-f .art.txt.alt{background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px),linear-gradient(160deg,#f47a35,#d4480a);color:#fff}
+.cd-f .art.slide{background-size:92% auto!important;background-repeat:no-repeat;background-position:50% 30%;background-color:#17181c}
+.bot{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:var(--sans)}
+.bot-btn{position:relative;width:62px;height:62px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(20,28,60,.55);transition:transform .25s}
+.bot-btn:hover{transform:scale(1.06) rotate(-5deg)}
+.bot-btn::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ac);animation:botring 2.4s ease-out infinite;pointer-events:none}
+@keyframes botring{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.bot-ic{font:400 20px/1 var(--disp);letter-spacing:.02em;border-bottom:3px solid var(--ac);padding-bottom:2px}
+.bot-badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ff3b2f;color:#fff;font:700 11px/16px var(--sans);border:2px solid var(--bg);text-align:center}
+.bot-tag{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:var(--ac);color:#fff;font:800 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.bot.seen .bot-badge{display:none}.bot.seen .bot-btn::after,.bot.open .bot-btn::after{animation:none;opacity:0}
+.bot-teaser{max-width:240px;padding:12px 16px;border-radius:16px 16px 4px 16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 14px/1.3 var(--sans);cursor:pointer;box-shadow:0 14px 34px -14px rgba(20,28,60,.45)}
+.bot-teaser.hide,.bot.open .bot-teaser{display:none}
+.bot-panel{display:none;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100svh - 130px));flex-direction:column;border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(20,28,60,.5)}
+.bot.open .bot-panel{display:flex}
+.bot-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);color:var(--bg)}
+.bot-av{width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:400 17px/1 var(--disp);flex:none}
+.bot-who{display:flex;flex-direction:column;line-height:1.15}
+.bot-who b{font:400 19px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.bot-who small{font-size:12px;opacity:.75}
+.bot-x{margin-left:auto;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--bg);font-size:26px;cursor:pointer}
+.bot-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--bg)}
+.bot .m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.45}
+.bot .m.b{align-self:flex-start;background:var(--bg2);border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
+.bot .m.u{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}
+.bot .m a{display:block;margin-top:6px;font-weight:700;color:var(--ac)}
+.bot .m.typing{opacity:.7;letter-spacing:.2em}
+.bot-choices{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.bot-choices button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--ac);background:transparent;color:var(--ink);cursor:pointer;font:600 13px/1 var(--sans)}
+.bot-choices button:hover{background:var(--ac);color:#fff}
+.bot-ask{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.bot-ask input{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14.5px/1 var(--sans)}
+.bot-ask input:focus{outline:none;border-color:var(--ac)}
+.bot-ask button{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:var(--ac);color:#fff;font:800 18px/1 var(--sans);cursor:pointer}
+@media (max-width:760px){.bot{right:14px;bottom:14px}.bot-btn{width:56px;height:56px}}
+@media print{.bot{display:none}}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
 /* odometer numbers */
@@ -469,7 +506,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="sec cards" id="cards">
   <p class="eyebrow mono" data-rv>04 · My work</p>
   <h2 class="big" data-rv>Every project, <span class="serif ac">one card.</span></h2>
-  <p class="lede" data-rv>Sixteen cards, best first. Scroll sideways, and tap a card to flip it: what it was, what I did, and the deck where I can share it.</p>
+  <p class="lede" data-rv>Sixteen cards, best first. Scroll sideways, and <span class="hint-card">click</span> a card to flip it: what it was, what I did, and the deck where I can share it.</p>
   <div class="cd-tabs" id="cdtabs" role="tablist" aria-label="Filter projects"></div>
   <div class="cd-rail"><div class="cd-grid" id="cdgrid"></div><button class="cd-nav prev" type="button" aria-label="Previous cards">←</button><button class="cd-nav next" type="button" aria-label="More cards">→</button></div>
 </section>
@@ -488,12 +525,12 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
   <div class="suit-grid">
     <div class="suit-copy">
       <p class="eyebrow mono">06 · What I bring</p>
-      <h2 class="big">Every plate <span class="serif ac">is earned.</span></h2>
-      <p class="lede" style="font-size:16px">Spin the suit. Tap a plate, the visor, the watch or the belt to see what it stands for.</p>
+      <h2 class="big">Every badge <span class="serif ac">is earned.</span></h2>
+      <p class="lede" style="font-size:16px">Spin the suit. Tap a badge, the visor, the watch or the belt to see what it stands for.</p>
       <div class="scard" id="scard"><span class="mono k" id="sk"></span><h3 id="sh"></h3><p id="sp"></p><div class="chips" id="sc"></div>
-        <div class="snav"><button type="button" id="sprev" aria-label="Previous patch">←</button><button type="button" class="fire" id="snext">Next patch →</button><span class="mono" id="sn"></span></div></div>
+        <div class="snav"><button type="button" id="sprev" aria-label="Previous badge">←</button><button type="button" class="fire" id="snext">Next badge →</button><span class="mono" id="sn"></span></div></div>
     </div>
-    <div class="suit-stage"><canvas id="suitc" aria-label="3D suit you can spin; patches open my skills"></canvas><div class="suit-load mono" id="sload">Suiting up…</div><div id="shw"></div></div>
+    <div class="suit-stage"><canvas id="suitc" aria-label="3D suit you can spin; badges open my skills"></canvas><div class="suit-load mono" id="sload">Suiting up…</div><div id="shw"></div></div>
   </div>
 </section>
 
@@ -501,7 +538,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="sec" id="doors">
   <p class="eyebrow mono" data-rv>07 · What I can do for your team</p>
   <h2 class="big" data-rv>Magic happens <span class="serif ac">behind the doors.</span></h2>
-  <p class="lede" data-rv>Hover or tap a door.</p>
+  <p class="lede hint-door" data-rv>Hover over a door.</p>
   <div class="doors" id="drs">
     <div class="door" tabindex="0"><div class="in"><h4>Fan growth</h4><p>Find out how fans really follow you, then design the community, events and content that keep them all year.</p><b>353</b><small>fans surveyed in a week</small></div><div class="leaf"><span class="plate">01</span><span class="ttl">Fan growth</span><i class="knob"></i><span class="hint">OPEN</span></div></div>
     <div class="door" tabindex="0"><div class="in"><h4>Go-to-market</h4><p>Launch a product, a jersey or a season: who buys, where, at what price, and how we’ll know it worked.</p><b>₹5L+</b><small>store sales in 6 weeks, from zero</small></div><div class="leaf"><span class="plate">02</span><span class="ttl">Go-to-market</span><i class="knob"></i><span class="hint">OPEN</span></div></div>
@@ -622,24 +659,24 @@ const suit = { el: $('#suit'), on: false };
 lazy(suit.el, async () => {
   const HOT = [
     { id: 'glasses', label: 'Visor', k: 'Vision', h: 'Founder’s Office', p: 'I like owning the whole problem: the research, the plan, the numbers and the launch. That’s the Founder’s Office role I’m aiming for, next to someone building a sports business.', c: [['End to end', 'research → plan → launch'], ['2', 'businesses from zero']] },
-    { id: 'badge', label: 'Chest plate', k: 'IBS', h: 'ICFAI Business School', p: 'BBA, 2019–22, Hyderabad. Top 5% of 650+ students, a merit scholarship, and I ran the esports club’s tournaments on the side.', c: [['9.75', 'CGPA, top 5% of 650+'], ['₹3.3L', 'merit scholarship']] },
+    { id: 'badge', label: 'Chest badge', k: 'IBS', h: 'ICFAI Business School', p: 'BBA, 2019–22, Hyderabad. Top 5% of 650+ students, a merit scholarship, and I ran the esports club’s tournaments on the side.', c: [['9.75', 'CGPA, top 5% of 650+'], ['₹3.3L', 'merit scholarship']] },
     { id: 'shoulder', label: 'Left shoulder', k: 'Masters’ Union', h: 'Sports Management & Gaming', p: 'Founding cohort of the PGP in Sports Management & Gaming. Picked for the SMG Club core committee, where I ran an IPL auction for 60 students and lead a 50+ member gaming community.', c: [['₹5.5L', 'Pankaj Bansal scholarship'], ['1 of 8', 'core committee, from ~500']] },
-    { id: 'elbow', label: 'Elbow plate', k: 'Achievement', h: 'HYROX Delhi', p: 'I ran the Masters’ Union zone for three days at a 10,500-athlete event. When AI-read scorecards put wrong times on about 100 finishers, I pushed to switch to official timing data. Errors went to zero.', c: [['3 days', 'running the MU zone'], ['100 → 0', 'wrong time tags']] },
+    { id: 'elbow', label: 'Elbow badge', k: 'Achievement', h: 'HYROX Delhi', p: 'I ran the Masters’ Union zone for three days at a 10,500-athlete event. When AI-read scorecards put wrong times on about 100 finishers, I pushed to switch to official timing data. Errors went to zero.', c: [['3 days', 'running the MU zone'], ['100 → 0', 'wrong time tags']] },
     { id: 'watch', label: 'Watch', k: 'Time well spent', h: '3 years of research', p: 'Associate consultant at The Business Research Company, 2022–25. 55+ market reports; an automated workflow that cut delivery from 7 to 2–3 days; and a database I proposed that became a new product.', c: [['7 → 2–3', 'days per report'], ['12 × $10K', 'clients for my product']] },
     { id: 'pocket', label: 'Right shoulder', k: 'Live briefs', h: 'Brand challenges', p: 'Real briefs from real brands, against the clock: a ₹50L launch plan for NIVIA’s India football jersey, and an off-season plan for goSTOPS hostels.', c: [['Top 3', 'of 15 · NIVIA'], ['Top 5', 'of 93 · goSTOPS']] },
     { id: 'belt', label: 'Belt', k: 'The athlete', h: 'Maroon belt', p: 'A maroon belt in Kung Fu, and national-level badminton for Telangana as an under-19. I know match day from the court, not just the stands.', c: [['Maroon', 'belt in Kung Fu'], ['U19', 'national badminton']] },
-    { id: 'knee', label: 'Knee plate', k: 'The gamer', h: 'TITANS IBS', p: 'In-game leader: 1st in a Valorant tournament, 2nd in Counter-Strike. Then event coordinator: 10+ tournaments, and sign-ups up from 9 to 40 per event.', c: [['1st', 'Valorant'], ['9 → 40', 'sign-ups per event']] },
-    { id: 'back', label: 'Back plate', k: 'Founder', h: 'Built from zero', p: 'The Better Store, started at a campus stall, made ₹5L+ in sales and ₹1L profit in 6 weeks, about ₹4L of it on Meesho after I moved us there. Now co-founding Voltix, a focus shot.', c: [['₹5L+', 'in 6 weeks'], ['₹1L', 'profit']] }
+    { id: 'knee', label: 'Knee badge', k: 'The gamer', h: 'TITANS IBS', p: 'In-game leader: 1st in a Valorant tournament, 2nd in Counter-Strike. Then event coordinator: 10+ tournaments, and sign-ups up from 9 to 40 per event.', c: [['1st', 'Valorant'], ['9 → 40', 'sign-ups per event']] },
+    { id: 'back', label: 'Back badge', k: 'Founder', h: 'Built from zero', p: 'The Better Store, started at a campus stall, made ₹5L+ in sales and ₹1L profit in 6 weeks, about ₹4L of it on Meesho after I moved us there. Now co-founding Voltix, a focus shot.', c: [['₹5L+', 'in 6 weeks'], ['₹1L', 'profit']] }
   ];
   const cv = $('#suitc'), stage = cv.parentElement;
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-  R.setPixelRatio(Math.min(devicePixelRatio * 1.25, MOB ? 2 : 2.5)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.18;
+  R.setPixelRatio(Math.min(devicePixelRatio * 1.25, MOB ? 2 : 2.5)); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .96;
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
   const cam = new THREE.PerspectiveCamera(28, 1, .05, 50);
-  const key = new THREE.SpotLight(0xffffff, 60, 12, .55, .6, 1.4); key.position.set(2.2, 4.2, 3.2); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; S.add(key, key.target);
+  const key = new THREE.SpotLight(0xffffff, 46, 12, .55, .6, 1.4); key.position.set(2.2, 4.2, 3.2); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; S.add(key, key.target);
   const fill = new THREE.DirectionalLight(0xfff1e6, 1.1); fill.position.set(-.6, 1.6, 4); S.add(fill);
-  const rimA = new THREE.DirectionalLight(0xffffff, 3), rimB = new THREE.DirectionalLight(0x8fb6ff, 1.6); rimA.position.set(-3, 2.5, -3); rimB.position.set(3, 1.5, -2.5); S.add(rimA, rimB, new THREE.HemisphereLight(0xffffff, 0x222222, .35));
+  const rimA = new THREE.DirectionalLight(0xffffff, 2.1), rimB = new THREE.DirectionalLight(0x8fb6ff, 1.6); rimA.position.set(-3, 2.5, -3); rimB.position.set(3, 1.5, -2.5); S.add(rimA, rimB, new THREE.HemisphereLight(0xffffff, 0x222222, .35));
   const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: .35 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
   const ringM = new THREE.MeshBasicMaterial({ toneMapped: false }), ring = new THREE.Mesh(new THREE.RingGeometry(.62, .66, 96), ringM); ring.rotation.x = -Math.PI / 2; ring.position.y = .004; S.add(ring);
   const ring2 = new THREE.Mesh(new THREE.RingGeometry(.74, .745, 96), ringM); ring2.rotation.x = -Math.PI / 2; ring2.position.y = .004; S.add(ring2);
@@ -673,15 +710,15 @@ lazy(suit.el, async () => {
   setLook();
   /* Anudeep's own hero suit (img/hero.glb, made from his photo); plates found by body proportions */
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z), UP = V3(0, 1, 0);
-  const SPOTS = { glasses: [.06, .93, V3(.3, 0, 1), 'Visor'], badge: [.05, .775, V3(0, 0, 1), 'Chest plate'], shoulder: [.134, .785, V3(.6, 0, .8), 'Left shoulder'],
-    pocket: [-.134, .785, V3(-.6, 0, .8), 'Right shoulder'], elbow: [-.172, .627, V3(-.8, 0, .6), 'Elbow plate'], watch: [.164, .50, V3(.6, 0, .8), 'Watch'],
-    belt: [0, .58, V3(0, 0, 1), 'Belt'], knee: [.079, .29, V3(0, 0, 1), 'Knee plate'], back: [0, .78, V3(0, 0, -1), 'Back plate'] };
+  const SPOTS = { glasses: [.06, .93, V3(.3, 0, 1), 'Visor'], badge: [.05, .775, V3(0, 0, 1), 'Chest badge'], shoulder: [.134, .785, V3(.6, 0, .8), 'Left shoulder'],
+    pocket: [-.134, .785, V3(-.6, 0, .8), 'Right shoulder'], elbow: [-.172, .627, V3(-.8, 0, .6), 'Elbow badge'], watch: [.164, .50, V3(.6, 0, .8), 'Watch'],
+    belt: [0, .58, V3(0, 0, 1), 'Belt'], knee: [.079, .29, V3(0, 0, 1), 'Knee badge'], back: [0, .78, V3(0, 0, -1), 'Back badge'] };
   let heroWrap = null; const heroMats = [];
   (async () => {
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-    let g; try { g = await new GLTFLoader().loadAsync('img/hero.glb?v=2'); } catch (e) { $('#sload').textContent = 'The 3D suit could not load. Use Next patch instead.'; return; }
+    let g; try { g = await new GLTFLoader().loadAsync('img/hero.glb?v=3'); } catch (e) { $('#sload').textContent = 'The 3D suit could not load. Use Next patch instead.'; return; }
     model = g.scene; const H = 1.8;
-    model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { [m.map, m.normalMap, m.roughnessMap, m.emissiveMap].forEach(x => { if (x) x.anisotropy = R.capabilities.getMaxAnisotropy(); }); if (m.emissiveMap) { m.emissive = new THREE.Color(0xffffff); heroMats.push(m); } }); } });
+    model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.envMapIntensity = .55; [m.map, m.normalMap, m.roughnessMap, m.emissiveMap].forEach(x => { if (x) x.anisotropy = R.capabilities.getMaxAnisotropy(); }); if (m.emissiveMap) { m.emissive = new THREE.Color(0xffffff); heroMats.push(m); } }); } });
     mixer = new THREE.AnimationMixer(model);
     const wrap = heroWrap = new THREE.Group(); wrap.add(model); pivot.rotation.y = 0; pivot.add(wrap); wrap.updateMatrixWorld(true);
     let box = new THREE.Box3().setFromObject(model, true); model.scale.multiplyScalar(H / Math.max(1e-6, box.max.y - box.min.y)); wrap.updateMatrixWorld(true);
@@ -752,7 +789,7 @@ lazy(xb.el, async () => {
   const core = new THREE.Mesh(new THREE.SphereGeometry(r * .42, 48, 24), new THREE.MeshStandardMaterial({ map: corkT, roughness: .85 }));
   const parts = { leather: [halfL, halfR], seam: [seam], yarn: [yarn], core: [core] };
   [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
-  const setLook = () => { leatherM.color.set(css('--ac')).multiplyScalar(.75); }; setLook(); addEventListener('lookchange', setLook);
+  const setLook = () => { leatherM.color.set(0xa3161a); }; /* test-cricket red (12 Dec) */ setLook(); addEventListener('lookchange', setLook);
   const xls = $('#xls'); const LB = LAYERS.map(l => { const d = document.createElement('div'); d.className = 'xl'; d.innerHTML = `<i></i><b>${l.b}</b><span>${l.s}</span>`; xls.appendChild(d); return d; });
   const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 52 : 33; const nw = w < 861; cam.setViewOffset(w, h, nw ? 0 : -w * .1, nw ? -h * .05 : -h * .12, w, h); cam.updateProjectionMatrix(); }; /* ball sits right of and below the heading on wide screens (12 Dec) */
   addEventListener('resize', size); size();
@@ -906,9 +943,9 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
   const LK = [
     { t: 'One Orange Army', g: 'Fan growth', c: 'case', img: '/srh/media/projects/one-orange-army/thumb.webp', p: 'A fan-growth plan for the Sunrisers group: surveyed 353 IPL fans in a week, then costed a pilot of watch-along Nights.', big: '353', s: 'fans surveyed', href: '/srh/', l: 'Open my Sunrisers plan (separate site)' },
     { t: 'NIVIA × Indian Football', g: 'Live challenge', c: 'live', img: '/srh/media/photos/nivia-odc.webp', p: 'A ₹50L launch plan for India’s football jersey across fans, Gen Z and grassroots players.', big: 'Top 3', s: 'of 15 teams', href: 'docs/nivia-gtm.pdf', l: 'Deck' },
-    { t: 'goSTOPS off-season', g: 'Live challenge', c: 'live', img: '/srh/media/projects/gostops-off-season/thumb.webp', p: 'An off-season plan to fill hostels from July to September. I presented it for our team.', big: 'Top 5', s: 'of 93 teams', href: 'docs/gostops-gtm.pdf', l: 'Deck' },
+    { t: 'goSTOPS off-season', g: 'Live challenge', c: 'live', img: '/srh/media/projects/gostops-off-season/thumb.webp', slide: 1, p: 'An off-season plan to fill hostels from July to September. I presented it for our team.', big: 'Top 5', s: 'of 93 teams', href: 'docs/gostops-gtm.pdf', l: 'Deck' },
     { t: 'one8 Proving Ground', g: 'Live challenge', c: 'live', img: '/srh/media/photos/one8-prashant-kohli.webp', p: 'A ₹6L, 90-day launch pilot for a training shoe. I led the research, athlete poll, P&L and deck.', big: '₹6L', s: 'pilot, 90 days', href: 'docs/one8-proving-ground.pdf', l: 'Deck' },
-    { t: 'Oohlala Stories', g: 'Live challenge', c: 'live', img: '/srh/media/projects/oohlala/thumb.webp', p: 'Read a D2C brand’s GA4 data and built its growth plan. I did the whole deck.', big: 'Top 5', s: 'of 30 teams' },
+    { t: 'Oohlala Stories', g: 'Live challenge', c: 'live', img: '/srh/media/projects/oohlala/thumb.webp', slide: 1, p: 'Read a D2C brand’s GA4 data and built its growth plan. I did the whole deck.', big: 'Top 5', s: 'of 30 teams' },
     { t: 'TBRC green hydrogen database', g: 'Research consulting', c: 'work', txt: '$10K', p: 'My idea at The Business Research Company: a 600+ project database that TBRC turned into a new product.', big: '12', s: 'clients at $10K each' },
     { t: '55+ market reports', g: 'Research consulting', c: 'work', txt: '55+', p: 'Reports across 10 industries and 5 regions. Delivery cut from 7 to 2–3 business days.', big: '7 → 2–3', s: 'days to deliver' },
     { t: 'HYROX Delhi', g: 'Event operations', c: 'events', img: '/srh/media/projects/hyrox-delhi/course.webp', p: 'Ran the Masters’ Union zone for 3 days with ~20 volunteers, and pushed the switch to official timing data.', big: '10,500', s: 'athletes' },
@@ -917,14 +954,14 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
     { t: 'TITANS IBS esports', g: 'Esports', c: 'events', img: '/srh/media/photos/titans-jersey.jpg', p: 'In-game leader, then event coordinator: 10+ tournaments for 250+ players.', big: '9 → 40', s: 'sign-ups per event' },
     { t: 'The Better Store', g: 'Founder', c: 'build', img: '/srh/media/projects/better-store/stall-customer.webp', p: 'A store started at a campus stall; moved sales to Meesho when ads burned too much cash.', big: '₹5L+', s: 'sales in 6 weeks' },
     { t: 'Voltix', g: 'Co-founder', c: 'build', txt: 'V', p: 'A focus-shot startup in Masters’ Union’s Venture Initiation Program. I lead marketing, pricing and go-to-market.', big: '2026', s: 'concept to launch plan' },
-    { t: 'Pepperfry', g: 'Consumer research', c: 'study', img: '/srh/media/projects/pepperfry-shopper/thumb.webp', p: 'Mystery shopping, customer interviews and an experience score across 19 furniture brands.', big: '#6', s: 'of 19 brands', href: 'docs/pepperfry-odc.pdf', l: 'Deck' },
-    { t: 'The Astralis Paradox', g: 'Esports strategy', c: 'study', img: 'img/p_astralis.webp', p: 'Why an esports org lost DKK 5.4M a year, and an asset-light, creator-led way back. Solo project.', big: 'DKK 5.4M', s: 'yearly EBITDA loss' },
+    { t: 'Pepperfry', g: 'Consumer research', c: 'study', img: '/srh/media/projects/pepperfry-shopper/thumb.webp', slide: 1, p: 'Mystery shopping, customer interviews and an experience score across 19 furniture brands.', big: '#6', s: 'of 19 brands', href: 'docs/pepperfry-odc.pdf', l: 'Deck' },
+    { t: 'The Astralis Paradox', g: 'Esports strategy', c: 'study', img: 'img/p_astralis.webp', slide: 1, p: 'Why an esports org lost DKK 5.4M a year, and an asset-light, creator-led way back. Solo project.', big: 'DKK 5.4M', s: 'yearly EBITDA loss' },
     { t: 'Vaadyle', g: 'Built by me', c: 'build', txt: '♪', p: 'A daily Indian-music guessing game I designed and built.', big: 'Live', s: 'vaadyle.vercel.app', href: 'https://vaadyle.vercel.app', l: 'Play' }
   ];
   const TABS = [['all', 'All'], ['live', 'Live challenges'], ['work', 'Consulting'], ['events', 'Events & esports'], ['build', 'Built by me'], ['case', 'Fan growth'], ['study', 'Studies']];
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   $('#cdgrid').innerHTML = LK.map((k, i) => `<div class="cd" data-c="${k.c}" tabindex="0" role="button" aria-label="Flip card: ${esc(k.t)}"><div class="cd-flip">
-    <div class="cd-f"><div class="art${k.txt ? ' txt' : ''}"${k.img ? ` data-bg="${k.img}"` : ''}>${k.txt ? esc(k.txt) : ''}<div class="cst"><b>${esc(k.big)}</b><small>${esc(k.s)}</small></div><span class="no">${String(i + 1).padStart(2, '0')}</span></div>
+    <div class="cd-f"><div class="art${k.txt ? ' txt' + (i % 2 ? ' alt' : '') : ''}${k.slide ? ' slide' : ''}"${k.img ? ` data-bg="${k.img}"` : ''}>${k.txt ? esc(k.txt) : ''}<div class="cst"><b>${esc(k.big)}</b><small>${esc(k.s)}</small></div><span class="no">${String(i + 1).padStart(2, '0')}</span></div>
       <div class="nm"><b>${esc(k.t)}</b><small class="mono">${esc(k.g)}</small></div><i class="shine"></i></div>
     <div class="cd-b"><span class="back mono">↺ Flip back</span><small class="mono">${esc(k.g)}</small><b>${esc(k.t)}</b><p>${esc(k.p)}</p>
       <div class="res"><i>${esc(k.big)}</i><span>${esc(k.s)}</span></div>${k.href ? `<a href="${k.href}"${/^https?:|\.pdf$/.test(k.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(k.l === 'Deck' ? 'Open the deck (PDF)' : k.l)} ↗</a>` : ''}</div>
@@ -958,6 +995,9 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
     $$('#cdtabs button').forEach(b => b.addEventListener('click', () => { g.scrollTo({ left: 0 }); setTimeout(upd, 50); })); }
 }
 
+
+/* hints say hover/click on laptops and tap on phones (12 Dec) */
+if (!matchMedia('(hover:hover)').matches) { const d = $('.hint-door'); if (d) d.textContent = 'Tap a door.'; const c = $('.hint-card'); if (c) c.textContent = 'tap'; }
 /* ================= white look effects (12 Dec) ================= */
 /* odometer: digits roll into place when their block appears */
 $$('.wall .stat b, .liq b').forEach(b => { const t = b.textContent; b.setAttribute('aria-label', t);
@@ -979,5 +1019,18 @@ let lastT = 0;
 function frame(t) { DT = Math.min(.1, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t; hero.tick && hero.tick(t); window.splitTick && splitTick(t); suit.tick && suit.tick(t); xb.tick && xb.tick(t); wall.tick && wall.tick(); objs.tick && objs.tick(t); requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
+
+<!-- chat with Anudeep -->
+<div class="bot" id="bot">
+  <button type="button" class="bot-teaser hide" id="bot-teaser">Questions? Ask me anything →</button>
+  <div class="bot-panel" id="bot-panel" role="dialog" aria-label="Chat with Anudeep">
+    <div class="bot-head"><span class="bot-av" aria-hidden="true">AG</span><span class="bot-who"><b>Anudeep</b><small>Usually replies instantly</small></span><button type="button" class="bot-x" id="bot-x" aria-label="Close the chat">×</button></div>
+    <div class="bot-msgs" id="bot-msgs" aria-live="polite"></div>
+    <div class="bot-choices" id="bot-choices"></div>
+    <form class="bot-ask" id="bot-ask" autocomplete="off"><input id="bot-q" type="text" maxlength="200" placeholder="Ask about my work, studies, projects…" aria-label="Ask a question about Anudeep"><button type="submit" aria-label="Send">→</button></form>
+  </div>
+  <button type="button" class="bot-btn" id="bot-btn" aria-expanded="false" aria-controls="bot-panel" aria-label="Chat with Anudeep"><span class="bot-ic">AG</span><span class="bot-badge" aria-hidden="true">1</span><span class="bot-tag" aria-hidden="true">Chat</span></button>
+</div>
+<script src="bot.js?v=1" defer></script>
 </body>
 </html>
