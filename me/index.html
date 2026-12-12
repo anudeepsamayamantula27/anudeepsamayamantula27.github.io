@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 .hero-copy:before{content:"";position:absolute;left:50%;top:50%;width:150%;height:190%;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 94%,transparent),color-mix(in srgb,var(--bg) 72%,transparent) 55%,transparent);pointer-events:none}
 .hero-copy .h1{margin:0;font:400 clamp(38px,5.1vw,80px)/.98 var(--sans);font-weight:500;letter-spacing:-.03em;text-shadow:0 4px 40px var(--bg)}
 .hero-copy .h1 .serif{display:block;font-size:1.06em;letter-spacing:-.01em}
-.hero-copy .open{display:inline-flex;align-items:center;gap:8px;margin-top:14px!important;padding:9px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 92%,transparent);border:1px solid var(--line);color:var(--ink)!important;font-size:10.5px!important;letter-spacing:.14em;line-height:1.4!important;max-width:none!important}
+.hero-copy .open{display:inline-flex;max-width:640px!important;align-items:center;gap:8px;margin-top:14px!important;padding:9px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 92%,transparent);border:1px solid var(--line);color:var(--ink)!important;font-size:10.5px!important;letter-spacing:.14em;line-height:1.4!important}
 .hero-copy .open i{width:7px;height:7px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f;flex:none}
 .hero-copy .h1 b{font-weight:700;color:var(--ac)}
 .hero-copy p{margin:16px auto 0;color:var(--mut);max-width:400px;font-size:clamp(13px,1.05vw,15px);line-height:1.5;text-shadow:0 2px 20px var(--bg)}
@@ -876,7 +876,7 @@ const film = { el: $('#ground'), on: false };
 /* ================= rolling role word ================= */
 { const r = $('#roll'); if (r) { const items = [...r.children]; let i = 0;
   /* the box takes the width of the word on show, so "I'm a" always sits right next to it (12 Dec) */
-  const fit = () => { r.style.width = Math.ceil(items[i].scrollWidth) + 'px'; }; fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  const fit = () => { const rg = document.createRange(); rg.selectNodeContents(items[i]); r.style.width = Math.ceil(rg.getBoundingClientRect().width + 2) + 'px'; }; fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   setInterval(() => { if (RM) return; i = (i + 1) % items.length; items.forEach(s => s.style.transform = `translateY(${-i * 1.08}em)`); fit(); }, 2300); } }
 /* ================= name wall ================= */
 const wall = { el: $('#wall') };
