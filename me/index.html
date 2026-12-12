@@ -312,9 +312,9 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .cd-f{display:flex;flex-direction:column;padding:10px}
 .cd-f .art{position:relative;flex:1;border-radius:12px;overflow:hidden;background:#ecebe6 center/cover no-repeat}
 .cd-f .art.txt{display:grid;place-items:center;background:radial-gradient(90% 80% at 50% 110%,color-mix(in srgb,var(--ac) 30%,#fff),#fff 70%);font:400 64px/1 var(--disp);color:var(--ac)}
-.cd-f .stat{position:absolute;left:10px;top:10px;padding:8px 10px 7px;border-radius:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
-.cd-f .stat b{display:block;font:400 26px/.95 var(--disp);color:var(--ac)}
-.cd-f .stat small{display:block;font:700 9px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:3px;max-width:110px}
+.cd-f .cst{position:absolute;left:10px;top:10px;padding:8px 10px 7px;border-radius:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.cd-f .cst b{display:block;font:400 26px/.95 var(--disp);color:var(--ac)}
+.cd-f .cst small{display:block;font:700 9px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:3px;max-width:110px}
 .cd-f .no{position:absolute;right:10px;top:10px;font:400 11px/1 var(--mono);letter-spacing:.14em;padding:6px 8px;border-radius:6px;background:var(--ink);color:var(--bg)}
 .cd-f .nm{padding:12px 6px 4px}
 .cd-f .nm b{display:block;font:400 21px/1.02 var(--disp);text-transform:uppercase;color:var(--ink)}
@@ -331,7 +331,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .cd-b .back{position:absolute;right:14px;top:14px;color:var(--mut);font-size:10px}
 .cd:focus-visible .cd-f,.cd:focus-visible .cd-b{box-shadow:0 0 0 3px var(--ac)}
 @media (max-width:1100px){.cd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.cd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cd-f .nm b{font-size:16px}.cd-f .stat b{font-size:20px}.cd-b{padding:14px 12px}.cd-b p{font-size:12.5px}.cd-b b{font-size:18px}}
+@media (max-width:760px){.cd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cd-f .nm b{font-size:16px}.cd-f .cst b{font-size:20px}.cd-b{padding:14px 12px}.cd-b p{font-size:12.5px}.cd-b b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.cd-flip,.cd{transition:none}}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
@@ -926,7 +926,7 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
   const TABS = [['all', 'All'], ['live', 'Live challenges'], ['work', 'Consulting'], ['events', 'Events & esports'], ['build', 'Built by me'], ['case', 'Fan growth'], ['study', 'Studies']];
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   $('#cdgrid').innerHTML = LK.map((k, i) => `<div class="cd" data-c="${k.c}" tabindex="0" role="button" aria-label="Flip card: ${esc(k.t)}"><div class="cd-flip">
-    <div class="cd-f"><div class="art${k.txt ? ' txt' : ''}"${k.img ? ` data-bg="${k.img}"` : ''}>${k.txt ? esc(k.txt) : ''}<div class="stat"><b>${esc(k.big)}</b><small>${esc(k.s)}</small></div><span class="no">${String(i + 1).padStart(2, '0')}</span></div>
+    <div class="cd-f"><div class="art${k.txt ? ' txt' : ''}"${k.img ? ` data-bg="${k.img}"` : ''}>${k.txt ? esc(k.txt) : ''}<div class="cst"><b>${esc(k.big)}</b><small>${esc(k.s)}</small></div><span class="no">${String(i + 1).padStart(2, '0')}</span></div>
       <div class="nm"><b>${esc(k.t)}</b><small class="mono">${esc(k.g)}</small></div><i class="shine"></i></div>
     <div class="cd-b"><span class="back mono">↺ Flip back</span><small class="mono">${esc(k.g)}</small><b>${esc(k.t)}</b><p>${esc(k.p)}</p>
       <div class="res"><i>${esc(k.big)}</i><span>${esc(k.s)}</span></div>${k.href ? `<a href="${k.href}"${/^https?:|\.pdf$/.test(k.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(k.l === 'Deck' ? 'Open the deck' : k.l === 'Plan' ? 'Read the plan' : k.l)} →</a>` : ''}</div>
