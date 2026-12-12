@@ -344,6 +344,9 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .qt figcaption span{display:block;margin-top:4px;font-size:13px;color:var(--mut)}
 .qt:nth-child(2){transition-delay:.12s}
 @media (max-width:860px){.said-in{grid-template-columns:1fr}}
+.hero-copy .open{white-space:nowrap;line-height:1!important;padding:10px 16px!important;gap:10px!important}
+.hero-copy .open span{display:block;line-height:1.2}
+@media (max-width:640px){.hero-copy .open{white-space:normal;text-align:left;align-items:flex-start!important;line-height:1.5!important}.hero-copy .open i{margin-top:4px}}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
 /* odometer numbers */
@@ -383,7 +386,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
     <div class="hero-copy" id="hcopy">
       <h1 class="h1"><span class="serif">I’m Anudeep.</span><span class="h1l">I’m a <span class="roll" id="roll"><span>sports marketer.</span><span>fan builder.</span><span>Founder’s Office hire.</span></span></span></h1>
       <p>3 years in research consulting, now an MBA candidate in Sports Management &amp; Gaming at Masters’ Union.</p>
-      <p class="open mono"><i></i>Open to internships and roles in sports marketing, fan growth and Founder’s Office · Gurugram / Hyderabad</p>
+      <p class="open mono"><i></i><span>Open to roles · Sports marketing · Fan growth · Founder’s Office</span></p>
     </div>
     <div class="scrollcue mono">Scroll<i></i></div>
   </div>
@@ -539,7 +542,7 @@ const hero = { el: $('#hero'), on: true };
   const card = (img) => { const c = document.createElement('canvas'), k = 2, w = 300 * k, h = 204 * k; c.width = w; c.height = h; const g = c.getContext('2d');
     g.beginPath(); g.roundRect(0, 0, w, h, 26); g.clip(); if (img) { const r = Math.max(w / img.width, h / img.height); g.drawImage(img, (w - img.width * r) / 2, (h - img.height * r) * .22, img.width * r, img.height * r); } else { g.fillStyle = '#222'; g.fillRect(0, 0, w, h); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const rings = [{ r: 5.6, n: 18, s: 1.14, sp: .05, z: 0 }, { r: 4.5, n: 8, s: .8, sp: -.07, z: -1.2 }]; /* 26 cards, 26 different photos (12 Dec) */
+  const rings = [{ r: 5.6, n: 24, s: 1, sp: .05, z: 0 }]; /* one ring of 24 different photos; nothing passes behind the title (12 Dec) */
   const cards = [], cardQ = [];
   /* photos join the ring two per frame, so drawing and uploading 40 cards never freezes the opening (12 Dec) */
   const addCards = () => { for (let k = 0; k < 2 && cardQ.length; k++) { const [g, rg, i, img] = cardQ.shift(); const a = i / rg.n * Math.PI * 2;
@@ -778,14 +781,14 @@ lazy(objs.el, async () => {
   /* a) shuttlecock: the original shape, cork a little bigger with a rounded top and a thin dark band (12 Dec) */
   const shuttle = new THREE.Group();
   { const corkM = M(0xf6f3ec, { roughness: .62 });
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(.7, 56, 28, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), corkM); dome.position.y = -.955; shuttle.add(dome);
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, .16, 56, 1, true), corkM); body.position.y = -.875; shuttle.add(body);
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(.705, .705, .05, 56, 1, true), M(0x1a1b1f, { roughness: .45 })); band.position.y = -.77; shuttle.add(band);
-    const lid = new THREE.Mesh(new THREE.CircleGeometry(.7, 56), M(0xe9e4da, { roughness: .8 })); lid.rotation.x = -Math.PI / 2; lid.position.y = -.745; shuttle.add(lid);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(.58, 56, 28, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), corkM); dome.position.y = -1.19; shuttle.add(dome);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.58, .58, .14, 56, 1, true), corkM); body.position.y = -1.12; shuttle.add(body);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(.585, .585, .05, 56, 1, true), M(0x1a1b1f, { roughness: .45 })); band.position.y = -1.025; shuttle.add(band);
+    const lid = new THREE.Mesh(new THREE.CircleGeometry(.58, 56), M(0xe9e4da, { roughness: .8 })); lid.rotation.x = -Math.PI / 2; lid.position.y = -1.0; shuttle.add(lid);
     const featherT = tex(1024, 512, (g, w, h) => { g.clearRect(0, 0, w, h); const n = 16; for (let i = 0; i < n; i++) { const x = (i + .5) * w / n, fw = w / n * .92; g.fillStyle = 'rgba(255,255,255,.96)'; g.beginPath(); g.moveTo(x - fw * .12, h); g.lineTo(x - fw * .5, h * .18); g.quadraticCurveTo(x, -h * .02, x + fw * .5, h * .18); g.lineTo(x + fw * .12, h); g.closePath(); g.fill(); g.strokeStyle = 'rgba(160,150,140,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, h); g.lineTo(x, h * .06); g.stroke(); for (let k = 0; k < 14; k++) { g.strokeStyle = 'rgba(190,180,170,.25)'; g.beginPath(); const y = h * (.2 + k * .055); g.moveTo(x, y); g.lineTo(x - fw * .45, y - 18); g.moveTo(x, y); g.lineTo(x + fw * .45, y - 18); g.stroke(); } } });
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.28, .64, 1.9, 64, 1, true), new THREE.MeshStandardMaterial({ map: featherT, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .8 })); skirt.position.y = .2; shuttle.add(skirt);
-    for (const [y, r] of [[-.35, .775], [.25, .977]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .022, 8, 64), acM({ roughness: .4 })); ring.rotation.x = Math.PI / 2; ring.position.y = y; shuttle.add(ring); }
-    shuttle.rotation.z = .35; shuttle.position.y = .2; sh(shuttle); }
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(1.3, .54, 2.4, 64, 1, true), new THREE.MeshStandardMaterial({ map: featherT, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .8 })); skirt.position.y = .2; shuttle.add(skirt);
+    for (const [y, r] of [[-.45, .714], [.3, .952]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .022, 8, 64), acM({ roughness: .4 })); ring.rotation.x = Math.PI / 2; ring.position.y = y; shuttle.add(ring); }
+    shuttle.rotation.z = .35; shuttle.position.y = .32; sh(shuttle); }
   /* b) research reports */
   const reports = new THREE.Group();
   { const coverT = (title, sub, dark) => tex(512, 700, (g, w, h) => { g.fillStyle = dark ? '#15161a' : '#f4efe6'; g.fillRect(0, 0, w, h); g.fillStyle = css('--ac'); g.fillRect(0, 0, w, 16); g.fillStyle = dark ? '#f4efe6' : '#15161a'; g.font = '400 64px Anton'; g.fillText(title, 40, 150); g.font = '600 24px "DM Sans"'; g.globalAlpha = .7; g.fillText(sub, 40, 200); g.globalAlpha = 1; const bars = [.35, .55, .48, .72, .9]; bars.forEach((b, i) => { g.fillStyle = i === 4 ? css('--ac') : (dark ? '#3b3d45' : '#c9c1b4'); g.fillRect(40 + i * 86, h - 120 - b * 300, 60, b * 300); }); g.fillStyle = dark ? '#6d6f78' : '#8f877c'; g.font = '400 18px "Space Mono"'; g.fillText('MARKET REPORT · 2024', 40, h - 60); });
