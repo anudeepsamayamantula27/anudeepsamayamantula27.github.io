@@ -350,6 +350,22 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .xl{background:color-mix(in srgb,var(--bg2) 90%,transparent);padding:0 12px 10px;border-radius:12px;box-shadow:0 14px 30px -20px rgba(20,28,60,.45);backdrop-filter:blur(6px)}
 .xl i{margin-left:-12px}
 .xb-lede{transition:opacity .2s}
+.xl{width:156px;padding:0 10px 9px}
+.xl i{height:30px;margin-left:-10px}
+.xl b{font-size:19px}
+.xl span{font-size:12px;line-height:1.35}
+.cd-rail{position:relative;margin:26px calc(var(--pad) * -1) 0}
+.cd-grid{display:flex!important;gap:16px!important;margin:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:14px var(--pad) 26px;scrollbar-width:none}
+.cd-grid::-webkit-scrollbar{display:none}
+.cd{flex:0 0 220px;aspect-ratio:4/5.7;scroll-snap-align:start}
+.cd-f .nm b{font-size:17px}.cd-f .nm small{font-size:9.5px}
+.cd-f .cst b{font-size:20px}.cd-f .cst small{font-size:8.5px}
+.cd-b{padding:16px 14px}.cd-b b{font-size:19px}.cd-b p{font-size:12.8px}.cd-b .res i{font-size:24px}.cd-b a{font-size:12px;padding:9px 12px}
+.cd-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 18px/1 var(--sans);cursor:pointer;box-shadow:0 10px 24px -12px rgba(20,28,60,.45);transition:opacity .25s,background .25s}
+.cd-nav:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cd-nav.prev{left:calc(var(--pad) - 18px)}.cd-nav.next{right:calc(var(--pad) - 18px)}
+.cd-nav[disabled]{opacity:0;pointer-events:none}
+@media (max-width:760px){.cd{flex-basis:178px}.cd-nav{display:none}}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
 /* odometer numbers */
@@ -451,9 +467,9 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="sec cards" id="cards">
   <p class="eyebrow mono" data-rv>04 · My work</p>
   <h2 class="big" data-rv>Every project, <span class="serif ac">one card.</span></h2>
-  <p class="lede" data-rv>Sixteen cards, one for everything I’ve worked on, best first. Tap a card to flip it: what it was, what I did, and the deck where I can share it.</p>
+  <p class="lede" data-rv>Sixteen cards, best first. Scroll sideways, and tap a card to flip it: what it was, what I did, and the deck where I can share it.</p>
   <div class="cd-tabs" id="cdtabs" role="tablist" aria-label="Filter projects"></div>
-  <div class="cd-grid" id="cdgrid"></div>
+  <div class="cd-rail"><div class="cd-grid" id="cdgrid"></div><button class="cd-nav prev" type="button" aria-label="Previous cards">←</button><button class="cd-nav next" type="button" aria-label="More cards">→</button></div>
 </section>
 
 <!-- 5 · take it apart (exploded view) -->
@@ -538,7 +554,7 @@ const hero = { el: $('#hero'), on: true };
 {
   const cv = $('#ring');
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputColorSpace = THREE.SRGBColorSpace;
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.5)); R.outputColorSpace = THREE.SRGBColorSpace;
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100); cam.position.set(0, 0, 12);
   const root = new THREE.Group(); S.add(root);
   const W = 1.5, H = 1.02;
@@ -547,10 +563,12 @@ const hero = { el: $('#hero'), on: true };
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const rings = [{ r: 5.6, n: 24, s: 1, sp: .05, z: 0 }]; /* one ring of 24 different photos; nothing passes behind the title (12 Dec) */
   const cards = [], cardQ = [];
-  /* photos join the ring two per frame, so drawing and uploading 40 cards never freezes the opening (12 Dec) */
+  /* the photos are prepared two per frame off-screen, then the whole ring fades in at once: no popping, no freeze (12 Dec) */
+  let ready = [], fade = -1;
   const addCards = () => { for (let k = 0; k < 2 && cardQ.length; k++) { const [g, rg, i, img] = cardQ.shift(); const a = i / rg.n * Math.PI * 2;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(W * rg.s, H * rg.s), new THREE.MeshBasicMaterial({ map: card(img), transparent: false, alphaTest: .5, toneMapped: false, side: THREE.DoubleSide }));
-    R.initTexture(m.material.map); m.position.set(Math.cos(a) * rg.r, Math.sin(a) * rg.r, rg.z); m.rotation.z = a - Math.PI / 2; m.userData.a = a; g.add(m); cards.push(m); } };
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(W * rg.s, H * rg.s), new THREE.MeshBasicMaterial({ map: card(img), transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+    R.initTexture(m.material.map); m.position.set(Math.cos(a) * rg.r, Math.sin(a) * rg.r, rg.z); m.rotation.z = a - Math.PI / 2; m.userData.a = a; ready.push([g, m]); }
+    if (!cardQ.length) { ready.forEach(([g, m]) => { g.add(m); cards.push(m); }); ready = []; fade = 0; } };
   const imgsP = Promise.all(RING_PICS.map(k => loadImg(k.includes('/') ? k : 'img/' + k + '.webp')));
   imgsP.then(imgs => {
     let idx = 0;
@@ -559,7 +577,7 @@ const hero = { el: $('#hero'), on: true };
     });
   });
   /* dust for depth */
-  const N = MOB ? 500 : 1200, pos = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 30; pos[i * 3 + 1] = (Math.random() - .5) * 18; pos[i * 3 + 2] = -Math.random() * 20 + 4; }
+  const N = MOB ? 300 : 600, pos = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 30; pos[i * 3 + 1] = (Math.random() - .5) * 18; pos[i * 3 + 2] = -Math.random() * 20 + 4; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const pm = new THREE.PointsMaterial({ size: .045, transparent: true, opacity: .7, depthWrite: false }); const dust = new THREE.Points(pg, pm); S.add(dust);
   const setLook = () => { pm.color.set(css('--ac')); }; setLook(); addEventListener('lookchange', setLook);
@@ -571,6 +589,7 @@ const hero = { el: $('#hero'), on: true };
   const copy = $('#hcopy');
   hero.tick = (t) => {
     if (cardQ.length) addCards();
+    if (fade >= 0 && fade < 1) { fade = Math.min(1, fade + DT / .7); const o = fade * fade * (3 - 2 * fade); cards.forEach(m => m.material.opacity = o); }
     if (!hero.on) return;
     const p = prog(hero.el); pS = lerp(pS, p, ek(.12));
     mx = lerp(mx, tx, .06); my = lerp(my, ty, .06);
@@ -696,7 +715,7 @@ lazy(suit.el, async () => {
     HOT.forEach((h, i) => { const a = anchors[h.id], b = HS[i]; if (!a) { b.style.opacity = 0; return; } a.obj.getWorldPosition(tmp); nW.copy(a.n0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw); const facing = nW.dot(camDir) < -.15;
       tmp.project(cam); b.style.opacity = facing ? 1 : 0; b.style.pointerEvents = facing ? 'auto' : 'none'; b.style.transform = `translate(${(tmp.x * .5 + .5) * W}px,${(-tmp.y * .5 + .5) * H}px)`; });
   };
-}, 6500);
+}, 11000);
 
 /* ================= 5 · TAKE IT APART: exploded cricket ball ================= */
 const xb = { el: $('#apart'), on: false };
@@ -733,16 +752,16 @@ lazy(xb.el, async () => {
   [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
   const setLook = () => { leatherM.color.set(css('--ac')).multiplyScalar(.75); }; setLook(); addEventListener('lookchange', setLook);
   const xls = $('#xls'); const LB = LAYERS.map(l => { const d = document.createElement('div'); d.className = 'xl'; d.innerHTML = `<i></i><b>${l.b}</b><span>${l.s}</span>`; xls.appendChild(d); return d; });
-  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 52 : 30; cam.updateProjectionMatrix(); };
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 52 : 33; const nw = w < 861; cam.setViewOffset(w, h, nw ? 0 : -w * .1, nw ? -h * .05 : -h * .12, w, h); cam.updateProjectionMatrix(); }; /* ball sits right of and below the heading on wide screens (12 Dec) */
   addEventListener('resize', size); size();
   new IntersectionObserver(e => xb.on = e[0].isIntersecting, { rootMargin: '100px' }).observe(xb.el);
   let pS = 0; const sm = k => k * k * (3 - 2 * k), tmp = new THREE.Vector3();
-  const xbLede = $('.xb-lede');
+  const xbLede = $('.xb-lede'); ball.scale.setScalar(.8);
   S.position.y = -.25; /* the opened ball sits a little lower, clear of the heading */
   xb.tick = t => {
     if (!xb.on) return;
     pS = lerp(pS, prog(xb.el), ek(.12));
-    const e = sm(clamp((pS - .18) / .5, 0, 1)), narrow = stage.clientWidth < 861, spread = narrow ? 1.25 : 2.1;
+    const e = sm(clamp((pS - .18) / .5, 0, 1)), narrow = stage.clientWidth < 861, spread = narrow ? 1.15 : 1.6;
     if (xbLede) xbLede.style.opacity = String(clamp(1 - e * 2.2, 0, 1)); /* the hint fades as the ball opens, so nothing sits on top of it (12 Dec) */
     ball.rotation.y = (RM ? 0 : t / 5000) * (1 - e) + e * .35; ball.rotation.x = .25 * (1 - e); ball.position.y = Math.sin(t / 1400) * .05;
     halfL.position.set(-spread * 1.5 * e, 0, 0); halfR.position.set(spread * 1.5 * e, 0, 0); halfL.rotation.y = e * .9; halfR.rotation.y = -e * .9;
@@ -753,7 +772,7 @@ lazy(xb.el, async () => {
     [[halfL, 0], [seam, 1], [yarn, 2], [core, 3]].forEach(([m, i]) => { m.getWorldPosition(tmp); tmp.y -= i === 0 ? .9 : i === 3 ? .5 : .85; tmp.project(cam); const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H; LB[i].style.transform = i === 3 ? `translate(${x - 4}px,${y - 270}px)` : `translate(${x - 4}px,${y}px)`; LB[i].classList.toggle('on', on); });
   };
   warm(xb, R, S, cam);
-}, 5000);
+}, 8500);
 
 /* ================= 3 · OBJECTS (MELT-style) ================= */
 const CH = [
@@ -855,7 +874,7 @@ lazy(objs.el, async () => {
     R.render(S, cam);
   };
   OBJ.forEach(o => o.visible = true); warm(objs, R, S, cam);
-}, 3200);
+}, 6000);
 
 /* ================= rolling role word ================= */
 { const r = $('#roll'); if (r) { const items = [...r.children]; let i = 0;
@@ -922,6 +941,13 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
   $('#cdtabs').innerHTML = TABS.map(([k, n], i) => counts[i] ? `<button type="button" role="tab" data-k="${k}" class="${i ? '' : 'on'}" aria-selected="${!i}">${n}<b>${counts[i]}</b></button>` : '').join('');
   $$('#cdtabs button').forEach(b => b.addEventListener('click', () => { $$('#cdtabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
     const k = b.dataset.k; cds.forEach(c => c.classList.toggle('hide', k !== 'all' && c.dataset.c !== k)); }));
+
+  /* one sideways row instead of four tall rows (12 Dec) */
+  { const g = $('#cdgrid'), pv = $('.cd-nav.prev'), nx = $('.cd-nav.next'); const step = () => Math.max(240, g.clientWidth * .8);
+    const upd = () => { pv.disabled = g.scrollLeft < 8; nx.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8; };
+    pv.addEventListener('click', () => g.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' })); nx.addEventListener('click', () => g.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' }));
+    g.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    $$('#cdtabs button').forEach(b => b.addEventListener('click', () => { g.scrollTo({ left: 0 }); setTimeout(upd, 50); })); }
 }
 
 /* ================= white look effects (12 Dec) ================= */
