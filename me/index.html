@@ -900,7 +900,8 @@ $$('#drs .door').forEach(d => { const t = () => d.classList.toggle('open'); d.ad
       <div class="res"><i>${esc(k.big)}</i><span>${esc(k.s)}</span></div>${k.href ? `<a href="${k.href}"${/^https?:|\.pdf$/.test(k.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(k.l === 'Deck' ? 'Open the deck (PDF)' : k.l)} ↗</a>` : ''}</div>
   </div></div>`).join('');
   const cds = $$('#cdgrid .cd');
-  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); $$('#cdgrid [data-bg]').forEach(d => d.style.backgroundImage = `url("${d.dataset.bg}")`); }, { rootMargin: '700px 0px' }).observe($('#cdgrid'));
+  /* photos are decoded off-screen first, well before the cards arrive, so scrolling in never stalls (12 Dec) */
+  new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); $$('#cdgrid [data-bg]').forEach(d => { const u = d.dataset.bg, im = new Image(); im.src = u; const put = () => d.style.backgroundImage = `url("${u}")`; (im.decode ? im.decode() : Promise.resolve()).then(put, put); }); }, { rootMargin: '1600px 0px' }).observe($('#cdgrid'));
   cds.forEach(c => {
     c.addEventListener('click', e => { if (e.target.closest('a')) return; c.classList.toggle('open'); });
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
