@@ -420,6 +420,18 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .xb-head .xg b{font-size:17px}
 .xb-head .xg span{font-size:12px}
 @media (max-height:800px) and (min-width:861px){.xb-head .big{font-size:clamp(46px,7vw,92px)}}
+.score{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;width:min(1100px,calc(100% - 2 * var(--pad)));display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:#121316;color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.55);font-family:var(--sans)}
+.score-tag{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--ac);font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.score-tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.score-win{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.score-run{display:flex;width:max-content;animation:run 38s linear infinite}
+.score-run span{display:flex;align-items:center;gap:10px;padding:13px 22px;border-right:1px solid rgba(255,255,255,.12);white-space:nowrap;font-size:14px;color:#d9d5cf}
+.score-run b{font:400 16px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:#ff9a62}
+@keyframes run{to{transform:translateX(-50%)}}
+.score:hover .score-run{animation-play-state:paused}
+@media (max-width:760px){.score{bottom:18px;border-radius:12px}.score-tag{padding:0 10px;font-size:9.5px}.score-tag i{display:none}.score-run span{padding:10px 14px;font-size:12px}.score-run b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.score-run{animation:none}}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
 /* odometer numbers */
@@ -447,7 +459,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <div class="prog" id="prog" aria-hidden="true"></div>
 <nav class="nav">
   <a class="logo" href="#top" aria-label="Anudeep Gupta, back to top">AG</a>
-  <div class="links"><a href="#play">My path</a><a href="#cards">Work</a><a href="#apart">How I work</a><a href="#suit">What I bring</a><a href="#doors">For you</a><a href="#talk">Contact</a></div>
+  <div class="links"><a href="#play">Positions</a><a href="#cards">Highlights</a><a href="#apart">Training</a><a href="#suit">The kit</a><a href="#doors">The signing</a><a href="#talk">Contact</a></div>
   <div class="navr"><a class="cta ghost" href="docs/resume.pdf" target="_blank" rel="noopener">Resume</a><a class="cta" href="https://calendar.app.google/GHTx8vktZ8kw6CNe8" target="_blank" rel="noopener">Book a call</a></div>
 </nav>
 
@@ -461,7 +473,13 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
       <p>3 years in research consulting, now an MBA candidate in Sports Management &amp; Gaming at Masters’ Union.</p>
       <p class="open mono"><i></i><span>Open to roles · Sports marketing · Fan growth · Founder’s Office</span></p>
     </div>
-    <div class="scrollcue mono">Scroll<i></i></div>
+    <div class="score" aria-label="Career stats">
+      <span class="score-tag"><i></i>Career stats</span>
+      <div class="score-win"><div class="score-run">
+        <span><b>TBRC</b>12 clients × $10K</span><span><b>HYROX Delhi</b>10,500 athletes</span><span><b>NIVIA</b>Top 3 / 15</span><span><b>goSTOPS</b>Top 5 / 93</span><span><b>Fan survey</b>353 fans in a week</span><span><b>The Better Store</b>₹5L+ in 6 weeks</span><span><b>TITANS IBS</b>sign-ups 9 → 40</span><span><b>SMG Club</b>1 of 8 from ~500</span>
+        <span aria-hidden="true"><b>TBRC</b>12 clients × $10K</span><span aria-hidden="true"><b>HYROX Delhi</b>10,500 athletes</span><span aria-hidden="true"><b>NIVIA</b>Top 3 / 15</span><span aria-hidden="true"><b>goSTOPS</b>Top 5 / 93</span><span aria-hidden="true"><b>Fan survey</b>353 fans in a week</span><span aria-hidden="true"><b>The Better Store</b>₹5L+ in 6 weeks</span><span aria-hidden="true"><b>TITANS IBS</b>sign-ups 9 → 40</span><span aria-hidden="true"><b>SMG Club</b>1 of 8 from ~500</span>
+      </div></div>
+    </div>
   </div>
 </section>
 
@@ -469,7 +487,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="wall" id="wall">
   <div class="wall-name" id="wname">Anudeep</div>
   <div class="wall-in">
-    <div class="wall-l"><p class="eyebrow mono">01 · Who I am</p><h2>Sports marketing <em>&amp;</em> fan growth.</h2><p>I find out what fans actually do, then build the plan, the event and the numbers around it.</p></div>
+    <div class="wall-l"><p class="eyebrow mono">01 · Team sheet</p><h2>Sports marketing <em>&amp;</em> fan growth.</h2><p>I find out what fans actually do, then build the plan, the event and the numbers around it.</p></div>
     <div class="wall-cut"><img src="img/me-color.webp?v=2" alt="Anudeep in a blazer, arms crossed"></div>
     <div class="wall-r">
       <div class="stat hot"><b>3 yrs</b><small>research consulting, 55+ reports</small></div>
@@ -493,7 +511,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
   <div class="objs-stage" id="ostage">
     <canvas id="obj" aria-hidden="true"></canvas>
     <div class="objs-word" id="oword">Player</div>
-    <p class="objs-ch mono">02 · My path, in five roles</p><div class="objs-copy" id="ocopy"></div>
+    <p class="objs-ch mono">02 · Five positions I’ve played</p><div class="objs-copy" id="ocopy"></div>
     <div class="objs-dots" id="odots"></div>
   </div>
 </section>
@@ -502,7 +520,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="sec" id="story">
   <div class="fx-row">
     <div>
-      <p class="eyebrow mono" data-rv>03 · Two shirts, one player</p>
+      <p class="eyebrow mono" data-rv>03 · Home and away kit</p>
       <h2 class="big" data-rv>The player who <span class="ac">does the work.</span></h2>
       <p class="lede" data-rv>Event tee on the ground, blazer in the boardroom. Same person, same instinct: know the fans, then build something they’ll pay for.</p>
       <p class="mono" style="color:var(--mut);margin-top:22px" data-rv>Move across the photo →</p>
@@ -519,7 +537,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 
 <!-- 5b · the collection: every project as a trading card -->
 <section class="sec cards" id="cards">
-  <p class="eyebrow mono" data-rv>04 · My work</p>
+  <p class="eyebrow mono" data-rv>04 · Match highlights: my work</p>
   <h2 class="big" data-rv>Every project, <span class="serif ac">one card.</span></h2>
   <p class="lede" data-rv>Sixteen cards, best first. Scroll sideways, and <span class="hint-card">click</span> a card to flip it: what it was, what I did, and the deck where I can share it.</p>
   <div class="cd-tabs" id="cdtabs" role="tablist" aria-label="Filter projects"></div>
@@ -530,7 +548,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="xb" id="apart">
   <div class="xb-stage">
     <canvas id="xbc" aria-hidden="true"></canvas>
-    <div class="xb-head"><p class="eyebrow mono">05 · How I build a plan</p><h2 class="big">Take it <span class="serif ac">apart.</span></h2><p class="lede xb-lede" style="font-size:16px">Every plan I make has the same four layers. Scroll to open it.</p></div>
+    <div class="xb-head"><p class="eyebrow mono">05 · Training ground: how I build a plan</p><h2 class="big">Take it <span class="serif ac">apart.</span></h2><p class="lede xb-lede" style="font-size:16px">Every plan I make has the same four layers. Scroll to open it.</p></div>
     <div id="xls"></div>
   </div>
 </section>
@@ -539,7 +557,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 <section class="sec suit" id="suit">
   <div class="suit-grid">
     <div class="suit-copy">
-      <p class="eyebrow mono">06 · What I bring</p>
+      <p class="eyebrow mono">06 · The kit: what I bring</p>
       <h2 class="big">Every badge <span class="serif ac">is earned.</span></h2>
       <p class="lede" style="font-size:16px">Spin the suit. Tap a badge, the visor, the watch or the belt to see what it stands for.</p>
       <div class="scard" id="scard"><span class="mono k" id="sk"></span><h3 id="sh"></h3><p id="sp"></p><div class="chips" id="sc"></div>
@@ -551,7 +569,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 
 <!-- 6b · what I'd do for you, behind the doors -->
 <section class="sec" id="doors">
-  <p class="eyebrow mono" data-rv>07 · What I can do for your team</p>
+  <p class="eyebrow mono" data-rv>07 · The signing: what your team gets</p>
   <h2 class="big" data-rv>Magic happens <span class="serif ac">behind the doors.</span></h2>
   <p class="lede hint-door" data-rv>Hover over a door.</p>
   <div class="doors" id="drs">
@@ -564,7 +582,7 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 
 <!-- 7 · let's talk -->
 <section class="sec talk" id="talk">
-  <p class="eyebrow mono" style="justify-content:center">08 · Next match</p>
+  <p class="eyebrow mono" style="justify-content:center">08 · Full time</p>
   <h2 class="letters" id="letters">Let’s talk</h2>
   <p>Fifteen minutes is enough to start. I’ll come with questions about your fans, and an idea or two.</p>
   <div class="btns">
