@@ -746,7 +746,7 @@ const CH = [
 const objs = { el: $('#play'), on: false };
 lazy(objs.el, async () => {
   const ocopy = $('#ocopy'), odots = $('#odots'), oword = $('#oword'), stage = $('#ostage');
-  ocopy.innerHTML = CH.map((c, i) => `<div class="ch" data-i="${i}"><span class="mono n">${c.n} / 05 · ${c.kick}</span><h3>${c.h}<span class="serif">${c.s}</span></h3><p>${c.p}</p><div class="chips">${c.c.map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join('')}</div></div>`).join('');
+  ocopy.innerHTML = CH.map((c, i) => `<div class="ch" data-i="${i}"><span class="mono n">Role ${i + 1} of 5 · ${c.kick}</span><h3>${c.h}<span class="serif">${c.s}</span></h3><p>${c.p}</p><div class="chips">${c.c.map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join('')}</div></div>`).join('');
   odots.innerHTML = CH.map(() => '<i></i>').join('');
   const chs = $$('.ch'), dots = $$('#odots i');
   const cv = $('#obj');
