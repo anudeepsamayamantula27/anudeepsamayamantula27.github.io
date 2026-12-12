@@ -405,6 +405,15 @@ html[data-look=white] .wk .info{background:linear-gradient(transparent,rgba(10,1
 .bot-ask button{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:var(--ac);color:#fff;font:800 18px/1 var(--sans);cursor:pointer}
 @media (max-width:760px){.bot{right:14px;bottom:14px}.bot-btn{width:56px;height:56px}}
 @media print{.bot{display:none}}
+.xb-legend{position:absolute;left:var(--pad);top:clamp(300px,40vh,380px);z-index:3;width:min(330px,30vw);display:grid;gap:10px}
+.xg{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 14px 30px -24px rgba(20,28,60,.45);opacity:.25;transform:translateX(-10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.xg.on{opacity:1;transform:none}
+.xg em{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 12px/1 var(--mono);font-style:normal}
+.xg b{display:block;font:400 20px/1 var(--disp);text-transform:uppercase;color:var(--ink)}
+.xg span{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--mut)}
+.xm{position:absolute;left:0;top:0;z-index:3;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--mono);font-style:normal;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 25%,transparent),0 8px 18px -6px rgba(0,0,0,.4);opacity:0;transition:opacity .4s;pointer-events:none}
+.xm.on{opacity:1}
+@media (max-width:860px){.xb-legend{top:auto;bottom:18px;left:var(--pad);right:var(--pad);width:auto;grid-template-columns:1fr 1fr;gap:8px}.xg{padding:9px 10px;gap:9px}.xg em{width:24px;height:24px;font-size:10.5px}.xg b{font-size:15px}.xg span{font-size:11px}}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:80;pointer-events:none}
 /* odometer numbers */
@@ -790,7 +799,14 @@ lazy(xb.el, async () => {
   const parts = { leather: [halfL, halfR], seam: [seam], yarn: [yarn], core: [core] };
   [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
   const setLook = () => { leatherM.color.set(0xa3161a); }; /* test-cricket red (12 Dec) */ setLook(); addEventListener('lookchange', setLook);
-  const xls = $('#xls'); const LB = LAYERS.map(l => { const d = document.createElement('div'); d.className = 'xl'; d.innerHTML = `<i></i><b>${l.b}</b><span>${l.s}</span>`; xls.appendChild(d); return d; });
+  /* labels (12 Dec): a small numbered marker sits on each part, and the words sit in a fixed list under the heading,
+     so nothing stacks or covers the ball. Numbers follow how a plan is built: research first, execution last. */
+  const NUM = [4, 3, 2, 1]; /* LAYERS order is leather, seam, yarn, core */
+  const xls = $('#xls'); xls.className = 'xb-legend';
+  const order = [3, 2, 1, 0];
+  order.forEach(i => { const l = LAYERS[i]; const d = document.createElement('div'); d.className = 'xg'; d.dataset.i = i; d.innerHTML = `<em>${String(NUM[i]).padStart(2, '0')}</em><div><b>${l.b}</b><span>${l.s}</span></div>`; xls.appendChild(d); });
+  const LG = order.map(i => xls.querySelector(`.xg[data-i="${i}"]`));
+  const LB = LAYERS.map((l, i) => { const m = document.createElement('i'); m.className = 'xm'; m.textContent = NUM[i]; stage.appendChild(m); return m; });
   const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 52 : 33; const nw = w < 861; cam.setViewOffset(w, h, nw ? 0 : -w * .1, nw ? -h * .05 : -h * .12, w, h); cam.updateProjectionMatrix(); }; /* ball sits right of and below the heading on wide screens (12 Dec) */
   addEventListener('resize', size); size();
   new IntersectionObserver(e => xb.on = e[0].isIntersecting, { rootMargin: '100px' }).observe(xb.el);
@@ -808,7 +824,8 @@ lazy(xb.el, async () => {
     yarn.position.set(spread * .78 * e, 0, 0); core.position.set(0, -e * .05, e * .6);
     R.render(S, cam);
     const W = stage.clientWidth, H = stage.clientHeight, on = e > .85;
-    [[halfL, 0], [seam, 1], [yarn, 2], [core, 3]].forEach(([m, i]) => { m.getWorldPosition(tmp); tmp.y -= i === 0 ? .9 : i === 3 ? .5 : .85; tmp.project(cam); const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H; LB[i].style.transform = i === 3 ? `translate(${x - 4}px,${y - 270}px)` : `translate(${x - 4}px,${y}px)`; LB[i].classList.toggle('on', on); });
+    [[halfL, 0], [seam, 1], [yarn, 2], [core, 3]].forEach(([m, i]) => { m.getWorldPosition(tmp); tmp.y += i === 0 ? .95 : i === 1 ? 1.05 : i === 2 ? .7 : .5; tmp.project(cam); const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H; LB[i].style.transform = `translate(${x - 14}px,${y - 14}px)`; LB[i].classList.toggle('on', on); });
+    LG.forEach((g, k) => g.classList.toggle('on', e > .55 + k * .1));
   };
   warm(xb, R, S, cam);
 }, 8500);
