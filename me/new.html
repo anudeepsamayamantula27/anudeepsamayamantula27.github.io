@@ -167,7 +167,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;margin:0;
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="avail"><i></i>Open to internships and full-time roles · Gurugram, Hyderabad or remote</span>
+      <span class="avail"><i></i>Open to internships &amp; full-time roles · Gurugram / Hyderabad</span>
       <h1>Anudeep Gupta</h1>
       <p class="role">Sports marketing · Fan growth · Founder’s Office</p>
       <p class="lead">MBA candidate in Sports Management &amp; Gaming at <b>Masters’ Union</b>, after nearly <b>3 years in research consulting</b> (55+ reports for global clients). I find out what fans and customers actually do, then build the plan, the event and the numbers around it.</p>
@@ -266,27 +266,27 @@ h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;margin:0;
 
 <script>
 const WORK = [
-  { img: '/srh/media/photos/uppal-crowd.jpg', org: 'Self-initiated · IPL franchise · Nov 2026', t: 'A fan-growth plan for the Sunrisers group',
+  { img: '/srh/media/projects/one-orange-army/thumb.webp', pos: '50% 30%', org: 'Self-initiated · IPL franchise · Nov 2026', t: 'A fan-growth plan for the Sunrisers group',
     d: 'Surveyed 353 IPL fans in a week (247 of them SRH) through fan pages on X and Reddit, then built a costed pilot of watch-along Nights across all three teams.',
     big: '353', sub: 'fans surveyed in a week', links: [['Read the plan', '/srh/']] },
-  { img: '/srh/media/projects/nivia-india-jersey/jersey.webp', org: 'NIVIA · live brand challenge · Aug 2026', t: 'Launching India’s football jersey',
+  { img: '/srh/media/photos/nivia-odc.webp', pos: '50% 35%', org: 'NIVIA · live brand challenge · Aug 2026', t: 'Launching India’s football jersey',
     d: 'Built a ₹50L go-to-market plan across fans, Gen Z and grassroots players, modelling 30K jerseys in 90 days. Did most of the team’s work.',
     big: 'Top 3', sub: 'of 15 teams', links: [['Open the deck (PDF)', '/srh/media/docs/nivia-gtm.pdf']] },
-  { img: '/srh/media/projects/gostops-off-season/batch-night.webp', fit: 1, org: 'goSTOPS · live brand challenge · Sep 2026', t: 'Filling hostels in the off-season',
+  { img: '/srh/media/projects/gostops-off-season/thumb.webp', org: 'goSTOPS · live brand challenge · Sep 2026', t: 'Filling hostels in the off-season',
     d: 'Presented our team’s plan to lift July–September occupancy, projecting ₹11.9 Cr in added revenue at a 31% margin.',
     big: '27.5% → 43.8%', sub: 'occupancy; Top 5 of 93 teams', links: [['Open the deck (PDF)', '/srh/media/docs/gostops-gtm.pdf']] },
   { img: '/srh/media/projects/hyrox-delhi/course.webp', org: 'HYROX Delhi · on ground · Jul 2026', t: 'Running the Masters’ Union zone',
     d: 'Coordinated ~20 volunteers for 3 days, 7 AM to 9 PM. Pushed to swap AI-read scorecards for HYROX’s timing data, which ended the wrong time tags.',
     big: '~100 → 0', sub: 'wrong finisher time tags', links: [] },
-  { img: '/srh/media/projects/better-store/stall-customer.webp', org: 'The Better Store · founder · 2026', t: 'A store from a campus stall',
+  { img: '/srh/media/projects/better-store/stall-customer.webp', pos: '50% 28%', org: 'The Better Store · founder · 2026', t: 'A store from a campus stall',
     d: 'Picked products, negotiated with suppliers and set prices; moved sales to Meesho when Meta ads burned too much cash.',
     big: '₹5L+', sub: 'sales in 6 weeks, ₹1L profit', links: [] },
-  { img: '/srh/media/photos/titans-jersey.jpg', org: 'TITANS IBS · esports · 2021–22', t: 'Match nights that grew',
+  { img: '/srh/media/photos/titans-jersey.jpg', pos: '50% 22%', org: 'TITANS IBS · esports · 2021–22', t: 'Match nights that grew',
     d: 'Ran 10+ tournaments for 250+ players end to end, and moved promotion from social media to the college’s academic dashboards.',
     big: '9 → 40', sub: 'registrations per event', links: [] }
 ];
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-document.getElementById('grid').innerHTML = WORK.map(w => `<article class="wk rv"><div class="im${w.fit ? ' fit' : ''}"><img src="${w.img}" alt="" loading="lazy"></div><div class="bd"><span class="org">${esc(w.org)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="res"><b>${esc(w.big)}</b><span>${esc(w.sub)}</span></div>${w.links.length ? `<div class="links">${w.links.map(([l, h]) => `<a href="${h}"${/\.pdf$/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(l)} →</a>`).join('')}</div>` : ''}</div></article>`).join('');
+document.getElementById('grid').innerHTML = WORK.map(w => `<article class="wk rv"><div class="im${w.fit ? ' fit' : ''}"><img src="${w.img}" alt="" loading="lazy"${w.pos ? ` style="object-position:${w.pos}"` : ''}></div><div class="bd"><span class="org">${esc(w.org)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="res"><b>${esc(w.big)}</b><span>${esc(w.sub)}</span></div>${w.links.length ? `<div class="links">${w.links.map(([l, h]) => `<a href="${h}"${/\.pdf$/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(l)} →</a>`).join('')}</div>` : ''}</div></article>`).join('');
 document.querySelectorAll('.row a:empty').forEach(a => a.remove());
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
