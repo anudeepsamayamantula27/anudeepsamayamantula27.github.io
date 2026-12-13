@@ -856,7 +856,7 @@
     var rows = [GAL.slice(0, 10), GAL.slice(10)];
     function item(g, i) {
       var d = GDIM[g[0].split('?')[0]] || [4, 3], ar = Math.max(0.78, Math.min(1.5, d[0] / d[1]));
-      return '<figure class="gs-f" data-i="' + i + '" style="aspect-ratio:' + ar.toFixed(3) + '"><img data-src="' + g[0] + '" alt="' + esc(g[1]) + '" decoding="async" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>';
+      return '<figure class="gs-f" data-i="' + i + '" style="aspect-ratio:' + ar.toFixed(3) + '"><img data-src="' + g[0] + '" alt="' + esc(g[1]) + '" decoding="async" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption><span>' + esc(g[1]) + '</span></figcaption></figure>';
     }
     box.innerHTML = rows.map(function (r, k) {
       var off = k ? 10 : 0, html = r.map(function (g, j) { return item(g, off + j); }).join('');
