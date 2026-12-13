@@ -189,6 +189,7 @@ if (sec && cv) {
   const near = new IntersectionObserver(e => { if (e[0].isIntersecting) { near.disconnect(); boot(); } }, { rootMargin: '200% 0px' });
   near.observe(sec);
   const later = () => { if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 }); else boot(); };
-  const afterIntro = () => setTimeout(later, 4200);
+  /* 13 Dec: start sooner (phones have no intro; the laptop intro ends ~2.6 s), so the setup is done before most people scroll */
+  const afterIntro = () => setTimeout(later, innerWidth < 761 ? 1200 : 2700);
   if (document.readyState === 'complete') afterIntro(); else addEventListener('load', afterIntro, { once: true });
 }
