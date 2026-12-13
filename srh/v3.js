@@ -849,7 +849,37 @@
   ];
   /* real sizes up front, so the column layout doesn't reshuffle photos as they load (9 Dec) */
   var GDIM = {"media/photos/nivia-odc.webp": [1600, 1066], "media/photos/uppal-srh-kid.webp": [1280, 959], "media/photos/sport-india-2026.webp": [1280, 960], "media/photos/neel-shah.webp": [1050, 1400], "media/photos/viren-rasquinha.webp": [960, 1280], "media/photos/hudle-ceo.webp": [960, 1101], "media/photos/pbks-coo.webp": [960, 1280], "media/photos/jsw-ceo.webp": [900, 1200], "media/photos/one8-prashant-kohli.webp": [1100, 1467], "media/photos/iamgame-guest.webp": [960, 1280], "media/photos/iamgame-awards.webp": [720, 588], "media/photos/conclave-guest.webp": [960, 1280], "media/photos/hyrox.webp": [960, 1280], "media/projects/better-store/stall-pratham.webp": [720, 1037], "media/photos/pro-panja.webp": [562, 730], "media/photos/smg-auction-team.webp": [1280, 960], "media/photos/nivia-jersey.webp": [466, 768], "media/photos/nimish-raut.webp": [960, 1280], "media/photos/smg-night.webp": [960, 1280]};
-  $('#gal-grid').innerHTML = GAL.map(function (g) { var d = GDIM[g[0].split('?')[0]] || [4, 3]; return '<figure class="' + g[2] + '" data-reveal><img src="' + g[0] + '" alt="' + esc(g[1]) + '" width="' + d[0] + '" height="' + d[1] + '" loading="lazy" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('');
+  /* 13 Dec: the gallery is two film strips that run sideways non-stop (top one left, bottom one right) instead of a long grid.
+     Hover pauses a strip; click or tap a photo to see it big with its caption. */
+  (function () {
+    var box = $('#gal-strips'); if (!box) return;
+    var rows = [GAL.slice(0, 10), GAL.slice(10)];
+    function item(g, i) {
+      var d = GDIM[g[0].split('?')[0]] || [4, 3], ar = Math.max(0.78, Math.min(1.5, d[0] / d[1]));
+      return '<figure class="gs-f" data-i="' + i + '" style="aspect-ratio:' + ar.toFixed(3) + '"><img data-src="' + g[0] + '" alt="' + esc(g[1]) + '" decoding="async" style="object-position:' + (g[3] || '50% 20%') + '"><figcaption>' + esc(g[1]) + '</figcaption></figure>';
+    }
+    box.innerHTML = rows.map(function (r, k) {
+      var off = k ? 10 : 0, html = r.map(function (g, j) { return item(g, off + j); }).join('');
+      return '<div class="gs-row' + (k ? ' rev' : '') + '"><div class="gs-track">' + html + html.replace(/<img /g, '<img aria-hidden="true" ').replace(/<figure /g, '<figure aria-hidden="true" ') + '</div></div>';
+    }).join('');
+    var tracks = $$('.gs-track', box);
+    function speed() { var px = innerWidth < 761 ? 34 : 46; tracks.forEach(function (t) { t.style.setProperty('--dur', (t.scrollWidth / 2 / px).toFixed(1) + 's'); }); }
+    speed(); addEventListener('resize', speed, { passive: true });
+    var loaded = false, imgs = $$('img', box);
+    new IntersectionObserver(function (e) {
+      var vis = e[0].isIntersecting; box.classList.toggle('gs-off', !vis);
+      if (vis && !loaded) { loaded = true; imgs.forEach(function (im) { im.src = im.getAttribute('data-src'); }); }
+    }, { rootMargin: '120% 0px' }).observe(box);
+    /* simple viewer */
+    var lb = document.createElement('div'); lb.className = 'gs-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo');
+    lb.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button class="gs-x" aria-label="Close">×</button>'; document.body.appendChild(lb);
+    var last = null;
+    function open(i) { var g = GAL[i]; if (!g) return; last = document.activeElement; $('img', lb).src = g[0]; $('img', lb).alt = g[1]; $('figcaption', lb).textContent = g[1]; lb.classList.add('on'); $('.gs-x', lb).focus(); }
+    function close() { lb.classList.remove('on'); if (last && last.focus) last.focus(); }
+    box.addEventListener('click', function (e) { var f = e.target.closest('.gs-f'); if (f) open(+f.getAttribute('data-i')); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('gs-x')) close(); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+  })();
   /* ===== 60-second version: proof boxes rise in, numbers count up, "7 → 2–3" slides in (6 Dec) ===== */
   (function () {
     var ul = $('.tldr-proof'); if (!ul || RM) return;
@@ -919,7 +949,6 @@
     new IntersectionObserver(function (e) { if (!e[0].isIntersecting || fetched) return; fetched = true; imgs.forEach(function (im) { im.src = im.getAttribute('data-src'); if (im.decode) im.decode().catch(function () {}); }); }, { rootMargin: '150% 0px' }).observe(reel);
   })();
 
-  io($$('#gal-grid figure'), function (el) { el.classList.add('in'); }, { threshold: .15 });
   var LOGOS = [['media/logos/orgs/masters-union.svg', 'Masters’ Union · SMG Club'], ['', 'School Sports League · intern', 'SSL'], ['media/logos/orgs/hyrox.svg', 'HYROX Delhi 2026'], ['media/logos/orgs/tbrc.svg', 'The Business Research Company'], ['media/logos/orgs/titans.webp', 'TITANS IBS esports'], ['media/logos/orgs/icfai.svg', 'ICFAI Business School'], ['', 'NIVIA · live challenge', 'NIVIA'], ['', 'goSTOPS · live challenge', 'goSTOPS'], ['', 'one8 · live challenge', 'one8'], ['media/logos/orgs/examate.svg', 'Examate']];
   $('#logos').innerHTML = LOGOS.map(function (l) { return '<div class="logo" data-reveal>' + (l[0] ? '<img src="' + l[0] + '" alt="" loading="lazy">' : '<b style="font:400 30px/1 var(--disp);text-transform:uppercase;color:var(--tx)">' + esc(l[2]) + '</b>') + '<span>' + esc(l[1]) + '</span></div>'; }).join('');
   io($$('#logos .logo'), function (el) { el.classList.add('in'); }, { threshold: .1 });

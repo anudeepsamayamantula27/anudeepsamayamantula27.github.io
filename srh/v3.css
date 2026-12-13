@@ -1576,3 +1576,27 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
   .hero-copy{max-width:min(560px,56vw)}
   .hero-sub{text-shadow:0 2px 14px rgba(0,0,0,.85)}
 }
+
+/* ===== gallery: two film strips running sideways non-stop (13 Dec), replaces the long grid ===== */
+.gal-strips{margin:clamp(20px,3vw,40px) calc(-1 * var(--pad)) 0;display:grid;gap:16px}
+.gs-row{position:relative;overflow:hidden;background:#0b0b0c;padding:26px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gs-row::before,.gs-row::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#3a3a40 0 14px,transparent 14px 26px);opacity:.9;pointer-events:none}
+.gs-row::before{top:8px}.gs-row::after{bottom:8px}
+.gs-track{display:flex;width:max-content;animation:gs-l var(--dur,60s) linear infinite;will-change:transform}
+.gs-row.rev .gs-track{animation-name:gs-r}
+@keyframes gs-l{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes gs-r{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.gs-row:hover .gs-track,.gs-off .gs-track{animation-play-state:paused}
+.gs-f{position:relative;flex:none;height:clamp(210px,22vw,300px);margin:0 12px 0 0;border-radius:4px;overflow:hidden;background:#141416;cursor:zoom-in}
+.gs-f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.gs-f:hover img{transform:scale(1.05)}
+.gs-f figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(10,10,11,.92));font-size:12.5px;line-height:1.3;color:#e6e2dc}
+.gs-f figcaption span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gs-lb{position:fixed;inset:0;z-index:90;background:rgba(5,5,6,.92);display:none;place-items:center;padding:24px}
+.gs-lb.on{display:grid}
+.gs-lb figure{margin:0;max-width:min(92vw,1100px);text-align:center}
+.gs-lb img{max-width:100%;max-height:78vh;border-radius:10px;display:block;margin:0 auto}
+.gs-lb figcaption{margin-top:14px;color:#e6e2dc;font-size:15px;line-height:1.4}
+.gs-x{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+@media (max-width:760px){.gal-strips{gap:12px}.gs-row{padding:20px 0}.gs-row::before,.gs-row::after{height:7px;background:repeating-linear-gradient(90deg,#3a3a40 0 9px,transparent 9px 17px)}.gs-row::before{top:6px}.gs-row::after{bottom:6px}.gs-f{height:180px;margin-right:9px}.gs-f figcaption{font-size:11px;padding:26px 9px 8px}}
+@media (prefers-reduced-motion:reduce){.gs-track{animation:none}.gs-row{overflow-x:auto}}
