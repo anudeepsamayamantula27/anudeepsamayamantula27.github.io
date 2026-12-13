@@ -10,16 +10,17 @@ if (sec && cv) {
   window.__tballBoot = 1;
   let booted = false;
   let lastScroll = 0; addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+  /* 13 Dec: each step also waits for a pause in scrolling (a fast scroller saw 0.13 s freezes mid-scroll),
+     unless the ball is nearly on screen, when it goes ahead so the ball is ready in time */
+  const close = () => { const q = sec.getBoundingClientRect(); return q.top < innerHeight * 1.4 && q.bottom > -innerHeight; };
+  const idle = () => new Promise(r => { const tick = () => { if (close() || performance.now() - lastScroll > 150) { if ('requestIdleCallback' in window) requestIdleCallback(() => r(), { timeout: 80 }); else setTimeout(r, 16); } else setTimeout(tick, 120); }; tick(); });
   const boot = async () => {
   if (booted) return; booted = true;
+  await idle();
   let THREE, RoomEnvironment;
   try { THREE = await import('three'); ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js')); }
   catch (e) { sec.classList.add('tb-flat'); return; }
   /* setup is split into short steps with idle gaps between them, so no single step freezes the page (11 Dec) */
-  /* 13 Dec: each step also waits for a pause in scrolling (a fast scroller saw 0.13 s freezes mid-scroll),
-     unless the ball is nearly on screen, when it goes ahead so the ball is ready in time */
-  const close = () => { const q = sec.getBoundingClientRect(); return q.top < innerHeight * 1.4 && q.bottom > -innerHeight; };
-  const idle = () => new Promise(r => { const tick = () => { if (close() || performance.now() - lastScroll > 200) { if ('requestIdleCallback' in window) requestIdleCallback(() => r(), { timeout: 250 }); else setTimeout(r, 16); } else setTimeout(tick, 120); }; tick(); });
   await idle();
   const stage = cv.parentElement;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
