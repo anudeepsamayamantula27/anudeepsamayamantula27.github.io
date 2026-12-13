@@ -123,7 +123,7 @@ if (sec && cv) {
       const pT = RM ? 1 : prog(); pS += (pT - pS) * .08;
       const p = pS;
       /* one layer at a time: leather opens, then the seam lifts, then the yarn slides, then the core glows */
-      const eL = seg(p, .08, .32), eS = seg(p, .26, .48), eY = seg(p, .42, .64), eC = seg(p, .58, .8);
+      const eL = seg(p, .04, .2), eS = seg(p, .17, .34), eY = seg(p, .31, .48), eC = seg(p, .45, .62); /* 13 Dec: all open before the slides rise over the ball */
       const spread = narrow ? 1.0 : 2.1, idle = RM ? 0 : t / 5200;
       ball.rotation.y = idle * (1 - eL) + eL * .35; ball.rotation.x = .25 * (1 - eL);
       ball.position.set(narrow ? 0 : fitX, (narrow ? nY : fitY) + (RM ? 0 : Math.sin(t / 1400) * .05), 0); ball.scale.setScalar(narrow ? nS : fitS);

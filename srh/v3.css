@@ -1600,3 +1600,10 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .gs-x{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 @media (max-width:760px){.gal-strips{gap:12px}.gs-row{padding:20px 0}.gs-row::before,.gs-row::after{height:7px;background:repeating-linear-gradient(90deg,#3a3a40 0 9px,transparent 9px 17px)}.gs-row::before{top:6px}.gs-row::after{bottom:6px}.gs-f{height:180px;margin-right:9px}.gs-f figcaption{font-size:11px;padding:26px 9px 8px}}
 @media (prefers-reduced-motion:reduce){.gs-track{animation:none}.gs-row{overflow-x:auto}}
+
+/* ===== 13 Dec: ball + slides as one flow. The ball opens over a shorter scroll, then the slides rise over it while it is still pinned ===== */
+.tball{height:220vh}
+@media (max-width:760px){.tball{height:200vh}}
+#fixtures{position:relative;z-index:3;margin-top:-35vh;box-shadow:0 -50px 70px -30px rgba(0,0,0,.85);border-radius:28px 28px 0 0}
+.tball.tb-flat + #fixtures{margin-top:0;border-radius:0;box-shadow:none}
+@media (prefers-reduced-motion:reduce){#fixtures{margin-top:0;border-radius:0}}
