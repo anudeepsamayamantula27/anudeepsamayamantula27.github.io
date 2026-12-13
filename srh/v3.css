@@ -1612,3 +1612,6 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .gs-row::before,.gs-row::after{background:repeating-linear-gradient(90deg,#f26522 0 14px,transparent 14px 26px);opacity:.9}
 .gs-f{box-shadow:0 0 0 1.5px rgba(242,101,34,.55),0 0 22px rgba(242,101,34,.18)}
 @media (max-width:760px){.gs-row::before,.gs-row::after{background:repeating-linear-gradient(90deg,#f26522 0 9px,transparent 9px 17px)}}
+/* 13 Dec: gallery reel a bit faster (shorter scroll) */
+.reel-on{height:380vh}
+@media (max-width:760px){.reel-on{height:310vh}}
