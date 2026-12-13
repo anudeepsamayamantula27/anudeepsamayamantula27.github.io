@@ -24,7 +24,7 @@
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/photos/hero-hips.webp?v=10" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="v3.css?v=1797149896">
+<link rel="stylesheet" href="v3.css?v=1797160724">
 <noscript><style>.hero-copy>*,.hero-me,.hero-heat,.hero-word,.hero-shards,[data-reveal],.bids li{opacity:1!important;transform:none!important}</style></noscript>
 <script>window.goatcounter={path:function(p){return p.replace(/([?&])v=\d+&?/,'$1').replace(/[?&]$/,'');}};
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -103,7 +103,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
 <section class="tldr" id="tldr" aria-labelledby="tldr-h">
   <div class="tldr-in">
     <div class="tldr-who">
-      <p class="eyebrow">The 60-second version</p>
+      <p class="eyebrow">The 60-second version · watch it</p>
       <h2 id="tldr-h">A Hyderabad fan who <span class="fire">ships results.</span></h2>
       <p>Nearly <em class="n">3 years</em> in research consulting, now at Masters’ Union (Sports Management &amp; Gaming). Of the <em class="n">247</em> engaged SRH fans I surveyed, <em class="n">98%</em> already know Eastern Cape and Leeds. For fans like them, awareness isn’t the gap; turning loyalty into revenue is.</p>
       <p class="tldr-ask"><b>Open to roles in sponsorship, marketing or fan growth across the Sunrisers group, or the Founder’s Office.</b></p>
@@ -114,12 +114,11 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
         <a class="btn btn-ghost" href="#tball">My thesis for SRH</a>
       </div>
     </div>
-    <ul class="tldr-proof" aria-label="Proof in numbers">
-      <li><b>10,500</b><span>athletes at HYROX Delhi; I ran the MU zone</span></li>
-      <li><b>12 clients</b><span>bought a TBRC database I proposed, at $10K each</span></li>
-      <li><b>7 → 2–3</b><span>days to deliver a report, after my workflow fix</span></li>
-      <li><b>3 top-5s</b><span>in live challenges: NIVIA, Oohlala, goSTOPS</span></li>
-    </ul>
+    <figure class="tldr-vid">
+      <video id="vcv" src="media/video/video-cv.mp4?v=1" poster="media/video/video-cv-poster.jpg?v=1" preload="none" playsinline controls aria-label="My video CV, 78 seconds"></video>
+      <button type="button" class="vcv-play" id="vcv-play" aria-label="Play my video CV"><span>▶</span></button>
+      <figcaption>My video CV · 78 sec · sound on</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -427,29 +426,10 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
 <!-- ============================== FULL STORY (extended cut) ============================== -->
 <section class="more" id="more" aria-label="The full story">
   <div class="more-bar">
-    <p><b>That's the highlights.</b> Want the full story? Every project as a card, my squad of skills, the numbers, my career scorecard and everyone I've worked with.</p>
+    <p><b>That's the highlights.</b> Want the full story? The numbers so far, my career scorecard, and the teams and partners I've worked with.</p>
     <button type="button" class="btn btn-ghost" id="more-btn" aria-expanded="false" aria-controls="more-body">See the full story</button>
   </div>
   <div class="more-body" id="more-body" hidden>
-<section class="sec vault" id="cards" aria-labelledby="cards-h">
-  <header class="sec-head row">
-    <div><p class="eyebrow">Orange Vault</p><h2 id="cards-h">Every match, <span class="fire">card by card</span></h2>
-    <p class="lede">The same work as the locker room, laid out as cards.</p></div>
-  </header>
-  <div class="track-bar"><p class="mono">Match highlights<span class="swipe-hint"> · swipe →</span></p><div class="arrows"><button type="button" class="arw" data-track="vault-track" data-dir="-1" aria-label="Previous work">←</button><button type="button" class="arw" data-track="vault-track" data-dir="1" aria-label="Next work">→</button></div></div>
-  <div class="track vault-track" id="vault-track" tabindex="0" aria-label="Work"></div>
-</section>
-
-<!-- ============================== SQUAD ============================== -->
-<section class="sec squad" id="squad" aria-labelledby="squad-h">
-  <header class="sec-head row">
-    <div><p class="eyebrow">Squad</p><h2 id="squad-h">Ready to play <span class="fire">every position</span></h2>
-    <p class="lede">Every card is me: player, fighter, gamer, organiser, analyst, fan. Tap one to read more.</p></div>
-    <div class="arrows"><button type="button" class="arw" data-track="squad-track" data-dir="-1" aria-label="Previous cards">←</button><button type="button" class="arw" data-track="squad-track" data-dir="1" aria-label="Next cards">→</button></div>
-  </header>
-  <div class="track squad-track" id="squad-track" tabindex="0" aria-label="Squad cards"></div>
-</section>
-
 <!-- ============================== MILESTONES ============================== -->
 <section class="sec miles" id="milestones" aria-labelledby="miles-h">
   <div class="miles-bg" aria-hidden="true"></div>
@@ -552,7 +532,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="ball.js?v=22"></script>
 <script>/* flat fallback only if the ball script never ran at all (e.g. module blocked); a slow three.js download flattens itself in ball.js */setTimeout(function(){if(!window.__tball&&!window.__tballBoot){var t=document.getElementById('tball');if(t)t.classList.add('tb-flat');}},12000);</script>
-<script src="v3.js?v=1797149280"></script>
+<script src="v3.js?v=1797160724"></script>
 <script>(function(){var c=null;try{c=localStorage.getItem('ga_consent');}catch(_){}if(c)return;
 var d=document.createElement('div');d.id='cookie-note';d.setAttribute('role','region');d.setAttribute('aria-label','Analytics notice');
 d.innerHTML='<p>This site uses Google Analytics.</p><button class="ok" type="button">OK</button><button class="no" type="button">No thanks</button>';

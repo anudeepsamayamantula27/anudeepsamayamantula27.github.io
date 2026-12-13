@@ -140,7 +140,7 @@
     mb.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'See the full story';
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
-  (function () { var btn = document.getElementById('more-btn'); if (btn) btn.addEventListener('click', function () { if (document.getElementById('more-body').hidden) { openMore(); var t = document.getElementById('cards'); setTimeout(function () { markJump(); if (lenis) lenis.scrollTo(t, { offset: -70 }); else t.scrollIntoView({ behavior: 'smooth' }); }, 80); } else closeMore(); }); })();
+  (function () { var btn = document.getElementById('more-btn'); if (btn) btn.addEventListener('click', function () { if (document.getElementById('more-body').hidden) { openMore(); var t = document.getElementById('milestones'); setTimeout(function () { markJump(); if (lenis) lenis.scrollTo(t, { offset: -70 }); else t.scrollIntoView({ behavior: 'smooth' }); }, 80); } else closeMore(); }); })();
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute('href'); if (id.length < 2) return;
@@ -524,10 +524,10 @@
       b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; b.style.setProperty('--ry', ((x - .5) * 14) + 'deg'); b.style.setProperty('--rx', ((.5 - y) * 10) + 'deg'); b.style.setProperty('--gx', x * 100 + '%'); b.style.setProperty('--gy', y * 100 + '%'); });
       b.addEventListener('pointerleave', function () { b.style.setProperty('--ry', '0deg'); b.style.setProperty('--rx', '0deg'); });
     }
-    sTrack.appendChild(b);
+    if (sTrack) sTrack.appendChild(b);
   });
   $$('.arw').forEach(function (a) { a.addEventListener('click', function () { var t = document.getElementById(a.dataset.track); t.scrollBy({ left: +a.dataset.dir * Math.min(t.clientWidth * .8, 700), behavior: RM ? 'auto' : 'smooth' }); }); });
-  if (window.gsap && !RM) gsap.from('.pcard', { y: 80, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#squad-track', start: 'top 85%' } });
+  if (sTrack && window.gsap && !RM) gsap.from('.pcard', { y: 80, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#squad-track', start: 'top 85%' } });
 
   /* ============================ 3. MILESTONES ============================ */
   var MILES = [['8,000+', 'finisher bags delivered', 'HYROX Delhi 2026 · 10,500 athletes'], ['Top 5', 'of 93 teams', 'goSTOPS challenge'], ['Top 3', 'of 15 teams, ₹50L launch plan', 'NIVIA × Indian football'], ['₹5L+', 'dropshipping sales in 6 weeks', 'The Better Store'],
@@ -638,9 +638,9 @@
     if (w.page) el.addEventListener('click', function () { openPage(w.slug); }); else { el.addEventListener('click', function () { openCase({ kicker: w.kicker, title: w.title, text: w.text, nums: w.nums, role: w.role, img: w.img, imgs: w.imgs, video: w.video, poster: w.poster, link: w.link }); }); }
     el.innerHTML = '<div class="news-img"><img class="bg pre" src="' + blurOf(w.img) + '" alt="" loading="lazy" aria-hidden="true"><img class="fg' + (w.fit ? ' fit' : '') + '" src="' + w.img + '" alt="" loading="lazy"><span class="news-type">' + esc(w.type) + '</span></div>' +
       '<div class="news-body"><span class="news-org">' + esc(w.org) + '</span><h3>' + esc(w.title) + '</h3><div class="news-res"><b>' + esc(w.big) + '</b><span>' + esc(w.res) + '</span></div><span class="news-more">' + ('Read more →') + '</span></div>';
-    vTrack.appendChild(el);
+    if (vTrack) vTrack.appendChild(el);
   });
-  if (window.gsap && !RM) gsap.from('.news', { y: 60, opacity: 0, duration: .8, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: '#vault-track', start: 'top 88%' } });
+  if (vTrack && window.gsap && !RM) gsap.from('.news', { y: 60, opacity: 0, duration: .8, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: '#vault-track', start: 'top 88%' } });
 
   /* ============================ 6. DRESSING ROOM ============================ */
   var SVG = {
@@ -995,7 +995,7 @@
     { k: ['certificat', 'certified', 'google ads', 'coursera', 'ibm', 'gre', 'bloomberg'], a: 'GRE 328 (Quant 165, Verbal 163). Certificates: Google Ads Search and Display (2023), Bloomberg Finance Fundamentals (2026), MyCaptain’s 4-month Digital Marketing Pro course (Nov 2022 cohort), and 5 IBM data science courses on Coursera (2022). They’re in the Certifications locker.', href: '#room', link: 'Open the locker room' },
     { k: ['intern', 'examate', 'unschool', 'imun'], a: 'Examate (2021): I converted 10 of 70+ qualified leads into course enrolments and helped grow the intern team 20%. Unschool: ₹45K+ in sales from 40+ course conversions, which earned a Certificate of Excellence.' },
     { k: ['hyrox'], a: 'At HYROX Delhi (10,500 athletes over 3 days) I took charge of the Masters’ Union zone. When AI-read scorecards produced wrong finish-time tags, I pushed to use HYROX’s official timing data and the errors stopped. Separately, by moving volunteers between stations at peak times, I cleared queues of 80–100 athletes in 10–15 minutes.' },
-    { k: ['one8', 'one 8', 'agilitas', 'virat', 'hybrid', 'proving ground', 'shoe', 'training line'], a: 'one8 one-day challenge (Dec 2026): I proposed the one8 Proving Ground, a squad of everyday hybrid athletes who wear-test one8 Training shoes before launch, in public. It starts as a ₹6L, 90-day Delhi NCR pilot with 100 athletes around HYROX Noida. I did the research, the athlete poll, the commercial model and the full deck (team of 4). Results are awaited.', href: '#cards' },
+    { k: ['one8', 'one 8', 'agilitas', 'virat', 'hybrid', 'proving ground', 'shoe', 'training line'], a: 'one8 one-day challenge (Dec 2026): I proposed the one8 Proving Ground, a squad of everyday hybrid athletes who wear-test one8 Training shoes before launch, in public. It starts as a ₹6L, 90-day Delhi NCR pilot with 100 athletes around HYROX Noida. I did the research, the athlete poll, the commercial model and the full deck (team of 4). Results are awaited.', href: '#room' },
     { k: ['nivia', 'jersey', 'football'], a: 'NIVIA live challenge: my team came Top 3 of 15 with a ₹50L launch plan for India’s football jersey, modelling 30K sales in 90 days.' },
     { k: ['gostops', 'hostel', 'occupancy'], a: 'goSTOPS one-day challenge: Top 5 of 93 teams, with a plan to lift July–September occupancy from 27.5% to 43.8%.' },
     { k: ['astralis', 'esports strategy'], a: 'The Astralis Paradox: a solo strategy project on why a famous esports team was losing DKK 5.4M a year, with a turnaround built on an asset-light model, D2C membership and an India creator plan.' },
@@ -1005,7 +1005,7 @@
     { k: ['business', 'entrepreneur', 'startup', 'founder', 'dropshipping', 'better store', 'vortilix', 'voltix', 'revenue'], a: 'Two businesses from zero: The Better Store, a dropshipping store that made ₹5L+ in sales and ₹1L in profit in 6 weeks, about ₹4L of the sales on Meesho (moving there was my idea), and Voltix, a focus-shot startup I co-founded where I lead marketing, pricing and go-to-market.' },
     { k: ['app', 'built', 'build', 'vaadyle', 'meet2tracker', 'ashta chamma', 'product', 'code', 'lovable'], a: 'I’ve built Vaadyle (a daily Indian-music puzzle), Meet2Tracker (meeting notes to action items) and Ashta Chamma (an ancient Indian board game, like Ludo). They’re live, but not yet marketed.' },
     { k: ['business model', 'decoding', 'athletiq', 'messmafia', 'twyde', 'skoolms', 'insurequest', 'chandni chowk', 'deck'], a: 'Decoding Business Models: six businesses my teams designed and pitched from scratch at Masters’ Union, one per model, all graded A: AthletIQ (sports-tech for schools), MessMafia (D2C), TWYDE (marketplace), skooLMS (SaaS), Insurequest (fintech) and Chandni Chowk & Co. (F&B). All six decks are on the site.', href: '#room', link: 'See the decks' },
-    { k: ['oohlala', 'ga4', 'analytics', 'growth plan', 'funnel'], a: 'Oohlala growth plan (Marketing Analytics Lab): Top 5 of 30 teams. We used seven months of the brand’s real GA4 data to show where shoppers dropped off, and ranked three fixes with targets and test plans. I pulled and analysed the data and wrote the recommendation.', href: '#cards', link: 'See the project' },
+    { k: ['oohlala', 'ga4', 'analytics', 'growth plan', 'funnel'], a: 'Oohlala growth plan (Marketing Analytics Lab): Top 5 of 30 teams. We used seven months of the brand’s real GA4 data to show where shoppers dropped off, and ranked three fixes with targets and test plans. I pulled and analysed the data and wrote the recommendation.', href: '#room', link: 'See the project' },
     { k: ['skill', 'tools', 'excel', 'power bi', 'python', 'canva', 'good at'], a: 'Skills: GTM strategy, campaign planning, market research, consumer segmentation, content and performance marketing, event operations and community building. Tools: Excel, Power BI, Python, Canva and PowerPoint.' },
     { k: ['certificat', 'course', 'bloomberg', 'ibm', 'coursera'], a: 'Certifications: Bloomberg Finance Fundamentals (Nov 2026), Digital Marketing Pro from MyCaptain (Nov 2022) and IBM Data Science courses on Coursera (2022).' },
     { k: ['language', 'telugu', 'hindi', 'tamil', 'speak'], a: 'English, Telugu and Hindi, plus some Tamil.' },
@@ -1095,4 +1095,13 @@
     addEventListener('load', function () { ScrollTrigger.refresh(); });
     var rt; $$('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { clearTimeout(rt); rt = setTimeout(function () { ScrollTrigger.refresh(); }, 200); }); });
   }
+})();
+
+/* 13 Dec: video CV in the 60-second section. Loads only when played; the big play button starts it with sound */
+(function () {
+  var v = document.getElementById('vcv'), b = document.getElementById('vcv-play'); if (!v || !b) return;
+  function go() { b.classList.add('off'); v.play().catch(function () {}); try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'video-cv-play', title: 'Video CV play', event: true }); } catch (e) {} try { if (window.gtag) gtag('event', 'video_cv_play'); } catch (e) {} }
+  b.addEventListener('click', go);
+  v.addEventListener('play', function () { b.classList.add('off'); });
+  v.addEventListener('ended', function () { b.classList.remove('off'); });
 })();
