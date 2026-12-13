@@ -1107,8 +1107,8 @@
 /* 13 Dec: video CV in the 60-second section. Loads only when played; the big play button starts it with sound */
 (function () {
   var v = document.getElementById('vcv'), b = document.getElementById('vcv-play'); if (!v || !b) return;
-  function go() { b.classList.add('off'); v.play().catch(function () {}); try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'video-cv-play', title: 'Video CV play', event: true }); } catch (e) {} try { if (window.gtag) gtag('event', 'video_cv_play'); } catch (e) {} }
+  function go() { b.classList.add('off'); v.controls = true; v.play().catch(function () {}); try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'video-cv-play', title: 'Video CV play', event: true }); } catch (e) {} try { if (window.gtag) gtag('event', 'video_cv_play'); } catch (e) {} }
   b.addEventListener('click', go);
-  v.addEventListener('play', function () { b.classList.add('off'); });
+  v.addEventListener('play', function () { b.classList.add('off'); v.controls = true; });
   v.addEventListener('ended', function () { b.classList.remove('off'); });
 })();
