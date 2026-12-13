@@ -9,13 +9,17 @@ const cv = document.getElementById('tbc');
 if (sec && cv) {
   window.__tballBoot = 1;
   let booted = false;
+  let lastScroll = 0; addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
   const boot = async () => {
   if (booted) return; booted = true;
   let THREE, RoomEnvironment;
   try { THREE = await import('three'); ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js')); }
   catch (e) { sec.classList.add('tb-flat'); return; }
   /* setup is split into short steps with idle gaps between them, so no single step freezes the page (11 Dec) */
-  const idle = () => new Promise(r => 'requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 300 }) : setTimeout(r, 16));
+  /* 13 Dec: each step also waits for a pause in scrolling (a fast scroller saw 0.13 s freezes mid-scroll),
+     unless the ball is nearly on screen, when it goes ahead so the ball is ready in time */
+  const close = () => { const q = sec.getBoundingClientRect(); return q.top < innerHeight * 1.4 && q.bottom > -innerHeight; };
+  const idle = () => new Promise(r => { const tick = () => { if (close() || performance.now() - lastScroll > 200) { if ('requestIdleCallback' in window) requestIdleCallback(() => r(), { timeout: 250 }); else setTimeout(r, 16); } else setTimeout(tick, 120); }; tick(); });
   await idle();
   const stage = cv.parentElement;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,6 +76,7 @@ if (sec && cv) {
     const leatherM = new THREE.MeshPhysicalMaterial({ map: leatherT, roughness: .34, clearcoat: .9, clearcoatRoughness: .25, side: THREE.FrontSide });
     /* plain leather inside, so an opened half never shows the crest backwards */
     const innerM = new THREE.MeshStandardMaterial({ color: 0xc9541c, roughness: .8, side: THREE.BackSide });
+    await idle();
     const ball = new THREE.Group(); S.add(ball);
     const r = 1;
     const shell = (a) => { const geo = new THREE.SphereGeometry(r, 64, 32, a, Math.PI), g = new THREE.Group(); g.add(new THREE.Mesh(geo, leatherM), new THREE.Mesh(geo, innerM)); return g; };
@@ -85,6 +90,7 @@ if (sec && cv) {
     const core = new THREE.Mesh(new THREE.SphereGeometry(r * .42, 48, 24), new THREE.MeshStandardMaterial({ map: corkT, roughness: .85, emissive: 0xf26522, emissiveIntensity: 0 }));
     [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
 
+    await idle();
     /* labels: anchored to the parts on laptops, a list under the ball on phones */
     const box = document.getElementById('tbl');
     const LB = LAYERS.map(l => {
@@ -171,7 +177,7 @@ if (sec && cv) {
     /* warm-up (9 Dec): compile the shaders and draw one frame while the page is idle near the top,
        so the first frame of the ball doesn't stutter (~175 ms) in the middle of someone's scroll */
     const warm = async () => { try { if (R.compileAsync) await R.compileAsync(S, cam); else R.compile(S, cam); await idle(); const was = on; on = false; frame(0); on = was; } catch (e) {} };
-    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2000);
+    idle().then(warm);
     new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '150px' }).observe(sec);
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
   }
