@@ -13,7 +13,9 @@ if (sec && cv) {
   /* 13 Dec: each step also waits for a pause in scrolling (a fast scroller saw 0.13 s freezes mid-scroll),
      unless the ball is nearly on screen, when it goes ahead so the ball is ready in time */
   const close = () => { const q = sec.getBoundingClientRect(); return q.top < innerHeight * 1.4 && q.bottom > -innerHeight; };
-  const idle = () => new Promise(r => { const tick = () => { if (close() || performance.now() - lastScroll > 150) { if ('requestIdleCallback' in window) requestIdleCallback(() => r(), { timeout: 80 }); else setTimeout(r, 16); } else setTimeout(tick, 50); }; tick(); });
+  window.__tbSteps = []; let stepT = 0;
+  const idle = () => { if (stepT) window.__tbSteps.push(Math.round(performance.now() - stepT)); return idle0().then(() => { stepT = performance.now(); }); };
+  const idle0 = () => new Promise(r => { const tick = () => { if (close() || performance.now() - lastScroll > 150) { if ('requestIdleCallback' in window) requestIdleCallback(() => r(), { timeout: 80 }); else setTimeout(r, 16); } else setTimeout(tick, 50); }; tick(); });
   const boot = async () => {
   if (booted) return; booted = true;
   await idle();
@@ -177,7 +179,7 @@ if (sec && cv) {
     };
     /* warm-up (9 Dec): compile the shaders and draw one frame while the page is idle near the top,
        so the first frame of the ball doesn't stutter (~175 ms) in the middle of someone's scroll */
-    const warm = async () => { try { if (R.compileAsync) await R.compileAsync(S, cam); else R.compile(S, cam); await idle(); const was = on; on = false; frame(0); on = was; } catch (e) {} };
+    const warm = async () => { try { if (R.compileAsync) await R.compileAsync(S, cam); else R.compile(S, cam); await idle(); const was = on; on = false; frame(0); on = was; window.__tbSteps.push('warm ' + Math.round(performance.now() - stepT)); } catch (e) {} };
     idle().then(warm);
     new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '150px' }).observe(sec);
     addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
