@@ -1641,9 +1641,9 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .fit3[data-reveal].in{opacity:1;transform:rotateX(var(--rx)) rotateY(var(--ry))}
 .fit3.in::before{animation:fitShine 1.4s .7s ease-out forwards}
 .fit3:nth-child(2).in::before{animation-delay:.85s}.fit3:nth-child(3).in::before{animation-delay:1s}
-.fit3.live{transition:transform .18s ease-out,border-color .3s,box-shadow .35s;transition-delay:0s!important}
-.fit3.live:hover{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px);border-color:var(--or);box-shadow:0 40px 60px -28px rgba(242,101,34,.65)}
-.fit3.live:hover::after{opacity:1}
+.fit3.tilt{transition:transform .18s ease-out,border-color .3s,box-shadow .35s;transition-delay:0s!important}
+.fit3.tilt:hover{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px);border-color:var(--or);box-shadow:0 40px 60px -28px rgba(242,101,34,.65)}
+.fit3.tilt:hover::after{opacity:1}
 @keyframes fitFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @keyframes fitShine{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
 @media (max-width:1020px){.fit3{min-height:0}.fit3 .fit-top{flex-direction:row;align-items:center;gap:18px}}

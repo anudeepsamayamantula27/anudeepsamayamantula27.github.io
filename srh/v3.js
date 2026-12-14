@@ -359,13 +359,13 @@
   io($$('[data-reveal]'), function (el) { el.classList.add('in'); }, { threshold: 0.15 });
   // proposal cards: go live for pointer tilt once the flip-in has finished
   $$('.fit3').forEach(function (c, i) {
-    io([c], function () { setTimeout(function () { c.classList.add('live'); }, 1300 + i * 140); }, { threshold: 0.15 });
+    io([c], function () { setTimeout(function () { c.classList.add('tilt'); }, 1300 + i * 140); }, { threshold: 0.15 });
     if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var raf = 0, ev = null;
     c.addEventListener('pointermove', function (e) {
       ev = e; if (raf) return;
       raf = requestAnimationFrame(function () {
-        raf = 0; if (!c.classList.contains('live')) return;
+        raf = 0; if (!c.classList.contains('tilt')) return;
         var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
         c.style.setProperty('--ry', ((x - .5) * 16).toFixed(2) + 'deg');
         c.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
