@@ -1654,3 +1654,13 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .start[data-reveal].in li:nth-child(4) .plan-ic{animation:startPing 1.6s 2s ease-out 2}
 @keyframes startPing{0%{box-shadow:0 0 0 0 rgba(242,101,34,.6)}100%{box-shadow:0 0 0 18px rgba(242,101,34,0)}}
 @media (prefers-reduced-motion:reduce){.start[data-reveal] li{transform:none;transition:opacity .3s}}
+/* fix (15 Dec): each card gets its own perspective, icon/title only pop out while tilting */
+.fit-grid{perspective:none}
+.fit3 .fit-ic{transform:none;transition:transform .25s ease-out}
+.fit3 .fit-top h3{transform:none;transition:transform .25s ease-out}
+.fit3[data-reveal]{transform:perspective(1100px) translateY(70px) rotateX(-62deg) translateZ(-160px)}
+.fit3[data-reveal].in{transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry))}
+.fit3.tilt:hover{transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px)}
+.fit3.tilt:hover .fit-ic{transform:translateZ(40px)}
+.fit3.tilt:hover .fit-top h3{transform:translateZ(22px)}
+@media (prefers-reduced-motion:reduce){.fit3[data-reveal],.fit3[data-reveal].in{transform:none}}
