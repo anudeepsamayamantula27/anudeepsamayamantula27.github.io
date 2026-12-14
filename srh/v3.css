@@ -1664,3 +1664,4 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .fit3.tilt:hover .fit-ic{transform:translateZ(40px)}
 .fit3.tilt:hover .fit-top h3{transform:translateZ(22px)}
 @media (prefers-reduced-motion:reduce){.fit3[data-reveal],.fit3[data-reveal].in{transform:none}}
+.fit3:nth-child(2) .fit-ic,.fit3:nth-child(3) .fit-ic{animation-delay:0s}
