@@ -478,8 +478,8 @@
       text: 'In-game leader and event coordinator at TITANS IBS, the esports club at ICFAI Business School. A community is built one match night at a time.',
       nums: [['10+', 'tournaments for 250+ players'], ['1st', 'place, Valorant tournament']] },
     { img: 'media/kit/kit-5-riser.webp', tag: 'Kit 05 · The Riser', num: '05', title: 'Orange Army since I was a kid.',
-      text: 'That’s me at Uppal about 11 years ago, Sunrisers headband on. Hyderabad-raised and Orange Army ever since. Now I want to help the Sunrisers turn that loyalty into tickets and official merch, across all three teams.',
-      nums: [['11 yrs', 'in the Orange Army'], ['3', 'Sunrisers teams']] }
+      text: 'That’s me at Uppal about 12 years ago, Sunrisers headband on. Hyderabad-raised and Orange Army ever since. Now I want to help the Sunrisers turn that loyalty into tickets and official merch, across all three teams.',
+      nums: [['12 yrs', 'in the Orange Army'], ['3', 'Sunrisers teams']] }
   ];
   var krow = $('#kits-row'), kitAt = -1;
   KITS.forEach(function (k, i) {
@@ -851,7 +851,7 @@
 
   /* ============================ 7. GALLERY + LOGOS ============================ */
   var GAL = [
-    ['media/photos/uppal-srh-kid.webp', 'At Uppal for a Sunrisers game, about 11 years ago', ''],
+    ['media/photos/uppal-srh-kid.webp', 'At Uppal for a Sunrisers game, about 12 years ago', ''],
     ['media/photos/sport-india-2026.webp', 'Sport India Conference 2026, Vision 2036 panel, Bharat Mandapam', 'wide', '50% 40%'],
     ['media/photos/neel-shah.webp', 'With Neel Shah, CEO of Dream Sports Foundation, after his session at Masters’ Union', '', '50% 15%'],
     ['media/photos/viren-rasquinha.webp', 'With Viren Rasquinha, former India hockey captain, at Masters’ Union', ''],
@@ -1034,7 +1034,7 @@
     { k: ['skill', 'tools', 'excel', 'power bi', 'python', 'canva', 'good at'], a: 'Skills: GTM strategy, campaign planning, market research, consumer segmentation, content and performance marketing, event operations and community building. Tools: Excel, Power BI, Python, Canva and PowerPoint.' },
     { k: ['certificat', 'course', 'bloomberg', 'ibm', 'coursera'], a: 'Certifications: Bloomberg Finance Fundamentals (Nov 2026), Digital Marketing Pro from MyCaptain (Nov 2022) and IBM Data Science courses on Coursera (2022).' },
     { k: ['language', 'telugu', 'hindi', 'tamil', 'speak'], a: 'English, Telugu and Hindi, plus some Tamil.' },
-    { k: ['why srh', 'why sunrisers', 'sunrisers', 'srh', 'orange army', 'fan'], a: 'I grew up in Hyderabad in the Orange Army; I was at Uppal in a Sunrisers headband about 11 years ago. I want to help the Sunrisers keep fans engaged all year, across Hyderabad, Eastern Cape and Leeds.', href: '#fixtures', link: 'See my idea for SRH' },
+    { k: ['why srh', 'why sunrisers', 'sunrisers', 'srh', 'orange army', 'fan'], a: 'I grew up in Hyderabad in the Orange Army; I was at Uppal in a Sunrisers headband about 12 years ago. I want to help the Sunrisers keep fans engaged all year, across Hyderabad, Eastern Cape and Leeds.', href: '#fixtures', link: 'See my idea for SRH' },
     { k: ['survey', 'fans said', 'data', 'research', 'findings', 'results'], a: 'I surveyed 353 IPL fans in Nov 2026, 247 of them SRH fans, via SRH fan accounts on X and Reddit. 98% already knew about Eastern Cape and Leeds, but 37% have never been to the home stadium, 75% own no official merch, and 61% of those living in Hyderabad rated a local watch-along 4 or 5 out of 5.', href: '#fixtures', link: 'See the results' },
     { k: ['idea', 'thesis', 'plan', 'one orange army', 'proposal'], a: 'One Orange Army: watch-along Nights in Hyderabad through the Sunrisers year, Leeds Women (their games start about 7:30 pm in India) then Eastern Cape then the IPL, with one Passport stamped across all three.', href: '#fixtures', link: 'Read the idea' },
     { w: 1.3, k: ['classes', 'student', 'still studying', 'manage', 'attendance', 'online', 'commit full', 'work full', 'how will you', 'how can you', 'balance', 'course end', 'graduate when'], a: 'If I land a full-time role, Masters’ Union lets me take classes online, whether or not the job came through the school, so I can work full-time from day one. Happy to walk you through how I’d balance both on a call.', href: BOOK, link: 'Book a 15-min call' },
