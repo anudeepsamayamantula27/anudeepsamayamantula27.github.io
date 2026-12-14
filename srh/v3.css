@@ -1626,3 +1626,31 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 .tldr-vid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000;pointer-events:none;transition:opacity .25s}
 .tldr-vid:has(.vcv-play.off) figcaption{opacity:0}
 @media (max-width:900px){.tldr-vid{width:min(400px,92vw)}}
+/* proposal v4: 3D cards (15 Dec) */
+.fit-grid{perspective:1400px}
+.fit3{min-height:230px;justify-content:space-between;transform-style:preserve-3d;--rx:0deg;--ry:0deg;--gx:50%;--gy:0%}
+.fit3 .fit-top{flex-direction:column;align-items:flex-start;gap:26px;transform-style:preserve-3d}
+.fit3 .fit-ic{width:78px;height:78px;border-radius:22px;transform:translateZ(60px);animation:fitFloat 4.5s ease-in-out infinite}
+.fit3:nth-child(2) .fit-ic{animation-delay:-1.5s}.fit3:nth-child(3) .fit-ic{animation-delay:-3s}
+.fit3 .fit-ic svg{width:40px;height:40px}
+.fit3 .fit-top h3{font-size:clamp(30px,2.6vw,40px);transform:translateZ(34px)}
+.fit3::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,180,120,.28) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:120% 0;opacity:0}
+.fit3::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx) var(--gy),rgba(255,160,90,.18),transparent 45%);opacity:0;transition:opacity .3s}
+.fit3[data-reveal]{opacity:0;transform:translateY(70px) rotateX(-62deg) translateZ(-160px);transform-origin:50% 100%;transition:opacity .6s ease,transform 1.1s cubic-bezier(.2,1.25,.35,1)}
+.fit3[data-reveal]:nth-child(2){transition-delay:.14s}.fit3[data-reveal]:nth-child(3){transition-delay:.28s}
+.fit3[data-reveal].in{opacity:1;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.fit3.in::before{animation:fitShine 1.4s .7s ease-out forwards}
+.fit3:nth-child(2).in::before{animation-delay:.85s}.fit3:nth-child(3).in::before{animation-delay:1s}
+.fit3.live{transition:transform .18s ease-out,border-color .3s,box-shadow .35s;transition-delay:0s!important}
+.fit3.live:hover{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px);border-color:var(--or);box-shadow:0 40px 60px -28px rgba(242,101,34,.65)}
+.fit3.live:hover::after{opacity:1}
+@keyframes fitFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes fitShine{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+@media (max-width:1020px){.fit3{min-height:0}.fit3 .fit-top{flex-direction:row;align-items:center;gap:18px}}
+@media (prefers-reduced-motion:reduce){.fit3[data-reveal]{transform:none;transition:opacity .4s}.fit3 .fit-ic{animation:none}.fit3.in::before{animation:none}}
+.start[data-reveal] li{opacity:0;transform:translateX(-18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,1.3,.4,1)}
+.start[data-reveal].in li{opacity:1;transform:none}
+.start[data-reveal].in li:nth-child(2){transition-delay:.9s}.start[data-reveal].in li:nth-child(3){transition-delay:1.15s}.start[data-reveal].in li:nth-child(4){transition-delay:1.4s}
+.start[data-reveal].in li:nth-child(4) .plan-ic{animation:startPing 1.6s 2s ease-out 2}
+@keyframes startPing{0%{box-shadow:0 0 0 0 rgba(242,101,34,.6)}100%{box-shadow:0 0 0 18px rgba(242,101,34,0)}}
+@media (prefers-reduced-motion:reduce){.start[data-reveal] li{transform:none;transition:opacity .3s}}
