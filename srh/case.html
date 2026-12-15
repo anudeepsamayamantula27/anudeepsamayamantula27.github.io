@@ -257,7 +257,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   /* ---- PIN lock for the One Orange Army plan (content is AES-GCM encrypted; key from PIN via PBKDF2) ---- */
   function gev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true});}catch(_){}}
   var b64=function(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
-  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797180001').then(function(r){return r.json();});}
+  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797190001').then(function(r){return r.json();});}
   function deriveKey(pin,L){var te=new TextEncoder();return crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.salt),iterations:L.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);});}
   function pinGate(){
     return new Promise(function(res){
@@ -278,7 +278,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   }
   function openLockedPdf(btn){
     var t=btn.textContent;btn.textContent='Opening…';
-    fetch('media/docs/ooa.pdf.lock?v=1797180001').then(function(r){return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},window.__ooaKey,u.slice(12));})
+    fetch('media/docs/ooa.pdf.lock?v=1797190001').then(function(r){return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},window.__ooaKey,u.slice(12));})
     .then(function(buf){var url=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));var a=document.createElement('a');a.href=url;a.download='One Orange Army - Anudeep Gupta.pdf';document.body.appendChild(a);a.click();a.remove();btn.textContent=t;gev('pin-pdf');})
     .catch(function(){btn.textContent=t;});
   }
