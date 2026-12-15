@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anudeep Gupta · 92 seconds for the Orange Army</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Anudeep Gupta · 92 seconds for the Orange Army">
+<meta property="og:description" content="Watched 4th. Valued 5th. A Hyderabad fan's plan to fix it, in 92 seconds.">
+<meta property="og:image" content="https://anudeepgupta.me/srh/media/video/email-thumb.jpg">
+<link rel="icon" href="media/logos/favicon.ico" sizes="any">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>window.goatcounter={path:function(p){return p.replace(/([?&])v=\d+&?/,'$1').replace(/[?&]$/,'');}};</script>
+<script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(60% 50% at 50% 30%,rgba(242,101,34,.22),transparent 70%),#0a0a0b;color:#f5f2ee;font:400 16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:22px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top img{width:52px;height:auto}
+.top b{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;display:block}
+.top small{color:#a8a8b0;font:700 11px/1.4 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.vid{position:relative;width:min(440px,100%);aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1.5px solid rgba(242,101,34,.6);box-shadow:0 30px 70px -30px #000,0 0 50px rgba(242,101,34,.25);background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;display:grid;place-items:center;padding-top:9%;border:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));cursor:pointer}
+.play span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#f26522;color:#fff;font-size:32px;padding-left:6px;box-shadow:0 0 0 10px rgba(242,101,34,.25),0 16px 40px rgba(0,0,0,.6)}
+.play.off{display:none}
+.cta{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.cta p{margin:0;color:#a8a8b0;max-width:420px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:#f26522;color:#0a0a0b;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px rgba(242,101,34,.8)}
+.btn.ghost{background:transparent;color:#f5f2ee;border:1.5px solid #3a3a40;box-shadow:none;padding:11px 22px;font-weight:600}
+.cta.pulse .btn:first-of-type{animation:pl 1.4s ease-out 3}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(242,101,34,.7)}100%{box-shadow:0 0 0 18px rgba(242,101,34,0)}}
+</style>
+</head>
+<body>
+<div class="top"><img src="media/logos/srh-logo-sm.webp" alt=""><div><b>Anudeep Gupta</b><small>Hyderabad · 92 seconds</small></div></div>
+<div class="vid">
+  <video id="v" src="media/video/video-cv.mp4?v=8" poster="media/video/video-cv-poster.jpg?v=9" preload="metadata" playsinline aria-label="Anudeep Gupta's video CV, 92 seconds"></video>
+  <button class="play" id="p" type="button" aria-label="Play the video"><span>▶</span></button>
+</div>
+<div class="cta" id="cta">
+  <p>Watched 4th. Valued 5th. The research, the fan survey and the full plan are one click away.</p>
+  <a class="btn" href="/srh/?from=video">See the full plan →</a>
+  <a class="btn ghost" href="https://calendar.app.google/GHTx8vktZ8kw6CNe8" target="_blank" rel="noopener">Book a 15-min call</a>
+</div>
+<script>
+(function(){var v=document.getElementById('v'),p=document.getElementById('p'),c=document.getElementById('cta');
+function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true});}catch(_){}}
+p.addEventListener('click',function(){p.classList.add('off');v.controls=true;v.play().catch(function(){});ev('video-page-play');});
+v.addEventListener('ended',function(){c.classList.add('pulse');ev('video-page-ended');c.scrollIntoView({behavior:'smooth',block:'center'});});
+})();
+</script>
+</body>
+</html>
