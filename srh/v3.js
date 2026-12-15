@@ -377,12 +377,12 @@
 
   /* ============================ case dialog ============================ */
   /* projects that used to open their own page now open in the same pop-up */
-  var CASE_PDF = { 'one-orange-army': ['media/docs/one-orange-army.pdf?v=18', 'Open the one-page plan (PDF)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
+  var CASE_PDF = { 'one-orange-army': ['case.html?p=one-orange-army', 'Read the full plan (PIN)'], 'nivia-india-jersey': ['media/docs/nivia-gtm.pdf', 'Open the deck'], 'gostops-off-season': ['media/docs/gostops-gtm.pdf', 'Open the deck'] };
   var portfolioP = null;
   /* photo strips for project pop-ups (NIVIA presentation day photos added 11 Dec) */
   var PAGE_PHOTOS = { 'nivia-india-jersey': ['stage', 'problem', 'product', 'fans', 'pitch', 'kits'].map(function (n) { return 'media/projects/nivia-india-jersey/odc/' + n + '.webp'; }) };
   function openPage(slug, back) {
-    portfolioP = portfolioP || fetch('content/portfolio.json?v=1796755013').then(function (r) { return r.json(); });
+    portfolioP = portfolioP || fetch('content/portfolio.json?v=1797180001').then(function (r) { return r.json(); });
     portfolioP.then(function (d) {
       var p = (d.projects || []).filter(function (x) { return x.slug === slug; })[0], pg = (d.project_pages || {})[slug] || {};
       if (!p) return;
@@ -420,7 +420,7 @@
     dlg.classList.add(m.hidden ? 'solo' : (c.video || c.imgs || c.decks || c.group || c.certs || c.wideImg) ? 'wide' : 'split');
     var bk = $('#case-back'); bk.hidden = !c.back; bk.onclick = c.back ? function () { openCase(c.back); } : null;
     $('#case-kitnav').hidden = !c.kit;
-    var a = $('#case-link'); if (c.link) { a.href = c.link; a.textContent = c.linkText || 'Open the deck'; a.hidden = false; } else a.hidden = true;
+    var a = $('#case-link'); if (c.link) { a.href = c.link; a.textContent = c.linkText || 'Open the deck'; a.hidden = false; } else a.hidden = true; var a2 = $('#case-link2'); if (a2) { if (c.link2) { a2.href = c.link2; a2.textContent = c.link2Text || 'Download'; a2.hidden = false; } else a2.hidden = true; }
     if (lenis) lenis.stop();
     if (!dlg.open) { dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }
     dlg.scrollTop = 0; var dc = dlg.querySelector('.case-body, .case-in'); if (dc) dc.scrollTop = 0;
@@ -743,7 +743,8 @@
     { row: 2, obj: 'ashta', left: 54.5, bottom: 13, w: 10.5, label: 'Ashta Chamma', cat: 'ai', kicker: 'Built with AI tools · browser game', title: 'Ashta Chamma.', text: 'The ancient Indian board game, a lot like Ludo, rebuilt so anyone can play it in the browser.', nums: [['Online', 'the board game, playable in the browser']], role: 'I built the game end to end.', link: 'https://ashta-chamma.lovable.app', linkText: 'Play Ashta Chamma' },
     { row: 2, obj: 'binders', left: 71, bottom: 13, w: 23, label: 'Decoding Business Models', cat: 'strategy', kicker: 'Strategy · Masters’ Union coursework', title: 'Six businesses. All graded A.', text: 'Decoding Business Models: six businesses my teams designed and pitched, one per business model. Tap a deck to open it.', decks: true },
     { obj: 'beyond', stack: true, label: 'Beyond sports', cat: 'strategy', kicker: 'Strategy · non-sports brands', title: 'Beyond sports.', text: 'Strategy for two brands outside sport: filling a hostel chain’s empty beds in the off-season, and scoring how furniture brands treat their shoppers. Tap one to open it.', group: ['goSTOPS', 'Pepperfry'] },
-    { obj: 'sslpass', label: 'SSL', cat: 'events', kicker: 'Internship · School Sports League · now', title: 'Interning at the School Sports League.', text: 'I’m currently interning at the School Sports League (SSL’27), an inter-school sports league hosted by Masters’ Union. The league is played in January 2027; I’ll add what we delivered once it’s done.', nums: [['Now', 'interning'], ['Jan 2027', 'SSL’27 is played']] },
+    { obj: 'clipboard', label: 'SRH teardown', cat: 'strategy', title: 'SRH sponsorship and merch teardown.', kicker: 'Commercial analysis · Sunrisers Hyderabad · Dec 2026', text: 'Who is on the SRH jersey, roughly what each spot is worth next to CSK, and why fans buy copies instead of official kit. Three ways to size SRH’s sponsorship give ₹75–98 Cr a year against about ₹150 Cr each for MI, CSK and RCB. The gap is the price per spot, not empty spots: the expensive kit is held by industrial brands, and consumer brands sit in the ₹1–3 Cr partner tier. Merch is small money even at CSK (0.3% of revenue), so the real value of an official purchase is a fan SRH can count and offer to sponsors. Anchored on official filings: Sun TV’s cricket income (Prowess) and CSK’s group accounts (Tracxn).', nums: [['₹75–98 Cr', 'SRH sponsorship a year, three estimates'], ['~₹65 Cr', 'a year: central gap to the top three'], ['0.3%', 'of CSK revenue is merch']], role: 'My role: solo. Research, the Excel model (inputs, rate card, triangulation, sensitivity, merch check, official filings) and the two-page write-up. Every estimate is labelled.', imgs: ['media/projects/srh-sponsorship-teardown/sponsorship.webp?v=1797180001', 'media/projects/srh-sponsorship-teardown/merch.webp?v=1797180001'], link: 'media/docs/srh-sponsorship-teardown.pdf?v=1797180001', linkText: 'Open the 2-page analysis (PDF)', link2: 'media/docs/srh-sponsorship-model.xlsx?v=1797180001', link2Text: 'Download the Excel model' },
+    { obj: 'sslpass', label: 'SSL', cat: 'events', kicker: 'Internship · School Sports League · now', title: 'Interning at the School Sports League.', text: 'I’m currently interning at the School Sports League (SSL’27), an inter-school sports league hosted by Masters’ Union, working on sponsorships. one8 has come on board after our title-partnership pitch; the pitch quoted ₹1–2 Cr plus in-kind support (the final deal value isn’t public). The league is played in January 2027.', nums: [['one8', 'on board as a partner'], ['₹1–2 Cr', 'what our pitch quoted, plus in-kind'], ['Jan 2027', 'SSL’27 is played']] },
     { obj: 'idcard', label: 'Examate', cat: 'strategy', kicker: 'Internship · Examate, Hyderabad · May–Jul 2021', title: 'Business development intern.', text: 'I ran 2 social media campaigns for Examate’s CAT and JEE courses and converted 10 students from 70+ qualified leads. I also recruited 5 interns through screening and phone interviews.', nums: [['70+', 'qualified leads'], ['10', 'students enrolled'], ['+20%', 'team size, 5 interns hired']], role: 'My role: Business Development Intern.', img: 'media/projects/internships/examate-cert.webp' },
     { obj: 'idcard', label: 'Unschool', cat: 'strategy', kicker: 'Internship · Unschool (online) · Dec 2020', title: 'Social media marketing intern.', text: 'A two-week online internship in the Unschool Community Program. I drove ₹45K+ in course sales from 40+ conversions and earned a Certificate of Excellence.', nums: [['₹45K+', 'in course sales'], ['40+', 'conversions']], role: 'My role: Social Media Marketing Intern.', img: 'media/projects/internships/unschool-cert.webp' },
     { obj: 'idcard', label: 'IMUN', cat: 'strategy', kicker: 'Internship · International Model United Nations · 2021', title: 'Campus ambassador.', text: 'As an IMUN Campus Ambassador, I created digital content for its sustainability campaigns on the UN Sustainable Development Goals, and promoted IMUN’s online conferences.', nums: [], role: 'My role: Campus Ambassador Intern.' },
@@ -755,7 +756,7 @@
   var rlist = $('#room-list'), tvVid = null;
   // each group is one cupboard; each inner array is one shelf (rack) of items
   var WALLS = {
-    L: [['Work', [['Consulting', 'SSL'], ['Internships']]], ['Strategy & research', [['Astralis', 'NIVIA launch', 'one8'], ['Beyond sports']]]],
+    L: [['Work', [['Consulting', 'SSL'], ['Internships']]], ['Strategy & research', [['Astralis', 'NIVIA launch', 'one8'], ['SRH teardown', 'Beyond sports']]]],
     B: [['The player', [['Badminton', 'Esports'], ['Kung Fu', 'NCC']]], ['', ['IPL auction draft', 'About me']], ['Fans & events', [['One Orange Army'], ['HYROX Delhi', 'TITANS IBS']]]],
     R: [['Learning', [['Decoding Business Models'], ['Certifications']]], ['Built by me', [['Entrepreneurship'], ['Apps I built']]]]
   };
