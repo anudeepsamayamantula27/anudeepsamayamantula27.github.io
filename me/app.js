@@ -497,7 +497,7 @@
       text: 'In-game leader and event coordinator at TITANS IBS, the esports club at ICFAI Business School. A community is built one match night at a time.',
       nums: [['10+', 'tournaments for 250+ players'], ['1st', 'place, Valorant tournament']] },
     { img: '/srh/media/kit/kit-5-riser.webp', tag: 'Kit 05 · The Riser', num: '05', title: 'Orange Army since I was a kid.',
-      text: 'That’s me at Uppal about 12 years ago, Sunrisers headband on. Hyderabad ka ladka, SS Rajamouli films on repeat, and the Sunrisers are still the team I’d most love to work for.',
+      text: 'That’s me at Uppal about 12 years ago, Sunrisers headband on. Hyderabad ka ladka, SS Rajamouli films on repeat, and cricket has been the plan ever since.',
       nums: [['12 yrs', 'in the Orange Army'], ['SS Rajamouli', 'favourite director']] }
   ];
   var krow = $('#kits-row'), kitAt = -1;
@@ -707,7 +707,7 @@
   })();
   var ROOM = [
     { obj: 'hanging', left: 5, top: 2.2, w: 11, label: 'About me', cat: 'personal', kicker: 'About', title: 'Anudeep Gupta.',
-      text: 'Hyderabad ka ladka and founding-cohort student of Sports Management & Gaming at Masters’ Union. I speak English, Telugu and Hindi, with some Tamil. Off the field: SS Rajamouli films on repeat. Dream company: the Sunrisers.', nums: [['1 of 8', 'SMG Club core committee'], ['4', 'languages']], role: 'Open to commercial analyst roles in sponsorship, merchandise and fan revenue.', link: '/me/docs/resume-analyst.pdf?v=2', linkText: 'Open my resume', img: '/srh/media/photos/about-mic.webp?v=2' },
+      text: 'Hyderabad ka ladka and founding-cohort student of Sports Management & Gaming at Masters’ Union. I speak English, Telugu and Hindi, with some Tamil. Off the field: SS Rajamouli films on repeat.', nums: [['1 of 8', 'SMG Club core committee'], ['4', 'languages']], role: 'Open to commercial analyst roles in sponsorship, merchandise and fan revenue.', link: '/me/docs/resume-analyst.pdf?v=2', linkText: 'Open my resume', img: '/srh/media/photos/about-mic.webp?v=2' },
     { obj: 'flag', left: 21, top: 4.5, w: 9, label: 'One Orange Army', cat: 'strategy', title: 'One Orange Army, three seasons', page: 'one-orange-army' },
     { obj: 'tv', left: 38, top: 2.2, w: 24, label: 'IPL auction draft', cat: 'events', kicker: 'Events · SMG Club', title: 'An auction students asked to repeat.', text: 'An IPL auction for the Masters’ Union SMG Club. Ten student teams planned their budgets around live bidding and surprise wildcards, like a star player ruled out injured mid-auction. It ran on time and within its ₹5K budget. Masters’ Union’s Student Union President rated it the best event across the 13 student clubs, and students asked us to run another.', nums: [['Top', 'event of MU’s 13 clubs, per the Student Union President'], ['Repeat', 'event requested by students'], ['60', 'students, 10 teams']], role: 'My role: ran it end to end.', video: '/srh/media/video/auction.mp4?v=2', poster: '/srh/media/photos/auction-draft.webp' },
     { obj: 'board', left: 69, top: 6, w: 14, label: 'Astralis', cat: 'strategy', kicker: 'Esports strategy · Masters’ Union, Term 1', title: 'Rebuilding an esports empire.',
@@ -1044,7 +1044,7 @@
     { k: ['favourite cricketer', 'favorite cricketer', 'dhoni', 'msd', 'idol', 'role model', 'inspire', 'inspiration'], a: 'My favourite cricketer is MS Dhoni. I admire his captaincy: calm under pressure, clear-headed in tight finishes, and focused on the team’s plan over the moment.' },
     { k: ['director', 'rajamouli', 'movie', 'movies', 'film', 'cinema'], a: 'My all-time favourite director is SS Rajamouli. I admire his perfectionism (they call him Jakkanna, the sculptor who keeps carving until it’s right) and his advice to work only on what you have passion for. I work the same way.' },
     { k: ['hobby', 'hobbies', 'free time', 'fun'], a: 'Badminton, competitive gaming (Valorant), building small apps, and IPL nights in the stands.' },
-    { w: 0.3, k: ['who are you', 'about you', 'about anudeep', 'tell me about', 'introduce', 'yourself', 'who is'], a: 'I’m Anudeep Gupta, from Hyderabad: nearly 3 years in research consulting at TBRC, now in Masters’ Union’s Sports Management & Gaming programme, and a Hyderabad ka ladka. I’m looking for commercial analyst roles in sports business: sponsorship, merchandise and fan revenue. Dream company: the Sunrisers.' },
+    { w: 0.3, k: ['who are you', 'about you', 'about anudeep', 'tell me about', 'introduce', 'yourself', 'who is'], a: 'I’m Anudeep Gupta, from Hyderabad: nearly 3 years in research consulting at TBRC, now in Masters’ Union’s Sports Management & Gaming programme, and a Hyderabad ka ladka. I’m looking for commercial analyst roles in sports business: sponsorship, merchandise and fan revenue.' },
     { w: 0.4, k: ['hi ', 'hello', 'hey ', 'namaste'], a: 'Hi! Ask me anything about my studies, work, projects or sports.' },
     { w: 0.4, k: ['thank', 'great ', 'cool ', 'nice '], a: 'Thank you! If you’d like to talk, pick a slot in my calendar.', href: BOOK, link: 'Book a 15-min call' }
   ];
