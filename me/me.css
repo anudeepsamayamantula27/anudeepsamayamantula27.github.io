@@ -1,7 +1,7 @@
 /* General portfolio (15 Dec): built on the SRH site's design (/srh/v3.css), with an analyst theme and no team crests. */
 
 /* monogram in place of the crest */
-.ag-mark{display:grid;place-items:center;font:400 21px/1 var(--disp);letter-spacing:.02em;color:#0a0a0b;background:var(--or);border-radius:50%;box-shadow:0 0 0 3px rgba(242,101,34,.25),0 0 24px rgba(242,101,34,.55)}
+.ag-mark{display:grid;place-items:center;font:400 21px/1 var(--disp);letter-spacing:.02em;color:#060910;background:var(--or);border-radius:50%;box-shadow:0 0 0 3px rgba(45,186,242,.25),0 0 24px rgba(45,186,242,.55)}
 .hd-mark.ag-mark{width:46px;height:46px}
 @media (max-width:760px){.hd-mark.ag-mark{width:40px;height:40px;font-size:18px}}
 .ft-ag{width:64px;height:64px;font-size:28px;margin-bottom:12px}
@@ -9,21 +9,21 @@
 /* hero: the big outline words are longer than "Orange Army" */
 .hero-word{font-size:clamp(84px,13.2vw,240px)}
 @media (max-width:1020px){.hero-word{font-size:19vw}}
-.hero .hero-me{filter:drop-shadow(0 0 40px rgba(242,101,34,.4)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.hero .hero-me{filter:drop-shadow(0 0 40px rgba(45,186,242,.4)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
 
 /* analyst grid behind the whole page */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(242,101,34,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(242,101,34,.045) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(45,186,242,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(45,186,242,.045) 1px,transparent 1px);
   background-size:56px 56px;mask-image:radial-gradient(120% 90% at 50% 40%,#000 40%,transparent 100%);-webkit-mask-image:radial-gradient(120% 90% at 50% 40%,#000 40%,transparent 100%)}
 
 /* floating numbers and a sparkline behind a few sections */
 .has-dfx{position:relative;isolation:isolate}
 .datafx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-.datafx span{position:absolute;font-family:var(--mono);font-weight:700;letter-spacing:.06em;color:rgba(242,101,34,.16);white-space:nowrap;animation:dfxFloat 22s linear infinite;will-change:transform}
-.datafx span:nth-child(3n){color:rgba(255,176,0,.13)}
+.datafx span{position:absolute;font-family:var(--mono);font-weight:700;letter-spacing:.06em;color:rgba(45,186,242,.16);white-space:nowrap;animation:dfxFloat 22s linear infinite;will-change:transform}
+.datafx span:nth-child(3n){color:rgba(15,240,195,.13)}
 .datafx span:nth-child(4n){color:rgba(255,255,255,.07)}
 .datafx .spark{position:absolute;left:0;right:0;bottom:6%;width:100%;height:90px;opacity:.5}
-.datafx .spark path{fill:none;stroke:rgba(242,101,34,.22);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:900;stroke-dashoffset:900;animation:dfxDraw 9s ease-in-out infinite alternate}
+.datafx .spark path{fill:none;stroke:rgba(45,186,242,.22);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:900;stroke-dashoffset:900;animation:dfxDraw 9s ease-in-out infinite alternate}
 @keyframes dfxFloat{0%{transform:translateY(40px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
 @keyframes dfxDraw{to{stroke-dashoffset:0}}
 .anim-off .datafx span,.anim-off .datafx .spark path{animation-play-state:paused}
@@ -31,9 +31,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 /* 60-second section: a portrait instead of the SRH video, with a small live readout */
 .tldr-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-.tldr-photo .dash{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(10,10,11,.78);border:1px solid rgba(242,101,34,.45);font-size:10px;letter-spacing:.08em;color:#c9c9cf;backdrop-filter:blur(6px)}
+.tldr-photo .dash{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(6,9,16,.78);border:1px solid rgba(45,186,242,.45);font-size:10px;letter-spacing:.08em;color:#c9cccf;backdrop-filter:blur(6px)}
 .tldr-photo .dash span{display:flex;flex-direction:column;gap:2px}
-.tldr-photo .dash b{font:400 22px/1 var(--disp);letter-spacing:.01em;color:var(--fire,#f26522)}
+.tldr-photo .dash b{font:400 22px/1 var(--disp);letter-spacing:.01em;color:var(--fire,#2dbaf2)}
 
 /* chat avatar is a photo now, not a crest */
 .bot-btn img,.bot-av img{border-radius:50%;object-fit:cover}
+
+/* x-ray scan (15 Dec): a slow cyan scan line sweeps the hero */
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;z-index:1;background:linear-gradient(180deg,transparent,rgba(45,186,242,.09) 45%,rgba(160,230,255,.16) 50%,rgba(45,186,242,.09) 55%,transparent);transform:translateY(-140px);animation:xscan 7s linear infinite;will-change:transform}
+@keyframes xscan{to{transform:translateY(105vh)}}
+@media (prefers-reduced-motion:reduce){.hero::after{display:none}}

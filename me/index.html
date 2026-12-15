@@ -19,12 +19,12 @@
 <link rel="icon" href="/srh/media/logos/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/srh/media/logos/favicon-32.png">
 <link rel="apple-touch-icon" href="/srh/media/logos/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#060910">
 <link rel="preload" href="/srh/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/me/img/hero-a.webp?v=1" as="image">
 <link rel="stylesheet" href="/srh/fonts/fonts.css">
-<link rel="stylesheet" href="/srh/v3.css?v=1797160730">
-<link rel="stylesheet" href="/me/me.css?v=1">
+<link rel="stylesheet" href="/me/theme.css?v=1">
+<link rel="stylesheet" href="/me/me.css?v=2">
 <noscript><style>.hero-copy>*,.hero-me,.hero-heat,.hero-word,.hero-shards,[data-reveal],.bids li{opacity:1!important;transform:none!important}</style></noscript>
 <script>window.goatcounter={path:function(p){return p.replace(/([?&])v=\d+&?/,'$1').replace(/[?&]$/,'');}};
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -37,9 +37,9 @@ if(/resume\.pdf/.test(h))n='click_resume';else if(/\.pdf/.test(h)){n='click_pdf'
 if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a-z0-9]/gi,'_'):n,x);},true);</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-38V4FHM68M"></script>
 <script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<style>#cookie-note{position:fixed;left:16px;bottom:16px;z-index:150;max-width:440px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap;padding:10px 12px 10px 16px;border-radius:14px;background:#18181b;border:1px solid #2a2a2e;color:#a8a8b0;font:500 13px/1.45 system-ui,sans-serif;box-shadow:0 14px 34px -10px rgba(0,0,0,.7)}
+<style>#cookie-note{position:fixed;left:16px;bottom:16px;z-index:150;max-width:440px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap;padding:10px 12px 10px 16px;border-radius:14px;background:#0e1526;border:1px solid #262a32;color:#a0a8b8;font:500 13px/1.45 system-ui,sans-serif;box-shadow:0 14px 34px -10px rgba(0,0,0,.7)}
 #cookie-note p{margin:0;flex:1 1 auto;white-space:nowrap}#cookie-note button{border:0;border-radius:999px;padding:7px 14px;font:700 12px system-ui,sans-serif;cursor:pointer}
-#cookie-note .ok{background:#f26522;color:#0a0a0b}#cookie-note .no{background:transparent;color:#a8a8b0;border:1px solid #2a2a2e}
+#cookie-note .ok{background:#2dbaf2;color:#060910}#cookie-note .no{background:transparent;color:#a0a8b8;border:1px solid #262a32}
 @media(max-width:600px){#cookie-note{left:12px;right:88px;max-width:none;bottom:12px;flex-wrap:wrap}#cookie-note p{white-space:normal;flex-basis:100%}}</style>
 </head>
 <body class="intro">
@@ -344,9 +344,9 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
 <script src="/srh/vendor/gsap.min.js"></script>
 <script src="/srh/vendor/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="/me/ball.js?v=1"></script>
+<script type="module" src="/me/ball.js?v=2"></script>
 <script>/* flat fallback only if the ball script never ran at all (e.g. module blocked); a slow three.js download flattens itself in ball.js */setTimeout(function(){if(!window.__tball&&!window.__tballBoot){var t=document.getElementById('tball');if(t)t.classList.add('tb-flat');}},12000);</script>
-<script src="/me/app.js?v=2"></script>
+<script src="/me/app.js?v=3"></script>
 <script>(function(){var c=null;try{c=localStorage.getItem('ga_consent');}catch(_){}if(c)return;
 var d=document.createElement('div');d.id='cookie-note';d.setAttribute('role','region');d.setAttribute('aria-label','Analytics notice');
 d.innerHTML='<p>This site uses Google Analytics.</p><button class="ok" type="button">OK</button><button class="no" type="button">No thanks</button>';

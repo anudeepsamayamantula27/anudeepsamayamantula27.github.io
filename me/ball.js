@@ -50,10 +50,10 @@ if (sec && cv) {
     await idle();
     S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture;
     const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, .7, 9); cam.lookAt(0, -.1, 0);
-    const key = new THREE.DirectionalLight(0xfff1e0, 2.3); key.position.set(3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    const key = new THREE.DirectionalLight(0xeaeff5, 2.3); key.position.set(3, 6, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
     const sc = key.shadow.camera; sc.left = sc.bottom = -5; sc.right = sc.top = 5; S.add(key);
-    const rim = new THREE.DirectionalLight(0xff7a2a, 3.2); rim.position.set(-5, 2.5, -4); S.add(rim);
-    const rim2 = new THREE.DirectionalLight(0xffb000, 1.2); rim2.position.set(5, -1, -3); S.add(rim2);
+    const rim = new THREE.DirectionalLight(0x42c1f3, 3.2); rim.position.set(-5, 2.5, -4); S.add(rim);
+    const rim2 = new THREE.DirectionalLight(0x0ff0c3, 1.2); rim2.position.set(5, -1, -3); S.add(rim2);
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.ShadowMaterial({ opacity: .35 }));
     fl.rotation.x = -Math.PI / 2; fl.position.y = -1.35; fl.receiveShadow = true; S.add(fl);
 
@@ -64,33 +64,33 @@ if (sec && cv) {
     const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 512;
     const drawLeather = crest => {
       const g = lc.getContext('2d'), w = lc.width, h = lc.height;
-      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ff7a2e'); gr.addColorStop(1, '#e2531a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#46c2f3'); gr.addColorStop(1, '#21aee5'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '90,20,0' : '255,200,150'},${Math.random() * .08})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
       if (crest) { const ch = 176, cw = ch * crest.width / crest.height * 2; g.globalAlpha = .96; g.drawImage(crest, w * .5 - cw / 2, h * .5 - ch / 2 - 22, cw, ch); g.globalAlpha = 1; }
-      g.save(); g.translate(w * .5, h * .5 + 96); g.scale(2, 1); g.fillStyle = 'rgba(255,205,80,.95)'; g.textAlign = 'center';
+      g.save(); g.translate(w * .5, h * .5 + 96); g.scale(2, 1); g.fillStyle = 'rgba(90,244,214,.95)'; g.textAlign = 'center';
       g.font = '700 15px Anton, Impact, sans-serif'; g.fillText('ANUDEEP GUPTA · ANALYST', 0, 0); g.restore();
     };
     drawLeather(null);
     const leatherT = new THREE.CanvasTexture(lc); leatherT.colorSpace = THREE.SRGBColorSpace; leatherT.anisotropy = 8;
     const crestImg = document.createElement('canvas'); crestImg.width = 240; crestImg.height = 240; { const q = crestImg.getContext('2d'); q.strokeStyle = 'rgba(255,255,255,.95)'; q.lineWidth = 9; q.beginPath(); q.arc(120, 120, 104, 0, Math.PI * 2); q.stroke(); q.fillStyle = 'rgba(255,255,255,.96)'; q.font = '400 120px Anton, Impact, sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('AG', 120, 128); } const drawCrest = () => { drawLeather(crestImg); leatherT.needsUpdate = true; }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCrest); else drawCrest();
-    const yarnT = tex(512, 512, (g, w, h) => { g.fillStyle = '#efe6d6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${150 + Math.random() * 60 | 0},${120 + Math.random() * 50 | 0},${90 + Math.random() * 40 | 0},.6)`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h, a = (Math.random() - .5) * .8; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * 60, w * .7, y - a * 60, w, y + a * 30); g.stroke(); } });
-    const corkT = tex(256, 256, (g, w, h) => { g.fillStyle = '#9a5a2e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,30,10' : '200,140,90'},${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4, 0, Math.PI * 2); g.fill(); } });
+    const yarnT = tex(512, 512, (g, w, h) => { g.fillStyle = '#d9e2ec'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${150 + Math.random() * 60 | 0},${120 + Math.random() * 50 | 0},${90 + Math.random() * 40 | 0},.6)`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h, a = (Math.random() - .5) * .8; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * 60, w * .7, y - a * 60, w, y + a * 30); g.stroke(); } });
+    const corkT = tex(256, 256, (g, w, h) => { g.fillStyle = '#3080a0'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '60,30,10' : '200,140,90'},${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4, 0, Math.PI * 2); g.fill(); } });
 
     const leatherM = new THREE.MeshPhysicalMaterial({ map: leatherT, roughness: .34, clearcoat: .9, clearcoatRoughness: .25, side: THREE.FrontSide });
     /* plain leather inside, so an opened half never shows the crest backwards */
-    const innerM = new THREE.MeshStandardMaterial({ color: 0xc9541c, roughness: .8, side: THREE.BackSide });
+    const innerM = new THREE.MeshStandardMaterial({ color: 0x1d9ed1, roughness: .8, side: THREE.BackSide });
     await idle();
     const ball = new THREE.Group(); S.add(ball);
     const r = 1;
     const shell = (a) => { const geo = new THREE.SphereGeometry(r, 64, 32, a, Math.PI), g = new THREE.Group(); g.add(new THREE.Mesh(geo, leatherM), new THREE.Mesh(geo, innerM)); return g; };
     const halfL = shell(0), halfR = shell(Math.PI);
-    const seam = new THREE.Group(), stitchM = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: .55 });
-    seam.add(new THREE.Mesh(new THREE.TorusGeometry(r * 1.003, .024, 10, 120), new THREE.MeshStandardMaterial({ color: 0x1a0a05, roughness: .5 })));
+    const seam = new THREE.Group(), stitchM = new THREE.MeshStandardMaterial({ color: 0xe5ecf3, roughness: .55 });
+    seam.add(new THREE.Mesh(new THREE.TorusGeometry(r * 1.003, .024, 10, 120), new THREE.MeshStandardMaterial({ color: 0x040b1c, roughness: .5 })));
     for (const off of [-.055, .055]) for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, st = new THREE.Mesh(new THREE.BoxGeometry(.015, .046, .013), stitchM); st.position.set(Math.cos(a) * r * 1.012, Math.sin(a) * r * 1.012, off); st.rotation.z = a + (off > 0 ? .5 : -.5); seam.add(st); }
     /* the seam sits where the two halves join, so it never runs across the crest */
     seam.rotation.y = 0;
     const yarn = new THREE.Mesh(new THREE.SphereGeometry(r * .8, 64, 32), new THREE.MeshStandardMaterial({ map: yarnT, roughness: .9 }));
-    const core = new THREE.Mesh(new THREE.SphereGeometry(r * .42, 48, 24), new THREE.MeshStandardMaterial({ map: corkT, roughness: .85, emissive: 0xf26522, emissiveIntensity: 0 }));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(r * .42, 48, 24), new THREE.MeshStandardMaterial({ map: corkT, roughness: .85, emissive: 0x2dbaf2, emissiveIntensity: 0 }));
     [halfL, halfR, seam, yarn, core].forEach(m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ball.add(m); });
 
     await idle();
