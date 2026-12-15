@@ -1683,3 +1683,21 @@ dialog.case #case-link2{margin-top:10px}
 .tslide .ts-more{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
 .ts-link{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--fire,#f26522);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
 .ts-link:hover{color:#fff}
+
+/* bridge: thesis -> sponsorship & merch numbers */
+.bridge{margin:56px 0 8px}
+.bridge-head h3{font:400 clamp(30px,4.2vw,52px)/.98 var(--disp);text-transform:uppercase;margin:6px 0 12px}
+.bridge-head .lede{max-width:760px;color:var(--mut);margin:0 0 22px}
+.bridge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.br-card{display:flex;flex-direction:column;gap:10px;padding:22px 22px 18px;border:1px solid var(--line);border-top:3px solid var(--fire,#f26522);border-radius:16px;background:var(--card)}
+.br-tag{margin:0;color:var(--fire,#f26522);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.br-card p{margin:0;font-size:15px;line-height:1.5}
+.br-card p b:first-child{display:block;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.br-plan b:first-child{color:var(--fire,#f26522)!important}
+.br-num{margin-top:auto!important;padding-top:12px;border-top:1px solid var(--line)}
+.br-num b{display:block!important;font:400 30px/1 var(--disp)!important;letter-spacing:0!important;text-transform:uppercase;color:var(--tx)!important;margin-bottom:4px!important}
+.br-num span{color:var(--mut);font-size:13.5px}
+.br-test{font-size:12px!important;color:var(--mut)}
+.bridge-foot{margin:18px 0 0;font-size:14px;color:var(--mut)}
+.bridge-foot .ts-link{margin-right:8px}
+@media (max-width:900px){.bridge-grid{grid-template-columns:1fr}}
