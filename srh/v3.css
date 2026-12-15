@@ -1666,3 +1666,11 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.fit3[data-reveal],.fit3[data-reveal].in{transform:none}}
 .fit3:nth-child(2) .fit-ic,.fit3:nth-child(3) .fit-ic{animation-delay:0s}
 .vcv-play{padding-top:9%}.vcv-play span{width:80px;height:80px;font-size:30px}
+
+/* walkthrough chapter: always outlined orange, pulses on the Solution slide until visited */
+.ts-chaps button.ts-wt{border-color:var(--or);color:var(--or)}
+.ts-chaps button.ts-wt.on{background:var(--or);color:#140a05}
+.ts-chaps button.ts-wt.nudge{animation:wtpulse 1.4s ease-in-out infinite}
+@keyframes wtpulse{0%,100%{box-shadow:0 0 0 0 rgba(242,101,34,.65)}60%{box-shadow:0 0 0 9px rgba(242,101,34,0)}}
+@media (prefers-reduced-motion:reduce){.ts-chaps button.ts-wt.nudge{animation:none;background:var(--or);color:#140a05}}
+@media (max-width:760px){.ts-bar .ts-chaps{flex-wrap:wrap;row-gap:6px}}

@@ -601,7 +601,8 @@
       di.forEach(function (d, i) { d.classList.toggle('on', i <= cur); });
       cnt.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
-      var c = cur < 2 ? 0 : cur < 3 ? 1 : cur < 6 ? 2 : 3; chaps.forEach(function (b, i) { b.classList.toggle('on', i === c); });
+      var c = cur < 2 ? 0 : cur < 3 ? 1 : cur < 6 ? 2 : cur < 7 ? 3 : 4; chaps.forEach(function (b, i) { b.classList.toggle('on', i === c); });
+      var wt = $('.ts-chaps .ts-wt'); if (wt) { if (cur === 7) wt.classList.add('seen'); wt.classList.toggle('nudge', cur === 6 && !wt.classList.contains('seen')); }
       if (cur === 6 && !userPicked) { var pb = document.querySelector('.seg [data-year="plan"]'); if (pb) pb.classList.add('nudge'); }
     }
     // page flip: forward turns the current page away to reveal the next; back turns the earlier page in on top
