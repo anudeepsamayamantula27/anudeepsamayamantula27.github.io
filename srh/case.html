@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="v3.css?v=1797160724">
+<link rel="stylesheet" href="v3.css?v=1797210001">
 <style>
 .c-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:120px var(--pad) 60px;overflow:hidden;isolation:isolate}
 .c-hero-img{position:absolute;inset:0;z-index:-2}
@@ -228,6 +228,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   <section class="sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">Big calls</p><h2>Decisions and <span class="fire">why</span></h2></header><div class="decs" id="c-decs"></div></section>
   <section class="sec" id="c-pilot-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">The test</p><h2>4 Nights. <span class="fire">Then go or stop.</span></h2></header><table class="pilot-t" id="c-pilot"></table><div class="charts" id="ch-pilot" style="grid-template-columns:1fr"></div></section>
   <section class="sec" id="c-up-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">What it could be worth</p><h2>The <span class="fire">upside</span></h2></header><div class="upside" data-reveal><b id="c-up-v"></b><p id="c-up-t"></p><div id="ch-upside" style="margin-top:18px"></div><p>The 4 Nights are step one. If they work, the Passport becomes a paid One Orange Army membership across all three Sunrisers teams.</p></div></section>
+  <section class="sec" id="c-money-sec" style="padding-top:0" hidden><div id="c-money"></div></section>
   <section class="sec" id="c-risk-sec" style="padding-top:0" hidden><header class="sec-head"><p class="eyebrow">Honest limits</p><h2>What could <span class="fire">go wrong</span></h2></header><ul class="risks" id="c-risks"></ul></section>
   <section class="sec" id="c-pages-sec" style="padding-top:0"><header class="sec-head"><p class="eyebrow">From the deck</p><h2>The <span class="fire">work</span></h2></header><div class="pages" id="c-pages"></div></section>
   <section class="sec" style="padding-top:0">
@@ -257,7 +258,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   /* ---- PIN lock for the One Orange Army plan (content is AES-GCM encrypted; key from PIN via PBKDF2) ---- */
   function gev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true});}catch(_){}}
   var b64=function(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
-  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797200001').then(function(r){return r.json();});}
+  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797210001').then(function(r){return r.json();});}
   function deriveKey(pin,L){var te=new TextEncoder();return crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.salt),iterations:L.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);});}
   function pinGate(){
     return new Promise(function(res){
@@ -278,7 +279,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   }
   function openLockedPdf(btn){
     var t=btn.textContent;btn.textContent='Opening…';
-    fetch('media/docs/ooa.pdf.lock?v=1797200001').then(function(r){return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},window.__ooaKey,u.slice(12));})
+    fetch('media/docs/ooa.pdf.lock?v=1797210001').then(function(r){return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},window.__ooaKey,u.slice(12));})
     .then(function(buf){var url=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));var a=document.createElement('a');a.href=url;a.download='One Orange Army - Anudeep Gupta.pdf';document.body.appendChild(a);a.click();a.remove();btn.textContent=t;gev('pin-pdf');})
     .catch(function(){btn.textContent=t;});
   }
@@ -300,6 +301,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
     $('c-kicker').textContent=p.org+' · '+p.year;
     $('c-title').textContent=p.title;
     if(pg._summary)p.summary=pg._summary;
+    if(pg._bridge){$('c-money').innerHTML=pg._bridge;$('c-money-sec').hidden=false;}
     $('c-sum').innerHTML=hl(p.summary);
     $('c-meta').innerHTML=[['My role',pg.my_role||p.role],['Team',p.team],['When',pg.dates||p.duration]].filter(function(m){return m[1];}).map(function(m){return '<span><b>'+esc(m[0])+':</b> '+esc(m[1])+'</span>';}).join('');
     $('c-res').innerHTML=(pg.results||[]).map(function(r){return '<div data-reveal><b>'+esc(r.value)+'</b><strong>'+esc(r.metric)+'</strong><span>'+esc(r.note||'')+'</span></div>';}).join('');
