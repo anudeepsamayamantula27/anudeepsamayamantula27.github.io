@@ -258,28 +258,34 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   /* ---- PIN lock for the One Orange Army plan (content is AES-GCM encrypted; key from PIN via PBKDF2) ---- */
   function gev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true});}catch(_){}}
   var b64=function(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
-  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797210001').then(function(r){return r.json();});}
+  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797220001').then(function(r){return r.json();});}
   function deriveKey(pin,L){var te=new TextEncoder();return crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.salt),iterations:L.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);});}
   function pinGate(){
     return new Promise(function(res){
       var box=document.createElement('section');box.className='pin-gate';box.setAttribute('role','dialog');box.setAttribute('aria-label','Enter the PIN to read the plan');
-      box.innerHTML='<div class="pin-card"><p class="eyebrow">One Orange Army · the full plan</p><h1>Shared <span class="fire">on request.</span></h1><p class="pin-lede">The idea is on the main page and in the video. The full plan (numbers, pilot, risks and the one-page PDF) is locked. Enter the PIN Anudeep gave you.</p><form class="pin-form"><input id="pin-in" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN" aria-label="PIN"><button class="btn btn-fire" type="submit">Unlock</button></form><p class="pin-msg" id="pin-msg" aria-live="polite"></p><p class="pin-ask">No PIN? <a class="btn btn-ghost" id="pin-req" href="mailto:anudeepgupta31@gmail.com?subject=PIN%20for%20the%20One%20Orange%20Army%20plan&amp;body=Hi%20Anudeep%2C%20I%27d%20like%20to%20read%20the%20full%20One%20Orange%20Army%20plan.%20Could%20you%20share%20the%20PIN%3F">Request the PIN</a></p><p class="pin-back"><a href="index.html#fixtures">← Back to the slides</a></p></div>';
+      box.innerHTML='<div class="pin-card"><p class="eyebrow">One Orange Army · the full plan</p><h1>Shared <span class="fire">on request.</span></h1><p class="pin-lede">The idea is on the main page and in the video. The full plan, the pilot, and my sponsorship and merch analysis with its Excel model are locked. Enter the PIN Anudeep gave you.</p><form class="pin-form"><input id="pin-in" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN" aria-label="PIN"><button class="btn btn-fire" type="submit">Unlock</button></form><p class="pin-msg" id="pin-msg" aria-live="polite"></p><p class="pin-ask">No PIN? <a class="btn btn-ghost" id="pin-req" href="mailto:anudeepgupta31@gmail.com?subject=PIN%20for%20the%20One%20Orange%20Army%20plan&amp;body=Hi%20Anudeep%2C%20I%27d%20like%20to%20read%20the%20full%20One%20Orange%20Army%20plan.%20Could%20you%20share%20the%20PIN%3F">Request the PIN</a></p><p class="pin-back"><a href="index.html#fixtures">← Back to the slides</a></p></div>';
       var main=document.getElementById('main');main.hidden=true;main.parentNode.insertBefore(box,main);
       var inp=box.querySelector('#pin-in'),msg=box.querySelector('#pin-msg'),btn=box.querySelector('button');
       box.querySelector('#pin-req').addEventListener('click',function(){gev('pin-request');});
-      try{var saved=sessionStorage.getItem('ooa-pin');if(saved)setTimeout(function(){inp.value=saved;try_();},0);}catch(_){}
       function try_(){
         var pin=inp.value.trim();if(!pin)return;btn.disabled=true;msg.textContent='Checking…';
-        lockData().then(function(L){return deriveKey(pin,L).then(function(key){var c=L.page;return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(c.iv)},key,b64(c.ct)).then(function(buf){window.__ooaKey=key;try{sessionStorage.setItem('ooa-pin',pin);}catch(_){}gev('pin-ok');box.remove();main.hidden=false;res(JSON.parse(new TextDecoder().decode(buf)));});});})
-        .catch(function(){btn.disabled=false;msg.textContent='That PIN didn’t work. Check it, or request one below.';gev('pin-fail');try{sessionStorage.removeItem('ooa-pin');}catch(_){}});
+        lockData().then(function(L){return deriveKey(pin,L).then(function(key){var c=L.page;return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(c.iv)},key,b64(c.ct)).then(function(buf){window.__ooaKey=key;gev('pin-ok');box.remove();main.hidden=false;res(JSON.parse(new TextDecoder().decode(buf)));});});})
+        .catch(function(){btn.disabled=false;msg.textContent='That PIN didn’t work. Check it, or request one below.';gev('pin-fail');});
       }
       box.querySelector('form').addEventListener('submit',function(e){e.preventDefault();try_();});
       setTimeout(function(){inp.focus();},50);
     });
   }
+  function openLockedFile(btn,path,name,mime){
+    var t=btn.textContent;btn.textContent='Opening…';btn.disabled=true;
+    fetch(path+'?v=1797220001').then(function(r){return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},window.__ooaKey,u.slice(12));})
+    .then(function(buf){var url=URL.createObjectURL(new Blob([buf],{type:mime}));var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();btn.textContent=t;btn.disabled=false;gev('pin-file-'+path.split('/').pop());})
+    .catch(function(){btn.textContent=t;btn.disabled=false;});
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lockfile]');if(!b||!window.__ooaKey)return;e.preventDefault();openLockedFile(b,b.getAttribute('data-lockfile'),b.getAttribute('data-name'),b.getAttribute('data-mime'));});
   function openLockedPdf(btn){
     var t=btn.textContent;btn.textContent='Opening…';
-    fetch('media/docs/ooa.pdf.lock?v=1797210001').then(function(r){return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},window.__ooaKey,u.slice(12));})
+    fetch('media/docs/ooa.pdf.lock?v=1797220001').then(function(r){return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},window.__ooaKey,u.slice(12));})
     .then(function(buf){var url=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));var a=document.createElement('a');a.href=url;a.download='One Orange Army - Anudeep Gupta.pdf';document.body.appendChild(a);a.click();a.remove();btn.textContent=t;gev('pin-pdf');})
     .catch(function(){btn.textContent=t;});
   }
