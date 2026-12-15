@@ -496,9 +496,9 @@
     { img: '/srh/media/kit/kit-4-gamer.webp?v=1795960848', tag: 'Kit 04 · The gamer', num: '04', title: 'Communities that play together.',
       text: 'In-game leader and event coordinator at TITANS IBS, the esports club at ICFAI Business School. A community is built one match night at a time.',
       nums: [['10+', 'tournaments for 250+ players'], ['1st', 'place, Valorant tournament']] },
-    { img: '/srh/media/kit/kit-5-riser.webp', tag: 'Kit 05 · The Riser', num: '05', title: 'Orange Army since I was a kid.',
+    { img: '/srh/media/kit/kit-5-riser.webp', tag: 'Kit 05 · The fan', num: '05', title: 'At the cricket since I was a kid.',
       text: 'That’s me at Uppal about 12 years ago, Sunrisers headband on. Hyderabad ka ladka, SS Rajamouli films on repeat, and cricket has been the plan ever since.',
-      nums: [['12 yrs', 'in the Orange Army'], ['SS Rajamouli', 'favourite director']] }
+      nums: [['12 yrs', 'of IPL from the stands'], ['SS Rajamouli', 'favourite director']] }
   ];
   var krow = $('#kits-row'), kitAt = -1;
   KITS.forEach(function (k, i) {
