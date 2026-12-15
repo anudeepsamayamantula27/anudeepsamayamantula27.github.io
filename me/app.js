@@ -1072,7 +1072,7 @@
     hist.push({ role: 'user', content: q }); hist = hist.slice(-8);
     var wait = say('…', 'b'); wait.classList.add('typing');
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
-    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist }), signal: ctl ? ctl.signal : undefined })
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist, site: 'general' }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (r.status === 503) aiOff = true; return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (d) {
         clearTimeout(tm); if (!d || !d.text) throw 0;
