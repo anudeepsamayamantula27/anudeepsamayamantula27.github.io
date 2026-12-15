@@ -42,3 +42,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .hero::after{content:"";position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;z-index:1;background:linear-gradient(180deg,transparent,rgba(45,186,242,.09) 45%,rgba(160,230,255,.16) 50%,rgba(45,186,242,.09) 55%,transparent);transform:translateY(-140px);animation:xscan 7s linear infinite;will-change:transform}
 @keyframes xscan{to{transform:translateY(105vh)}}
 @media (prefers-reduced-motion:reduce){.hero::after{display:none}}
+
+/* case pop-up: both action buttons the same full width */
+dialog.case #case-link,dialog.case #case-link2{align-self:stretch;width:100%;justify-content:center;text-align:center;box-sizing:border-box}
+dialog.case #case-link2{margin-top:10px}

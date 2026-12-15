@@ -1674,3 +1674,12 @@ html.xfer-arrive main{animation:xfer-arr .95s cubic-bezier(.2,.8,.2,1)}
 @keyframes wtpulse{0%,100%{box-shadow:0 0 0 0 rgba(242,101,34,.65)}60%{box-shadow:0 0 0 9px rgba(242,101,34,0)}}
 @media (prefers-reduced-motion:reduce){.ts-chaps button.ts-wt.nudge{animation:none;background:var(--or);color:#140a05}}
 @media (max-width:760px){.ts-bar .ts-chaps{flex-wrap:wrap;row-gap:6px}}
+
+/* case pop-up: both action buttons the same full width */
+dialog.case #case-link,dialog.case #case-link2{align-self:stretch;width:100%;justify-content:center;text-align:center;box-sizing:border-box}
+dialog.case #case-link2{margin-top:10px}
+
+/* thesis slides: links to the sponsorship and merch teardown */
+.tslide .ts-more{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
+.ts-link{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--fire,#f26522);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.ts-link:hover{color:#fff}

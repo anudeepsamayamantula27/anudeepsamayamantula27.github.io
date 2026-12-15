@@ -382,7 +382,7 @@
   /* photo strips for project pop-ups (NIVIA presentation day photos added 11 Dec) */
   var PAGE_PHOTOS = { 'nivia-india-jersey': ['stage', 'problem', 'product', 'fans', 'pitch', 'kits'].map(function (n) { return 'media/projects/nivia-india-jersey/odc/' + n + '.webp'; }) };
   function openPage(slug, back) {
-    portfolioP = portfolioP || fetch('content/portfolio.json?v=1797180001').then(function (r) { return r.json(); });
+    portfolioP = portfolioP || fetch('content/portfolio.json?v=1797200001').then(function (r) { return r.json(); });
     portfolioP.then(function (d) {
       var p = (d.projects || []).filter(function (x) { return x.slug === slug; })[0], pg = (d.project_pages || {})[slug] || {};
       if (!p) return;
@@ -762,6 +762,7 @@
   };
   var SHORT = { 'Decoding Business Models': 'Business models', 'Internships': 'Early work', 'Certifications': 'Certificates',  'The Better Store': 'Better Store', 'IPL auction draft': 'IPL auction', 'NIVIA launch': 'NIVIA', 'Consulting': 'Consulting' };
   var byLabel = {}; ROOM.forEach(function (c) { byLabel[c.label] = c; });
+  $$('[data-room]').forEach(function (b) { b.addEventListener('click', function () { var c = byLabel[b.getAttribute('data-room')]; if (c) openCase(c); }); });
   var openOf = function (c) { return function () { if (c.store) openCase(STORE); else if (c.page) openPage(c.page); else openCase(c); }; };
   var plateOf = function (pl) { return '<span class="lk-plate' + (/^[^\s\u00AD]{12,}$/.test(pl) ? ' long' : '') + '"><b>' + esc(pl) + '</b></span>'; };
   Object.keys(WALLS).forEach(function (w) {
