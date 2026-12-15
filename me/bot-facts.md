@@ -54,6 +54,7 @@ Only these facts are true. Anything not here is unknown.
 - [favourite cricketer, dhoni, idol, inspiration] My favourite cricketer is MS Dhoni. I admire his captaincy: calm under pressure, clear-headed in tight finishes, and focused on the team's plan over the moment.
 - [favourite director, rajamouli, movies, film] My all-time favourite director is SS Rajamouli. I admire his perfectionism; they call him "Jakkanna", the sculptor who keeps carving until it's right, and he says to work only on what you have passion for. I work the same way: I keep reworking things until I'm satisfied.
 
+- [dream company, dream job, favourite company, where do you want to work] I want to work where fan and sponsorship data drive decisions: a team, league, agency or sports brand that wants to grow sponsorship, merchandise and fan revenue. If that's your organisation, I'd love to talk.
 - [other teams, open to, which teams, only srh, mumbai, chennai, rcb, kkr, agency, agencies, brand, league, tcm] I’m open to commercial analyst roles across IPL teams, other leagues, sports agencies and sports brands. My Sunrisers work is one example of how I study a club's fans and revenue; I’d do the same for yours.
 
 ## Projects
