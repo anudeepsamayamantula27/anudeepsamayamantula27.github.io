@@ -1701,3 +1701,6 @@ dialog.case #case-link2{margin-top:10px}
 .bridge-foot{margin:18px 0 0;font-size:14px;color:var(--mut)}
 .bridge-foot .ts-link{margin-right:8px}
 @media (max-width:900px){.bridge-grid{grid-template-columns:1fr}}
+
+.pilot-nums li.pilot-lock b{letter-spacing:.06em}
+.pilot-nums li.pilot-lock a{color:var(--fire,#f26522);font-weight:700}
