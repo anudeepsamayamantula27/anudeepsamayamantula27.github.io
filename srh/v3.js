@@ -382,7 +382,7 @@
   /* photo strips for project pop-ups (NIVIA presentation day photos added 11 Dec) */
   var PAGE_PHOTOS = { 'nivia-india-jersey': ['stage', 'problem', 'product', 'fans', 'pitch', 'kits'].map(function (n) { return 'media/projects/nivia-india-jersey/odc/' + n + '.webp'; }) };
   function openPage(slug, back) {
-    portfolioP = portfolioP || fetch('content/portfolio.json?v=1797200004').then(function (r) { return r.json(); });
+    portfolioP = portfolioP || fetch('content/portfolio.json?v=1797320002').then(function (r) { return r.json(); });
     portfolioP.then(function (d) {
       var p = (d.projects || []).filter(function (x) { return x.slug === slug; })[0], pg = (d.project_pages || {})[slug] || {};
       if (!p) return;
