@@ -707,7 +707,7 @@
   })();
   var ROOM = [
     { obj: 'hanging', left: 5, top: 2.2, w: 11, label: 'About me', cat: 'personal', kicker: 'About', title: 'Anudeep Gupta.',
-      text: 'Hyderabad ka ladka and founding-cohort student of Sports Management & Gaming at Masters’ Union. I speak English, Telugu and Hindi, with some Tamil. Off the field: SS Rajamouli films on repeat.', nums: [['1 of 8', 'SMG Club core committee'], ['4', 'languages']], role: 'Open to commercial analyst roles in sponsorship, merchandise and fan revenue.', link: '/me/docs/resume-analyst.pdf?v=9', linkText: 'Open my resume', img: '/srh/media/photos/about-mic.webp?v=2' },
+      text: 'Hyderabad ka ladka and founding-cohort student of Sports Management & Gaming at Masters’ Union. I speak English, Telugu and Hindi, with some Tamil. Off the field: SS Rajamouli films on repeat.', nums: [['1 of 8', 'SMG Club core committee'], ['4', 'languages']], role: 'Open to commercial analyst roles in sponsorship, merchandise and fan revenue.', link: '/me/docs/resume-analyst.pdf?v=10', linkText: 'Open my resume', img: '/srh/media/photos/about-mic.webp?v=2' },
     { obj: 'flag', left: 21, top: 4.5, w: 9, label: 'One Orange Army', cat: 'strategy', title: 'One Orange Army, three seasons', page: 'one-orange-army' },
     { obj: 'tv', left: 38, top: 2.2, w: 24, label: 'IPL auction draft', cat: 'events', kicker: 'Events · SMG Club', title: 'An auction students asked to repeat.', text: 'An IPL auction for the Masters’ Union SMG Club. Ten student teams planned their budgets around live bidding and surprise wildcards, like a star player ruled out injured mid-auction. It ran on time and within its ₹5K budget. Masters’ Union’s Student Union President rated it the best event across the 13 student clubs, and students asked us to run another.', nums: [['Top', 'event of MU’s 13 clubs, per the Student Union President'], ['Repeat', 'event requested by students'], ['60', 'students, 10 teams']], role: 'My role: ran it end to end.', video: '/srh/media/video/auction.mp4?v=2', poster: '/srh/media/photos/auction-draft.webp' },
     { obj: 'board', left: 69, top: 6, w: 14, label: 'Astralis', cat: 'strategy', kicker: 'Esports strategy · Masters’ Union, Term 1', title: 'Rebuilding an esports empire.',
@@ -999,7 +999,7 @@
   };
   var R = [
     { label: 'Book a call', run: function () { say('Pick any free slot in my calendar. It’s a 15-minute Google Meet, and you’ll get the invite straight away.', 'b', BOOK, 'Book a 15-min call'); } },
-    { label: 'See my resume', run: function () { say('Here’s my one-page resume.', 'b', '/me/docs/resume-analyst.pdf?v=9', 'Open the PDF'); } },
+    { label: 'See my resume', run: function () { say('Here’s my one-page resume.', 'b', '/me/docs/resume-analyst.pdf?v=10', 'Open the PDF'); } },
     { label: 'My socials', run: function () { say('LinkedIn is the best place to reach me.', 'b', LINKEDIN, 'linkedin.com/in/itsanudeepgupta'); setTimeout(function () { var m = say('I’m also on Instagram and X.', 'b', INSTAGRAM, 'instagram.com/itsanudeepgupta'); var a = document.createElement('a'); a.href = X; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'x.com/_anudeep_gupta_'; m.appendChild(a); }, 300); } },
     { label: 'See my work', run: function () { say('Everything I’ve worked on is in the locker room.', 'b', '#room', 'Jump to the locker room'); } }
   ];
@@ -1039,7 +1039,7 @@
     { k: ['available', 'join', 'notice', 'start', 'role', 'hire', 'internship', 'full time', 'full-time', 'looking for', 'opportunit', 'apply', 'vacanc', 'open to', 'open for'], a: 'I’m open to a full-time role starting now: Masters’ Union lets students who land a full-time job take classes online. I can also start an internship now; Masters’ Union allows that at any time, and I’d manage it around my class schedule.' },
     { w: 0.7, k: ['where', 'location', 'based', 'live', 'from', 'hometown', 'city'], a: 'I’m from Hyderabad, and I’m currently in Gurugram for Masters’ Union.' },
     { k: ['contact', 'reach', 'email', 'call', 'linkedin', 'connect', 'talk', 'phone', 'number'], a: 'Book a 15-minute call straight into my calendar, or message me on LinkedIn: linkedin.com/in/itsanudeepgupta.', href: BOOK, link: 'Book a 15-min call' },
-    { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: '/me/docs/resume-analyst.pdf?v=9', link: 'Open my resume' },
+    { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: '/me/docs/resume-analyst.pdf?v=10', link: 'Open my resume' },
     { k: ['salary', 'ctc', 'pay', 'compensation', 'expect'], a: 'Happy to talk about that on a call. Right now, getting started with the right team matters more to me.' },
     { k: ['favourite cricketer', 'favorite cricketer', 'dhoni', 'msd', 'idol', 'role model', 'inspire', 'inspiration'], a: 'My favourite cricketer is MS Dhoni. I admire his captaincy: calm under pressure, clear-headed in tight finishes, and focused on the team’s plan over the moment.' },
     { k: ['director', 'rajamouli', 'movie', 'movies', 'film', 'cinema'], a: 'My all-time favourite director is SS Rajamouli. I admire his perfectionism (they call him Jakkanna, the sculptor who keeps carving until it’s right) and his advice to work only on what you have passion for. I work the same way.' },
