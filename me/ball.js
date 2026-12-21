@@ -34,7 +34,7 @@ if (sec && cv) {
   const LAYERS = [
     { n: '01', b: 'Find the data', s: '55+ market reports at TBRC; 353 IPL fans surveyed in a week', go: 'strategy' },
     { n: '02', b: 'Find the number', s: 'the one figure that changes the decision: a $12K product, a 75% merch gap', go: 'strategy' },
-    { n: '03', b: 'Build the plan', s: 'costed launches and pilots: one8 Top 8 of 60, NIVIA Top 3 of 15', go: 'strategy' },
+    { n: '03', b: 'Build the plan', s: 'costed launches and pilots: one8 Top 8 of 60, NIVIA Top 3 of 50', go: 'strategy' },
     { n: '04', b: 'Ship and measure', s: '₹5L+ in 6 weeks from a store; the MU zone at HYROX Delhi', go: 'business' }
   ];
 

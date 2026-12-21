@@ -312,7 +312,7 @@
     setTimeout(start, 1500);
   }
   var tk = $('#tk-track');
-  var TICK = [['10,500 athletes', 'HYROX Delhi, I ran the MU zone'], ['U19 national', 'badminton, for Telangana'], ['Top 5 of 93', 'goSTOPS challenge'], ['Top 8 of 60', 'one8 Proving Ground challenge'], ['₹5L+ in 6 weeks', 'The Better Store, dropshipping'], ['Top 3 of 15', 'NIVIA jersey challenge'], ['55+ reports', 'The Business Research Company'], ['60 players', 'IPL auction draft I ran'], ['10+ tournaments', 'TITANS IBS esports'], ['Voltix', 'co-founding a startup in the MU Venture Initiation Program'], ['3 teams', 'one Orange Army']];
+  var TICK = [['10,500 athletes', 'HYROX Delhi, I ran the MU zone'], ['U19 national', 'badminton, for Telangana'], ['Top 5 of 93', 'goSTOPS challenge'], ['Top 8 of 60', 'one8 Proving Ground challenge'], ['₹5L+ in 6 weeks', 'The Better Store, dropshipping'], ['Top 3 of 50', 'NIVIA jersey challenge'], ['55+ reports', 'The Business Research Company'], ['60 players', 'IPL auction draft I ran'], ['10+ tournaments', 'TITANS IBS esports'], ['Voltix', 'co-founding a startup in the MU Venture Initiation Program'], ['3 teams', 'one Orange Army']];
   var tkHTML = TICK.map(function (t) { return '<span>' + esc(t[0]) + ' <small>' + esc(t[1]) + '</small></span>'; }).join('');
   tk.innerHTML = '<div class="tk-g">' + tkHTML + '</div><div class="tk-g" aria-hidden="true">' + tkHTML + '</div>';
 
@@ -401,7 +401,7 @@
   /* photo strips for project pop-ups (NIVIA presentation day photos added 11 Dec) */
   var PAGE_PHOTOS = { 'nivia-india-jersey': ['stage', 'problem', 'product', 'fans', 'pitch', 'kits'].map(function (n) { return '/srh/media/projects/nivia-india-jersey/odc/' + n + '.webp'; }) };
   function openPage(slug, back) {
-    portfolioP = portfolioP || fetch('/srh/content/portfolio.json?v=1797200004').then(function (r) { return r.json(); });
+    portfolioP = portfolioP || fetch('/srh/content/portfolio.json?v=1797400013').then(function (r) { return r.json(); });
     portfolioP.then(function (d) {
       var p = (d.projects || []).filter(function (x) { return x.slug === slug; })[0], pg = (d.project_pages || {})[slug] || {};
       if (!p) return;
@@ -566,7 +566,7 @@
   if (sTrack && window.gsap && !RM) gsap.from('.pcard', { y: 80, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#squad-track', start: 'top 85%' } });
 
   /* ============================ 3. MILESTONES ============================ */
-  var MILES = [['8,000+', 'finisher bags delivered', 'HYROX Delhi 2026 · 10,500 athletes'], ['Top 5', 'of 93 teams', 'goSTOPS challenge'], ['Top 3', 'of 15 teams, ₹50L launch plan', 'NIVIA × Indian football'], ['₹5L+', 'dropshipping sales in 6 weeks', 'The Better Store'],
+  var MILES = [['8,000+', 'finisher bags delivered', 'HYROX Delhi 2026 · 10,500 athletes'], ['Top 5', 'of 93 teams', 'goSTOPS challenge'], ['Top 3', 'of 50 teams, ₹50L launch plan', 'NIVIA × Indian football'], ['₹5L+', 'dropshipping sales in 6 weeks', 'The Better Store'],
     ['2 → 4', 'reports a week, my workflow', 'TBRC'], ['Repeat', 'event requested after my IPL auction', 'SMG Club'], ['10+', 'esports tournaments run', 'TITANS IBS'], ['U19', 'national-level badminton', 'Telangana']];
   var mg = $('#miles-grid');
   mg.innerHTML = MILES.map(function (m) { return '<div class="mile" data-reveal><b data-count="' + esc(m[0]) + '">' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span><small>' + esc(m[2]) + '</small></div>'; }).join('');
@@ -625,7 +625,7 @@
   /* ============================ 5. ORANGE VAULT ============================ */
   var WORK = [
     { slug: 'one-orange-army', type: 'Concept', title: 'One Orange Army, three seasons', org: 'A concept for the Sunrisers group', big: '4', res: 'Nights in a 2027 pilot: SA20, then IPL away games', img: '/srh/media/projects/one-orange-army/thumb.webp', page: true },
-    { slug: 'nivia-india-jersey', fit: true, type: 'Launch', title: 'Wear the Blue: India’s football jersey', org: 'NIVIA · live industry challenge', big: 'Top 3', res: 'of 15 teams; ₹50L plan, 30K jerseys in 90 days, base case', img: '/srh/media/projects/nivia-india-jersey/thumb.webp', page: true },
+    { slug: 'nivia-india-jersey', fit: true, type: 'Launch', title: 'Wear the Blue: India’s football jersey', org: 'NIVIA · live industry challenge', big: 'Top 3', res: 'of 50 teams; ₹50L plan, 30K jerseys in 90 days, base case', img: '/srh/media/projects/nivia-india-jersey/thumb.webp', page: true },
     { slug: 'one8-proving-ground', fit: true, type: 'Go-to-market', title: 'The one8 Proving Ground', org: 'one8 × Masters’ Union · Top 8 of 60 teams', big: '₹6L', res: 'pilot: 100 hybrid athletes test one8’s next Training shoe in public', img: '/srh/media/projects/one8-proving-ground/thumb.webp?v=1796978929',
       kicker: 'Go-to-market · one8 (Agilitas) · Top 8 of 60 teams', text: 'One8 asked how to grow its Training line, about 15% of revenue next to ~70% lifestyle. Big brands test shoes in secret, so we proposed the opposite: a standing squad of everyday hybrid athletes, the HYROX crowd who run and lift every week, wear-testing one8 shoes before launch and in public. It starts as a ₹6L, 90-day Delhi NCR pilot around HYROX Noida in January 2027, with clear go/stop targets and two fallback plans.', nums: [['₹6L', '90-day pilot, 100 athletes'], ['₹6–15 Cr', 'a year: the HYROX beachhead (computed)'], ['10', 'hybrid athletes polled; 9 use 2+ pairs']], role: 'My role: did the research and sourcing, ran the athlete poll, built the commercial model and designed the full deck (team of 4; teammates reviewed). Results awaited.', imgs: ['/srh/media/projects/one8-proving-ground/thumb.webp?v=1796978929', '/srh/media/projects/one8-proving-ground/loop.webp?v=1796978929', '/srh/media/projects/one8-proving-ground/commercial.webp?v=1796978929', '/srh/media/projects/one8-proving-ground/pilot.webp?v=1796978929'], link: '/srh/media/docs/one8-proving-ground.pdf?v=1796978929' },
     { slug: 'gostops-off-season', fit: true, type: 'Strategy', title: 'Filling hostels in the off-season', org: 'goSTOPS · one-day challenge', big: 'Top 5', res: 'of 93 teams; occupancy 27.5% → 43.8%', img: '/srh/media/projects/gostops-off-season/thumb.webp', page: true },
@@ -707,7 +707,7 @@
   })();
   var ROOM = [
     { obj: 'hanging', left: 5, top: 2.2, w: 11, label: 'About me', cat: 'personal', kicker: 'About', title: 'Anudeep Gupta.',
-      text: 'Hyderabad ka ladka and founding-cohort student of Sports Management & Gaming at Masters’ Union. I speak English, Telugu and Hindi, with some Tamil. Off the field: SS Rajamouli films on repeat.', nums: [['1 of 8', 'SMG Club core committee'], ['4', 'languages']], role: 'Open to commercial analyst roles in sponsorship, merchandise and fan revenue.', link: '/me/docs/resume-analyst.pdf?v=19', linkText: 'Open my resume', img: '/srh/media/photos/about-mic.webp?v=2' },
+      text: 'Hyderabad ka ladka and founding-cohort student of Sports Management & Gaming at Masters’ Union. I speak English, Telugu and Hindi, with some Tamil. Off the field: SS Rajamouli films on repeat.', nums: [['1 of 8', 'SMG Club core committee'], ['4', 'languages']], role: 'Open to commercial analyst roles in sponsorship, merchandise and fan revenue.', link: '/me/docs/resume-analyst.pdf?v=20', linkText: 'Open my resume', img: '/srh/media/photos/about-mic.webp?v=2' },
     { obj: 'flag', left: 21, top: 4.5, w: 9, label: 'One Orange Army', cat: 'strategy', title: 'One Orange Army, three seasons', page: 'one-orange-army' },
     { obj: 'tv', left: 38, top: 2.2, w: 24, label: 'IPL auction draft', cat: 'events', kicker: 'Events · SMG Club', title: 'An auction students asked to repeat.', text: 'An IPL auction for the Masters’ Union SMG Club. Ten student teams planned their budgets around live bidding and surprise wildcards, like a star player ruled out injured mid-auction. It ran on time and within its ₹5K budget. Masters’ Union’s Student Union President rated it the best event across the 13 student clubs, and students asked us to run another.', nums: [['Top', 'event of MU’s 13 clubs, per the Student Union President'], ['Repeat', 'event requested by students'], ['60', 'students, 10 teams']], role: 'My role: ran it end to end.', video: '/srh/media/video/auction.mp4?v=2', poster: '/srh/media/photos/auction-draft.webp' },
     { obj: 'board', left: 69, top: 6, w: 14, label: 'Astralis', cat: 'strategy', kicker: 'Esports strategy · Masters’ Union, Term 1', title: 'Rebuilding an esports empire.',
@@ -865,7 +865,7 @@
     ['/srh/media/photos/pro-panja.webp?v=1795955506', 'With Parvinn Dabass, owner of the Pro Panja League', ''],
     ['/srh/media/photos/smg-auction-team.webp', 'The SMG Club team after the IPL auction draft, with our guest auctioneer', ''],
     ['/srh/media/photos/nivia-jersey.webp?v=2', 'With the India football jersey, NIVIA live challenge', ''],
-    ['/srh/media/photos/nivia-odc.webp', 'Presenting Team Desi Threads’ India jersey launch plan to NIVIA (Top 3 of 15)', 'wide', '50% 45%'],
+    ['/srh/media/photos/nivia-odc.webp', 'Presenting Team Desi Threads’ India jersey launch plan to NIVIA (Top 3 of 50)', 'wide', '50% 45%'],
     ['/srh/media/photos/nimish-raut.webp', 'With Nimish Raut, Global Head Esports: Partnerships & Special Projects, NODWIN Gaming', '', '50% 18%'],
     ['/srh/media/photos/smg-night.webp', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming', 'wide']
   ];
@@ -999,7 +999,7 @@
   };
   var R = [
     { label: 'Book a call', run: function () { say('Pick any free slot in my calendar. It’s a 15-minute Google Meet, and you’ll get the invite straight away.', 'b', BOOK, 'Book a 15-min call'); } },
-    { label: 'See my resume', run: function () { say('Here’s my one-page resume.', 'b', '/me/docs/resume-analyst.pdf?v=19', 'Open the PDF'); } },
+    { label: 'See my resume', run: function () { say('Here’s my one-page resume.', 'b', '/me/docs/resume-analyst.pdf?v=20', 'Open the PDF'); } },
     { label: 'My socials', run: function () { say('LinkedIn is the best place to reach me.', 'b', LINKEDIN, 'linkedin.com/in/itsanudeepgupta'); setTimeout(function () { var m = say('I’m also on Instagram and X.', 'b', INSTAGRAM, 'instagram.com/itsanudeepgupta'); var a = document.createElement('a'); a.href = X; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'x.com/_anudeep_gupta_'; m.appendChild(a); }, 300); } },
     { label: 'See my work', run: function () { say('Everything I’ve worked on is in the locker room.', 'b', '#room', 'Jump to the locker room'); } }
   ];
@@ -1019,7 +1019,7 @@
     { k: ['hyrox'], a: 'At HYROX Delhi (10,500 athletes over 3 days) I took charge of the Masters’ Union zone. When AI-read scorecards produced wrong finish-time tags, I pushed to use HYROX’s official timing data and the errors stopped. Separately, by moving volunteers between stations at peak times, I cleared queues of 80–100 athletes in 10–15 minutes.' },
     { k: ['one8', 'one 8', 'agilitas', 'virat', 'hybrid', 'proving ground', 'shoe', 'training line'], a: 'one8 one-day challenge (Dec 2026): I proposed the one8 Proving Ground, a squad of everyday hybrid athletes who wear-test one8 Training shoes before launch, in public. It starts as a ₹6L, 90-day Delhi NCR pilot with 100 athletes around HYROX Noida. I did the research, the athlete poll, the commercial model and the full deck (team of 4). Results are awaited.', href: '#room' },
     { k: ['one8', 'proving ground', 'kohli shoe'], a: 'one8 Proving Ground: my team made the top 8 of 60 with a ₹6L, 90-day pilot where 100 hybrid athletes test one8’s next Training shoe in public.' },
-    { k: ['nivia', 'jersey', 'football'], a: 'NIVIA live challenge: my team came Top 3 of 15 with a ₹50L launch plan for India’s football jersey, modelling 30K sales in 90 days.' },
+    { k: ['nivia', 'jersey', 'football'], a: 'NIVIA live challenge: my team came Top 3 of 50 with a ₹50L launch plan for India’s football jersey, modelling 30K sales in 90 days.' },
     { k: ['gostops', 'hostel', 'occupancy'], a: 'goSTOPS one-day challenge: Top 5 of 93 teams, with a plan to lift July–September occupancy from 27.5% to 43.8%.' },
     { k: ['astralis', 'esports strategy'], a: 'The Astralis Paradox: a solo strategy project on why a famous esports team was losing DKK 5.4M a year, with a turnaround built on an asset-light model, D2C membership and an India creator plan.' },
     { k: ['esports', 'gaming', 'valorant', 'counter strike', 'cs ', 'titans', 'games'], a: 'I was in-game leader for TITANS IBS: 1st in a Valorant tournament and 2nd in Counter-Strike. Later, as event coordinator, I ran 10+ esports tournaments for 250+ players, and grew registrations about 4x (9 to 40) by moving promotion to college dashboards.' },
@@ -1039,7 +1039,7 @@
     { k: ['available', 'join', 'notice', 'start', 'role', 'hire', 'internship', 'full time', 'full-time', 'looking for', 'opportunit', 'apply', 'vacanc', 'open to', 'open for'], a: 'I’m open to a full-time role starting now: Masters’ Union lets students who land a full-time job take classes online. I can also start an internship now; Masters’ Union allows that at any time, and I’d manage it around my class schedule.' },
     { w: 0.7, k: ['where', 'location', 'based', 'live', 'from', 'hometown', 'city'], a: 'I’m from Hyderabad, and I’m currently in Gurugram for Masters’ Union.' },
     { k: ['contact', 'reach', 'email', 'call', 'linkedin', 'connect', 'talk', 'phone', 'number'], a: 'Book a 15-minute call straight into my calendar, or message me on LinkedIn: linkedin.com/in/itsanudeepgupta.', href: BOOK, link: 'Book a 15-min call' },
-    { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: '/me/docs/resume-analyst.pdf?v=19', link: 'Open my resume' },
+    { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: '/me/docs/resume-analyst.pdf?v=20', link: 'Open my resume' },
     { k: ['salary', 'ctc', 'pay', 'compensation', 'expect'], a: 'Happy to talk about that on a call. Right now, getting started with the right team matters more to me.' },
     { k: ['favourite cricketer', 'favorite cricketer', 'dhoni', 'msd', 'idol', 'role model', 'inspire', 'inspiration'], a: 'My favourite cricketer is MS Dhoni. I admire his captaincy: calm under pressure, clear-headed in tight finishes, and focused on the team’s plan over the moment.' },
     { k: ['director', 'rajamouli', 'movie', 'movies', 'film', 'cinema'], a: 'My all-time favourite director is SS Rajamouli. I admire his perfectionism (they call him Jakkanna, the sculptor who keeps carving until it’s right) and his advice to work only on what you have passion for. I work the same way.' },

@@ -22,7 +22,7 @@
     { k: ['intern', 'examate', 'unschool', 'imun'], a: 'Examate (2021): I converted 10 of 70+ qualified leads into course enrolments and helped grow the intern team 20%. Unschool: ₹45K+ in sales from 40+ course conversions, which earned a Certificate of Excellence.' },
     { k: ['hyrox'], a: 'At HYROX Delhi (10,500 athletes over 3 days) I took charge of the Masters’ Union zone. When AI-read scorecards produced wrong finish-time tags, I pushed to use HYROX’s official timing data and the errors stopped. Separately, by moving volunteers between stations at peak times, I cleared queues of 80–100 athletes in 10–15 minutes.' },
     { k: ['one8', 'one 8', 'agilitas', 'virat', 'hybrid', 'proving ground', 'shoe', 'training line'], a: 'one8 one-day challenge (Dec 2026): I proposed the one8 Proving Ground, a squad of everyday hybrid athletes who wear-test one8 Training shoes before launch, in public. It starts as a ₹6L, 90-day Delhi NCR pilot with 100 athletes around HYROX Noida. I did the research, the athlete poll, the commercial model and the full deck (team of 4).', href: '#cards', link: 'See my work' },
-    { k: ['nivia', 'jersey', 'football'], a: 'NIVIA live challenge: my team came Top 3 of 15 with a ₹50L launch plan for India’s football jersey, modelling 30K sales in 90 days.' },
+    { k: ['nivia', 'jersey', 'football'], a: 'NIVIA live challenge: my team came Top 3 of 50 with a ₹50L launch plan for India’s football jersey, modelling 30K sales in 90 days.' },
     { k: ['gostops', 'hostel', 'occupancy'], a: 'goSTOPS one-day challenge: Top 5 of 93 teams, with a plan to lift July–September occupancy from 27.5% to 43.8%.' },
     { k: ['astralis', 'esports strategy'], a: 'The Astralis Paradox: a solo strategy project on why a famous esports team was losing DKK 5.4M a year, with a turnaround built on an asset-light model, D2C membership and an India creator plan.' },
     { k: ['esports', 'gaming', 'valorant', 'counter strike', 'cs ', 'titans', 'games'], a: 'I was in-game leader for TITANS IBS: 1st in a Valorant tournament and 2nd in Counter-Strike. Later, as event coordinator, I ran 10+ esports tournaments for 250+ players, and grew registrations about 4x (9 to 40) by moving promotion to college dashboards.' },
@@ -79,7 +79,7 @@
   $('#bot-ask').addEventListener('submit', function (e) { e.preventDefault(); var inp = $('#bot-q'), q = inp.value.trim(); if (!q) return; say(q, 'u'); inp.value = ''; setTimeout(function () { respond(q); }, 250); });
   [['Book a call', function () { say('Pick any free slot. It’s a 15-minute Google Meet, and the invite comes straight away.', 'b', BOOK, 'Book a 15-min call'); }],
    ['My resume', function () { say('Here’s my one-page resume.', 'b', 'docs/resume.pdf?v=17', 'Open the PDF'); }],
-   ['My best work', function () { say('Start with the cards in “My work”: NIVIA (Top 3 of 15), goSTOPS (Top 5 of 93), one8 (Top 8 of 60) and my fan-growth plan for the Sunrisers.', 'b', '#cards', 'Go to my work'); }]].forEach(function (c) {
+   ['My best work', function () { say('Start with the cards in “My work”: NIVIA (Top 3 of 50), goSTOPS (Top 5 of 93), one8 (Top 8 of 60) and my fan-growth plan for the Sunrisers.', 'b', '#cards', 'Go to my work'); }]].forEach(function (c) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.addEventListener('click', function () { say(c[0], 'u'); setTimeout(c[1], 300); }); $('#bot-choices').appendChild(b); });
   var greeted = false;
   var toggle = function (open) {
