@@ -258,7 +258,7 @@ if(n)trackEv(n==='click_pdf'?'click_pdf_'+x.file.replace('.pdf','').replace(/[^a
   /* ---- PIN lock for the One Orange Army plan (content is AES-GCM encrypted; key from PIN via PBKDF2) ---- */
   function gev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true});}catch(_){}}
   var b64=function(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
-  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797300001').then(function(r){return r.json();});}
+  var LOCK=null;function lockData(){return LOCK=LOCK||fetch('content/ooa.lock.json?v=1797400014').then(function(r){return r.json();});}
   function deriveKey(pin,L){var te=new TextEncoder();return crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.salt),iterations:L.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);});}
   function pinGate(){
     return new Promise(function(res){
