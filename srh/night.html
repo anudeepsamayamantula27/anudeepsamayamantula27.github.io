@@ -114,8 +114,10 @@ const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnv
 const cam = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.2, 120);
 
 const OR = 0xf26522, ORs = '#f26522';
+/* every lit surface carries a map (plain white if it has none), so three shaders cover the whole room instead of ten (27 Dec) */
+const WHITE = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); WHITE.colorSpace = THREE.SRGBColorSpace; WHITE.needsUpdate = true;
 const MC = new Map();
-const mat = (c, o = {}) => { const k = o.map ? null : c + JSON.stringify(o); if (k && MC.has(k)) return MC.get(k); const m = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .8, metalness: 0, envMapIntensity: .55 }, o)); if (k) MC.set(k, m); return m; };
+const mat = (c, o = {}) => { const k = o.map ? null : c + JSON.stringify(o); if (k && MC.has(k)) return MC.get(k); const m = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .8, metalness: 0, envMapIntensity: .55, map: WHITE }, o)); if (k) MC.set(k, m); return m; };
 const GC = new Map();
 const glow = (c, k = 1) => { const key = c + ':' + k; if (!GC.has(key)) GC.set(key, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false })); return GC.get(key); };
 function add(geo, m, x, y, z, ry = 0, shadow = false) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.y = ry; if (shadow) { o.castShadow = true; o.receiveShadow = true; } S.add(o); return o; }
@@ -169,7 +171,7 @@ for (let i = 0; i < 8; i++) for (const z of [-4.5, 3]) { const can = add(new THR
 for (let i = 0; i < 9; i++) box(.9, .02, .1, glow(OR, 1.8), -9 + i * 2.2, .012, 8.2 - i * .35);
 /* bunting, higher and lighter */
 const flagGeo = new THREE.BufferGeometry(); flagGeo.setAttribute('position', new THREE.Float32BufferAttribute([-.2, 0, 0, .2, 0, 0, 0, -.38, 0], 3)); flagGeo.computeVertexNormals();
-const fO = mat(OR, { side: THREE.DoubleSide, roughness: .7 }), fK = mat(0x151515, { side: THREE.DoubleSide }), fW = mat(0xefe6da, { side: THREE.DoubleSide });
+const fO = mat(OR, { side: THREE.DoubleSide, alphaTest: .5, roughness: .7 }), fK = mat(0x151515, { side: THREE.DoubleSide, alphaTest: .5 }), fW = mat(0xefe6da, { side: THREE.DoubleSide, alphaTest: .5 });
 for (const z of [-7.4, 8.4]) for (let i = 0; i < 46; i++) add(flagGeo, [fO, fK, fO, fW][i % 4], -14 + i * .62, 5.88 - .3 * Math.sin(Math.PI * i / 45), z, .08);
 
 /* ---------- lights: warm key spots with soft shadows, plus fill ---------- */
@@ -225,7 +227,8 @@ const FM = {
 };
 const flagT = tex((g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); g.fillStyle = '#111'; g.fillRect(0, H * .8, W, H * .2); crest(g, W / 2, H * .42, W * .7); }, 300, 200);
 const flagCloth = new THREE.PlaneGeometry(.62, .42, 14, 4); { const p = flagCloth.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + .31; p.setZ(i, Math.sin(x * 11) * .05 * Math.min(1, x * 4)); p.setY(i, p.getY(i) - x * x * .12); } flagCloth.translate(.31, 0, 0); flagCloth.computeVertexNormals(); }
-const flagM = mat(0xffffff, { map: flagT, side: THREE.DoubleSide, roughness: .75 }), poleG = new THREE.CylinderGeometry(.011, .011, 1.15, 8), poleM = mat(0xcfcac3, { metalness: .6, roughness: .35 });
+const flagGeo2 = (() => { const b = flagCloth.clone(), ix = b.index.array, nn = b.attributes.normal; for (let i = 0; i < ix.length; i += 3) { const t = ix[i]; ix[i] = ix[i + 2]; ix[i + 2] = t; } for (let i = 0; i < nn.count; i++) nn.setXYZ(i, -nn.getX(i), -nn.getY(i), -nn.getZ(i)); return mergeGeometries([flagCloth, b]); })();
+const flagM = mat(0xffffff, { map: flagT, roughness: .75 }), poleG = new THREE.CylinderGeometry(.011, .011, 1.15, 8), poleM = mat(0xcfcac3, { metalness: .6, roughness: .35 });
 let psd = 5; const pr = () => (psd = (psd * 48271) % 2147483647) / 2147483647;
 const people = [];
 function person(x, z, { seated = true, cheer = false, ry = Math.PI, flag = false, shirt, pose, own } = {}) {
@@ -243,17 +246,17 @@ function buildCrowd() {
     add1('shirt_' + p.pose, p.kit ? 'kit' : 'tee', I, p.kit ? 0xffffff : p.tee); add1('arms_' + p.pose, 'skin', I, p.skin); add1('legs_' + leg, 'jeans', I, p.jean); add1('shoes_' + leg, 'shoes', I);
     add1('head', 'skin', H, p.skin); add1('white', 'white', H); add1('dark', 'dark', H);
     const w = p.look < .34; if (p.look > .8) add1('cap', 'cap', H); else add1(w ? (p.look < .2 ? 'hair_long' : 'hair_bun') : 'hair_short', 'hair', H, p.hc); if (!w && p.look < .62) add1('beard', 'hair', H, p.hc);
-    if (p.flag) { const h = mt.hand, L = new THREE.Matrix4().makeRotationZ(-.1).setPosition(h[0] + .04, h[1] + .4, h[2] + .02); put('pole', poleG, poleM, i, L); put('cloth', flagCloth, flagM, i, L.clone().multiply(new THREE.Matrix4().makeTranslation(0, .35, 0))); }
+    if (p.flag) { const h = mt.hand, L = new THREE.Matrix4().makeRotationZ(-.1).setPosition(h[0] + .04, h[1] + .4, h[2] + .02); put('pole', poleG, poleM, i, L); put('cloth', flagGeo2, flagM, i, L.clone().multiply(new THREE.Matrix4().makeTranslation(0, .35, 0))); }
     if (p.seated) chair.push(i);
   });
   const c = new THREE.Color();
-  B.forEach(b => { const m = new THREE.InstancedMesh(b.geo, b.m, b.list.length); m.castShadow = true; m.receiveShadow = true; b.list.forEach((q, n) => { crowd.push({ m, n, i: q.i, L: q.L }); if (q.col !== undefined) m.setColorAt(n, c.setHex(q.col)); }); m.frustumCulled = false; S.add(m); });
+  B.forEach(b => { const m = new THREE.InstancedMesh(b.geo, b.m, b.list.length); m.castShadow = true; m.receiveShadow = true; b.list.forEach((q, n) => { crowd.push({ m, n, i: q.i, L: q.L }); m.setColorAt(n, c.setHex(q.col === undefined ? 0xffffff : q.col)); }); m.frustumCulled = false; S.add(m); });
   /* moulded chairs on steel legs */
   const pad = (w, h) => { const q = new THREE.Shape(), r = .09, a = -w / 2, d = -h / 2; q.moveTo(a + r, d); q.lineTo(-a - r, d); q.quadraticCurveTo(-a, d, -a, d + r); q.lineTo(-a, -d - r); q.quadraticCurveTo(-a, -d, -a - r, -d); q.lineTo(a + r, -d); q.quadraticCurveTo(a, -d, a, -d - r); q.lineTo(a, d + r); q.quadraticCurveTo(a, d, a + r, d); return new THREE.ExtrudeGeometry(q, { depth: .018, bevelEnabled: true, bevelThickness: .009, bevelSize: .009, bevelSegments: 2, curveSegments: 5 }); };
   const seat = pad(.46, .44).rotateX(-Math.PI / 2).translate(0, .43, .06), back = pad(.45, .4).rotateX(-.16).translate(0, .8, -.2);
   const legs = []; for (const sx of [-1, 1]) { for (const [z, l] of [[.22, -.1], [-.12, .16]]) legs.push(new THREE.CylinderGeometry(.011, .011, .45, 8).rotateX(l).translate(sx * .19, .215, z)); legs.push(new THREE.CylinderGeometry(.011, .011, .42, 8).rotateX(-.16).translate(sx * .16, .6, -.165)); }
   const shell = mat(0x201c1a, { roughness: .42, metalness: .1, envMapIntensity: .7 }), chrome = mat(0x9a9a9a, { metalness: .9, roughness: .3 });
-  const d = new THREE.Object3D(), inst = (geo, m, list, f, sh = true) => { const o = new THREE.InstancedMesh(geo, m, list.length); list.forEach((i, n) => { f(people[i]); d.updateMatrix(); o.setMatrixAt(n, d.matrix); }); o.castShadow = o.receiveShadow = sh; o.frustumCulled = false; S.add(o); return o; };
+  const d = new THREE.Object3D(), inst = (geo, m, list, f, sh = true) => { const o = new THREE.InstancedMesh(geo, m, list.length); list.forEach((i, n) => { f(people[i]); d.updateMatrix(); o.setMatrixAt(n, d.matrix); if (sh) o.setColorAt(n, c.setHex(0xffffff)); }); o.castShadow = o.receiveShadow = sh; o.frustumCulled = false; S.add(o); return o; };
   const at = p => { d.position.set(p.x, 0, p.z); d.rotation.set(0, p.ry, 0); d.scale.setScalar(1); };
   inst(mergeGeometries([seat, back]), shell, chair, at); inst(mergeGeometries(legs), chrome, chair, at);
   /* a soft contact shadow under everyone, so nobody floats */
@@ -484,10 +487,13 @@ function frame(now) {
 ui();
 S.traverse(o => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) R.initTexture(m.map); }); });
 screenTex.forEach(x => R.initTexture(x));
+/* prepare the shaders for the target they are really drawn to; without this each one was built twice, once for a direct-to-screen mode the page never uses (27 Dec) */
+if (composer) R.setRenderTarget(composer.readBuffer);
 (R.compileAsync ? R.compileAsync(S, cam) : Promise.resolve(R.compile(S, cam))).catch(() => {}).then(() => {
   /* warm-up behind the loader: draw everything once with culling off, so every mesh, texture and shader is on the GPU before the first click (stop 4 stalled 50-540ms on first view) (9 Dec) */
   const culled = []; S.traverse(o => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
-  R.render(S, cam); culled.forEach(o => { o.frustumCulled = true; });
+  if (composer) R.setRenderTarget(composer.readBuffer);
+  R.render(S, cam); R.setRenderTarget(null); culled.forEach(o => { o.frustumCulled = true; });
   if (composer) composer.render(); else R.render(S, cam);
   requestAnimationFrame(t => { go(0); frame(t); setTimeout(() => $('#load').classList.add('gone'), 350); });
 });
