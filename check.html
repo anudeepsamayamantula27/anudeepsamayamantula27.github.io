@@ -47,7 +47,7 @@ td:first-child{color:#aab4bf;width:46%}
   if(soft)why.push('Graphics acceleration is off, so 3D is missing or very slow.');
   var m=/(Edg|OPR|Chrome|Firefox|Version)\/([\d.]+)/.exec(navigator.userAgent)||[];
   row('Browser',(m[1]||'Unknown')+' '+(m[2]||'')+(navigator.brave?' (Brave)':''));
-  var files=['/srh/vendor/gsap.min.js','/srh/vendor/ScrollTrigger.min.js','/srh/v3.js','/srh/ball.js','/me/app.js','/srh/v3.css'];
+  var files=['/srh/vendor/gsap.min.js','/srh/vendor/ScrollTrigger.min.js','/srh/v3.js','/srh/ball.js','/me/app.js','/srh/v3.css','/srh/vendor/three/three.module.min.js'];
   var load=Promise.all(files.map(function(f){return fetch(f+'?c='+Date.now()).then(function(r){return r.ok?null:f+' '+r.status;},function(){return f+' blocked';});})).then(function(a){
     a=a.filter(Boolean);row('Site files',a.length?a.join(', '):'All loaded',a.length>0);if(a.length)why.push('Some site files did not load on this network.');
   });
