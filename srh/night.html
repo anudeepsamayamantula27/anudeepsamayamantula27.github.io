@@ -458,7 +458,15 @@ addEventListener('resize', fit); fit();
 
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const tmp = V(), dir = V(), UPV = V(0, 1, 0);
+/* slower graphics chips: step the resolution down a little until the walk is smooth (27 Dec) */
+let lastT = 0, slow = [], pxr = R.getPixelRatio();
+function pace(now) {
+  const d = now - lastT; lastT = now; if (d <= 0 || d > 200 || pxr <= .9) return; slow.push(d); if (slow.length < 40) return;
+  slow.sort((a, b) => a - b); const m = slow[20]; slow = []; if (m < 21) return;
+  pxr = Math.max(.9, pxr * .84); R.setPixelRatio(pxr); if (composer) composer.setPixelRatio(pxr);
+}
 function frame(now) {
+  pace(now);
   if (t0 >= 0) { const k = Math.min(1, (now - t0) / D), e = ease(k); cam.position.lerpVectors(from.p, to.p, e); look.lerpVectors(from.t, to.t, e); if (k === 1) t0 = -1; }
   yaw += (yawT - yaw) * .12; pitch += (pitchT - pitch) * .12;
   dir.copy(look).sub(cam.position); const len = dir.length();
