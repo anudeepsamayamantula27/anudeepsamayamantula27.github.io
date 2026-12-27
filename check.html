@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Effects check</title>
+<style>
+body{margin:0;background:#0d1117;color:#eef2f6;font:16px/1.5 system-ui,sans-serif;padding:24px}
+main{max-width:640px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}
+p{color:#aab4bf;margin:0 0 16px}
+#v{font-size:18px;font-weight:600;padding:14px 16px;border-radius:10px;background:#1c2430;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 6px;border-top:1px solid #28323f;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{color:#aab4bf;width:46%}
+.bad{color:#ff8f7a;font-weight:600}.ok{color:#6fdc9b}
+#dot{width:18px;height:18px;border-radius:50%;background:#32bcf2;animation:m 1.6s ease-in-out infinite alternate}
+@keyframes m{to{transform:translateX(220px)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Effects check</h1>
+<p>Wait 5 seconds, then screenshot this page. Nothing is saved or sent.</p>
+<div id="v" aria-live="polite">Checking…</div>
+<table id="t"><tr><td>Is this dot moving?</td><td><div id="dot"></div></td></tr></table>
+</main>
+<script>
+(function(){
+  var t=document.getElementById('t'),why=[];
+  function row(k,v,bad){var r=t.insertRow(),a=r.insertCell(),b=r.insertCell();a.textContent=k;b.textContent=v;b.className=bad?'bad':'ok';}
+  function mm(q){return matchMedia(q).matches;}
+  var rm=mm('(prefers-reduced-motion: reduce)');
+  row('Animations allowed by the device',rm?'NO, turned off':'Yes',rm);
+  if(rm)why.push('Chrome is being told to turn animations off.');
+  var small=innerWidth<=760;
+  row('Window size',innerWidth+' x '+innerHeight+' at '+Math.round(devicePixelRatio*100)+'%',small);
+  if(small)why.push('The window is narrow or zoomed in, so the phone version is showing.');
+  var hover=mm('(hover: hover) and (pointer: fine)');
+  row('Mouse or trackpad found',hover?'Yes':'No, treated as touch',!hover);
+  if(!hover)why.push('Mouse effects are off because the laptop is seen as a touch device.');
+  var gpu='None',soft=false;
+  try{var g=document.createElement('canvas').getContext('webgl');if(g){var d=g.getExtension('WEBGL_debug_renderer_info');gpu=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):'Yes';}}catch(e){}
+  soft=gpu==='None'||/swiftshader|software|basic render|llvmpipe/i.test(gpu);
+  row('Graphics (3D)',gpu,soft);
+  if(soft)why.push('Graphics acceleration is off, so 3D is missing or very slow.');
+  var m=/(Edg|OPR|Chrome|Firefox|Version)\/([\d.]+)/.exec(navigator.userAgent)||[];
+  row('Browser',(m[1]||'Unknown')+' '+(m[2]||'')+(navigator.brave?' (Brave)':''));
+  var files=['/srh/vendor/gsap.min.js','/srh/vendor/ScrollTrigger.min.js','/srh/v3.js','/srh/ball.js','/me/app.js','/srh/v3.css'];
+  var load=Promise.all(files.map(function(f){return fetch(f+'?c='+Date.now()).then(function(r){return r.ok?null:f+' '+r.status;},function(){return f+' blocked';});})).then(function(a){
+    a=a.filter(Boolean);row('Site files',a.length?a.join(', '):'All loaded',a.length>0);if(a.length)why.push('Some site files did not load on this network.');
+  });
+  var speed=new Promise(function(done){var n=0,s=performance.now();(function f(){n++;var e=performance.now()-s;if(e<2500)requestAnimationFrame(f);else{var fps=Math.round(n/e*1000);row('Speed',fps+' frames a second',fps<25);if(fps<25)why.push('The laptop is drawing too slowly for smooth effects.');done();}})();setTimeout(done,6000);});
+  Promise.all([load,speed]).then(function(){var v=document.getElementById('v');v.textContent=why.length?'Found: '+why.join(' '):'Nothing is blocking effects on this device.';v.className=why.length?'bad':'ok';});
+})();
+</script>
+</body>
+</html>
