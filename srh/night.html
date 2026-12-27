@@ -71,6 +71,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const $ = s => document.querySelector(s);
 await Promise.race([Promise.all(['400 64px Anton', '600 40px "Bricolage Grotesque"', '400 20px "Space Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
@@ -83,6 +84,19 @@ const [CREST, JERSEY, ST1, ST2, ST3, MATCH, LIVE] = await Promise.all([
   loadImg(WM + '2/2a/Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg/960px-Rajiv_Gandhi_International_Cricket_Stadium_Hyderabad.jpg', true), loadImg('media/night/sec-final-2026.webp'), loadImg('media/night/sec-live-six.webp')]);
 
 const MOB = innerWidth < 761 || matchMedia('(pointer:coarse)').matches;
+/* the fans: smooth figures modelled for this page, stored as compact meshes (27 Dec) */
+async function loadFans(url) {
+  const b = await (await fetch(url)).arrayBuffer(), n = new DataView(b).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, G = {};
+  for (const k in H.m) {
+    const e = H.m[k]; let q = o + e.o; const p = new Uint16Array(b, q, e.n * 4); q += e.n * 8; const f = new Float32Array(e.n * 3); for (let i = 0; i < e.n; i++) for (let c = 0; c < 3; c++) f[i * 3 + c] = e.lo[c] + p[i * 4 + c] * e.s;
+    const nr = new Int8Array(b, q, e.n * 4), nf = new Float32Array(e.n * 3); for (let i = 0; i < e.n; i++) for (let c = 0; c < 3; c++) nf[i * 3 + c] = nr[i * 4 + c] / 127; q += e.n * 4;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(f, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nf, 3));
+    if (e.uv) { g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(b, q, e.n * 2), 2, true)); q += e.n * 4; }
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(b, q, e.t * 3), 1)); G[k] = g;
+  }
+  return { G, meta: H.meta };
+}
+const [LO, HI] = await Promise.all([loadFans('media/night/fans-lo.bin?v=1'), MOB ? null : loadFans('media/night/fans-hi.bin?v=1')]);
 const cv = $('#c');
 let R;
 try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !MOB, powerPreference: 'high-performance', logarithmicDepthBuffer: true }); }
@@ -105,7 +119,7 @@ const mat = (c, o = {}) => { const k = o.map ? null : c + JSON.stringify(o); if 
 const GC = new Map();
 const glow = (c, k = 1) => { const key = c + ':' + k; if (!GC.has(key)) GC.set(key, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false })); return GC.get(key); };
 function add(geo, m, x, y, z, ry = 0, shadow = false) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.y = ry; if (shadow) { o.castShadow = true; o.receiveShadow = true; } S.add(o); return o; }
-const box = (w, h, d, m, x, y, z, ry, sh) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, ry, sh);
+const box = (w, h, d, m, x, y, z, ry, sh) => add(sh && Math.min(w, h, d) > .5 ? new RoundedBoxGeometry(w, h, d, 3, .04) : new THREE.BoxGeometry(w, h, d), m, x, y, z, ry, sh);
 
 /* ---------- textures: canvas shaped like the sign, 2x, and every line fitted to its box ---------- */
 const ANISO = R.capabilities.getMaxAnisotropy();
@@ -134,7 +148,7 @@ function crestBoard(title, sub) { return (g, W, H) => { panelBg(g, W, H); crest(
 /* ---------- room ---------- */
 const floorT = tex((g, W, H) => { g.fillStyle = '#2a2420'; g.fillRect(0, 0, W, H); for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '0,0,0'},${Math.random() * .04})`; g.fillRect(Math.random() * W, Math.random() * H, 2 + Math.random() * 6, 2 + Math.random() * 6); } g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (let i = 0; i <= W; i += 128) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.stroke(); } for (let j = 0; j <= H; j += 128) { g.beginPath(); g.moveTo(0, j); g.lineTo(W, j); g.stroke(); } }, 512, 512);
 floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(6, 4);
-const floor = add(new THREE.PlaneGeometry(30, 20), mat(0xffffff, { map: floorT, roughness: .32, metalness: .15, envMapIntensity: .8 }), 0, 0, 0); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+const floor = add(new THREE.PlaneGeometry(30, 20), mat(0xffffff, { map: floorT, roughness: .42, metalness: .1, envMapIntensity: .2 }), 0, 0, 0); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
 const wallT = tex((g, W, H) => { g.fillStyle = '#1d1815'; g.fillRect(0, 0, W, H); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .025})`; g.fillRect(Math.random() * W, Math.random() * H, 3, 3); } }, 256, 256);
 wallT.wrapS = wallT.wrapT = THREE.RepeatWrapping; wallT.repeat.set(8, 2);
 const wallM = mat(0xffffff, { map: wallT, roughness: .9 });
@@ -162,14 +176,15 @@ for (const z of [-7.4, 8.4]) for (let i = 0; i < 46; i++) add(flagGeo, [fO, fK, 
 S.add(new THREE.HemisphereLight(0xfff0e4, 0x2a1a10, .9));
 function spot(x, y, z, tx, ty, tz, c, i, ang, shadow) { const l = new THREE.SpotLight(c, i * .55, 22, ang, .55, 1.4); l.position.set(x, y, z); l.target.position.set(tx, ty, tz); S.add(l, l.target); if (shadow && !MOB) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -.0004; } return l; }
 spot(-9, 5.3, 4, -10.5, 1, 6.2, 0xffd7b0, 160, .6, true);   /* check-in */
-spot(0, 5.3, 1, 0, 0, -3.5, 0xffe2c4, 220, .85, true);       /* crowd */
+spot(0, 5.3, 1, 0, 0, -3.5, 0xffd9b4, 135, .85, true);       /* crowd */
 spot(11, 5.3, 0, 13.6, 1, -2.5, 0xffcf9e, 140, .6, false);   /* food */
 spot(10.5, 5.3, 3, 12.8, 1.6, 5.4, 0xffe7cf, 170, .55, false); /* jerseys */
 spot(-9, 5.3, -2.5, -14.5, 2.2, -4.2, 0xfff0e0, 190, .6, false); /* booth */
-spot(8.5, 5.3, 5, 10.5, 1, 7.4, 0xffd7b0, 160, .55, false);  /* passport desk */
-spot(7, 4.6, 6.2, 7, 1.55, 8.6, 0xfff2e6, 45, .35, false);  /* passport model */
+spot(8.5, 5.3, 5, 10.5, 1, 7.4, 0xffd7b0, 78, .55, false);  /* passport desk */
+spot(7, 4.6, 6.2, 7, 1.55, 8.6, 0xfff2e6, 22, .35, false);  /* passport model */
 [[-11, 3.5, 1, 0xff9a5a, 26], [11, 3.5, -6, 0xff9a5a, 26], [0, 3, 8, 0xffb27a, 30]].forEach(([x, y, z, c, i]) => { const l = new THREE.PointLight(c, i, 14, 1.6); l.position.set(x, y, z); S.add(l); });
-const screenLight = new THREE.PointLight(0x9be0b0, 55, 20, 1.4); screenLight.position.set(0, 3, -7); S.add(screenLight);
+spot(-1, 5, -8.8, .2, .7, -2.8, 0xffdcc0, 26, .8, false);   /* the screen side: lights the faces */
+const screenLight = new THREE.PointLight(0xa9d8c0, 26, 20, 1.4); screenLight.position.set(0, 3, -7); S.add(screenLight);
 
 /* ---------- STOP 2: big screen + crests ---------- */
 box(10.2, 5.9, .3, mat(0x050505, { roughness: .4 }), 0, 3.05, -9.7);
@@ -191,51 +206,79 @@ for (const sx of [-1, 1]) sign(3.4, 2.56, (g, W, H) => crest(g, W / 2, H / 2, W 
 add(new THREE.PlaneGeometry(3.2, 2.4), new THREE.MeshBasicMaterial({ map: tex((g, W, H) => crest(g, W / 2, H / 2, W), 800, 600), transparent: true, opacity: .3, depthWrite: false }), 0, .015, 7).rotation.x = -Math.PI / 2;
 
 /* ---------- people: proportioned figures on chairs ---------- */
-const skins = [0x8a5638, 0x6b412b, 0x9c6844, 0x7a4b31, 0x5c3824, 0xa77450];
-const kitT = tex((g, W, H) => { g.fillStyle = '#ef5f1f'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(20,10,5,.75)'; g.lineCap = 'round'; for (let i = 0; i < 26; i++) { g.lineWidth = 2 + Math.random() * 5; const x = Math.random() * W, y = Math.random() * H, l = 20 + Math.random() * 50, a = -.9 + Math.random() * .5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } g.fillStyle = 'rgba(255,170,90,.25)'; for (let i = 0; i < 14; i++) { g.beginPath(); const x = Math.random() * W, y = Math.random() * H; g.moveTo(x, y); g.lineTo(x + 40, y - 20); g.lineTo(x + 46, y - 8); g.closePath(); g.fill(); } }, 256, 256);
-const kit = mat(0xffffff, { map: kitT, roughness: .62 }), tee = [mat(0x1b1b1d, { roughness: .9 }), mat(0x3a3d44, { roughness: .9 })], jeans = [mat(0x26324a, { roughness: .85 }), mat(0x232326, { roughness: .9 }), mat(0x4a4036, { roughness: .9 })];
-const hairM = mat(0x0f0b08, { roughness: .7 }), chairM = mat(0x18181a, { roughness: .5, metalness: .4 });
+const skins = [0x9a6442, 0x7d4d33, 0xab7650, 0x8a5839, 0x6f4430, 0xb98660];
+/* one jersey sheet: front on the left half, back on the right. 0.6 m across, hem to collar */
+const kitT = tex((g, W, H) => {
+  const h2 = W / 2, m = h2 / .6, Y = q => H - (q + .05) / .62 * H, my = H / .62;
+  g.fillStyle = '#ee5a1a'; g.fillRect(0, 0, W, H);
+  let sd = 11; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 120; i++) { const x = rn() * W, y = rn() * H, l = 14 + rn() * 40, a = -1 + rn() * .7 + (rn() < .5 ? 0 : 1.5), w = 2 + rn() * 6; g.fillStyle = i % 3 ? 'rgba(18,10,8,.88)' : 'rgba(255,150,60,.55)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.lineTo(x + Math.cos(a) * l * .6 + w, y + Math.sin(a) * l * .6 + w); g.closePath(); g.fill(); }
+  if (JERSEY) { const c = document.createElement('canvas'), pw = .4 * m, ph = .39 * my; c.width = pw; c.height = ph; const q = c.getContext('2d'); q.drawImage(JERSEY, 14, 62, 396, 390, 0, 0, pw, ph); q.globalCompositeOperation = 'destination-in';
+    let l = q.createLinearGradient(0, 0, pw, 0); l.addColorStop(0, 'transparent'); l.addColorStop(.06, '#000'); l.addColorStop(.94, '#000'); l.addColorStop(1, 'transparent'); q.fillStyle = l; q.fillRect(0, 0, pw, ph); l = q.createLinearGradient(0, 0, 0, ph); l.addColorStop(0, '#000'); l.addColorStop(.88, '#000'); l.addColorStop(1, 'transparent'); q.fillStyle = l; q.fillRect(0, 0, pw, ph); g.drawImage(c, h2 / 2 - pw / 2, Y(.455)); }
+  g.fillStyle = '#ee5a1a'; g.fillRect(h2 * 1.5 - .15 * m, Y(.44), .3 * m, .36 * my);
+  txt(g, 'ORANGE ARMY', h2 * 1.5, Y(.4), 'd', .05 * my, '#fff', .04, 'center', .27 * m); txt(g, '1', h2 * 1.5, Y(.23), 'd', .24 * my, '#fff', 0, 'center', .2 * m);
+  g.fillStyle = '#141110'; for (const c of [h2 / 2, h2 * 1.5]) { g.beginPath(); g.ellipse(c, Y(.57), .085 * m, .06 * my, 0, 0, 7); g.fill(); }
+}, 1024, 512);
+const FM = {
+  kit: mat(0xffffff, { map: kitT, roughness: .72, envMapIntensity: .4 }), tee: mat(0xfffffe, { roughness: .9, envMapIntensity: .35 }), skin: mat(0xfffffd, { roughness: .58, envMapIntensity: .4 }), jeans: mat(0xfffffc, { roughness: .92, envMapIntensity: .3 }),
+  shoes: mat(0x9d978f, { roughness: .6, envMapIntensity: .35 }), white: mat(0xefe9e1, { roughness: .3 }), dark: mat(0x140d09, { roughness: .4 }), hair: mat(0xfffffb, { roughness: .62, envMapIntensity: .4 }), cap: mat(OR, { roughness: .75, envMapIntensity: .4 })
+};
 const flagT = tex((g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); g.fillStyle = '#111'; g.fillRect(0, H * .8, W, H * .2); crest(g, W / 2, H * .42, W * .7); }, 300, 200);
+const flagCloth = new THREE.PlaneGeometry(.62, .42, 14, 4); { const p = flagCloth.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + .31; p.setZ(i, Math.sin(x * 11) * .05 * Math.min(1, x * 4)); p.setY(i, p.getY(i) - x * x * .12); } flagCloth.translate(.31, 0, 0); flagCloth.computeVertexNormals(); }
+const flagM = mat(0xffffff, { map: flagT, side: THREE.DoubleSide, roughness: .75 }), poleG = new THREE.CylinderGeometry(.011, .011, 1.15, 8), poleM = mat(0xcfcac3, { metalness: .6, roughness: .35 });
+let psd = 5; const pr = () => (psd = (psd * 48271) % 2147483647) / 2147483647;
 const people = [];
-const cap = (r, l, m) => new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 4, 10), m);
-function person(x, z, { seated = true, cheer = false, ry = Math.PI, flag = false, shirt } = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry;
-  const top = shirt || (Math.random() < .72 ? kit : tee[(Math.random() * 2) | 0]), legM = jeans[(Math.random() * 3) | 0], skin = mat(skins[(Math.random() * skins.length) | 0], { roughness: .55 });
-  const hip = seated ? .5 : .92, sh = s => { s.castShadow = true; return s; };
-  const b = new THREE.Group(); g.add(b);
-  if (seated) {
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(.5, .05, .48), chairM); seat.position.y = .45; g.add(sh(seat));
-    const back = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .04), chairM); back.position.set(0, .72, -.23); g.add(sh(back));
-    const legs = new THREE.Mesh(new THREE.BoxGeometry(.44, .42, .02), chairM); legs.position.set(0, .21, -.2); g.add(legs);
-    for (const s of [-1, 1]) { const th = cap(.075, .3, legM); th.rotation.x = Math.PI / 2; th.position.set(s * .1, hip + .03, .18); b.add(sh(th)); const sn = cap(.06, .36, legM); sn.position.set(s * .1, .25, .38); g.add(sh(sn)); const shoe = new THREE.Mesh(new THREE.BoxGeometry(.1, .07, .22), mat(0xeeeeee, { roughness: .6 })); shoe.position.set(s * .1, .035, .44); g.add(shoe); }
-  } else {
-    for (const s of [-1, 1]) { const lg = cap(.075, .72, legM); lg.position.set(s * .1, .46, 0); b.add(sh(lg)); const shoe = new THREE.Mesh(new THREE.BoxGeometry(.1, .07, .22), mat(0xeeeeee, { roughness: .6 })); shoe.position.set(s * .1, .035, .05); g.add(shoe); }
-  }
-  const torso = cap(.16, .34, top); torso.scale.set(1.18, 1, .72); torso.position.y = hip + .33; b.add(sh(torso));
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .09, 10), skin); neck.position.y = hip + .66; b.add(neck);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.1, 18, 14), skin); head.scale.set(.95, 1.18, 1.05); head.position.y = hip + .8; b.add(sh(head));
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.104, 18, 10, 0, Math.PI * 2, 0, Math.PI * .52), hairM); hair.scale.set(.97, 1.15, 1.07); hair.position.y = hip + .815; hair.rotation.x = -.25; b.add(hair);
-  for (const s of [-1, 1]) {
-    const arm = new THREE.Group(); arm.position.set(s * .23, hip + .55, 0); b.add(arm);
-    const up = cap(.05, .24, top); up.position.y = -.15; arm.add(sh(up)); const fo = cap(.042, .22, skin); fo.position.y = -.4; arm.add(sh(fo));
-    if (cheer) arm.rotation.z = s * 2.75; else if (seated) { arm.rotation.x = -.62; arm.rotation.z = s * .1; } else arm.rotation.z = s * .1;
-  }
-  if (flag) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1.1, 6), mat(0xdddddd, { metalness: .5 })); st.position.set(.3, hip + 1.25, 0); b.add(st); const fl = new THREE.Mesh(new THREE.PlaneGeometry(.6, .4), mat(0xffffff, { map: flagT, side: THREE.DoubleSide, roughness: .7 })); fl.position.set(.61, hip + 1.6, 0); b.add(fl); }
-  S.add(g); people.push({ g, b, cheer, seated, hip }); return g;
+function person(x, z, { seated = true, cheer = false, ry = Math.PI, flag = false, shirt, pose, own } = {}) {
+  const P = pose || (seated ? (cheer ? (flag || pr() < .6 ? 'sitCheer' : 'sitPump') : pr() < .45 ? 'sitClap' : 'sitRest') : cheer ? 'stCheer' : 'stRest');
+  people.push({ x, z, ry: ry + (pr() - .5) * .14, seated, cheer, flag, pose: P, kit: !shirt && (own || pr() < .88), tee: [0x1b1b1d, 0x3a3d44, 0x2c3038][(pr() * 3) | 0], skin: skins[(pr() * skins.length) | 0], jean: [0x26324a, 0x232326, 0x4a4036, 0x35435f][(pr() * 4) | 0], look: pr(), hc: pr() < .85 ? 0x120d0a : 0x2c1a10, k: .95 + pr() * .1, hy: (pr() - .5) * .5, ph: pr() * 6.3 });
+}
+/* every body part is one instanced mesh, so fifty fans cost about as many draw calls as one */
+const crowd = [];
+function buildCrowd() {
+  const B = new Map(), chair = [], put = (key, geo, m, i, L, col) => { let b = B.get(key); if (!b) B.set(key, b = { geo, m, list: [] }); b.list.push({ i, L, col }); };
+  const I = new THREE.Matrix4();
+  people.forEach((p, i) => {
+    const hi = HI && !p.seated, F = hi ? HI : LO, t = hi ? 'h' : 'l', G = F.G, mt = F.meta[p.pose], leg = p.seated ? 'sit' : 'stand', H = new THREE.Matrix4().makeRotationY(p.hy).setPosition(...mt.head);
+    const near = HI && (hi || p.z < -5), add1 = (k, m, L, c) => { const n = near && L === H; put((n ? 'h' : t) + k + m, (n ? HI.G : G)[k], FM[m], i, L, c); };
+    add1('shirt_' + p.pose, p.kit ? 'kit' : 'tee', I, p.kit ? 0xffffff : p.tee); add1('arms_' + p.pose, 'skin', I, p.skin); add1('legs_' + leg, 'jeans', I, p.jean); add1('shoes_' + leg, 'shoes', I);
+    add1('head', 'skin', H, p.skin); add1('white', 'white', H); add1('dark', 'dark', H);
+    const w = p.look < .34; if (p.look > .8) add1('cap', 'cap', H); else add1(w ? (p.look < .2 ? 'hair_long' : 'hair_bun') : 'hair_short', 'hair', H, p.hc); if (!w && p.look < .62) add1('beard', 'hair', H, p.hc);
+    if (p.flag) { const h = mt.hand, L = new THREE.Matrix4().makeRotationZ(-.1).setPosition(h[0] + .04, h[1] + .4, h[2] + .02); put('pole', poleG, poleM, i, L); put('cloth', flagCloth, flagM, i, L.clone().multiply(new THREE.Matrix4().makeTranslation(0, .35, 0))); }
+    if (p.seated) chair.push(i);
+  });
+  const c = new THREE.Color();
+  B.forEach(b => { const m = new THREE.InstancedMesh(b.geo, b.m, b.list.length); m.castShadow = true; m.receiveShadow = true; b.list.forEach((q, n) => { crowd.push({ m, n, i: q.i, L: q.L }); if (q.col !== undefined) m.setColorAt(n, c.setHex(q.col)); }); m.frustumCulled = false; S.add(m); });
+  /* moulded chairs on steel legs */
+  const pad = (w, h) => { const q = new THREE.Shape(), r = .09, a = -w / 2, d = -h / 2; q.moveTo(a + r, d); q.lineTo(-a - r, d); q.quadraticCurveTo(-a, d, -a, d + r); q.lineTo(-a, -d - r); q.quadraticCurveTo(-a, -d, -a - r, -d); q.lineTo(a + r, -d); q.quadraticCurveTo(a, -d, a, -d - r); q.lineTo(a, d + r); q.quadraticCurveTo(a, d, a + r, d); return new THREE.ExtrudeGeometry(q, { depth: .018, bevelEnabled: true, bevelThickness: .009, bevelSize: .009, bevelSegments: 2, curveSegments: 5 }); };
+  const seat = pad(.46, .44).rotateX(-Math.PI / 2).translate(0, .43, .06), back = pad(.45, .4).rotateX(-.16).translate(0, .8, -.2);
+  const legs = []; for (const sx of [-1, 1]) { for (const [z, l] of [[.22, -.1], [-.12, .16]]) legs.push(new THREE.CylinderGeometry(.011, .011, .45, 8).rotateX(l).translate(sx * .19, .215, z)); legs.push(new THREE.CylinderGeometry(.011, .011, .42, 8).rotateX(-.16).translate(sx * .16, .6, -.165)); }
+  const shell = mat(0x201c1a, { roughness: .42, metalness: .1, envMapIntensity: .7 }), chrome = mat(0x9a9a9a, { metalness: .9, roughness: .3 });
+  const d = new THREE.Object3D(), inst = (geo, m, list, f, sh = true) => { const o = new THREE.InstancedMesh(geo, m, list.length); list.forEach((i, n) => { f(people[i]); d.updateMatrix(); o.setMatrixAt(n, d.matrix); }); o.castShadow = o.receiveShadow = sh; o.frustumCulled = false; S.add(o); return o; };
+  const at = p => { d.position.set(p.x, 0, p.z); d.rotation.set(0, p.ry, 0); d.scale.setScalar(1); };
+  inst(mergeGeometries([seat, back]), shell, chair, at); inst(mergeGeometries(legs), chrome, chair, at);
+  /* a soft contact shadow under everyone, so nobody floats */
+  const blob = tex((g, W, H) => { const q = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W / 2); q.addColorStop(0, 'rgba(0,0,0,.62)'); q.addColorStop(.45, 'rgba(0,0,0,.34)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }, 128, 128);
+  inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }), people.map((_, i) => i), p => { const f = p.seated ? .16 : .02; d.position.set(p.x + Math.sin(p.ry) * f, .008, p.z + Math.cos(p.ry) * f); d.rotation.set(0, p.ry, 0); d.scale.set(p.seated ? .95 : .75, 1, p.seated ? 1.15 : .6); }, false);
+  moveCrowd(0);
+}
+const pM = [], pE = new THREE.Euler(), pQ = new THREE.Quaternion(), pP = new THREE.Vector3(), pS = new THREE.Vector3(), pT = new THREE.Matrix4();
+function moveCrowd(s) {
+  people.forEach((p, i) => { const up = p.cheer ? Math.pow(Math.abs(Math.sin(s * 2.6 + p.ph)), 1.5) * (p.seated ? .035 : .07) : 0; pE.set(0, p.ry + (p.seated ? 0 : Math.sin(s * .5 + p.ph) * .05), Math.sin(s * .8 + p.ph) * .012); (pM[i] ||= new THREE.Matrix4()).compose(pP.set(p.x, up, p.z), pQ.setFromEuler(pE), pS.setScalar(p.k)); });
+  crowd.forEach(c => { c.m.setMatrixAt(c.n, pT.multiplyMatrices(pM[c.i], c.L)); c.m.instanceMatrix.needsUpdate = true; });
 }
 
 /* ---------- STOP 3: rows of chairs facing the screen ---------- */
-for (let r = 0; r < 4; r++) for (let i = 0; i < 8; i++) { if (Math.random() < .12) continue; const x = (i - 3.5) * 1.05 + (r % 2 ? .25 : 0), z = -5.6 + r * 1.45; person(x, z, { cheer: (i * 7 + r * 3) % 9 === 0, flag: (i + r * 2) % 11 === 3 }); }
-person(-4.6, -6.8, { seated: false, cheer: true, flag: true }); person(4.8, -6.6, { seated: false });
+for (let r = 0; r < 4; r++) for (let i = 0; i < 8; i++) { if (pr() < .1) continue; const x = (i - 3.5) * 1.05 + (r % 2 ? .25 : 0), z = -5.6 + r * 1.45; person(x, z, { own: r === 0 && i !== 6, cheer: (i * 7 + r * 3) % 9 === 0, flag: r > 0 && (i + r * 2) % 11 === 3 }); }
+person(-4.6, -6.8, { seated: false, cheer: true, flag: true }); person(4.8, -6.6, { seated: false, cheer: true, pose: 'stPump' });
 
 /* ---------- STOP 1: entrance, welcome board, check-in ---------- */
-box(.25, 3.2, .25, truss, -13.2, 1.6, 9.6); box(.25, 3.2, .25, truss, -9.8, 1.6, 9.6); box(3.65, .2, .2, glow(OR, 2.2), -11.5, 3.2, 9.6);
+box(.25, 3.1, .25, truss, -13.2, 1.55, 9.6); box(.25, 3.1, .25, truss, -9.8, 1.55, 9.6); box(3.65, .2, .2, glow(OR, 2.2), -11.5, 3.2, 9.6);
 sign(5.6, 2.0, crestBoard('ONE ORANGE ARMY NIGHT', 'SUNRISERS EASTERN CAPE · LIVE IN HYDERABAD'), -14.78, 3.55, 6.5, Math.PI / 2);
 box(3.2, 1.05, .9, mat(0x161311, { roughness: .4, metalness: .2 }), -10.5, .53, 6.2, 0, true);
 sign(3.1, .95, (g, W, H) => { g.fillStyle = '#100d0c'; g.fillRect(0, 0, W, H); txt(g, 'CHECK IN', W / 2, H * .4, 'd', H * .46, '#fff', .06, 'center', W * .9); txt(g, 'GET YOUR ORANGE ARMY PASSPORT', W / 2, H * .79, 'b', H * .13, ORs, .07, 'center', W * .9); }, -10.5, .55, 6.66, 0, 1.05);
 for (let i = 0; i < 5; i++) box(.26, .03, .36, mat(OR, { roughness: .45 }), -11.6 + i * .5, 1.07, 6.1, (i - 2) * .12);
-person(-10.4, 5.2, { seated: false, ry: 0, shirt: tee[0] });
-person(-12.6, 7.4, { seated: false, ry: Math.PI * .8 }); person(-8.6, 4.4, { seated: false, cheer: true, flag: true, ry: -Math.PI * .4 });
+person(-10.4, 5.2, { seated: false, ry: 0, shirt: 1, pose: 'stTalk' });
+person(-12.6, 7.4, { seated: false, ry: Math.PI * .8 }); person(-8.6, 4.4, { own: 1, seated: false, cheer: true, flag: true, ry: -Math.PI * .4 });
 /* Uppal on match nights (Wikimedia Commons photos, credited) */
 const frames = [[ST1, 1.25, .94], [ST2, 1.25, .94], [ST3, 1.25, .94]];
 let fz = 3.0; frames.forEach(([img, w, h], i) => {
@@ -258,8 +301,8 @@ sign(5.6, 1.9, (g, W, H) => {
   txt(g, 'HYDERABADI BITES', c, H * .42, 'd', H * .36, '#fff', .03, 'center', wT);
   txt(g, 'IRANI CHAI · OSMANIA BISCUITS', c, H * .73, 'b', H * .15, ORs, .05, 'center', wT);
 }, 14.78, 3.4, -2.5, -Math.PI / 2);
-for (let i = 0; i < 7; i++) add(new THREE.CylinderGeometry(.08, .065, .18, 14), mat(i % 2 ? 0xf3ece2 : OR, { roughness: .3 }), 13.4 + (i % 2) * .3, 1.2, -4.8 + i * .75);
-for (let i = 0; i < 3; i++) add(new THREE.CylinderGeometry(.3, .3, .04, 24), mat(0xe9e1d6, { roughness: .2 }), 13.7, 1.13, -4 + i * 1.6);
+for (let i = 0; i < 7; i++) { const x = 13.22 + (i % 2) * .3, z = -4.9 + i * .75; add(new THREE.CylinderGeometry(.095, .07, .015, 22), mat(0xcfc6ba, { roughness: .3 }), x, 1.12, z); add(new THREE.CylinderGeometry(.055, .038, .085, 20), mat(i % 2 ? 0xd8cfc3 : OR, { roughness: .3 }), x, 1.17, z); add(new THREE.CylinderGeometry(.049, .049, .003, 20), mat(0x9a5a2c, { roughness: .25 }), x, 1.213, z); add(new THREE.TorusGeometry(.024, .006, 8, 14), mat(i % 2 ? 0xd8cfc3 : OR, { roughness: .3 }), x, 1.172, z + .062, Math.PI / 2); }
+for (let i = 0; i < 3; i++) { const z = -4.1 + i * 1.6; add(new THREE.CylinderGeometry(.24, .17, .025, 32), mat(0xcfc6ba, { roughness: .28 }), 13.62, 1.125, z); for (let k = 0; k < 16; k++) { const a = k * 2.4, q = k < 9 ? .15 : k < 14 ? .08 : .02; add(new THREE.CylinderGeometry(.045, .047, .017, 16), mat([0xc98a45, 0xb97a38, 0xd49a55][k % 3], { roughness: .85 }), 13.62 + Math.cos(a) * q, 1.147 + (k < 9 ? 0 : k < 14 ? .018 : .036), z + Math.sin(a) * q); } }
 const steel = mat(0xaaaaaa, { metalness: .9, roughness: .25 });
 box(.06, 2.3, .06, steel, 12.8, 1.15, 3.2); box(.06, 2.3, .06, steel, 12.8, 1.15, 7.6); box(.05, .05, 4.5, steel, 12.8, 2.3, 5.4);
 const jerseyT = tex((g, W, H) => {
@@ -272,7 +315,7 @@ const jMat = mat(0xffffff, { map: jerseyT, alphaTest: .5, side: THREE.DoubleSide
 for (let i = 0; i < 6; i++) { const j = add(new THREE.PlaneGeometry(.78, .88), jMat, 12.7, 1.78, 3.65 + i * .72, -Math.PI / 2 + .2); j.castShadow = true; add(new THREE.TorusGeometry(.06, .01, 6, 12, Math.PI), steel, 12.8, 2.27, 3.65 + i * .72, Math.PI / 2); }
 sign(4.6, 1.3, crestBoard('OFFICIAL SRH JERSEYS', 'TRY ONE ON TONIGHT'), 14.78, 3.4, 5.4, -Math.PI / 2);
 const man = new THREE.Group(); man.position.set(11.6, 0, 7.9); man.rotation.y = -Math.PI * .65; S.add(man);
-const mt = new THREE.Mesh(new THREE.CylinderGeometry(.3, .26, .8, 20, 1, true), mat(0xffffff, { map: jerseyT, side: THREE.DoubleSide, roughness: .7 })); mt.position.y = 1.45; mt.castShadow = true; man.add(mt);
+const mt = new THREE.Mesh((HI || LO).G.shirt_stRest, FM.kit); mt.position.y = .1; mt.castShadow = true; man.add(mt);
 const mp = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.05, 8), steel); mp.position.y = .52; man.add(mp);
 person(11.9, -1.2, { seated: false, ry: Math.PI / 2 }); person(11.8, .2, { seated: false, ry: Math.PI / 2 + .3 }); person(11.4, 5.4, { seated: false, ry: Math.PI / 2 + .4 });
 
@@ -289,14 +332,14 @@ sign(6.6, 4, (g, W, H) => {
   txt(g, '#ORANGEARMY  ·  HYDERABAD × EASTERN CAPE × LEEDS', cx, H * .875, 'b', H * .032, '#ffb07a', .1, 'center', W * .64);
 }, -14.78, 2.45, -4.2, Math.PI / 2, 1);
 const blk = mat(0x111111, { roughness: .4, metalness: .3 });
-box(.3, 4.2, .3, blk, -12.2, 2.1, -7.7, 0, true); box(.3, 4.2, .3, blk, -12.2, 2.1, -.7, 0, true); box(.3, .7, 7.3, mat(OR, { emissive: OR, emissiveIntensity: .25, roughness: .5 }), -12.2, 4.35, -4.2);
+box(.28, 4, .28, blk, -12.2, 2, -7.7, 0, true); box(.28, 4, .28, blk, -12.2, 2, -.7, 0, true); box(.3, .7, 7.3, mat(OR, { emissive: OR, emissiveIntensity: .25, roughness: .5 }), -12.2, 4.35, -4.2);
 sign(6.8, .55, (g, W, H) => { g.fillStyle = ORs; g.fillRect(0, 0, W, H); txt(g, 'ORANGE ARMY PHOTO BOOTH', W / 2, H / 2, 'd', H * .62, '#fff', .06, 'center', W * .94); }, -12.03, 4.35, -4.2, Math.PI / 2, 1.05);
 const cam3 = new THREE.Group(); cam3.position.set(-8.6, 0, -4.2); S.add(cam3);
 for (let i = 0; i < 3; i++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.45, 6), blk); const a = i * Math.PI * 2 / 3; lg.position.set(Math.cos(a) * .22, .7, Math.sin(a) * .22); lg.rotation.set(Math.sin(a) * .3, 0, -Math.cos(a) * .3); cam3.add(lg); }
 const b3 = new THREE.Mesh(new THREE.BoxGeometry(.28, .2, .18), blk); b3.position.y = 1.5; cam3.add(b3);
 const ln = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .16, 16), mat(0x222222, { metalness: .6, roughness: .2 })); ln.rotation.z = Math.PI / 2; ln.position.set(-.2, 1.5, 0); cam3.add(ln);
 add(new THREE.TorusGeometry(.45, .04, 10, 40), glow(0xfff1e0, 2), -10.3, 1.85, -7.3, Math.PI / 2.6); box(.04, 1.4, .04, steel, -10.3, .7, -7.3);
-person(-13.4, -6.6, { seated: false, cheer: true, flag: true, ry: Math.PI / 2 }); person(-13.4, -1.8, { seated: false, cheer: true, ry: Math.PI / 2 });
+person(-13.4, -6.6, { own: 1, seated: false, cheer: true, flag: true, ry: Math.PI / 2 }); person(-13.4, -1.8, { own: 1, seated: false, cheer: true, pose: 'stPump', ry: Math.PI / 2 });
 
 /* ---------- STOP 6: stamp desk ---------- */
 box(2.8, 1.05, 1, mat(0x161311, { roughness: .4, metalness: .2 }), 10.5, .53, 7.4, 0, true);
@@ -314,7 +357,7 @@ const stamp = new THREE.Group(); stamp.position.set(11.6, 1.07, 7.6); S.add(stam
 const part = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; o.castShadow = true; stamp.add(o); };
 part(new THREE.CylinderGeometry(.16, .16, .1, 24), mat(OR, { roughness: .4 }), .06); part(new THREE.CylinderGeometry(.06, .08, .32, 16), mat(0x3a2414, { roughness: .35 }), .27); part(new THREE.SphereGeometry(.11, 18, 12), mat(0x3a2414, { roughness: .35 }), .47);
 sign(5.4, 1.5, crestBoard('STAMP YOUR PASSPORT', 'LEEDS → SA20 → IPL'), 10.5, 3.3, 9.78, Math.PI);
-person(10.4, 8.4, { seated: false, ry: Math.PI, shirt: tee[0] }); person(4.9, 8.6, { seated: false, cheer: true, flag: true, ry: Math.PI * .9 }); person(12.6, 6.9, { seated: false, ry: -Math.PI * .7 });
+person(10.4, 8.4, { seated: false, ry: Math.PI, shirt: 1, pose: 'stTalk' }); person(4.9, 8.6, { own: 1, seated: false, cheer: true, flag: true, ry: Math.PI * .9 }); person(12.6, 6.9, { seated: false, ry: -Math.PI * .7 });
 
 /* ---------- STOP 7: the Passport, as a 3D card ---------- */
 const coverT = tex((g, W, H) => {
@@ -344,12 +387,12 @@ const backT = tex((g, W, H) => {
 const edge = mat(0x8f8478, { roughness: .95, envMapIntensity: .2 });
 const passport = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.7, .09), [edge, edge, edge, edge, mat(0xe6e0d8, { map: coverT, roughness: .5, metalness: .05, envMapIntensity: .3 }), mat(0xd4cdc3, { map: backT, roughness: .9, envMapIntensity: .3 })]);
 passport.position.set(7, 1.85, 8.55); passport.castShadow = true; S.add(passport);
-add(new THREE.CylinderGeometry(.45, .55, .9, 32), mat(0x121010, { roughness: .3, metalness: .4 }), 7, .45, 8.55, 0, true);
+add(new THREE.CylinderGeometry(.45, .55, .9, 32), mat(0x1c1715, { roughness: .6, metalness: .1, envMapIntensity: .25 }), 7, .45, 8.55, 0, true);
 add(new THREE.TorusGeometry(.47, .02, 8, 48), glow(OR, 2.5), 7, .91, 8.55).rotation.x = Math.PI / 2;
 
 /* ---------- merge everything that doesn't move into a few big meshes (hundreds of draw calls -> dozens) ---------- */
 (function mergeStatic() {
-  const keep = new Set([stamp, passport]); people.forEach(p => { if (p.cheer) keep.add(p.g); });
+  const keep = new Set([stamp, passport]); 
   S.updateMatrixWorld(true);
   const buckets = new Map(), drop = [];
   S.children.slice().forEach(o => {
@@ -369,13 +412,14 @@ add(new THREE.TorusGeometry(.47, .02, 8, 48), glow(OR, 2.5), 7, .91, 8.55).rotat
   });
   R.shadowMap.needsUpdate = true;
 })();
+buildCrowd();
 
 /* ---------- tour ---------- */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const STOPS = [
   { h: 'Check in', p: 'Fans book a free spot and get an <b>Orange Army Passport</b> at the door. Fans per Night and Passport sign-ups are the first two numbers I’d track.', pos: V(-6.4, 1.9, 9.2), at: V(-11.6, 1.6, 5.6), mark: V(-10.5, 1.7, 6.3) },
   { h: 'Eastern Cape, live', p: 'Sunrisers Eastern Cape’s SA20 match on the big screen, so Hyderabad’s Orange Army has a reason to meet <b>between IPL seasons</b>. The host opens with a five-minute <b>meet the players</b>: who to cheer for, and who has an SRH link.', pos: V(0, 2.0, 4.6), at: V(0, 3.0, -9.6), mark: V(-5.6, 4.9, -9.4) },
-  { h: 'The Orange Army, together', p: '<b>61%</b> of the Hyderabad fans I surveyed rated a local watch-along 4–5 out of 5. People say yes more easily than they turn up, so the pilot has to prove it.', pos: V(6.4, 2.5, 1.6), at: V(-.8, .9, -3.8), mark: V(2.4, 1.7, -1.4) },
+  { h: 'The Orange Army, together', p: '<b>61%</b> of the Hyderabad fans I surveyed rated a local watch-along 4–5 out of 5. People say yes more easily than they turn up, so the pilot has to prove it.', pos: V(-2.5, 1.78, -8.7), at: V(.9, .82, -2.6), mark: V(2.4, 1.7, -1.4) },
   { h: 'Official jerseys and Hyderabadi bites', p: 'Irani chai and Osmania biscuits, <b>free if a food sponsor comes on board</b>, and a rail of official SRH jerseys to try on: <b>75%</b> of the fans I surveyed own no official merch.', pos: V(3.2, 2.1, 2.2), at: V(13.6, 1.8, 2.0), mark: V(13.2, 2.6, 1.4) },
   { h: 'The photo booth', p: 'An Orange Army booth with the SRH backdrop: every Night makes content for the club. Follows and reel views are two of the <b>five numbers</b> I’d report after each Night.', pos: V(-4.6, 2.0, -1.2), at: V(-14.8, 2.2, -4.2), mark: V(-12.2, 4.9, -4.2) },
   { h: 'Stamp your Passport', p: 'One stamp for every Night, a <b>bonus stamp for an Uppal ticket</b>, and a reward on the spot: a priority seat at the next Night or a fan collectible. <b>Fans per Night</b> and <b>stamps redeemed</b> show whether loyalty turns into action.', pos: V(7.2, 2.6, 3.2), at: V(10.6, 1.4, 8.4), mark: V(10.5, 2.0, 7.4) },
@@ -421,7 +465,7 @@ function frame(now) {
   dir.applyAxisAngle(UPV, yaw); const side = V().crossVectors(dir, UPV).normalize(); dir.applyAxisAngle(side, pitch);
   tgt.copy(cam.position).add(dir.setLength(len)); cam.lookAt(tgt);
   const s = now / 1000;
-  people.forEach((p, i) => { if (p.cheer) p.b.position.y = Math.abs(Math.sin(s * 3 + i)) * (p.seated ? .05 : .1); });
+  moveCrowd(s);
   if (screenTex.length > 1) { const k = Math.floor(s / 7) % 2; if (screenMesh.material.map !== screenTex[k]) { screenMesh.material.map = screenTex[k]; screenMesh.material.needsUpdate = true; } }
   stamp.position.y = 1.07 + Math.max(0, Math.sin(s * 2.2)) * .25;
   passport.rotation.y = s * .55 + Math.PI; passport.position.y = 1.85 + Math.sin(s * 1.3) * .04;
