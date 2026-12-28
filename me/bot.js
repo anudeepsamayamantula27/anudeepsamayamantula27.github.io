@@ -42,7 +42,7 @@
     { k: ['available', 'join', 'notice', 'start', 'role', 'hire', 'internship', 'full time', 'full-time', 'looking for', 'opportunit', 'apply', 'vacanc', 'open to', 'open for'], a: 'I’m open to a full-time role starting now: Masters’ Union lets students who land a full-time job take classes online. I can also start an internship now; Masters’ Union allows that at any time, and I’d manage it around my class schedule.' },
     { w: 0.7, k: ['where', 'location', 'based', 'live', 'from', 'hometown', 'city'], a: 'I’m from Hyderabad, and I’m currently in Gurugram for Masters’ Union.' },
     { k: ['contact', 'reach', 'email', 'call', 'linkedin', 'connect', 'talk', 'phone', 'number'], a: 'Book a 15-minute call straight into my calendar, or message me on LinkedIn: linkedin.com/in/itsanudeepgupta.', href: BOOK, link: 'Book a 15-min call' },
-    { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: 'docs/resume.pdf?v=17', link: 'Open my resume' },
+    { k: ['resume', 'cv'], a: 'Here’s my one-page resume.', href: 'docs/resume.pdf?v=18', link: 'Open my resume' },
     { k: ['salary', 'ctc', 'pay', 'compensation', 'expect'], a: 'Happy to talk about that on a call. Right now, getting started with the right team matters more to me.' },
     { k: ['favourite cricketer', 'favorite cricketer', 'dhoni', 'msd', 'idol', 'role model', 'inspire', 'inspiration'], a: 'My favourite cricketer is MS Dhoni. I admire his captaincy: calm under pressure, clear-headed in tight finishes, and focused on the team’s plan over the moment.' },
     { k: ['director', 'rajamouli', 'movie', 'movies', 'film', 'cinema'], a: 'My all-time favourite director is SS Rajamouli. I admire his perfectionism (they call him Jakkanna, the sculptor who keeps carving until it’s right) and his advice to work only on what you have passion for. I work the same way.' },
@@ -78,7 +78,7 @@
   };
   $('#bot-ask').addEventListener('submit', function (e) { e.preventDefault(); var inp = $('#bot-q'), q = inp.value.trim(); if (!q) return; say(q, 'u'); inp.value = ''; setTimeout(function () { respond(q); }, 250); });
   [['Book a call', function () { say('Pick any free slot. It’s a 15-minute Google Meet, and the invite comes straight away.', 'b', BOOK, 'Book a 15-min call'); }],
-   ['My resume', function () { say('Here’s my one-page resume.', 'b', 'docs/resume.pdf?v=17', 'Open the PDF'); }],
+   ['My resume', function () { say('Here’s my one-page resume.', 'b', 'docs/resume.pdf?v=18', 'Open the PDF'); }],
    ['My best work', function () { say('Start with the cards in “My work”: NIVIA (Top 3 of 50), goSTOPS (Top 5 of 93), one8 (Top 8 of 60) and my fan-growth plan for the Sunrisers.', 'b', '#cards', 'Go to my work'); }]].forEach(function (c) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.addEventListener('click', function () { say(c[0], 'u'); setTimeout(c[1], 300); }); $('#bot-choices').appendChild(b); });
   var greeted = false;
