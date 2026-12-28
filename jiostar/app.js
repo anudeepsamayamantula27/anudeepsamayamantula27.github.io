@@ -219,7 +219,7 @@ function plan() {
 $('#brief').addEventListener('input', plan); $('#brief').addEventListener('submit', e => e.preventDefault()); plan();
 
 /* ---------- contact ---------- */
-const WAYS = [['A 15-minute call', 'Pick a time in my calendar.', 'Book the call', 'https://calendar.app.google/GHTx8vktZ8kw6CNe8'], ['The one-pager', 'My resume, as a PDF.', 'Open the resume', SITE + '/me/docs/resume-analyst.pdf'], ['A message', 'I reply on LinkedIn.', 'Message on LinkedIn', 'https://www.linkedin.com/in/itsanudeepgupta/']];
+const WAYS = [['A 15-minute call', 'Pick a time in my calendar.', 'Book the call', 'https://calendar.app.google/GHTx8vktZ8kw6CNe8'], ['The one-pager', 'My resume, as a PDF.', 'Open the resume', SITE + '/jiostar/Anudeep-Gupta-Resume.pdf'], ['A message', 'I reply on LinkedIn.', 'Message on LinkedIn', 'https://www.linkedin.com/in/itsanudeepgupta/']];
 $('#plans').innerHTML = WAYS.map(w => `<button type="button" role="radio"><b>${w[0]}</b><span>${w[1]}</span></button>`).join('');
 const ways = $$('#plans button');
 function pick(i, focus) { ways.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); $('#go').textContent = WAYS[i][2]; $('#go').href = WAYS[i][3]; if (focus) ways[i].focus(); }
