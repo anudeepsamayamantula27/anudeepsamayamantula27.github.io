@@ -11,11 +11,31 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5cff'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/stage.webp" as="image">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=3">
+<script>
+// Devices with animations off start calm; the opening screen lets the visitor turn effects on.
+(function(d){var c=matchMedia('(prefers-reduced-motion: reduce)').matches,s=null;try{s=localStorage.getItem('jsfx')}catch(e){}
+if(s)c=s==='off';if(c)d.classList.add('calm');if(!location.hash)d.classList.add('gated');d.classList.add('js');
+setTimeout(function(){if(!window.appReady)d.classList.remove('gated','js')},5000)})(document.documentElement)
+</script>
 <script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#top5">Skip to the work</a>
+
+<div id="gate" data-step="start" role="dialog" aria-modal="true" aria-label="Opening">
+  <canvas id="lamps" aria-hidden="true"></canvas>
+  <div class="g-start">
+    <button id="begin" type="button"><span class="ring" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 6l17 10-17 10z"/></svg></span><b>Tap to start</b></button>
+  </div>
+  <p class="g-name" aria-hidden="true">Anudeep Gupta</p>
+  <div class="g-who">
+    <h2>Who do you want to watch?</h2>
+    <div id="who"></div>
+  </div>
+  <button id="snd" type="button" aria-pressed="true">Sound on</button>
+  <button id="skip" type="button">Skip</button>
+</div>
 
 <nav class="rail" aria-label="Sections">
   <a class="mark" href="#home" aria-label="Anudeep Gupta, back to the start"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></a>
@@ -26,13 +46,14 @@
     <a href="#live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 000 10M17 7a7 7 0 010 10M4 4a11 11 0 000 16M20 4a11 11 0 010 16"/></svg><span>Live</span></a>
     <a href="#contact"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span>Contact</span></a>
   </div>
+  <button id="me" type="button" aria-label="Switch profile"></button>
 </nav>
 
 <main>
 <section class="hero" id="home" aria-label="Featured">
   <div class="stage" id="stage" aria-hidden="true"></div>
   <div class="hero-in">
-    <div class="copy" id="copy" aria-live="polite">
+    <div class="copy" id="copy">
       <h1>Anudeep Gupta</h1>
       <p class="meta"><span>Gurugram</span><span>English, Hindi, Telugu</span><span>PGP, Sports Management &amp; Gaming</span></p>
       <p class="log">I price, package and pitch sport. Nearly 3 years in research consulting, then sponsorship and revenue plans for a school league, a football jersey and a training shoe.</p>
@@ -42,7 +63,8 @@
       <a class="ghost" href="https://anudeepgupta.me/me/docs/resume-analyst.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
   </div>
-  <div class="picks" id="picks" role="group" aria-label="Choose what the big screen shows"></div>
+  <div class="pickbar"><div class="picks" id="picks" role="group" aria-label="Choose what the big screen shows"></div>
+  <button id="hold" type="button" aria-label="Pause the big screen"></button></div>
 </section>
 
 <section class="row" id="top5" aria-labelledby="h-top5">
@@ -71,6 +93,7 @@
       <p class="fine">These are round placeholder rates, not JioStar's rate card. Type in the real ones.</p>
     </form>
     <div class="result" aria-live="polite">
+      <div class="set" id="set" hidden><canvas aria-hidden="true"></canvas></div>
       <p class="views"><b id="views"></b><span>paid views</span></p>
       <div class="split" id="split"></div>
       <p class="why" id="why"></p>
@@ -94,6 +117,12 @@
   <div class="track wide" data-row="data"></div>
 </section>
 
+<section class="extras" id="extras" aria-labelledby="h-ext">
+  <h2 id="h-ext">Behind the scenes</h2>
+  <div class="wall" id="wall"><div class="ring3" id="ring3"></div></div>
+  <div class="walk"><button type="button" id="w-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><p id="w-cap" aria-live="polite"></p><button type="button" id="w-next" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button></div>
+</section>
+
 <section class="reviews" aria-labelledby="h-rev">
   <h2 id="h-rev">Reviews from people I worked with</h2>
   <div class="revs">
@@ -103,7 +132,7 @@
 </section>
 
 <section class="contact" id="contact" aria-labelledby="h-con">
-  <img src="img/me.webp" alt="Anudeep Gupta in a dark blazer and blue shirt" width="733" height="1100" loading="lazy">
+  <img src="img/me.webp" alt="Anudeep Gupta in a dark blazer and blue shirt, arms crossed" width="733" height="1100" loading="lazy">
   <div>
     <h2 id="h-con">Choose your plan</h2>
     <div class="plans" id="plans" role="radiogroup" aria-label="Ways to talk"></div>
@@ -114,10 +143,12 @@
 </main>
 
 <footer>
-  <p>Made by Anudeep Gupta for JioStar's sports team. This is an independent portfolio. It isn't affiliated with or endorsed by JioStar, and uses none of its logos or artwork.</p>
+  <p>Made by Anudeep Gupta for JioStar's sports team. This is an independent portfolio. It isn't affiliated with or endorsed by JioStar, and uses none of its logos, sounds or artwork.</p>
+  <p class="foot"><button type="button" id="replay">Replay the opening</button><button type="button" id="calm"></button></p>
 </footer>
 
 <dialog id="detail" aria-labelledby="d-title"><div id="dbox"></div></dialog>
-<script src="app.js?v=1"></script>
+<script src="intro.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
