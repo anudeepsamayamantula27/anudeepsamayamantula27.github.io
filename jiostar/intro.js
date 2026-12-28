@@ -44,6 +44,10 @@ window.Intro = (() => {
     [293.7, 440, 587.3, 740, 1174.7].forEach((f, i) => { tone(t + HIT + i * .055, f, 2.1 - i * .12, 'triangle', .17 - i * .018, .015); tone(t + HIT + i * .055, f * 1.004, 1.8, 'sine', .08, .03); });
   }
   function pop() { if (!ac) return; const t = ac.currentTime; tone(t, 587.3, .22, 'triangle', .22); tone(t + .1, 880, .42, 'triangle', .22); }
+  const live = () => ac && master && !muted;
+  function thunk(i) { if (!live()) return; const t = ac.currentTime; tone(t, 120 - i * 8, .34, 'sine', .55, .004, 42); noise(t, .07, 'bandpass', 2600, 1.2, .35, .002); }
+  function zap() { if (!live()) return; const t = ac.currentTime; noise(t, .28, 'bandpass', 3200, 2, .22, .01); tone(t, 900, .24, 'sawtooth', .05, .004, 120); }
+  function cut(last) { if (!live()) return; const t = ac.currentTime; tone(t, 92, .5, 'sine', .7, .004, 40); noise(t, .22, 'highpass', 4200, .7, .14, .004); if (last) [293.7, 440, 587.3, 880].forEach((f, i) => tone(t + i * .06, f, 1.8, 'triangle', .14, .02)); }
   function tick() { if (ac) tone(ac.currentTime, 420, .07, 'sine', .07); }
 
   /* ---------- lamps ---------- */
@@ -133,6 +137,6 @@ window.Intro = (() => {
     start(cb) { done = cb; root.classList.add('gated'); step('start'); },
     replay() { root.classList.add('gated'); wake(); run(); },
     who() { root.classList.add('gated'); profiles(); },
-    choose, tick, preview: t => { const S = build(); frame(S, t); }
+    choose, tick, thunk, zap, cut, wake, preview: t => { const S = build(); frame(S, t); }
   };
 })();

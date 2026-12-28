@@ -2,7 +2,7 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, calm = () => root.classList.contains('calm');
-window.setCalm = off => { root.classList.toggle('calm', off); try { localStorage.setItem('jsfx', off ? 'off' : 'on'); } catch {} $('#calm').textContent = off ? 'Turn effects on' : 'Turn effects off'; };
+window.setCalm = off => { root.classList.toggle('calm', off); try { localStorage.setItem('jsfx2', off ? 'off' : 'on'); } catch {} $('#fxbar').hidden = !off; $('#calm').textContent = off ? 'Turn effects on' : 'Turn effects off'; };
 const SITE = 'https://anudeepgupta.me';
 
 /* ---------- key art drawn from each project's own numbers ---------- */
@@ -64,7 +64,7 @@ const T = {
     line: 'I proposed a data product my company didn’t sell yet. Twelve clients bought it at $12K each.',
     nums: [['12', 'clients at $12K each'], ['600+', 'green hydrogen projects tracked'], ['7 → 2–3', 'business days to deliver a report']],
     eps: [['Spot the product', 'I proposed and built a database of 600+ green hydrogen projects.'], ['Automate the routine', 'I proposed an Excel drafting workflow and got it built. My output went from 2 reports a week to 4.'], ['Help sales sell', 'I wrote sample pages on request, which helped the sales team pitch 500–600 reports.'], ['Size markets, a lot of them', '55+ reports across 10 industries, each with market sizing and growth drivers.']] },
-  nivia: { name: 'Wear the Blue', org: 'NIVIA', year: 'Aug 2026', role: 'I led the team, and worked on research, pricing, budget and the sales model', img: 'nivia', pos: '50% 22%', pdf: '/me/docs/nivia-gtm.pdf',
+  nivia: { name: 'Wear the Blue', org: 'NIVIA', year: 'Aug 2026', role: 'I led the team, and worked on research, pricing, budget and the sales model', img: 'stage', card: 'nivia', pos: '50% 22%', pdf: '/me/docs/nivia-gtm.pdf',
     line: 'A launch plan for India’s football jersey, with the media money placed where a click can become a sale.',
     nums: [['Top 3', 'of 50 teams'], ['₹50L', 'launch budget'], ['30K', 'jerseys in 90 days, projected']],
     eps: [['Size the audience', '157.2M people watched the ISL in 2024–25, up 18% on the year before (<a href="https://yougov.com/articles/52245-the-beautiful-game-in-india" target="_blank" rel="noopener">YouGov</a>).'], ['Price against the fake', 'When we checked in August, unofficial shirts sold at about ₹999 and premium official ones started at ₹4,299. We proposed putting the main shirts at ₹1,499 to ₹2,499.'], ['Split the media', 'The four biggest lines in our plan were performance ads at ₹12L, creators at ₹11L, tournaments at ₹9L and city screens at ₹8L.']],
@@ -107,16 +107,16 @@ const T = {
 };
 const AMB = { ssl: '#f0327f', beds: '#ff6f91', tbrc: '#17b890', nivia: '#2f7bff', one8: '#c9954a', hyrox: '#4aa3d8', auction: '#4c5cff', titans: '#9a8f7e', oohlala: '#c22f72', store: '#e0a24a', pepper: '#e8703f', astralis: '#ff4b3a' };
 const glow = c => root.style.setProperty('--amb', c);
-const ROWS = { top5: ['ssl', 'beds', 'tbrc', 'nivia', 'one8'], live: ['hyrox', 'auction', 'titans'], data: ['oohlala', 'store', 'pepper', 'astralis'] };
+const ROWS = { top5: ['ssl', 'beds', 'tbrc', 'nivia', 'one8'], live: ['titans', 'hyrox', 'auction'], data: ['oohlala', 'pepper', 'store', 'astralis'] };
 const POP = { nivia: 'nivia-me', titans: 'titans-me', store: 'store-me' };
-const art = (t, eager) => t.art ? t.art() : `<img src="img/${t.img}.webp" alt="" style="--pos:${t.pos}" ${eager ? '' : 'loading="lazy"'}>`;
+const art = (t, eager, card) => t.art ? t.art() : `<img src="img/${card && t.card || t.img}.webp" alt="" style="--pos:${t.pos}" ${eager ? '' : 'loading="lazy"'}>`;
 
 /* ---------- rows ---------- */
 for (const el of $$('[data-row]')) {
   const ids = ROWS[el.dataset.row], ranked = el.classList.contains('ranks');
   el.innerHTML = ids.map((id, i) => {
     const t = T[id];
-    return `<button class="card" type="button" data-open="${id}" style="--i:${i}">${ranked ? `<span class="n" aria-hidden="true">${i + 1}</span>` : ''}<span class="art">${art(t)}${t.video ? `<video src="img/${t.video}.mp4" muted loop playsinline preload="none"></video>` : ''}${POP[id] ? `<img class="pop" src="img/${POP[id]}.webp" alt="" style="--pos:${t.pos}" loading="lazy">` : ''}<span class="cap"><b>${t.name}</b><span>${t.org}. ${ranked ? `${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}` : `${t.nums[0][0]} ${t.nums[0][1]}`}</span></span></span></button>`;
+    return `<button class="card" type="button" data-open="${id}" style="--i:${i}">${ranked ? `<span class="n" aria-hidden="true">${i + 1}</span>` : ''}<span class="art">${art(t, false, true)}${t.video ? `<video src="img/${t.video}.mp4" muted loop playsinline preload="none"></video>` : ''}${POP[id] ? `<img class="pop" src="img/${POP[id]}.webp" alt="" style="--pos:${t.pos}" loading="lazy">` : ''}<span class="cap"><b>${t.name}</b><span>${t.org}. ${ranked ? `${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}` : `${t.nums[0][0]} ${t.nums[0][1]}`}</span></span></span></button>`;
   }).join('');
   // arrow keys move along a row, as a TV remote does
   el.addEventListener('keydown', e => {
@@ -126,9 +126,9 @@ for (const el of $$('[data-row]')) {
   });
 }
 // resting on a card with footage plays it
-if (matchMedia('(hover:hover)').matches && !calm()) for (const c of $$('.card')) {
+if (matchMedia('(hover:hover)').matches) for (const c of $$('.card')) {
   const v = $('video', c); if (!v) continue;
-  c.addEventListener('pointerenter', () => { v.play().then(() => v.classList.add('on')).catch(() => {}); });
+  c.addEventListener('pointerenter', () => { if (calm()) return; v.play().then(() => v.classList.add('on')).catch(() => {}); });
   c.addEventListener('pointerleave', () => { v.pause(); v.classList.remove('on'); });
 }
 
@@ -147,10 +147,10 @@ for (const c of $$('.card')) {
 
 /* ---------- big screen ---------- */
 const dlg = $('#detail'), stage = $('#stage'), copy = $('#copy'), play = $('#play');
-const PICKS = [{ html: '<div class="deep"><img src="img/stage-bg.webp" alt=""><img class="me3" src="img/stage-me.webp" alt=""></div>', thumb: '<img src="img/stage.webp" alt="" style="--pos:50% 40%">', copy: copy.innerHTML, label: 'Anudeep Gupta', btn: 'Start with the top 5', go: () => $('#top5').scrollIntoView() },
+const PICKS = [{ html: Show.arena(), thumb: '<img src="img/who-analyst.webp" alt="" style="--pos:50% 10%;background:var(--blue)">', copy: copy.innerHTML, label: 'Anudeep Gupta', btn: 'Play from episode 1', go: () => $('#live').scrollIntoView() },
   ...ROWS.top5.map(id => { const t = T[id]; return { html: art(t, true), label: t.name, btn: 'Open this one', go: () => open(id),
     copy: `<h3>${t.name}</h3><p class="meta"><span>${t.org}</span><span>${t.year}</span><span>${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}</span></p><p class="log">${t.line}</p>` }; })];
-stage.innerHTML = PICKS.map(p => p.html).join('');
+stage.innerHTML = PICKS.map(p => p.html).join(''); Show.mount(stage);
 $('#picks').innerHTML = PICKS.map((p, i) => `<button type="button" aria-pressed="${!i}" aria-label="${p.label}">${p.thumb || p.html}</button>`).join('');
 let at = 0, auto = true, timer = 0;
 const HOLD = 6500;
@@ -169,13 +169,11 @@ function show(i, first) {
 let inView = true, resting = false;
 function running() { return auto && !calm() && inView && !resting && !document.hidden && !root.classList.contains('gated') && !dlg.open; }
 function next() {
-  clearTimeout(timer); const on = running(); $('#picks').classList.toggle('auto', on);
-  $('#hold').hidden = calm(); $('#hold').innerHTML = `<svg viewBox="0 0 24 24"><path d="${auto ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z'}"/></svg>`; $('#hold').setAttribute('aria-label', auto ? 'Pause the big screen' : 'Play the big screen');
-  if (on) { const b = $('#picks').children[at]; b.classList.remove('now'); void b.offsetWidth; $$('#picks .now').forEach(x => x.classList.remove('now')); b.classList.add('now'); timer = setTimeout(() => show((at + 1) % PICKS.length), HOLD); }
+  clearTimeout(timer); const on = running(); Show.play(on && at === 0); $('#home').classList.toggle('held', !on);
+  $('#hold').hidden = calm(); $('#hold').innerHTML = `<svg viewBox="0 0 24 24"><path d="${auto ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z'}"/></svg>`; $('#hold').setAttribute('aria-label', auto ? 'Pause the home screen' : 'Play the home screen');
 }
-$$('#picks button').forEach((b, i) => b.addEventListener('click', () => { auto = false; show(i); }));
+$$('#picks button').forEach((b, i) => b.addEventListener('click', () => show(i)));
 $('#hold').addEventListener('click', () => { auto = !auto; next(); });
-for (const [e, v] of [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]]) $('.hero-in').addEventListener(e, () => { resting = v; next(); });
 new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v !== inView) { inView = v; next(); } }, { threshold: .35 }).observe($('.hero'));
 document.addEventListener('visibilitychange', () => next());
 $('.hero').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calm()) return; stage.style.setProperty('--px', (e.clientX / innerWidth - .5) * -26 + 'px'); stage.style.setProperty('--py', (e.clientY / innerHeight - .5) * -16 + 'px'); });
@@ -210,7 +208,7 @@ function fill(id) {
   const t = T[id]; if (!t) return; glow(AMB[id]);
   from = document.activeElement;
   box.innerHTML = `<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
-  <div class="top">${t.video && !calm() ? `<video src="img/${t.video}.mp4" poster="img/${t.img}.webp" muted loop autoplay playsinline></video>` : POP[id] ? `<img class="far" src="img/${t.img}.webp" alt=""><img class="near" src="img/${POP[id]}.webp" alt="">` : art(t, true)}<h3 id="d-title">${t.name}</h3></div>
+  <div class="top">${POP[id] && !t.card ? `<img class="far" src="img/${t.img}.webp" alt=""><img class="near" src="img/${POP[id]}.webp" alt="">` : art(t, true)}<h3 id="d-title">${t.name}</h3></div>
   <div class="in"><p class="meta"><span>${t.org}</span><span>${t.year}</span></p><p class="log">${t.line}</p>
   <div class="nums">${t.nums.map(n => `<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>
   <ol class="eps">${t.eps.map((e, i) => `<li style="--i:${i}"><i aria-hidden="true">${i + 1}</i><div><b>${e[0]}</b><p>${e[1]}</p></div></li>`).join('')}</ol>
@@ -220,7 +218,7 @@ function fill(id) {
   $('.x', box).onclick = () => dlg.close();
   $('[data-next]', box).onclick = () => { const all = Object.keys(T), keep = from; open(all[(all.indexOf(id) + 1) % all.length]); from = keep; };
   if (!dlg.open) dlg.showModal();
-  clearTimeout(timer); $('#picks').classList.remove('auto'); $$('.nums b', box).forEach(count);
+  clearTimeout(timer); $$('.nums b', box).forEach(count);
   dlg.scrollTop = 0; $('.x', box).focus({ preventScroll: true });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(b.dataset.open, $('.art', b)); });
@@ -272,17 +270,18 @@ $('#copyMail').onclick = async e => { const b = e.currentTarget; try { await nav
 
 /* ---------- which tab is lit ---------- */
 const tabs = $$('#tabs a'), secs = tabs.map(a => $(a.getAttribute('href')));
-function lit() { root.classList.toggle('away', scrollY > 160); let k = 0; let best = -1e9; secs.forEach((s, i) => { const y = s.getBoundingClientRect().top; if (y < innerHeight * .45 && y > best) { best = y; k = i; } }); if (innerHeight + scrollY > document.documentElement.scrollHeight - 60) k = secs.length - 1; tabs.forEach((a, i) => { a.classList.toggle('on', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }
-addEventListener('scroll', lit, { passive: true }); lit();
+function lit() { const len = root.scrollHeight - innerHeight; $('#head').style.transform = `scaleX(${len > 0 ? Math.min(1, scrollY / len) : 0})`; root.classList.toggle('away', scrollY > 160); let k = 0; let best = -1e9; secs.forEach((s, i) => { const y = s.getBoundingClientRect().top; if (y < innerHeight * .45 && y > best) { best = y; k = i; } }); if (innerHeight + scrollY > document.documentElement.scrollHeight - 60) k = secs.length - 1; tabs.forEach((a, i) => { a.classList.toggle('on', i === k); i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }
+let litRaf = 0; const later = () => { if (!litRaf) litRaf = requestAnimationFrame(() => { litRaf = 0; lit(); }); };
+addEventListener('scroll', later, { passive: true }); lit();
 
 /* ---------- who's watching ---------- */
 // Each profile changes the opening line, the main button and which rows come first.
 const face = (img, bg) => `<i style="background:${bg}"></i><u><img src="img/who-${img}.webp" alt=""></u>`;
 const WHO = {
-  analyst: { name: 'The analyst', sub: 'Pricing and research', face: face('analyst', 'linear-gradient(160deg,#3f7bff,#123bb0)'), first: ['top5', 'plan', 'need', 'live', 'data'], btn: 'Start with the top 5', to: '#top5' },
-  pitcher: { name: 'The pitcher', sub: 'Sponsors and ad plans', face: face('pitcher', 'linear-gradient(160deg,#a35bff,#4d17b8)'), first: ['plan', 'top5', 'need', 'live', 'data'], btn: 'Build an ad plan', to: '#plan', line: 'I like working out where an advertiser’s money should go. Try the plan builder below, then see the partnership I pitched for a new school league.' },
-  organiser: { name: 'The organiser', sub: 'Live events', face: face('organiser', 'linear-gradient(160deg,#ff5c9a,#b3134f)'), first: ['live', 'top5', 'plan', 'need', 'data'], btn: 'See the live events', to: '#live', line: 'I ran the Masters’ Union zone at HYROX Delhi for three days and a cricket auction for 60 students. Start with the events, then see the revenue work.' },
-  gamer: { name: 'The gamer', sub: 'Esports and data', face: face('gamer', 'linear-gradient(160deg,#ffb23e,#d9560f)'), first: ['data', 'live', 'top5', 'plan', 'need'], btn: 'See the data work', to: '#data', line: 'I led a college esports team and played badminton for Telangana at national level. I read a business the way I read a match: find where it’s being lost.' }
+  analyst: { name: 'The analyst', sub: 'Pricing and research', face: face('analyst', 'linear-gradient(160deg,#3f7bff,#123bb0)'), fav: 'tbrc' },
+  pitcher: { name: 'The pitcher', sub: 'Sponsors and ad plans', face: face('pitcher', 'linear-gradient(160deg,#a35bff,#4d17b8)'), fav: 'ssl', line: 'I like working out where an advertiser’s money should go, then asking for it. This is how a badminton player ended up pitching sponsors.' },
+  organiser: { name: 'The organiser', sub: 'Live events', face: face('organiser', 'linear-gradient(160deg,#ff5c9a,#b3134f)'), fav: 'hyrox', line: 'I ran the Masters’ Union zone at HYROX Delhi for three days and a cricket auction for 60 students. Being on the floor taught me what sponsors pay for.' },
+  gamer: { name: 'The gamer', sub: 'Esports and data', face: face('gamer', 'linear-gradient(160deg,#ffb23e,#d9560f)'), fav: 'titans', line: 'I led a college esports team and played badminton for Telangana at national level. I read a business the way I read a match: find where it’s being lost.' }
 };
 $('#who').innerHTML = Object.entries(WHO).map(([k, w], i) => `<button type="button" data-who="${k}" style="--i:${i}"><span class="face">${w.face}</span><b>${w.name}</b><small>${w.sub}</small></button>`).join('');
 $$('#who button').forEach(b => { b.addEventListener('click', () => Intro.choose(b, b.dataset.who)); b.addEventListener('pointerenter', () => Intro.tick()); });
@@ -290,12 +289,11 @@ const base = PICKS[0].copy, outside = [$('.rail'), $('main'), $('footer')];
 function dress(k) {
   const w = WHO[k]; $('#me').innerHTML = w.face; $('#me').setAttribute('aria-label', `Watching as ${w.name}. Switch profile`);
   PICKS[0].copy = w.line ? base.replace(/<p class="log">[^]*?<\/p>/, `<p class="log">${w.line}</p>`) : base;
-  PICKS[0].btn = w.btn; PICKS[0].go = () => $(w.to).scrollIntoView();
-  w.first.reduce((prev, id) => { const s = $('#' + id); prev.after(s); return s; }, $('#home'));
+  Show.pose(k); const f = $('#fav'); f.dataset.open = w.fav; $('span', f).textContent = `Skip to “${T[w.fav].name}”`;
 }
 function enter(k) {
   outside.forEach(e => e.inert = false); dress(k); scrollTo({ top: 0, behavior: 'instant' }); auto = true;
-  copy.innerHTML = PICKS[0].copy; root.classList.remove('enter'); void root.offsetWidth; root.classList.add('enter'); show(0, true); lit(); watch();
+  copy.innerHTML = PICKS[0].copy; root.classList.remove('enter'); void root.offsetWidth; root.classList.add('enter'); show(0, true); lit(); watch(); if (!calm()) [0, 1, 2, 3].forEach(i => setTimeout(() => Intro.thunk(i), 350 + i * 260));
   setTimeout(() => root.classList.remove('enter'), 2400); play.focus({ preventScroll: true }); resting = false; next();
 }
 const lock = () => outside.forEach(e => e.inert = true);
@@ -345,6 +343,18 @@ const WALL = [['nivia-odc', 'Presenting the India jersey launch plan to NIVIA'],
   new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v === on) return; on = v; cancelAnimationFrame(raf); if (on && !calm()) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(wall);
   paint();
 }
+/* ---------- trailer, ground, scoreboard ---------- */
+Show.trailer([
+  { c: 'pose-gamer', b: 'I played.', s: 'Badminton for Telangana, then in-game leader of a college esports team' },
+  { a: 'dots', b: 'I learned to price.', s: '12 clients at $12K each for a database I proposed' },
+  { v: 'hyrox-tall', tall: 1, b: 'I ran the floor.', s: 'HYROX Delhi, 10,500 athletes over three days' },
+  { v: 'auction', b: 'I ran the room.', s: 'A live cricket auction for 60 students in ten teams' },
+  { i: 'stage', p: '40% 30%', b: 'I pitched.', s: 'Top 3 of 50 teams with an India jersey launch plan' },
+  { a: 'track', b: 'I went to sponsors.', s: 'A ₹1–2 Cr title partnership, pitched for a new school league' },
+  { i: 'one8-me', p: '70% 10%', end: 1, b: 'Next, your team.', s: 'Product and Revenue Strategy, Sports' }
+], { dots: artDots, track: artTrack });
+Show.ground(27.5, 43.8); Show.board();
+$('#fxbar').hidden = !calm(); $('#fxon').onclick = () => { setCalm(false); scrollTo(0, 0); history.replaceState(null, '', location.pathname); location.reload(); };
 if (calm()) $('#begin b').textContent = 'Tap to start with effects';
 if (root.classList.contains('gated')) { lock(); dress('analyst'); show(0, true); Intro.start(enter); $('#begin').focus({ preventScroll: true }); }
 else { dress('analyst'); show(0, true); watch(); Intro.start(enter); root.classList.remove('gated'); $('#gate').dataset.step = 'off'; next(); }
