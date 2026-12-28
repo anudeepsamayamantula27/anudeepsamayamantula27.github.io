@@ -280,19 +280,19 @@ new IntersectionObserver(async (es, io) => {
 /* ---------- picture wall: you stand inside a ring of screens ---------- */
 const WALL = [['nivia-wide', 'Presenting the India jersey launch plan to NIVIA'], ['conclave-guest', 'With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026'], ['one8-prashant-kohli', 'With Prashant Kohli, Brand Director for one8'], ['iamgame-guest', 'With K. Srinivas Rao, Head of Sports Group at Times of India'], ['viren-rasquinha', 'With Viren Rasquinha, former India hockey captain'], ['sport-india-2026', 'Sport India Conference 2026, Bharat Mandapam'], ['neel-shah', 'With Neel Shah, CEO of Dream Sports Foundation'], ['hudle-ceo', 'With Suhail Narain, founder and CEO of Hudle'], ['iamgame-awards', 'Masters’ Union at the EY I Am Game Sports Awards 2026'], ['nimish-raut', 'With Nimish Raut, who leads esports partnerships at NODWIN Gaming'], ['pro-panja', 'With Parvinn Dabass, owner of the Pro Panja League'], ['smg-night', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming']];
 {
-  const wall = $('#wall'), ring = $('#ring3'), N = WALL.length, A = 360 / N; let pos = 0, vel = 0, goal = null, drag = null, on = false, raf = 0, front = -1, last = 0, moved = 0;
+  const wall = $('#wall'), ring = $('#ring3'), N = WALL.length, A = 360 / N; const DRIFT = .22;   // pictures a second; it never pauses, a flick only adds to it
+  let pos = 0, vel = DRIFT, goal = null, drag = null, on = false, raf = 0, front = -1, last = 0, moved = 0;
   ring.innerHTML = WALL.map((w, i) => `<figure style="--a:${i * A}deg" data-k="${i}"><img src="img/wall/${w[0]}.webp" alt="${w[1]}" loading="lazy" draggable="false"></figure>`).join('');
   const figs = $$('figure', ring);
   const paint = () => { ring.style.setProperty('--turn', -pos * A + 'deg'); const f = ((Math.round(pos) % N) + N) % N; if (f !== front) { front = f; figs.forEach((e, i) => e.classList.toggle('front', i === f)); $('#w-cap').textContent = WALL[f][1]; } };
   const tick = n => {
     const dt = Math.min(.05, (n - last) / 1000); last = n;
-    if (!drag) { if (goal !== null) { pos += (goal - pos) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - pos) < .002) { pos = goal; goal = null; hold = n + 3500; } } else if (Math.abs(vel) > .05) { pos += vel * dt; vel *= Math.exp(-dt * 2.4); hold = n + 1500; } else if (n > hold && !over) pos += dt * .22; }
+    if (goal !== null) { pos += (goal - pos) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - pos) < .02) { goal = null; vel = DRIFT; } }
+    else if (!drag) { vel = DRIFT + (vel - DRIFT) * Math.exp(-dt * 2.4); pos += vel * dt; }
     paint(); raf = requestAnimationFrame(tick);
   };
-  let hold = 0, over = false;
   const go = d => { goal = Math.round(goal === null ? pos : goal) + d; vel = 0; if (calm()) { pos = goal; goal = null; paint(); } };
   $('#w-prev').onclick = () => go(-1); $('#w-next').onclick = () => go(1);
-  wall.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; }); wall.addEventListener('pointerleave', () => { over = false; });
   wall.addEventListener('pointerdown', e => { drag = { x: e.clientX, p: pos, t: performance.now() }; moved = 0; goal = null; vel = 0; });
   addEventListener('pointermove', e => { if (!drag) return; const k = innerWidth < 820 ? 250 : 400, was = pos, n = performance.now(); pos = drag.p - (e.clientX - drag.x) / k; moved = Math.max(moved, Math.abs(e.clientX - drag.x)); vel = vel * .6 + (pos - was) / Math.max(.008, (n - drag.t) / 1000) * .4; drag.t = n; if (calm()) paint(); });
   const up = () => { if (!drag) return; drag = null; vel = calm() ? 0 : Math.max(-7, Math.min(7, vel)); }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
