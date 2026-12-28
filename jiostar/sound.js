@@ -1,8 +1,7 @@
 'use strict';
 // Every sound on the page, made with Web Audio. There is no audio file.
-// Sound.kit(ctx, hit) returns the instruments and three original openings; each one rises and lands at `hit` seconds.
+// Sound.kit(ctx) returns the instruments and the opening, which lands at H seconds and leaves between O and E.
 window.Sound = (() => {
-  const USE = 0;                                      // which opening the page plays
   function kit(ctx) {
     const out = ctx.createGain(), wet = ctx.createGain(), room = ctx.createConvolver(), limit = ctx.createDynamicsCompressor(), sr = ctx.sampleRate;
     // a large bright room: noise that fades over 2.4 seconds
@@ -32,30 +31,20 @@ window.Sound = (() => {
       const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(a, at); f.frequency.exponentialRampToValueAtTime(b, at + rise);
       env(g.gain, at, peak, rise, len); s.connect(f); f.connect(g); send(g, pan, .5); s.start(at);
     }
-    const IDENTS = [
-      // 1. Star rise: a run of glass notes speeds up into one wide, warm chord
-      (t, H) => {
-        [293.66, 369.99, 440, 587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, i, a) => { const k = i / a.length; bell(t + .06 + (H - .1) * (1 - Math.pow(1 - k, 1.7)), f, .1 + .1 * k, .9, i % 2 ? .45 : -.45); });
-        air(t, H + .08, 350, 7000, .22, H); pad(t, [146.83, 220], .1, H + .15, H, 180, 1800);
-        const h = t + H; boom(h, .62); pad(h, [146.83, 220, 293.66, 369.99, 440, 659.26], .5, 2.2); air(h, .7, 9000, 5000, .09, .01);
-        [1174.66, 1760, 2349.32].forEach((f, i) => bell(h + i * .075, f, .17 - i * .035, 2, [0, .5, -.5][i], 1));
-        [2637, 3520, 2960].forEach((f, i) => bell(h + .42 + i * .13, f, .035, .9, [-.7, .7, 0][i], 1));
-      },
-      // 2. Match night: drums and a rising swell, then a bold stadium chord in two steps
-      (t, H) => {
-        [0, .3, .54, .72, .86, .97].forEach((b, i) => boom(t + .04 + b * (H - .14) / 1.06, .2 + i * .07, .32, 120 + i * 9, 62)); air(t, H + .06, 200, 4200, .28, H);
-        pad(t, [110, 164.81], .14, H + .1, H, 160, 2600);
-        const h = t + H; pad(h - .2, [220, 277.18, 329.63], .3, .3, .02, 900, 5200); boom(h, .72, 1.5); pad(h, [146.83, 220, 293.66, 440, 587.33, 739.99], .66, 2.1, .02, 900, 6200); air(h, 1.6, 1100, 1700, .16, .12, .5);
-        bell(h, 880, .12, 1.8, -.3, 1); bell(h + .02, 1479.98, .08, 1.6, .3, 1);
-      },
-      // 3. Clean glass: three soft notes and a low, warm landing
-      (t, H) => {
-        [[.12, 440], [.44, 659.26], [.76, 554.37]].forEach(([b, f], i) => { bell(t + b * H / 1.1, f, .24, 1.3, [-.3, .3, 0][i], .9); bell(t + b * H / 1.1, f * 2, .06, .8, [.3, -.3, 0][i], 1); });
-        air(t + H * .45, H * .55 + .06, 900, 5200, .1, H * .55); pad(t, [110, 164.81], .09, H + .3, H * .9, 160, 900);
-        const h = t + H; boom(h, .46, 1.6, 92, 55); pad(h, [110, 220, 277.18, 329.63, 493.88], .36, 2.3, .06, 350, 2400); bell(h, 880, .3, 2.4, 0, 1); bell(h + .01, 1318.51, .1, 2, .4, 1); bell(h + .16, 2217.46, .05, 1.4, -.5, 1);
-      }
-    ];
-    return { bell, pad, boom, air, open: (at, hit, i = USE) => IDENTS[i](at, hit) };
+    // The opening. Four ribbons pass, each with its own breath of air and glass note, while a warm swell grows.
+    // Two pick-up notes lead into a deep landing with a bright chord on top, then the camera rushes through.
+    function open(t, H, O, E) {
+      boom(t + .03, .34, .9, 70, 40);
+      [[.1, 440, -.8], [.34, 587.33, .2], [.52, 739.99, .8], [.8, 880, .5]].forEach(([b, f, p]) => { air(t + b, .75, 700, 4600, .1, .42, 1.4, p); air(t + b + .1, .6, 3800, 900, .06, .3, 1.8, -p); bell(t + b + .3, f, .12, 1.1, p * .6, 1); });
+      pad(t + .1, [73.42, 146.83, 220], .32, H + .1, H - .1, 120, 2600); air(t + .2, H - .14, 260, 7600, .16, H - .2);
+      pad(t + H - .46, [146.83, 220], .36, .34, .03, 800, 3000); boom(t + H - .46, .22, .26, 120, 74);
+      pad(t + H - .23, [220, 329.63], .46, .3, .03, 1000, 4000); boom(t + H - .23, .28, .24, 132, 82);
+      const h = t + H; boom(h, .62, 1.8, 118, 36.7); boom(h, .34, .5, 240, 98); air(h, .16, 2600, 700, .3, .004, .6);
+      pad(h, [73.42, 146.83, 220, 293.66, 369.99, 554.37], 1.05, 2.3, .018, 900, 6800); air(h, 1.3, 9000, 4200, .07, .02);
+      bell(h, 739.99, .2, 2.2, -.2, 1); bell(h + .015, 1108.73, .13, 2, .25, 1); bell(h + .2, 1479.98, .1, 1.7, -.5, 1); bell(h + .36, 2217.46, .06, 1.5, .5, 1);
+      const o = t + O; air(o, E - O + .35, 320, 5200, .24, E - O - .08, .8); boom(o + (E - O) * .86, .4, .8, 84, 40); bell(t + E - .02, 880, .07, 1.3, 0, 1);
+    }
+    return { bell, pad, boom, air, open };
   }
   return { kit };
 })();
