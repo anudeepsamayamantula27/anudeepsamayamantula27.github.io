@@ -53,10 +53,10 @@ function artStar() {
 const T = {
   ssl: { name: 'The Title Partner', org: 'School Sports League', year: 'Nov 2026 to now', role: 'Sponsorships and operations intern', art: artTrack,
     line: 'A new school league needed a title partner. I built the deck and pitched it at ₹1–2 Cr.',
-    nums: [['₹1–2 Cr', 'title partnership pitched, cash and in kind'], ['1,500', 'students the league is planned for'], ['4 days', 'of play, Jan 2027']],
-    eps: [['Build the package', 'I wrote the full SSL’27 sponsor deck for a league with no past season to point to.'], ['Take it to brands', 'The pitch asked for ₹1–2 Cr as a mix of cash and in-kind support, and one8 came on board.'], ['Plan what sponsors are buying', 'I also work on the points system, school outreach, travel and bookings.']] },
-  beds: { name: 'The Unsold Beds', org: 'goSTOPS', year: 'Sep 2026', role: 'Team of four, I presented to the judges', art: artBeds, pdf: '/me/docs/gostops-gtm.pdf',
-    line: 'Hostel beds and ad slots share a problem: unsold today is gone tomorrow. Our plan fills the empty months without cutting the price.',
+    nums: [['₹1–2 Cr', 'title partnership pitched, cash and in kind'], ['1,500', 'students planned for'], ['4 days', 'of play, Jan 2027']],
+    eps: [['Build the package', 'I wrote the full SSL’27 sponsor deck for a league with no past season to point to.'], ['Take it to brands', 'The pitch asked for ₹1–2 Cr as a mix of cash and in-kind support, and one8 came on board. That range is what we asked for, not the final value of the deal.'], ['Plan what sponsors are buying', 'I also work on the points system, school outreach, travel and bookings.']] },
+  beds: { name: 'The Unsold Beds', org: 'goSTOPS', year: 'Sep 2026', role: 'I presented the plan to the judges. My three teammates did most of the work behind it', art: artBeds, pdf: '/me/docs/gostops-gtm.pdf',
+    line: 'Hostel beds and ad slots share a problem: unsold today is gone tomorrow. My team’s plan fills the empty months without cutting the price.',
     nums: [['Top 5', 'of 93 teams'], ['27.5 → 43.8%', 'July to September occupancy, projected'], ['₹11.9 Cr', 'added revenue projected, on ₹8.2 Cr of costs']],
     eps: [['Find the real gap', 'Guests paid about the same per bed in July as in May. All of the lost revenue came from beds nobody booked.'], ['Pick who can buy', 'Of six segments we chose two that are free in July: graduates waiting to join work, and companies planning offsites.'], ['Package it', 'A fixed programme for graduates and whole-property buyouts for companies. Revenue per bed was modelled to go from ₹300 to ₹559.']],
     shots: [['gostops-gap', 'Slide: every bed earns ₹475 less a night in July than in May'], ['gostops-numbers', 'Slide: revenue build-up from ₹300 to ₹559 per bed']] },
@@ -64,15 +64,15 @@ const T = {
     line: 'I proposed a data product my company didn’t sell yet. Twelve clients bought it at $12K each.',
     nums: [['12', 'clients at $12K each'], ['600+', 'green hydrogen projects tracked'], ['7 → 2–3', 'business days to deliver a report']],
     eps: [['Spot the product', 'I proposed and built a database of 600+ green hydrogen projects.'], ['Automate the routine', 'I proposed an Excel drafting workflow and got it built. My output went from 2 reports a week to 4.'], ['Help sales sell', 'I wrote sample pages on request, which helped the sales team pitch 500–600 reports.'], ['Size markets, a lot of them', '55+ reports across 10 industries, each with market sizing and growth drivers.']] },
-  nivia: { name: 'Wear the Blue', org: 'NIVIA', year: 'Aug 2026', role: 'Team project, I led research, pricing, budget and the sales model', img: 'nivia', pos: '50% 22%', pdf: '/me/docs/nivia-gtm.pdf',
+  nivia: { name: 'Wear the Blue', org: 'NIVIA', year: 'Aug 2026', role: 'I led the team, and worked on research, pricing, budget and the sales model', img: 'nivia', pos: '50% 22%', pdf: '/me/docs/nivia-gtm.pdf',
     line: 'A launch plan for India’s football jersey, with the media money placed where a click can become a sale.',
-    nums: [['Top 3', 'of 50 teams'], ['₹50L', 'launch budget'], ['30K', 'jerseys in 90 days, base case']],
-    eps: [['Size the audience', '157.2M people watched the ISL in 2024–25, up 18% on the year before.'], ['Price against the fake', 'Unofficial shirts sell at about ₹999 and premium official ones start at ₹4,299. We put the main shirts at ₹1,499 to ₹2,499.'], ['Split the media', 'The four biggest lines were performance ads at ₹12L, creators at ₹11L, tournaments at ₹9L and city screens at ₹8L.']],
+    nums: [['Top 3', 'of 50 teams'], ['₹50L', 'launch budget'], ['30K', 'jerseys in 90 days, projected']],
+    eps: [['Size the audience', '157.2M people watched the ISL in 2024–25, up 18% on the year before (<a href="https://yougov.com/articles/52245-the-beautiful-game-in-india" target="_blank" rel="noopener">YouGov</a>).'], ['Price against the fake', 'When we checked in August, unofficial shirts sold at about ₹999 and premium official ones started at ₹4,299. We proposed putting the main shirts at ₹1,499 to ₹2,499.'], ['Split the media', 'The four biggest lines in our plan were performance ads at ₹12L, creators at ₹11L, tournaments at ₹9L and city screens at ₹8L.']],
     shots: [['nivia-fans', 'Slide: three audiences, the match fan, the style fan and the player']] },
-  one8: { name: 'The Proving Ground', org: 'one8', year: 'Dec 2026', role: 'Team of four, I led research, the model and the deck', img: 'one8-me', pos: '70% 6%', pdf: '/me/docs/one8-proving-ground.pdf',
+  one8: { name: 'The Proving Ground', org: 'one8', year: 'Dec 2026', role: 'I did the research, the athlete poll, the commercial model and the deck, in a team of four', img: 'one8-me', pos: '70% 6%', pdf: '/me/docs/one8-proving-ground.pdf',
     line: 'Test the next training shoe in public, with a small budget and clear rules for when to stop.',
-    nums: [['Top 8', 'of 60 teams'], ['₹6L', 'for a 90-day pilot'], ['100', 'athletes in the test squad']],
-    eps: [['Ask the athletes', 'I polled 10 hybrid athletes. Nine of them use two or more pairs of shoes.'], ['Design the pilot', 'A squad wear-tests the shoe in the open around HYROX Noida, and the results get published.'], ['Set go and stop targets', 'Product, sales, repeat interest and cost per sale each had a target and a fallback.']],
+    nums: [['Top 8', 'of 60 teams'], ['₹6L', 'proposed for a 90-day pilot'], ['100', 'athletes in the planned squad']],
+    eps: [['Ask the athletes', 'I polled 10 hybrid athletes. Nine of them use two or more pairs of shoes.'], ['Design the pilot', 'A squad would wear-test the shoe in the open around HYROX Noida, with the results published.'], ['Set go and stop targets', 'Product, sales, repeat interest and cost per sale each had a target and a fallback.']],
     shots: [['one8-pilot', 'Slide: the 90-day pilot with go and stop targets'], ['one8-loop', 'Slide: the test loop from apply to launch']] },
   hyrox: { name: 'HYROX Delhi', org: 'Masters’ Union zone', year: 'Jul 2026', role: 'Zone in-charge', img: 'hyrox', pos: '50% 60%', video: 'hyrox',
     line: 'Three days, 10,500 athletes, and a finish-time problem to fix while the race was on.',
@@ -101,9 +101,9 @@ const T = {
     nums: [['#6', 'of 19 on experience'], ['19', 'store visits across NCR'], ['30', 'customer interviews']],
     eps: [['Go and look', 'I mystery-shopped the stores and interviewed customers.'], ['Score it', 'One index across 7 touchpoints. Pepperfry scored 73.0 against an average of 66.5.'], ['Say what to fix', 'The recommended fixes were modelled to lift the score to 77.5.']] },
   astralis: { name: 'The Astralis Paradox', org: 'Esports strategy', year: '2026', role: 'Solo project', art: artStar,
-    line: 'A famous esports team with fans everywhere and losses every year.',
-    nums: [['DKK 5.4M', 'annual EBITDA loss diagnosed']],
-    eps: [['Read the accounts', 'I worked out where a well-known team was losing its money.'], ['Plan the turnaround', 'An asset-light model, paid membership sold direct to fans, and an India creator plan.']] }
+    line: 'A famous esports team has fans everywhere and still finds it hard to make money.',
+    nums: [['Solo', 'strategy project']],
+    eps: [['Read the accounts', 'I worked out where the club was losing money.'], ['Plan the turnaround', 'An asset-light model, paid membership sold direct to fans, and an India creator plan.']] }
 };
 const AMB = { ssl: '#f0327f', beds: '#ff6f91', tbrc: '#17b890', nivia: '#2f7bff', one8: '#c9954a', hyrox: '#4aa3d8', auction: '#4c5cff', titans: '#9a8f7e', oohlala: '#c22f72', store: '#e0a24a', pepper: '#e8703f', astralis: '#ff4b3a' };
 const glow = c => root.style.setProperty('--amb', c);
@@ -183,13 +183,13 @@ play.addEventListener('click', () => PICKS[at].go());
 
 /* ---------- what the role asks for ---------- */
 $('#needs').innerHTML = [
-  ['Custom packages for advertisers', 'Built and pitched a title partnership for a new school league.', '₹1–2 Cr', 'ssl'],
-  ['Selling inventory that expires', 'Planned how to fill empty hostel months without a discount.', '+16.3 pts', 'beds'],
+  ['Custom packages for advertisers', 'Built the deck and pitched a title partnership for a new school league.', '₹1–2 Cr pitched', 'ssl'],
+  ['Selling inventory that expires', 'Presented my team’s plan to fill empty hostel months without a discount.', '+16.3 pts projected', 'beds'],
   ['Pricing a new product', 'Proposed a database that clients paid for.', '$12K × 12', 'tbrc'],
   ['Automating slow workflows', 'Got an Excel drafting tool built that doubled my weekly reports.', '2 → 4', 'tbrc'],
-  ['Pilots with targets', 'Wrote go and stop rules before any money was spent.', '₹6L', 'one8'],
+  ['Pilots with targets', 'Wrote go and stop rules into a shoe pilot we proposed.', '₹6L proposed', 'one8'],
   ['Reading customer data', 'Used real GA4 data to show founders where buyers dropped off.', '7 months', 'oohlala']
-].map(n => `<button type="button" data-open="${n[3]}"><b>${n[0]}</b><span>${n[1]}</span><strong>${n[2]}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`).join('');
+].map(n => `<button type="button" data-open="${n[3]}"><b>${n[0]}</b><span>${n[1]}</span><strong>${n[2].replace(/ (pitched|projected|proposed)$/, '<small>$1</small>')}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`).join('');
 
 /* ---------- title pages ---------- */
 const box = $('#dbox');
@@ -202,7 +202,7 @@ function open(id, art) {
   v.finished.finally(() => { const p = $('.top', box); if (p) p.style.viewTransitionName = ''; dlg.classList.remove('vt'); });
 }
 function count(el) {
-  const m = el.textContent.match(/^([₹#$~]?|Top )([\d,]+)(\D.*)?$/); if (!m || calm() || el.textContent.includes('→')) return;
+  const m = el.textContent.match(/^([₹#$~]?|Top )([\d,]+)(\D.*)?$/); if (!m || calm() || el.children.length || el.textContent.includes('→')) return;
   const to = +m[2].replace(/,/g, ''), t0 = performance.now(), dur = 900; if (to < 4) return;
   (function f(n) { const k = Math.min(1, (n - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 4))); el.textContent = m[1] + (m[2].includes(',') ? v.toLocaleString('en-US') : v) + (m[3] || ''); if (k < 1) requestAnimationFrame(f); })(t0);
 }

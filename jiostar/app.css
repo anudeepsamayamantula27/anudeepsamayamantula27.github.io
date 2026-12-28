@@ -371,3 +371,5 @@ dialog.vt[open]{animation:none}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .calm,.calm html{scroll-behavior:auto}
 .calm main>section:not(.hero) :is(h2,.card,#needs button,.revs figure,.plan-head p,.brief,.result,.contact>img,.contact>div){opacity:1!important}
+#needs strong small{display:block;margin-top:4px;font-weight:500;font-stretch:100%;font-size:15px;color:var(--dim)}
+.eps a{color:inherit;text-underline-offset:3px}
