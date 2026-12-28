@@ -1,54 +1,22 @@
 'use strict';
 // The opening: floodlights come on bank by bank and leave "AG" lit, then "Who's watching?".
-// All sound is made here with Web Audio, so there is no audio file.
 window.Intro = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const root = document.documentElement, gate = $('#gate'), cv = $('#lamps'), cx = cv.getContext('2d');
-  const BANKS = [.3, .68, 1.06, 1.44], HIT = 2.05, OUT = 3.75, END = 4.5;
-  let ac = null, master = null, raf = 0, done = null, timers = [];
+  const BANKS = [.08, .34, .6, .84], HIT = 1.2, OUT = 2.55, END = 3.1;
+  let ac = null, play = null, raf = 0, done = null, timers = [];
 
   /* ---------- sound ---------- */
   function wake() {
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      ac.resume();
-      if (!master) { master = ac.createGain(); const c = ac.createDynamicsCompressor(); master.connect(c); c.connect(ac.destination); }
-      master.gain.value = .8;
-    } catch { ac = null; }
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); play = play || Sound.kit(ac); } catch { play = null; }
   }
-  function noise(at, len, type, freq, q, peak, rise) {
-    const n = Math.ceil(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = b; f.type = type; f.frequency.value = freq; f.Q.value = q;
-    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + rise); g.gain.exponentialRampToValueAtTime(.0001, at + len);
-    s.connect(f); f.connect(g); g.connect(master); s.start(at); return f;
-  }
-  function tone(at, freq, len, type, peak, rise = .01, to) {
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, at); if (to) o.frequency.exponentialRampToValueAtTime(to, at + len * .5);
-    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + rise); g.gain.exponentialRampToValueAtTime(.0001, at + len);
-    o.connect(g); g.connect(master); o.start(at); o.stop(at + len + .05);
-  }
-  function score() {
-    if (!ac) return;
-    const t = ac.currentTime + .02;
-    BANKS.forEach((b, i) => {                       // a heavy switch, then the lamp's hum
-      tone(t + b, 120 - i * 8, .34, 'sine', .75, .004, 42);
-      noise(t + b, .07, 'bandpass', 2600, 1.2, .5, .002);
-      tone(t + b, 196 + i * 49, HIT - b + .1, 'triangle', .035, .1);
-    });
-    const crowd = noise(t + .9, 3.4, 'bandpass', 700, .6, .34, 1.35);   // the crowd rising
-    crowd.frequency.linearRampToValueAtTime(1500, t + HIT + .2);
-    tone(t + HIT, 73.4, 1.9, 'sine', .8, .006, 55);
-    [293.7, 440, 587.3, 740, 1174.7].forEach((f, i) => { tone(t + HIT + i * .055, f, 2.1 - i * .12, 'triangle', .17 - i * .018, .015); tone(t + HIT + i * .055, f * 1.004, 1.8, 'sine', .08, .03); });
-  }
-  function pop() { if (!ac) return; const t = ac.currentTime; tone(t, 587.3, .22, 'triangle', .22); tone(t + .1, 880, .42, 'triangle', .22); }
-  const live = () => ac && master;
-  function thunk(i) { if (!live()) return; const t = ac.currentTime; tone(t, 120 - i * 8, .34, 'sine', .55, .004, 42); noise(t, .07, 'bandpass', 2600, 1.2, .35, .002); }
-  function zap() { if (!live()) return; const t = ac.currentTime; noise(t, .28, 'bandpass', 3200, 2, .22, .01); tone(t, 900, .24, 'sawtooth', .05, .004, 120); }
-  function cut(last) { if (!live()) return; const t = ac.currentTime; tone(t, 92, .5, 'sine', .7, .004, 40); noise(t, .22, 'highpass', 4200, .7, .14, .004); if (last) [293.7, 440, 587.3, 880].forEach((f, i) => tone(t + i * .06, f, 1.8, 'triangle', .14, .02)); }
-  function tick() { if (ac) tone(ac.currentTime, 420, .07, 'sine', .07); }
+  // short sounds in the same family as the opening
+  const say = f => { if (play) f(ac.currentTime + .005); };
+  const pop = () => say(t => { play.bell(t, 587.33, .2, .7, -.2); play.bell(t + .09, 880, .22, 1.1, .2); });
+  const thunk = i => say(t => { play.boom(t, .34, .3, 105, 50); play.bell(t, [587.33, 739.99, 880, 1174.66][i % 4], .07, .8, i * .4 - .6, 1); });
+  const zap = () => say(t => { play.air(t, .26, 5200, 900, .13, .01, 1.6); play.bell(t, 1174.66, .035, .3); });
+  const cut = last => say(t => { play.boom(t, .34, .4, 96, 46); play.air(t, .2, 6500, 3000, .07, .006); if (last) { play.pad(t, [146.83, 220, 293.66, 369.99, 440], .28, 1.8); play.bell(t, 1174.66, .1, 1.6, 0, 1); } });
+  const tick = () => say(t => play.bell(t, 880, .025, .12, 0, .2));
 
   /* ---------- lamps ---------- */
   function sprite(rgb) {
@@ -103,7 +71,7 @@ window.Intro = (() => {
   async function run() {
     stop(); step('logo');
     try { await document.fonts.load('800 100px Anek'); } catch {}
-    const S = build(), t0 = performance.now(); score();
+    const S = build(), t0 = performance.now(); if (play) play.open(ac.currentTime + .02, HIT);
     timers.push(setTimeout(() => gate.classList.add('named'), HIT * 1000 + 200), setTimeout(() => gate.classList.remove('named'), OUT * 1000 - 60));
     (function loop() { const t = (performance.now() - t0) / 1000; frame(S, Math.min(t, END)); if (t < END) raf = requestAnimationFrame(loop); else profiles(); })();
   }
@@ -129,7 +97,6 @@ window.Intro = (() => {
 
   /* ---------- wiring ---------- */
   $('#begin').addEventListener('click', () => { wake(); run(); });
-  $('#skip').addEventListener('click', () => { wake(); if (gate.dataset.step === 'who') finish('analyst'); else profiles(); });
   // browsers hold sound until the first tap or key, so the first one anywhere starts it
   ['pointerdown', 'keydown'].forEach(n => addEventListener(n, () => wake(), { once: true }));
   return {

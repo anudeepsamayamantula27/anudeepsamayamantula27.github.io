@@ -4,76 +4,32 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const root = document.documentElement, calm = () => root.classList.contains('calm');
 const SITE = 'https://anudeepgupta.me';
 
-/* ---------- key art drawn from each project's own numbers ---------- */
-// A running track seen from above. School Sports League.
-function artTrack() {
-  const lanes = ['#f0327f', '#e93b6c', '#df455a', '#e8563f', '#f06a2c', '#f7862a'];
-  return `<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><rect width="600" height="600" fill="#0f2f8f"/><g transform="rotate(24 300 300)">` +
-    lanes.map((c, i) => `<rect x="${40 + i * 30}" y="${40 + i * 30}" width="${520 - i * 60}" height="${1100 - i * 60}" rx="${260 - i * 30}" fill="${c}" stroke="#fff" stroke-width="3"/><rect class="run" style="--i:${i}" x="${55 + i * 30}" y="${55 + i * 30}" width="${490 - i * 60}" height="${1070 - i * 60}" rx="${245 - i * 30}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" pathLength="1000" stroke-dasharray="26 974"/>`).join('') +
-    `<rect x="220" y="220" width="160" height="740" rx="80" fill="#1c9a55"/><path d="M40 420h180" stroke="#fff" stroke-width="8"/></g></svg>`;
-}
-// 80 hostel windows. 22 lit is 27.5%, 35 lit is 43.75%.
-function artBeds() {
-  const order = [...Array(80).keys()].sort((a, b) => (a * 37 + 11) % 80 - (b * 37 + 11) % 80);
-  let h = '';
-  order.forEach((k, r) => {
-    const x = 118 + (k % 8) * 47, y = 36 + Math.floor(k / 8) * 52;
-    h += `<rect x="${x}" y="${y}" width="31" height="36" rx="3" fill="${r < 22 ? '#ffc95c' : '#22305f'}"/>`;
-    if (r >= 22 && r < 35) h += `<rect class="lit" style="--i:${r - 22}" x="${x}" y="${y}" width="31" height="36" rx="3" fill="#ff6f91"/>`;
-  });
-  return `<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMin slice"><rect width="600" height="600" fill="#0c1a4c"/><circle cx="520" cy="90" r="44" fill="#dfe6ff"/><circle cx="502" cy="80" r="40" fill="#0c1a4c"/><rect x="92" y="10" width="416" height="600" fill="#17234f"/>${h}</svg>`;
-}
-// 600 projects in the database as dots, with its 12 clients in white.
-function artDots() {
-  let h = '';
-  const lit = new Set([33, 79, 118, 164, 201, 243, 287, 316, 362, 405, 91, 262]);
-  for (let i = 0; i < 600; i++) {
-    const x = 12 + (i % 24) * 25, y = 12 + Math.floor(i / 24) * 25, on = lit.has(i);
-    h += `<circle ${on ? `class="hit" style="--i:${i % 12}"` : ''} cx="${x}" cy="${y}" r="${on ? 11 : 4 + 3 * Math.sin(i % 24 / 4 + Math.floor(i / 24) / 3)}" fill="${on ? '#fff' : '#48e0b4'}"/>`;
-  }
-  return `<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMin slice"><rect width="600" height="600" fill="#06493f"/>${h}</svg>`;
-}
-
-// Shoppers leaving at each step of a checkout. A shape, not a chart.
-function artFunnel() {
-  const w = [520, 430, 170, 120];
-  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMin slice"><rect width="640" height="400" fill="#4a1033"/>${w.map((x, i) => `<rect x="${320 - x / 2}" y="${34 + i * 58}" width="${x}" height="44" rx="6" fill="${['#ff8fb0', '#ff6a96', '#ffc95c', '#fff'][i]}"/>`).join('')}${[0, 1, 2, 3, 4, 5, 6].map(i => `<circle class="leak" style="--i:${i}" cx="${i % 2 ? 480 + i * 14 : 160 - i * 14}" cy="${150 + i * 26}" r="7" fill="#ff6a96"/>`).join('')}</svg>`;
-}
-// 19 brands in rank order, with the sixth one lit.
-function artRank() {
-  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMin slice"><rect width="640" height="400" fill="#b8431f"/>${[...Array(19).keys()].map(i => `<rect class="up" style="--i:${i}" x="${32 + i * 30.6}" y="${40 + i * 11}" width="22" height="400" rx="4" fill="${i === 5 ? '#fff' : '#e8703f'}"/>`).join('')}</svg>`;
-}
-// A star coming apart.
-function artStar() {
-  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMin slice"><rect width="640" height="400" fill="#23262f"/><g fill="#ff4b3a">${[0, 72, 144, 216, 288].map((a, i) => `<g class="shard" style="--a:${a}deg"><path transform="translate(320 160) rotate(${a}) translate(0 ${-10 - i * 9})" d="M0 -140L34 -44L0 0L-34 -44Z"/></g>`).join('')}</g></svg>`;
-}
-
 /* ---------- the catalogue ---------- */
 const T = {
-  ssl: { name: 'The Title Partner', org: 'School Sports League', year: 'Nov 2026 to now', role: 'Sponsorships and operations intern', art: artTrack,
+  ssl: { name: 'The Title Partner', org: 'School Sports League', year: 'Nov 2026 to now', role: 'Sponsorships and operations intern',
     line: 'A new school league needed a title partner. I built the deck and pitched it at ₹1–2 Cr.',
     nums: [['₹1–2 Cr', 'title partnership pitched, cash and in kind'], ['1,500', 'students planned for'], ['4 days', 'of play, Jan 2027']],
     eps: [['Build the package', 'I wrote the full SSL’27 sponsor deck for a league with no past season to point to.'], ['Take it to brands', 'The pitch asked for ₹1–2 Cr as a mix of cash and in-kind support, and one8 came on board. That range is what we asked for, not the final value of the deal.'], ['Plan what sponsors are buying', 'I also work on the points system, school outreach, travel and bookings.']] },
-  beds: { name: 'The Unsold Beds', org: 'goSTOPS', year: 'Sep 2026', role: 'I presented the plan to the judges. My three teammates did most of the work behind it', art: artBeds, pdf: '/me/docs/gostops-gtm.pdf',
+  beds: { name: 'The Unsold Beds', org: 'goSTOPS', year: 'Sep 2026', role: 'I presented the plan to the judges. My three teammates did most of the work behind it', pdf: '/me/docs/gostops-gtm.pdf',
     line: 'Hostel beds and ad slots share a problem: unsold today is gone tomorrow. My team’s plan fills the empty months without cutting the price.',
     nums: [['Top 5', 'of 93 teams'], ['27.5 → 43.8%', 'July to September occupancy, projected'], ['₹11.9 Cr', 'added revenue projected, on ₹8.2 Cr of costs']],
     eps: [['Find the real gap', 'Guests paid about the same per bed in July as in May. All of the lost revenue came from beds nobody booked.'], ['Pick who can buy', 'Of six segments we chose two that are free in July: graduates waiting to join work, and companies planning offsites.'], ['Package it', 'A fixed programme for graduates and whole-property buyouts for companies. Revenue per bed was modelled to go from ₹300 to ₹559.']],
     shots: [['gostops-gap', 'Slide: every bed earns ₹475 less a night in July than in May'], ['gostops-numbers', 'Slide: revenue build-up from ₹300 to ₹559 per bed']] },
-  tbrc: { name: 'The Database', org: 'The Business Research Company', year: 'Jul 2022 to Apr 2025', role: 'Associate Consultant', art: artDots,
+  tbrc: { name: 'The Database', org: 'The Business Research Company', year: 'Jul 2022 to Apr 2025', role: 'Associate Consultant',
     line: 'I proposed a data product my company didn’t sell yet. Twelve clients bought it at $12K each.',
     nums: [['12', 'clients at $12K each'], ['600+', 'green hydrogen projects tracked'], ['7 → 2–3', 'business days to deliver a report']],
     eps: [['Spot the product', 'I proposed and built a database of 600+ green hydrogen projects.'], ['Automate the routine', 'I proposed an Excel drafting workflow and got it built. My output went from 2 reports a week to 4.'], ['Help sales sell', 'I wrote sample pages on request, which helped the sales team pitch 500–600 reports.'], ['Size markets, a lot of them', '55+ reports across 10 industries, each with market sizing and growth drivers.']] },
-  nivia: { name: 'Wear the Blue', org: 'NIVIA', year: 'Aug 2026', role: 'I led the team, and worked on research, pricing, budget and the sales model', img: 'stage', card: 'nivia', page: 'nivia-team', pos: '50% 22%', pdf: '/me/docs/nivia-gtm.pdf',
+  nivia: { name: 'Wear the Blue', pos: '48% 14%', org: 'NIVIA', year: 'Aug 2026', role: 'I led the team, and worked on research, pricing, budget and the sales model', pdf: '/me/docs/nivia-gtm.pdf',
     line: 'A launch plan for India’s football jersey, with the media money placed where a click can become a sale.',
     nums: [['Top 3', 'of 50 teams'], ['₹50L', 'launch budget'], ['30K', 'jerseys in 90 days, projected']],
     eps: [['Size the audience', '157.2M people watched the ISL in 2024–25, up 18% on the year before (<a href="https://yougov.com/articles/52245-the-beautiful-game-in-india" target="_blank" rel="noopener">YouGov</a>).'], ['Price against the fake', 'When we checked in August, unofficial shirts sold at about ₹999 and premium official ones started at ₹4,299. We proposed putting the main shirts at ₹1,499 to ₹2,499.'], ['Split the media', 'The four biggest lines in our plan were performance ads at ₹12L, creators at ₹11L, tournaments at ₹9L and city screens at ₹8L.']],
     shots: [['nivia-fans', 'Slide: three audiences, the match fan, the style fan and the player']] },
-  one8: { name: 'The Proving Ground', org: 'one8', year: 'Dec 2026', role: 'I did the research, the athlete poll, the commercial model and the deck, in a team of four', img: 'one8-me', pos: '70% 6%', pdf: '/me/docs/one8-proving-ground.pdf',
+  one8: { name: 'The Proving Ground', org: 'one8', year: 'Dec 2026', role: 'I did the research, the athlete poll, the commercial model and the deck, in a team of four', pdf: '/me/docs/one8-proving-ground.pdf',
     line: 'Test the next training shoe in public, with a small budget and clear rules for when to stop.',
     nums: [['Top 8', 'of 60 teams'], ['₹6L', 'proposed for a 90-day pilot'], ['100', 'athletes in the planned squad']],
     eps: [['Ask the athletes', 'I polled 10 hybrid athletes. Nine of them use two or more pairs of shoes.'], ['Design the pilot', 'A squad would wear-test the shoe in the open around HYROX Noida, with the results published.'], ['Set go and stop targets', 'Product, sales, repeat interest and cost per sale each had a target and a fallback.']],
     shots: [['one8-pilot', 'Slide: the 90-day pilot with go and stop targets'], ['one8-loop', 'Slide: the test loop from apply to launch']] },
-  hyrox: { name: 'HYROX Delhi', org: 'Masters’ Union zone', year: 'Jul 2026', role: 'Zone in-charge', img: 'hyrox', pos: '50% 60%', video: 'hyrox',
+  hyrox: { name: 'HYROX Delhi', org: 'Masters’ Union zone', year: 'Jul 2026', role: 'Zone in-charge', pos: '50% 40%', video: 'hyrox',
     line: 'Three days, 10,500 athletes, and a finish-time problem to fix while the race was on.',
     nums: [['10,500', 'athletes over 3 days'], ['~100 → 0', 'wrong time tags after day one'], ['8,000+', 'finisher bags handed out']],
     eps: [['Fix the data', 'Finish times were being read from photos by AI and about 100 came out wrong. I pushed to use the official timing data and the errors stopped.'], ['Clear the queue', 'I moved volunteers between stations so peak queues of 80 to 100 athletes cleared in 10 to 15 minutes.'], ['Run the brand zone', 'About 20 volunteers worked in the zone, and the bags gave Masters’ Union 8,000+ brand impressions.']],
@@ -86,7 +42,7 @@ const T = {
     line: 'College esports, played and then run. Changing one promotion channel took sign-ups from 9 to 40.',
     nums: [['250+', 'players'], ['10+', 'tournaments'], ['9 → 40', 'registrations for one tournament']],
     eps: [['Play first', '1st in a Valorant tournament and 2nd in Counter-Strike, as in-game leader.'], ['Then fill the bracket', 'I moved promotion from social media to the college dashboards students already opened, and sign-ups went up about four times.']] },
-  oohlala: { name: 'Fix the Leaks', org: 'Oohlala', year: 'Nov 2026', role: 'Team of four, I analysed the data and wrote the recommendation', art: artFunnel, shots: [['oohlala', 'Cover slide of the Oohlala growth plan']],
+  oohlala: { name: 'Fix the Leaks', pos: '100% 14%', org: 'Oohlala', year: 'Nov 2026', role: 'Team of four, I analysed the data and wrote the recommendation', shots: [['oohlala', 'Cover slide of the Oohlala growth plan']],
     line: 'Seven months of a brand’s real Google Analytics data, read to find where shoppers gave up.',
     nums: [['Top 5', 'of 30 teams'], ['7 months', 'of GA4 data'], ['3', 'ranked fixes, each with a target']],
     eps: [['Find the drop', 'Most shoppers were lost between adding to cart and starting checkout.'], ['Say no to more traffic', 'We argued for fixing those leaks before the brand bought more visits.'], ['Make it testable', 'Every fix had a target, a stop rule and a date to read the result. We presented it to the founders.']] },
@@ -95,11 +51,11 @@ const T = {
     nums: [['₹5L+', 'sales in 6 weeks'], ['₹1L', 'profit'], ['~₹4L', 'of the sales came through Meesho']],
     eps: [['Set the price', 'I picked products, negotiated with suppliers and set what we charged.'], ['Change the channel', 'Meta ads were costing too much. Selling through Meesho was my idea, and it brought in most of the sales.'], ['Sell it by hand', 'I ran the social media and sold to customers at the stall.']],
     shots: [['store-pitch', 'Selling to customers at the stall in the evening']] },
-  pepper: { name: 'Beyond the Showroom', org: 'Pepperfry', year: '2026', role: 'Team project, I ran the store visits and interviews and built the scoring', art: artRank, shots: [['pepperfry', 'Cover slide of the Pepperfry study']], pdf: '/me/docs/pepperfry-odc.pdf',
+  pepper: { name: 'Beyond the Showroom', pos: '86% 14%', org: 'Pepperfry', year: '2026', role: 'Team project, I ran the store visits and interviews and built the scoring', shots: [['pepperfry', 'Cover slide of the Pepperfry study']], pdf: '/me/docs/pepperfry-odc.pdf',
     line: '19 furniture brands, scored the way a shopper sees them.',
     nums: [['#6', 'of 19 on experience'], ['19', 'store visits across NCR'], ['30', 'customer interviews']],
     eps: [['Go and look', 'I mystery-shopped the stores and interviewed customers.'], ['Score it', 'One index across 7 touchpoints. Pepperfry scored 73.0 against an average of 66.5.'], ['Say what to fix', 'The recommended fixes were modelled to lift the score to 77.5.']] },
-  astralis: { name: 'The Astralis Paradox', org: 'Esports strategy', year: '2026', role: 'Solo project', art: artStar,
+  astralis: { name: 'The Astralis Paradox', pos: '90% 14%', org: 'Esports strategy', year: '2026', role: 'Solo project',
     line: 'A famous esports team has fans everywhere and still finds it hard to make money.',
     nums: [['Solo', 'strategy project'], ['DKK 5.4M', '2024 EBITDA loss at Astralis Nexus, the club’s venue']],
     eps: [['Read the accounts', 'I worked out where the money went. Salaries cost more than the club earned, and its own venue, Astralis Nexus, lost money in both 2023 and 2024.'], ['Plan the turnaround', 'An asset-light model, paid membership sold direct to fans, and an India creator plan.']] }
@@ -107,14 +63,17 @@ const T = {
 const AMB = { ssl: '#f0327f', beds: '#ff6f91', tbrc: '#17b890', nivia: '#2f7bff', one8: '#c9954a', hyrox: '#4aa3d8', auction: '#4c5cff', titans: '#9a8f7e', oohlala: '#c22f72', store: '#e0a24a', pepper: '#e8703f', astralis: '#ff4b3a' };
 const glow = c => root.style.setProperty('--amb', c);
 const ROWS = { top5: ['ssl', 'beds', 'tbrc', 'nivia', 'one8'], live: ['titans', 'hyrox', 'auction'], data: ['oohlala', 'pepper', 'store', 'astralis'] };
-const art = (t, eager, at) => t.art ? t.art() : `<img src="img/${t[at] || t.img}.webp" alt="" style="--pos:${t.pos}" ${eager ? '' : 'loading="lazy"'}>`;
+// Every title has a poster (p-), its lettering (t-) and a wide picture without text (h-, or a photo of its own).
+const poster = id => `<img src="img/p-${id}.webp" alt="" loading="lazy">`;
+const wide = (t, id) => `<img src="img/${t.img || 'h-' + id}.webp" alt="" style="--pos:${t.pos || '76% 14%'}">`;
+const lettering = (t, id) => `<img class="tl" src="img/t-${id}.webp" alt="${t.name}">`;
 
 /* ---------- rows ---------- */
 for (const el of $$('[data-row]')) {
   const ids = ROWS[el.dataset.row], ranked = el.classList.contains('ranks');
   el.innerHTML = ids.map((id, i) => {
     const t = T[id];
-    return `<button class="card" type="button" data-open="${id}" style="--i:${i}">${ranked ? `<span class="n" aria-hidden="true">${i + 1}</span>` : ''}<span class="art">${art(t, false, 'card')}${t.video ? `<video src="img/${t.video}.mp4" muted loop playsinline preload="none"></video>` : ''}<span class="cap"><b>${t.name}</b><span>${t.org}. ${ranked ? `${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}` : `${t.nums[0][0]} ${t.nums[0][1]}`}</span></span></span></button>`;
+    return `<button class="card" type="button" data-open="${id}" style="--i:${i}">${ranked ? `<span class="n" aria-hidden="true">${i + 1}</span>` : ''}${ranked ? '<span class="col">' : ''}<span class="art">${poster(id)}${t.video ? `<video src="img/${t.video}.mp4" muted loop playsinline preload="none"></video>` : ''}</span><span class="cap"><b>${t.name}</b><span>${t.org}. ${ranked ? `${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}` : `${t.nums[0][0]} ${t.nums[0][1]}`}</span></span>${ranked ? '</span>' : ''}</button>`;
   }).join('');
   // arrow keys move along a row, as a TV remote does
   el.addEventListener('keydown', e => {
@@ -146,10 +105,10 @@ for (const c of $$('.card')) {
 /* ---------- big screen ---------- */
 const dlg = $('#detail'), stage = $('#stage'), copy = $('#copy'), play = $('#play');
 const PICKS = [{ html: Show.arena(), thumb: '<img src="img/home-thumb.webp" alt="">', copy: copy.innerHTML, label: 'Anudeep Gupta', btn: 'Play from episode 1', go: () => $('#live').scrollIntoView() },
-  ...ROWS.top5.map(id => { const t = T[id]; return { html: art(t, true), label: t.name, btn: 'Open this one', go: () => open(id),
-    copy: `<h3>${t.name}</h3><p class="meta"><span>${t.org}</span><span>${t.year}</span><span>${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}</span></p><p class="log">${t.line}</p>` }; })];
+  ...ROWS.top5.map(id => { const t = T[id]; return { html: wide(t, id), thumb: `<img src="img/s-${id}.webp" alt="">`, label: t.name, btn: 'Open this one', go: () => open(id),
+    copy: `<h3>${lettering(t, id)}</h3><p class="meta"><span>${t.org}</span><span>${t.year}</span><span>${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}</span></p><p class="log">${t.line}</p>` }; })];
 stage.innerHTML = PICKS.map(p => p.html).join(''); Show.mount(stage);
-$('#picks').innerHTML = PICKS.map((p, i) => `<button type="button" aria-pressed="${!i}" aria-label="${p.label}">${p.thumb || p.html}</button>`).join('');
+$('#picks').innerHTML = PICKS.map((p, i) => `<button type="button" aria-pressed="${!i}" aria-label="${p.label}">${p.thumb}</button>`).join('');
 let at = 0, auto = true, timer = 0;
 const HOLD = 6500;
 function show(i, first) {
@@ -206,7 +165,7 @@ function fill(id) {
   const t = T[id]; if (!t) return; glow(AMB[id]);
   from = document.activeElement;
   box.innerHTML = `<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
-  <div class="top">${art(t, true, 'page')}<h3 id="d-title">${t.name}</h3></div>
+  <div class="top">${wide(t, id)}<h3 id="d-title">${lettering(t, id)}</h3></div>
   <div class="in"><p class="meta"><span>${t.org}</span><span>${t.year}</span></p><p class="log">${t.line}</p>
   <div class="nums">${t.nums.map(n => `<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>
   <ol class="eps">${t.eps.map((e, i) => `<li style="--i:${i}"><i aria-hidden="true">${i + 1}</i><div><b>${e[0]}</b><p>${e[1]}</p></div></li>`).join('')}</ol>
@@ -274,7 +233,7 @@ addEventListener('scroll', later, { passive: true }); lit();
 
 /* ---------- who's watching ---------- */
 // Each profile changes the opening line, the main button and which rows come first.
-const face = (img, bg) => `<i style="background:${bg}"></i><u><img src="img/who-${img}.webp?v=3" alt=""></u>`;
+const face = (img, bg) => `<i style="background:${bg}"></i><u><img src="img/who-${img}.webp?v=4" alt=""></u>`;
 const WHO = {
   analyst: { name: 'The analyst', sub: 'Pricing and research', face: face('analyst', 'linear-gradient(160deg,#3f7bff,#123bb0)'), fav: 'tbrc' },
   pitcher: { name: 'The pitcher', sub: 'Sponsors and ad plans', face: face('pitcher', 'linear-gradient(160deg,#a35bff,#4d17b8)'), fav: 'ssl', line: 'I like working out where an advertiser’s money should go, then asking for it. This is how a badminton player ended up pitching sponsors.' },
@@ -317,7 +276,7 @@ new IntersectionObserver(async (es, io) => {
 }, { rootMargin: '700px' }).observe($('#plan'));
 
 /* ---------- picture wall: you stand inside a ring of screens ---------- */
-const WALL = [['nivia-wide', 'Presenting the India jersey launch plan to NIVIA'], ['conclave-guest', 'With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026'], ['one8-prashant-kohli', 'With Prashant Kohli, Brand Director for one8'], ['iamgame-guest', 'With K. Srinivas Rao, Head of Sports Group at Times of India'], ['viren-rasquinha', 'With Viren Rasquinha, former India hockey captain'], ['sport-india-2026', 'Sport India Conference 2026, Bharat Mandapam'], ['neel-shah', 'With Neel Shah, CEO of Dream Sports Foundation'], ['hudle-ceo', 'With Suhail Narain, founder and CEO of Hudle'], ['iamgame-awards', 'Masters’ Union at the EY I Am Game Sports Awards 2026'], ['nimish-raut', 'With Nimish Raut, who leads esports partnerships at NODWIN Gaming'], ['pro-panja', 'With Parvinn Dabass, owner of the Pro Panja League'], ['smg-night', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming'], ['badminton', 'On court']];
+const WALL = [['nivia-wide', 'Presenting the India jersey launch plan to NIVIA'], ['conclave-guest', 'With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026'], ['one8-prashant-kohli', 'With Prashant Kohli, Brand Director for one8'], ['iamgame-guest', 'With K. Srinivas Rao, Head of Sports Group at Times of India'], ['viren-rasquinha', 'With Viren Rasquinha, former India hockey captain'], ['sport-india-2026', 'Sport India Conference 2026, Bharat Mandapam'], ['neel-shah', 'With Neel Shah, CEO of Dream Sports Foundation'], ['hudle-ceo', 'With Suhail Narain, founder and CEO of Hudle'], ['iamgame-awards', 'Masters’ Union at the EY I Am Game Sports Awards 2026'], ['nimish-raut', 'With Nimish Raut, who leads esports partnerships at NODWIN Gaming'], ['pro-panja', 'With Parvinn Dabass, owner of the Pro Panja League'], ['smg-night', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming']];
 {
   const wall = $('#wall'), ring = $('#ring3'), N = WALL.length, A = 360 / N; let pos = 0, vel = 0, goal = null, drag = null, on = false, raf = 0, front = -1, last = 0, moved = 0;
   ring.innerHTML = WALL.map((w, i) => `<figure style="--a:${i * A}deg" data-k="${i}"><img src="img/wall/${w[0]}.webp" alt="${w[1]}" loading="lazy" draggable="false"></figure>`).join('');
@@ -341,14 +300,14 @@ const WALL = [['nivia-wide', 'Presenting the India jersey launch plan to NIVIA']
 }
 /* ---------- trailer, ground, scoreboard ---------- */
 Show.trailer([
-  { f: 'titans-desk', tall: 1, warm: 1, b: 'I played.', s: 'Badminton for Telangana, then in-game leader of a college esports team' },
-  { a: 'dots', b: 'I learned to price.', s: '12 clients at $12K each for a database I proposed' },
+  { f: 'court', tall: 1, b: 'I played.', s: 'Badminton for Telangana, then in-game leader of a college esports team' },
+  { i: 'h-tbrc', p: '50% 20%', b: 'I learned to price.', s: '12 clients at $12K each for a database I proposed' },
   { v: 'hyrox-tall', tall: 1, b: 'I ran the floor.', s: 'HYROX Delhi, 10,500 athletes over three days' },
   { v: 'auction', b: 'I ran the room.', s: 'A live cricket auction for 60 students in ten teams' },
   { i: 'nivia-room', p: '50% 30%', b: 'I pitched.', s: 'Top 3 of 50 teams with an India jersey launch plan' },
-  { a: 'track', b: 'I went to sponsors.', s: 'A ₹1–2 Cr title partnership, pitched for a new school league' },
+  { i: 'h-ssl', p: '50% 20%', b: 'I went to sponsors.', s: 'A ₹1–2 Cr title partnership, pitched for a new school league' },
   { f: 'smg-team', end: 1, b: 'Next, your team.', s: 'Product and Revenue Strategy, Sports' }
-], { dots: artDots, track: artTrack });
+]);
 Show.ground(27.5, 43.8); Show.board();
 if (root.classList.contains('gated')) { lock(); dress('analyst'); show(0, true); Intro.start(enter); $('#begin').focus({ preventScroll: true }); }
 else { dress('analyst'); show(0, true); watch(); Intro.start(enter); root.classList.remove('gated'); $('#gate').dataset.step = 'off'; next(); }

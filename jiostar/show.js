@@ -58,9 +58,9 @@ window.Show = (() => {
   function pose(name) { const i = Math.max(0, POSES.findIndex(p => p[0] === name)); if (fig && plates.src) { now = i; still(i); label(i); } else now = i; }
 
   /* ---------- trailer ---------- */
-  function trailer(SHOTS, art) {
+  function trailer(SHOTS) {
     const box = $('#reel'), bars = $('#reelbars'), btn = $('#reelplay'), HOLD = 2700;
-    box.innerHTML = SHOTS.map((s, i) => `<div class="shot">${s.v ? `<div class="desk2${s.tall ? ' tall' : ''}"><video src="img/${s.v}.mp4" ${s.tall ? '' : `poster="img/${s.v}.webp"`} muted loop playsinline preload="metadata"></video></div>` : s.f ? `<div class="desk2${s.tall ? ' tall' : ''}${s.warm ? ' warm' : ''}"><img src="img/${s.f}.webp" alt="" loading="lazy"></div>` : s.i ? `<img src="img/${s.i}.webp" alt="" loading="lazy" style="object-position:${s.p || '50% 40%'}">` : `<div class="svg">${art[s.a]()}</div>`}<div class="say"><b>${s.b}</b><span>${s.s}</span></div></div>`).join('');
+    box.innerHTML = SHOTS.map((s, i) => `<div class="shot">${s.v ? `<div class="desk2${s.tall ? ' tall' : ''}"><video src="img/${s.v}.mp4" ${s.tall ? '' : `poster="img/${s.v}.webp"`} muted loop playsinline preload="metadata"></video></div>` : s.f ? `<div class="desk2${s.tall ? ' tall' : ''}"><img src="img/${s.f}.webp" alt="" loading="lazy"></div>` : `<img src="img/${s.i}.webp" alt="" loading="lazy" style="object-position:${s.p || '50% 40%'}">`}<div class="say"><b>${s.b}</b><span>${s.s}</span></div></div>`).join('');
     bars.innerHTML = SHOTS.map((s, i) => `<button type="button" aria-label="Part ${i + 1}: ${s.b}"><i></i></button>`).join('');
     const shots = $$('.shot', box), segs = $$('button', bars); let at = -1, t = 0, on = false, want = true, vis = false;
     function cut(i) {
