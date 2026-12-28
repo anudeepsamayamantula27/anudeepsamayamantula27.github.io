@@ -69,7 +69,7 @@ const T = {
     nums: [['Top 3', 'of 50 teams'], ['₹50L', 'launch budget'], ['30K', 'jerseys in 90 days, base case']],
     eps: [['Size the audience', '157.2M people watched the ISL in 2024–25, up 18% on the year before.'], ['Price against the fake', 'Unofficial shirts sell at about ₹999 and premium official ones start at ₹4,299. We put the main shirts at ₹1,499 to ₹2,499.'], ['Split the media', 'The four biggest lines were performance ads at ₹12L, creators at ₹11L, tournaments at ₹9L and city screens at ₹8L.']],
     shots: [['nivia-fans', 'Slide: three audiences, the match fan, the style fan and the player']] },
-  one8: { name: 'The Proving Ground', org: 'one8', year: 'Dec 2026', role: 'Team of four, I led research, the model and the deck', img: 'one8', pos: '62% 50%', pdf: '/me/docs/one8-proving-ground.pdf',
+  one8: { name: 'The Proving Ground', org: 'one8', year: 'Dec 2026', role: 'Team of four, I led research, the model and the deck', img: 'one8-me', pos: '70% 6%', pdf: '/me/docs/one8-proving-ground.pdf',
     line: 'Test the next training shoe in public, with a small budget and clear rules for when to stop.',
     nums: [['Top 8', 'of 60 teams'], ['₹6L', 'for a 90-day pilot'], ['100', 'athletes in the test squad']],
     eps: [['Ask the athletes', 'I polled 10 hybrid athletes. Nine of them use two or more pairs of shoes.'], ['Design the pilot', 'A squad wear-tests the shoe in the open around HYROX Noida, and the results get published.'], ['Set go and stop targets', 'Product, sales, repeat interest and cost per sale each had a target and a fallback.']],
