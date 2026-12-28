@@ -5,7 +5,7 @@ window.Intro = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const root = document.documentElement, gate = $('#gate'), cv = $('#lamps'), cx = cv.getContext('2d');
   const BANKS = [.3, .68, 1.06, 1.44], HIT = 2.05, OUT = 3.75, END = 4.5;
-  let ac = null, master = null, muted = false, raf = 0, done = null, timers = [];
+  let ac = null, master = null, raf = 0, done = null, timers = [];
 
   /* ---------- sound ---------- */
   function wake() {
@@ -13,7 +13,7 @@ window.Intro = (() => {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
       ac.resume();
       if (!master) { master = ac.createGain(); const c = ac.createDynamicsCompressor(); master.connect(c); c.connect(ac.destination); }
-      master.gain.value = muted ? 0 : .8;
+      master.gain.value = .8;
     } catch { ac = null; }
   }
   function noise(at, len, type, freq, q, peak, rise) {
@@ -44,7 +44,7 @@ window.Intro = (() => {
     [293.7, 440, 587.3, 740, 1174.7].forEach((f, i) => { tone(t + HIT + i * .055, f, 2.1 - i * .12, 'triangle', .17 - i * .018, .015); tone(t + HIT + i * .055, f * 1.004, 1.8, 'sine', .08, .03); });
   }
   function pop() { if (!ac) return; const t = ac.currentTime; tone(t, 587.3, .22, 'triangle', .22); tone(t + .1, 880, .42, 'triangle', .22); }
-  const live = () => ac && master && !muted;
+  const live = () => ac && master;
   function thunk(i) { if (!live()) return; const t = ac.currentTime; tone(t, 120 - i * 8, .34, 'sine', .55, .004, 42); noise(t, .07, 'bandpass', 2600, 1.2, .35, .002); }
   function zap() { if (!live()) return; const t = ac.currentTime; noise(t, .28, 'bandpass', 3200, 2, .22, .01); tone(t, 900, .24, 'sawtooth', .05, .004, 120); }
   function cut(last) { if (!live()) return; const t = ac.currentTime; tone(t, 92, .5, 'sine', .7, .004, 40); noise(t, .22, 'highpass', 4200, .7, .14, .004); if (last) [293.7, 440, 587.3, 880].forEach((f, i) => tone(t + i * .06, f, 1.8, 'triangle', .14, .02)); }
@@ -102,7 +102,6 @@ window.Intro = (() => {
   const step = n => { gate.dataset.step = n; };
   async function run() {
     stop(); step('logo');
-    if (root.classList.contains('calm')) return profiles();
     try { await document.fonts.load('800 100px Anek'); } catch {}
     const S = build(), t0 = performance.now(); score();
     timers.push(setTimeout(() => gate.classList.add('named'), HIT * 1000 + 200), setTimeout(() => gate.classList.remove('named'), OUT * 1000 - 60));
@@ -114,7 +113,6 @@ window.Intro = (() => {
   }
   function choose(btn, id) {
     if (gate.dataset.busy) return; wake(); pop();
-    if (root.classList.contains('calm')) return finish(id);
     gate.dataset.busy = 1; const face = btn.querySelector('.face'), r = face.getBoundingClientRect(), k = Math.min(1.5, 230 / r.width);
     btn.classList.add('chosen'); gate.classList.add('picked');
     const mid = `translate(${innerWidth / 2 - r.x - r.width / 2}px,${innerHeight / 2 - r.y - r.height / 2}px) scale(${k})`;
@@ -130,9 +128,10 @@ window.Intro = (() => {
   function finish(id, later) { if (!later) clear(); else root.classList.remove('gated'); done && done(id); }
 
   /* ---------- wiring ---------- */
-  $('#begin').addEventListener('click', () => { if (root.classList.contains('calm')) window.setCalm(false); wake(); run(); });
-  $('#skip').addEventListener('click', () => { if (gate.dataset.step === 'who') finish('analyst'); else profiles(); });
-  $('#snd').addEventListener('click', e => { muted = !muted; if (master) master.gain.value = muted ? 0 : .8; e.currentTarget.setAttribute('aria-pressed', !muted); e.currentTarget.textContent = muted ? 'Sound off' : 'Sound on'; });
+  $('#begin').addEventListener('click', () => { wake(); run(); });
+  $('#skip').addEventListener('click', () => { wake(); if (gate.dataset.step === 'who') finish('analyst'); else profiles(); });
+  // browsers hold sound until the first tap or key, so the first one anywhere starts it
+  ['pointerdown', 'keydown'].forEach(n => addEventListener(n, () => wake(), { once: true }));
   return {
     start(cb) { done = cb; root.classList.add('gated'); step('start'); },
     replay() { root.classList.add('gated'); wake(); run(); },

@@ -8,20 +8,24 @@ window.Show = (() => {
 
   /* ---------- home screen: one person, four roles ---------- */
   const POSES = [['gamer', 'PLAYS'], ['analyst', 'PRICES'], ['organiser', 'RUNS IT'], ['pitcher', 'PITCHES']];
-  const PW = 880, PH = 1060, T = 620, EVERY = 3800;
+  const PW = 1240, PH = 1060, T = 620, EVERY = 3800;
   let fig, fx, word, now = 1, plates = [], ghosts = {}, busy = 0, timer = 0, playing = false, k = 1;
-  const load = POSES.map(p => { const i = new Image(); i.src = `img/pose-${p[0]}.webp`; return i.decode().then(() => i).catch(() => null); });
+  const load = POSES.map(p => { const i = new Image(); i.src = `img/pose-${p[0]}.webp?v=3`; return i.decode().then(() => i).catch(() => null); });
   const arena = () => `<div class="arena"><div class="rigs">${[0, 1, 2, 3].map(i => `<i class="beam" style="--i:${i}"></i>`).join('')}${[0, 1, 2, 3].map(i => `<u class="rig" style="--i:${i}">${'<b></b>'.repeat(8)}</u>`).join('')}</div><b class="word">${POSES[1][1]}</b><canvas class="fig" width="${PW}" height="${PH}"></canvas></div>`;
   function plate(i) {
     if (plates[i]) return plates[i];
     const im = plates.src && plates.src[i]; if (!im) return null;
-    const c = document.createElement('canvas'); c.width = PW * k; c.height = PH * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return (plates[i] = c);
+    const c = document.createElement('canvas'); c.width = PW * k; c.height = PH * k;
+    const s = POSES[i][0] !== 'organiser' || innerWidth > 820 ? 1 : k < 1 ? .62 : .82; // on small screens the HYROX letters shrink to fit
+    c.getContext('2d').drawImage(im, c.width * (1 - s) / 2, s < 1 ? c.height * -.08 : 0, c.width * s, c.height * s);
+    return (plates[i] = c);
   }
   function ghost(i, col) {
     const key = i + col; if (ghosts[key]) return ghosts[key];
     const c = document.createElement('canvas'); c.width = fig.width; c.height = fig.height; const g = c.getContext('2d');
     g.drawImage(plate(i), 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); return (ghosts[key] = c);
   }
+  const label = i => { word.textContent = POSES[i][1]; word.dataset.pose = POSES[i][0]; };
   const still = i => { const p = plate(i); if (!p) return; fx.clearRect(0, 0, fig.width, fig.height); fx.drawImage(p, 0, 0); };
   function mount(el, start) {
     fig = $('.fig', el); word = $('.word', el); fx = fig.getContext('2d'); k = innerWidth < 700 ? .7 : 1; fig.width = PW * k; fig.height = PH * k;
@@ -40,7 +44,7 @@ window.Show = (() => {
     fx.globalCompositeOperation = 'source-over';
   }
   function to(i, quiet) {
-    if (!fig || i === now) return; const a = now; now = i; word.textContent = POSES[i][1];
+    if (!fig || i === now) return; const a = now; now = i; label(i);
     if (calm() || !plate(a) || !plate(i)) { still(i); return; }
     word.classList.remove('hit'); void word.offsetWidth; word.classList.add('hit'); fig.parentNode.classList.add('zap'); if (!quiet) window.Intro && Intro.zap();
     const id = ++busy, t0 = performance.now(); let last = 0;
@@ -51,24 +55,24 @@ window.Show = (() => {
     })(t0);
   }
   function play(on) { if (on === playing) return; playing = on; clearInterval(timer); if (on) timer = setInterval(() => to((now + 1) % 4, true), EVERY); }
-  function pose(name) { const i = Math.max(0, POSES.findIndex(p => p[0] === name)); if (fig && plates.src) { now = i; still(i); word.textContent = POSES[i][1]; } else now = i; }
+  function pose(name) { const i = Math.max(0, POSES.findIndex(p => p[0] === name)); if (fig && plates.src) { now = i; still(i); label(i); } else now = i; }
 
   /* ---------- trailer ---------- */
   function trailer(SHOTS, art) {
     const box = $('#reel'), bars = $('#reelbars'), btn = $('#reelplay'), HOLD = 2700;
-    box.innerHTML = SHOTS.map((s, i) => `<div class="shot">${s.v ? `<div class="desk2${s.tall ? ' tall' : ''}"><video src="img/${s.v}.mp4" ${s.tall ? '' : `poster="img/${s.v}.webp"`} muted loop playsinline preload="metadata"></video></div>` : s.c ? `<div class="cutout"><img src="img/${s.c}.webp" alt=""></div>` : s.i ? `<img src="img/${s.i}.webp" alt="" loading="lazy" style="object-position:${s.p || '50% 40%'}">` : `<div class="svg">${art[s.a]()}</div>`}<div class="say"><b>${s.b}</b><span>${s.s}</span></div></div>`).join('');
+    box.innerHTML = SHOTS.map((s, i) => `<div class="shot">${s.v ? `<div class="desk2${s.tall ? ' tall' : ''}"><video src="img/${s.v}.mp4" ${s.tall ? '' : `poster="img/${s.v}.webp"`} muted loop playsinline preload="metadata"></video></div>` : s.f ? `<div class="desk2${s.tall ? ' tall' : ''}${s.warm ? ' warm' : ''}"><img src="img/${s.f}.webp" alt="" loading="lazy"></div>` : s.i ? `<img src="img/${s.i}.webp" alt="" loading="lazy" style="object-position:${s.p || '50% 40%'}">` : `<div class="svg">${art[s.a]()}</div>`}<div class="say"><b>${s.b}</b><span>${s.s}</span></div></div>`).join('');
     bars.innerHTML = SHOTS.map((s, i) => `<button type="button" aria-label="Part ${i + 1}: ${s.b}"><i></i></button>`).join('');
-    const shots = $$('.shot', box), segs = $$('button', bars); let at = -1, t = 0, on = false, want = true, vis = false, loud = false;
+    const shots = $$('.shot', box), segs = $$('button', bars); let at = -1, t = 0, on = false, want = true, vis = false;
     function cut(i) {
       const old = shots[at]; shots.forEach(s => s.classList.remove('was')); if (old && i !== at) { old.classList.add('was'); old.classList.remove('on'); const v = $('video', old); if (v) setTimeout(() => v.pause(), 500); }
-      at = i; shots[i].classList.add('on'); segs.forEach((s, n) => { s.classList.toggle('done', n < i); s.classList.toggle('on', n === i); }); if (loud) Intro.cut(i === SHOTS.length - 1);
+      at = i; shots[i].classList.add('on'); segs.forEach((s, n) => { s.classList.toggle('done', n < i); s.classList.toggle('on', n === i); }); if (window.Intro) Intro.cut(i === SHOTS.length - 1);
       const v = $('video', shots[i]); if (v && on) v.play().catch(() => {}); clearTimeout(t); if (on) { if (i < SHOTS.length - 1) t = setTimeout(() => cut(i + 1), HOLD); else t = setTimeout(() => { want = false; sync(); }, HOLD); }
     }
     function sync() {
-      const go = want && vis && !document.hidden; box.classList.toggle('paused', !go); bars.classList.toggle('going', go); btn.classList.toggle('playing', go); btn.lastElementChild.textContent = go ? 'Pause' : at === SHOTS.length - 1 ? 'Play again with sound' : 'Play with sound';
+      const go = want && vis && !document.hidden; box.classList.toggle('paused', !go); bars.classList.toggle('going', go); btn.classList.toggle('playing', go); btn.lastElementChild.textContent = go ? 'Pause' : at === SHOTS.length - 1 ? 'Play again' : 'Play';
       if (go === on) return; on = go; clearTimeout(t); const v = at >= 0 && $('video', shots[at]); if (!go) { if (v) v.pause(); return; } cut(at < 0 ? 0 : at);
     }
-    btn.onclick = () => { if (on) want = false; else { want = true; vis = true; loud = true; Intro.wake(); if (at === SHOTS.length - 1) { at = -1; shots.forEach(s => s.classList.remove('on', 'was')); } } sync(); };
+    btn.onclick = () => { if (on) want = false; else { want = true; vis = true; Intro.wake(); if (at === SHOTS.length - 1) { at = -1; shots.forEach(s => s.classList.remove('on', 'was')); } } sync(); };
     segs.forEach((s, i) => s.onclick = () => cut(i));
     new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; sync(); }, { threshold: .45 }).observe(box); document.addEventListener('visibilitychange', sync);
     if (calm()) { want = false; } cut(0); sync();

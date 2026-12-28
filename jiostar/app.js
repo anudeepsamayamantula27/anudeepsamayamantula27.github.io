@@ -2,7 +2,6 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, calm = () => root.classList.contains('calm');
-window.setCalm = off => { root.classList.toggle('calm', off); try { localStorage.setItem('jsfx2', off ? 'off' : 'on'); } catch {} $('#fxbar').hidden = !off; $('#calm').textContent = off ? 'Turn effects on' : 'Turn effects off'; };
 const SITE = 'https://anudeepgupta.me';
 
 /* ---------- key art drawn from each project's own numbers ---------- */
@@ -64,7 +63,7 @@ const T = {
     line: 'I proposed a data product my company didn’t sell yet. Twelve clients bought it at $12K each.',
     nums: [['12', 'clients at $12K each'], ['600+', 'green hydrogen projects tracked'], ['7 → 2–3', 'business days to deliver a report']],
     eps: [['Spot the product', 'I proposed and built a database of 600+ green hydrogen projects.'], ['Automate the routine', 'I proposed an Excel drafting workflow and got it built. My output went from 2 reports a week to 4.'], ['Help sales sell', 'I wrote sample pages on request, which helped the sales team pitch 500–600 reports.'], ['Size markets, a lot of them', '55+ reports across 10 industries, each with market sizing and growth drivers.']] },
-  nivia: { name: 'Wear the Blue', org: 'NIVIA', year: 'Aug 2026', role: 'I led the team, and worked on research, pricing, budget and the sales model', img: 'stage', card: 'nivia', pos: '50% 22%', pdf: '/me/docs/nivia-gtm.pdf',
+  nivia: { name: 'Wear the Blue', org: 'NIVIA', year: 'Aug 2026', role: 'I led the team, and worked on research, pricing, budget and the sales model', img: 'stage', card: 'nivia', page: 'nivia-team', pos: '50% 22%', pdf: '/me/docs/nivia-gtm.pdf',
     line: 'A launch plan for India’s football jersey, with the media money placed where a click can become a sale.',
     nums: [['Top 3', 'of 50 teams'], ['₹50L', 'launch budget'], ['30K', 'jerseys in 90 days, projected']],
     eps: [['Size the audience', '157.2M people watched the ISL in 2024–25, up 18% on the year before (<a href="https://yougov.com/articles/52245-the-beautiful-game-in-india" target="_blank" rel="noopener">YouGov</a>).'], ['Price against the fake', 'When we checked in August, unofficial shirts sold at about ₹999 and premium official ones started at ₹4,299. We proposed putting the main shirts at ₹1,499 to ₹2,499.'], ['Split the media', 'The four biggest lines in our plan were performance ads at ₹12L, creators at ₹11L, tournaments at ₹9L and city screens at ₹8L.']],
@@ -83,7 +82,7 @@ const T = {
     line: 'A live cricket auction for ten student teams, with budgets to plan and surprises mid-bid.',
     nums: [['60', 'students in 10 teams'], ['₹5K', 'budget, kept to it'], ['#1', 'event among 13 clubs, per the Student Union President']],
     eps: [['Write the rules', 'Each team planned its spend around live bidding.'], ['Keep the room guessing', 'Wildcards changed the maths, like a star player ruled out injured halfway through.'], ['Get asked back', 'It ran on time, and students asked for another.']] },
-  titans: { name: 'Match Nights', org: 'TITANS IBS esports club', year: '2019 to 2022', role: 'In-game leader, then event coordinator', img: 'titans', pos: '50% 18%',
+  titans: { name: 'Match Nights', org: 'TITANS IBS esports club', year: '2019 to 2022', role: 'In-game leader, then event coordinator', img: 'titans-page', pos: '100% 30%',
     line: 'College esports, played and then run. Changing one promotion channel took sign-ups from 9 to 40.',
     nums: [['250+', 'players'], ['10+', 'tournaments'], ['9 → 40', 'registrations for one tournament']],
     eps: [['Play first', '1st in a Valorant tournament and 2nd in Counter-Strike, as in-game leader.'], ['Then fill the bracket', 'I moved promotion from social media to the college dashboards students already opened, and sign-ups went up about four times.']] },
@@ -108,15 +107,14 @@ const T = {
 const AMB = { ssl: '#f0327f', beds: '#ff6f91', tbrc: '#17b890', nivia: '#2f7bff', one8: '#c9954a', hyrox: '#4aa3d8', auction: '#4c5cff', titans: '#9a8f7e', oohlala: '#c22f72', store: '#e0a24a', pepper: '#e8703f', astralis: '#ff4b3a' };
 const glow = c => root.style.setProperty('--amb', c);
 const ROWS = { top5: ['ssl', 'beds', 'tbrc', 'nivia', 'one8'], live: ['titans', 'hyrox', 'auction'], data: ['oohlala', 'pepper', 'store', 'astralis'] };
-const POP = { nivia: 'nivia-me', titans: 'titans-me', store: 'store-me' };
-const art = (t, eager, card) => t.art ? t.art() : `<img src="img/${card && t.card || t.img}.webp" alt="" style="--pos:${t.pos}" ${eager ? '' : 'loading="lazy"'}>`;
+const art = (t, eager, at) => t.art ? t.art() : `<img src="img/${t[at] || t.img}.webp" alt="" style="--pos:${t.pos}" ${eager ? '' : 'loading="lazy"'}>`;
 
 /* ---------- rows ---------- */
 for (const el of $$('[data-row]')) {
   const ids = ROWS[el.dataset.row], ranked = el.classList.contains('ranks');
   el.innerHTML = ids.map((id, i) => {
     const t = T[id];
-    return `<button class="card" type="button" data-open="${id}" style="--i:${i}">${ranked ? `<span class="n" aria-hidden="true">${i + 1}</span>` : ''}<span class="art">${art(t, false, true)}${t.video ? `<video src="img/${t.video}.mp4" muted loop playsinline preload="none"></video>` : ''}${POP[id] ? `<img class="pop" src="img/${POP[id]}.webp" alt="" style="--pos:${t.pos}" loading="lazy">` : ''}<span class="cap"><b>${t.name}</b><span>${t.org}. ${ranked ? `${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}` : `${t.nums[0][0]} ${t.nums[0][1]}`}</span></span></span></button>`;
+    return `<button class="card" type="button" data-open="${id}" style="--i:${i}">${ranked ? `<span class="n" aria-hidden="true">${i + 1}</span>` : ''}<span class="art">${art(t, false, 'card')}${t.video ? `<video src="img/${t.video}.mp4" muted loop playsinline preload="none"></video>` : ''}<span class="cap"><b>${t.name}</b><span>${t.org}. ${ranked ? `${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}` : `${t.nums[0][0]} ${t.nums[0][1]}`}</span></span></span></button>`;
   }).join('');
   // arrow keys move along a row, as a TV remote does
   el.addEventListener('keydown', e => {
@@ -147,7 +145,7 @@ for (const c of $$('.card')) {
 
 /* ---------- big screen ---------- */
 const dlg = $('#detail'), stage = $('#stage'), copy = $('#copy'), play = $('#play');
-const PICKS = [{ html: Show.arena(), thumb: '<img src="img/who-analyst.webp" alt="" style="--pos:50% 10%;background:var(--blue)">', copy: copy.innerHTML, label: 'Anudeep Gupta', btn: 'Play from episode 1', go: () => $('#live').scrollIntoView() },
+const PICKS = [{ html: Show.arena(), thumb: '<img src="img/home-thumb.webp" alt="">', copy: copy.innerHTML, label: 'Anudeep Gupta', btn: 'Play from episode 1', go: () => $('#live').scrollIntoView() },
   ...ROWS.top5.map(id => { const t = T[id]; return { html: art(t, true), label: t.name, btn: 'Open this one', go: () => open(id),
     copy: `<h3>${t.name}</h3><p class="meta"><span>${t.org}</span><span>${t.year}</span><span>${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}</span></p><p class="log">${t.line}</p>` }; })];
 stage.innerHTML = PICKS.map(p => p.html).join(''); Show.mount(stage);
@@ -208,7 +206,7 @@ function fill(id) {
   const t = T[id]; if (!t) return; glow(AMB[id]);
   from = document.activeElement;
   box.innerHTML = `<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
-  <div class="top">${POP[id] && !t.card ? `<img class="far" src="img/${t.img}.webp" alt=""><img class="near" src="img/${POP[id]}.webp" alt="">` : art(t, true)}<h3 id="d-title">${t.name}</h3></div>
+  <div class="top">${art(t, true, 'page')}<h3 id="d-title">${t.name}</h3></div>
   <div class="in"><p class="meta"><span>${t.org}</span><span>${t.year}</span></p><p class="log">${t.line}</p>
   <div class="nums">${t.nums.map(n => `<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>
   <ol class="eps">${t.eps.map((e, i) => `<li style="--i:${i}"><i aria-hidden="true">${i + 1}</i><div><b>${e[0]}</b><p>${e[1]}</p></div></li>`).join('')}</ol>
@@ -276,7 +274,7 @@ addEventListener('scroll', later, { passive: true }); lit();
 
 /* ---------- who's watching ---------- */
 // Each profile changes the opening line, the main button and which rows come first.
-const face = (img, bg) => `<i style="background:${bg}"></i><u><img src="img/who-${img}.webp" alt=""></u>`;
+const face = (img, bg) => `<i style="background:${bg}"></i><u><img src="img/who-${img}.webp?v=3" alt=""></u>`;
 const WHO = {
   analyst: { name: 'The analyst', sub: 'Pricing and research', face: face('analyst', 'linear-gradient(160deg,#3f7bff,#123bb0)'), fav: 'tbrc' },
   pitcher: { name: 'The pitcher', sub: 'Sponsors and ad plans', face: face('pitcher', 'linear-gradient(160deg,#a35bff,#4d17b8)'), fav: 'ssl', line: 'I like working out where an advertiser’s money should go, then asking for it. This is how a badminton player ended up pitching sponsors.' },
@@ -299,8 +297,6 @@ function enter(k) {
 const lock = () => outside.forEach(e => e.inert = true);
 $('#me').onclick = () => { lock(); Intro.who(); next(); };
 $('#replay').onclick = () => { lock(); Intro.replay(); next(); };
-$('#calm').onclick = () => { setCalm(!calm()); next(); };
-$('#calm').textContent = calm() ? 'Turn effects on' : 'Turn effects off';
 
 /* ---------- things arrive as you reach them ---------- */
 let seen = null;
@@ -321,7 +317,7 @@ new IntersectionObserver(async (es, io) => {
 }, { rootMargin: '700px' }).observe($('#plan'));
 
 /* ---------- picture wall: you stand inside a ring of screens ---------- */
-const WALL = [['nivia-odc', 'Presenting the India jersey launch plan to NIVIA'], ['conclave-guest', 'With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026'], ['one8-prashant-kohli', 'With Prashant Kohli, Brand Director for one8'], ['smg-auction-team', 'The SMG Club team after the auction draft'], ['iamgame-guest', 'With K. Srinivas Rao, Head of Sports Group at Times of India'], ['viren-rasquinha', 'With Viren Rasquinha, former India hockey captain'], ['sport-india-2026', 'Sport India Conference 2026, Bharat Mandapam'], ['neel-shah', 'With Neel Shah, CEO of Dream Sports Foundation'], ['hudle-ceo', 'With Suhail Narain, founder and CEO of Hudle'], ['iamgame-awards', 'Masters’ Union at the EY I Am Game Sports Awards 2026'], ['nimish-raut', 'With Nimish Raut, who leads esports partnerships at NODWIN Gaming'], ['pro-panja', 'With Parvinn Dabass, owner of the Pro Panja League'], ['smg-night', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming'], ['badminton', 'On court']];
+const WALL = [['nivia-wide', 'Presenting the India jersey launch plan to NIVIA'], ['conclave-guest', 'With Manish, VP, Commercial Partnerships at JioBLAST, at I Am Game 2026'], ['one8-prashant-kohli', 'With Prashant Kohli, Brand Director for one8'], ['iamgame-guest', 'With K. Srinivas Rao, Head of Sports Group at Times of India'], ['viren-rasquinha', 'With Viren Rasquinha, former India hockey captain'], ['sport-india-2026', 'Sport India Conference 2026, Bharat Mandapam'], ['neel-shah', 'With Neel Shah, CEO of Dream Sports Foundation'], ['hudle-ceo', 'With Suhail Narain, founder and CEO of Hudle'], ['iamgame-awards', 'Masters’ Union at the EY I Am Game Sports Awards 2026'], ['nimish-raut', 'With Nimish Raut, who leads esports partnerships at NODWIN Gaming'], ['pro-panja', 'With Parvinn Dabass, owner of the Pro Panja League'], ['smg-night', 'Mentorship dinner with Karndeep Sharma, AVP Marketing at NODWIN Gaming'], ['badminton', 'On court']];
 {
   const wall = $('#wall'), ring = $('#ring3'), N = WALL.length, A = 360 / N; let pos = 0, vel = 0, goal = null, drag = null, on = false, raf = 0, front = -1, last = 0, moved = 0;
   ring.innerHTML = WALL.map((w, i) => `<figure style="--a:${i * A}deg" data-k="${i}"><img src="img/wall/${w[0]}.webp" alt="${w[1]}" loading="lazy" draggable="false"></figure>`).join('');
@@ -345,17 +341,15 @@ const WALL = [['nivia-odc', 'Presenting the India jersey launch plan to NIVIA'],
 }
 /* ---------- trailer, ground, scoreboard ---------- */
 Show.trailer([
-  { c: 'pose-gamer', b: 'I played.', s: 'Badminton for Telangana, then in-game leader of a college esports team' },
+  { f: 'titans-desk', tall: 1, warm: 1, b: 'I played.', s: 'Badminton for Telangana, then in-game leader of a college esports team' },
   { a: 'dots', b: 'I learned to price.', s: '12 clients at $12K each for a database I proposed' },
   { v: 'hyrox-tall', tall: 1, b: 'I ran the floor.', s: 'HYROX Delhi, 10,500 athletes over three days' },
   { v: 'auction', b: 'I ran the room.', s: 'A live cricket auction for 60 students in ten teams' },
-  { i: 'stage', p: '40% 30%', b: 'I pitched.', s: 'Top 3 of 50 teams with an India jersey launch plan' },
+  { i: 'nivia-room', p: '50% 30%', b: 'I pitched.', s: 'Top 3 of 50 teams with an India jersey launch plan' },
   { a: 'track', b: 'I went to sponsors.', s: 'A ₹1–2 Cr title partnership, pitched for a new school league' },
-  { i: 'one8-me', p: '70% 10%', end: 1, b: 'Next, your team.', s: 'Product and Revenue Strategy, Sports' }
+  { f: 'smg-team', end: 1, b: 'Next, your team.', s: 'Product and Revenue Strategy, Sports' }
 ], { dots: artDots, track: artTrack });
 Show.ground(27.5, 43.8); Show.board();
-$('#fxbar').hidden = !calm(); $('#fxon').onclick = () => { setCalm(false); scrollTo(0, 0); history.replaceState(null, '', location.pathname); location.reload(); };
-if (calm()) $('#begin b').textContent = 'Tap to start with effects';
 if (root.classList.contains('gated')) { lock(); dress('analyst'); show(0, true); Intro.start(enter); $('#begin').focus({ preventScroll: true }); }
 else { dress('analyst'); show(0, true); watch(); Intro.start(enter); root.classList.remove('gated'); $('#gate').dataset.step = 'off'; next(); }
 window.appReady = true;

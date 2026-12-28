@@ -10,12 +10,11 @@
 <meta name="theme-color" content="#0b0d17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5cff'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/pose-analyst.webp" as="image">
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="preload" href="img/pose-analyst.webp?v=3" as="image">
+<link rel="stylesheet" href="app.css?v=7">
 <script>
-// Devices with animations off start calm; the opening screen lets the visitor turn effects on.
-(function(d){var c=matchMedia('(prefers-reduced-motion: reduce)').matches,s=null;try{s=localStorage.getItem('jsfx2')}catch(e){}
-if(s)c=s==='off';if(c)d.classList.add('calm');if(!location.hash)d.classList.add('gated');d.classList.add('js');
+// A link straight to a section skips the opening.
+(function(d){if(!location.hash)d.classList.add('gated');d.classList.add('js');
 setTimeout(function(){if(!window.appReady)d.classList.remove('gated','js')},5000)})(document.documentElement)
 </script>
 <script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -33,7 +32,6 @@ setTimeout(function(){if(!window.appReady)d.classList.remove('gated','js')},5000
     <h2>Who do you want to watch?</h2>
     <div id="who"></div>
   </div>
-  <button id="snd" type="button" aria-pressed="true">Sound on</button>
   <button id="skip" type="button">Skip</button>
 </div>
 
@@ -51,7 +49,6 @@ setTimeout(function(){if(!window.appReady)d.classList.remove('gated','js')},5000
 
 <div id="room" aria-hidden="true"></div><div id="head" aria-hidden="true"></div>
 <main>
-<p id="fxbar" hidden><span>Effects are off on this device.</span> <button type="button" id="fxon">Turn effects on</button></p>
 <section class="hero" id="home" aria-label="Featured">
   <div class="stage" id="stage" aria-hidden="true"></div>
   <div class="hero-in">
@@ -172,7 +169,7 @@ setTimeout(function(){if(!window.appReady)d.classList.remove('gated','js')},5000
 </section>
 
 <section class="contact" id="contact" aria-labelledby="h-con">
-  <img src="img/me.webp" alt="Anudeep Gupta in a dark blazer and blue shirt, arms crossed" width="900" height="1350" loading="lazy">
+  <img src="img/me.webp?v=3" alt="Anudeep Gupta in a dark blazer and blue shirt" width="733" height="1100" loading="lazy">
   <div>
     <p class="ep">Next episode</p>
     <h2 id="h-con">Your team and me. Choose your plan.</h2>
@@ -184,12 +181,12 @@ setTimeout(function(){if(!window.appReady)d.classList.remove('gated','js')},5000
 </main>
 
 <footer>
-  <p class="foot"><button type="button" id="replay">Replay the opening</button><button type="button" id="calm"></button></p>
+  <p class="foot"><button type="button" id="replay">Replay the opening</button></p>
 </footer>
 
 <dialog id="detail" aria-labelledby="d-title"><div id="dbox"></div></dialog>
-<script src="intro.js?v=2"></script>
-<script src="show.js?v=1"></script>
-<script src="app.js?v=7"></script>
+<script src="intro.js?v=3"></script>
+<script src="show.js?v=2"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
