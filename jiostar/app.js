@@ -46,7 +46,7 @@ const T = {
     line: 'Seven months of a brand’s real Google Analytics data, read to find where shoppers gave up.',
     nums: [['Top 5', 'of 30 teams'], ['7 months', 'of GA4 data'], ['3', 'ranked fixes, each with a target']],
     eps: [['Find the drop', 'Most shoppers were lost between adding to cart and starting checkout.'], ['Say no to more traffic', 'We argued for fixing those leaks before the brand bought more visits.'], ['Make it testable', 'Every fix had a target, a stop rule and a date to read the result. We presented it to the founders.']] },
-  store: { name: 'The Better Store', org: 'Masters’ Union dropshipping', year: '2026', role: 'Founding team: products, suppliers, pricing, marketing', img: 'store', pos: '50% 22%',
+  store: { name: 'The Better Store', org: 'Masters’ Union dropshipping', year: '2026', role: 'Founding team: products, suppliers, pricing, marketing', pdf: '/me/docs/better-store.pdf', img: 'store', pos: '50% 22%',
     line: 'A campus stall that sold ₹5L+ in six weeks, most of it through a channel I moved us to.',
     nums: [['₹5L+', 'sales in 6 weeks'], ['₹1L', 'profit'], ['~₹4L', 'of the sales came through Meesho']],
     eps: [['Set the price', 'I picked products, negotiated with suppliers and set what we charged.'], ['Change the channel', 'Meta ads were costing too much. Selling through Meesho was my idea, and it brought in most of the sales.'], ['Sell it by hand', 'I ran the social media and sold to customers at the stall.']],
