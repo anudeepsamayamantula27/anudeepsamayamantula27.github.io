@@ -64,7 +64,7 @@ const AMB = { ssl: '#f0327f', beds: '#ff6f91', tbrc: '#17b890', nivia: '#2f7bff'
 const glow = c => root.style.setProperty('--amb', c);
 const ROWS = { top5: ['ssl', 'beds', 'tbrc', 'nivia', 'one8'], live: ['titans', 'hyrox', 'auction'], data: ['oohlala', 'pepper', 'store', 'astralis'] };
 // Every title has a poster (p-), its lettering (t-) and a wide picture without text (h-, or a photo of its own).
-const poster = id => `<img src="img/p-${id}.webp" alt="" loading="lazy">`;
+const poster = id => `<img src="img/p-${id}.webp?v=2" alt="" loading="lazy">`;
 const wide = (t, id) => `<img src="img/${t.img || 'h-' + id}.webp" alt="" style="--pos:${t.pos || '76% 14%'}">`;
 const lettering = (t, id) => `<img class="tl" src="img/t-${id}.webp" alt="${t.name}">`;
 
@@ -105,7 +105,7 @@ for (const c of $$('.card')) {
 /* ---------- big screen ---------- */
 const dlg = $('#detail'), stage = $('#stage'), copy = $('#copy'), play = $('#play');
 const PICKS = [{ html: Show.arena(), thumb: '<img src="img/home-thumb.webp" alt="">', copy: copy.innerHTML, label: 'Anudeep Gupta', btn: 'Play from episode 1', go: () => $('#live').scrollIntoView() },
-  ...ROWS.top5.map(id => { const t = T[id]; return { html: wide(t, id), thumb: `<img src="img/s-${id}.webp" alt="">`, label: t.name, btn: 'Open this one', go: () => open(id),
+  ...ROWS.top5.map(id => { const t = T[id]; return { html: wide(t, id), thumb: `<img src="img/s-${id}.webp?v=2" alt="">`, label: t.name, btn: 'Open this one', go: () => open(id),
     copy: `<h3>${lettering(t, id)}</h3><p class="meta"><span>${t.org}</span><span>${t.year}</span><span>${t.nums[0][0]} ${t.nums[0][1].split(',')[0]}</span></p><p class="log">${t.line}</p>` }; })];
 stage.innerHTML = PICKS.map(p => p.html).join(''); Show.mount(stage);
 $('#picks').innerHTML = PICKS.map((p, i) => `<button type="button" aria-pressed="${!i}" aria-label="${p.label}">${p.thumb}</button>`).join('');
