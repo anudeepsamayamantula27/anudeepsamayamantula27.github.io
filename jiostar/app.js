@@ -102,8 +102,8 @@ const T = {
     eps: [['Go and look', 'I mystery-shopped the stores and interviewed customers.'], ['Score it', 'One index across 7 touchpoints. Pepperfry scored 73.0 against an average of 66.5.'], ['Say what to fix', 'The recommended fixes were modelled to lift the score to 77.5.']] },
   astralis: { name: 'The Astralis Paradox', org: 'Esports strategy', year: '2026', role: 'Solo project', art: artStar,
     line: 'A famous esports team has fans everywhere and still finds it hard to make money.',
-    nums: [['Solo', 'strategy project']],
-    eps: [['Read the accounts', 'I worked out where the club was losing money.'], ['Plan the turnaround', 'An asset-light model, paid membership sold direct to fans, and an India creator plan.']] }
+    nums: [['Solo', 'strategy project'], ['DKK 5.4M', '2024 EBITDA loss at Astralis Nexus, the club’s venue']],
+    eps: [['Read the accounts', 'I worked out where the money went. Salaries cost more than the club earned, and its own venue, Astralis Nexus, lost money in both 2023 and 2024.'], ['Plan the turnaround', 'An asset-light model, paid membership sold direct to fans, and an India creator plan.']] }
 };
 const AMB = { ssl: '#f0327f', beds: '#ff6f91', tbrc: '#17b890', nivia: '#2f7bff', one8: '#c9954a', hyrox: '#4aa3d8', auction: '#4c5cff', titans: '#9a8f7e', oohlala: '#c22f72', store: '#e0a24a', pepper: '#e8703f', astralis: '#ff4b3a' };
 const glow = c => root.style.setProperty('--amb', c);
