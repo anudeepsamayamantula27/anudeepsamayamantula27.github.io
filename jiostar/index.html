@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anudeep Gupta for JioStar Sports</title>
+<meta name="claude:search" content="A job portfolio laid out like a sports streaming app. Browse projects as titles in rows, open one for its episodes and numbers, and try a small ad plan builder. Dark navy screen with a blue to pink accent.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Anudeep Gupta's work in sponsorship, pricing and revenue planning, laid out like a streaming app for JioStar's sports team.">
+<meta name="theme-color" content="#0b0d17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5cff'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/stage.webp" as="image">
+<link rel="stylesheet" href="app.css?v=1">
+<script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#top5">Skip to the work</a>
+
+<nav class="rail" aria-label="Sections">
+  <a class="mark" href="#home" aria-label="Anudeep Gupta, back to the start"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 7l16 9-16 9z"/></svg></a>
+  <div class="tabs" id="tabs">
+    <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+    <a href="#top5"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg><span>Top 5</span></a>
+    <a href="#plan"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Ad plan</span></a>
+    <a href="#live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 000 10M17 7a7 7 0 010 10M4 4a11 11 0 000 16M20 4a11 11 0 010 16"/></svg><span>Live</span></a>
+    <a href="#contact"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span>Contact</span></a>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home" aria-label="Featured">
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="copy" id="copy" aria-live="polite">
+      <h1>Anudeep Gupta</h1>
+      <p class="meta"><span>Gurugram</span><span>English, Hindi, Telugu</span><span>PGP, Sports Management &amp; Gaming</span></p>
+      <p class="log">I price, package and pitch sport. Nearly 3 years in research consulting, then sponsorship and revenue plans for a school league, a football jersey and a training shoe.</p>
+    </div>
+    <div class="acts">
+      <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Start with the top 5</span></button>
+      <a class="ghost" href="https://anudeepgupta.me/me/docs/resume-analyst.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
+  <div class="picks" id="picks" role="group" aria-label="Choose what the big screen shows"></div>
+</section>
+
+<section class="row" id="top5" aria-labelledby="h-top5">
+  <h2 id="h-top5">Top 5 for Product and Revenue Strategy, Sports</h2>
+  <div class="track ranks" data-row="top5"></div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="h-plan">
+  <div class="plan-head">
+    <h2 id="h-plan">Build an ad plan for a cricket season</h2>
+    <p>A small working model of how I'd split an advertiser's money. Pick a goal, set a budget and change any rate.</p>
+  </div>
+  <div class="desk">
+    <form class="brief" id="brief">
+      <fieldset><legend>The advertiser wants to</legend>
+        <div class="goals" id="goals"></div>
+      </fieldset>
+      <label class="bud" for="budget">Budget <output id="budOut" for="budget"></output></label>
+      <input id="budget" type="range" min="0" max="100" value="55">
+      <div class="ends" aria-hidden="true"><span>₹10 lakh</span><span>₹5 Cr</span></div>
+      <fieldset class="rates"><legend>Cost per 1,000 views, in ₹</legend>
+        <div><label for="r-ctv">Connected TV</label><input id="r-ctv" type="number" inputmode="numeric" min="1" max="5000" value="300"></div>
+        <div><label for="r-mob">Mobile video</label><input id="r-mob" type="number" inputmode="numeric" min="1" max="5000" value="100"></div>
+        <div><label for="r-perf">Performance</label><input id="r-perf" type="number" inputmode="numeric" min="1" max="5000" value="50"></div>
+      </fieldset>
+      <p class="fine">These are round placeholder rates, not JioStar's rate card. Type in the real ones.</p>
+    </form>
+    <div class="result" aria-live="polite">
+      <p class="views"><b id="views"></b><span>paid views</span></p>
+      <div class="split" id="split"></div>
+      <p class="why" id="why"></p>
+      <p class="report" id="report"></p>
+    </div>
+  </div>
+</section>
+
+<section class="need" id="need" aria-labelledby="h-need">
+  <h2 id="h-need">Because you're hiring for this</h2>
+  <div id="needs"></div>
+</section>
+
+<section class="row" id="live" aria-labelledby="h-live">
+  <h2 id="h-live">Live events I've run</h2>
+  <div class="track wide" data-row="live"></div>
+</section>
+
+<section class="row" id="data" aria-labelledby="h-data">
+  <h2 id="h-data">Data, research and a business from zero</h2>
+  <div class="track wide" data-row="data"></div>
+</section>
+
+<section class="reviews" aria-labelledby="h-rev">
+  <h2 id="h-rev">Reviews from people I worked with</h2>
+  <div class="revs">
+    <figure><blockquote>“I particularly appreciated his ability to turn intricate data into clear, impactful reports, often identifying subtle patterns that others might overlook.”</blockquote><figcaption><b>Dinesh Thakur</b> Senior Consultant, The Business Research Company</figcaption></figure>
+    <figure><blockquote>“Super dependable, quick to learn, and always brought a positive vibe to the team. Took on challenges without hesitation and delivered every time.”</blockquote><figcaption><b>Suprateek Giri</b> Senior Research Analyst, The Business Research Company</figcaption></figure>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-con">
+  <img src="img/me.webp" alt="Anudeep Gupta in a dark blazer and blue shirt" width="733" height="1100" loading="lazy">
+  <div>
+    <h2 id="h-con">Choose your plan</h2>
+    <div class="plans" id="plans" role="radiogroup" aria-label="Ways to talk"></div>
+    <a class="play go" id="go" target="_blank" rel="noopener"></a>
+    <p class="mail"><button type="button" id="copyMail">Copy email</button> <span>anudeepgupta31@gmail.com</span></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Made by Anudeep Gupta for JioStar's sports team. This is an independent portfolio. It isn't affiliated with or endorsed by JioStar, and uses none of its logos or artwork.</p>
+</footer>
+
+<dialog id="detail" aria-labelledby="d-title"><div id="dbox"></div></dialog>
+<script src="app.js?v=1"></script>
+</body>
+</html>
