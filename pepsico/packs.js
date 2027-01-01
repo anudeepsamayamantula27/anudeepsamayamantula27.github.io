@@ -32,9 +32,9 @@ window.PACKS = {
     eps: ['Most shoppers were lost between adding to cart and starting checkout.', 'We asked the founders to fix that before paying for more visits.', 'Every fix had a target, a stop rule and a date to read the result.'],
     part: 'team of four. I pulled and analysed the data and wrote the recommendation.' },
   voltix: { can: 1, name: 'Voltix', org: 'Focus shot startup', when: 'Oct to Dec 2026', face: 'Bungee', a: '#ffc400', b: '#d17d00', c: '#14213a', strip: '₹10L from an angel', lever: 'Something you drink',
-    line: 'The closest I’ve come to your shelf: a nutraceutical focus shot I co-founded.',
-    facts: [['Raised from an angel investor', '₹10L'], ['Co-founders', '3'], ['Stage reached', 'Pre-seed']],
-    eps: ['We built it in the Masters’ Union Venture Initiation Program.', 'It never reached a shop shelf. The team split after the raise, so I’m an ex-co-founder.'],
+    line: 'The closest I’ve come to your shelf: a nutraceutical focus shot, planned with two co-founders.',
+    facts: [['Planned price, 60 ml', '₹69'], ['Raised from an angel', '₹10L'], ['When I left', 'Not made yet']],
+    eps: ['We worked on it in the Masters’ Union Venture Initiation Program.', 'We planned a 60 ml shot at ₹69. It hadn’t been made when I left the team, so the price was still untested.'],
     part: 'I led marketing, pricing and go-to-market.' },
   resume: { name: 'One Page', org: 'My resume', when: 'PDF', face: 'Shrikhand', a: '#e9eef0', b: '#9fb0b6', c: '#d92b1c', strip: 'Everything else, in one page', facts: [['Pages', '1'], ['Work experience', 'nearly 3 years'], ['Home', 'Hyderabad']], part: 'all of it.' }
 };
