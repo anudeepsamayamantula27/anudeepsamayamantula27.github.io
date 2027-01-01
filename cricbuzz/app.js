@@ -9,14 +9,15 @@
   const look = () => { due = false; const line = innerWidth <= 860 ? innerHeight * .8 : innerHeight * .55; let i = 0; arts.forEach((a, k) => { if (a.getBoundingClientRect().top < line) i = k; }); const b = arts[i].getBoundingClientRect(); ground.slide(Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - innerHeight)))); const over = $('.over').getBoundingClientRect(), phone = innerWidth <= 860, q = calm.matches ? 0 : Math.min(1, Math.max(0, 1 - (over.bottom / innerHeight - (phone ? .48 : 1)) / (phone ? .5 : .8))); ground.cover(i === 7 ? q : 0); $('.sum').style.opacity = i === 7 ? Math.max(0, Math.min(1, phone ? 3 - q * 3.4 : 1 - q * 2.6)) : ''; $('.sum').style.visibility = i === 7 && !phone && q > .4 ? 'hidden' : ''; $('.over').classList.toggle('gone', i === 7 && q > .8); if (i !== on) { on = i; $('.over').dataset.sky = i; ground.go(i); board(i === 7 ? 6 : Math.max(0, i - 1)); mark(i); } };
   addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(look); } }, { passive: true }); addEventListener('resize', look); look();
   /* the logo first, the way the app opens; then its ball drops into the page */
-  const root = document.documentElement, sp = $('#splash');
+  const job = location.hash === '#product', root = document.documentElement, sp = $('#splash');
   if (root.classList.contains('splash')) {
-    scrollTo(0, 0); const svg = sp.firstElementChild, lt = sp.querySelector('.lt'), cb = sp.querySelector('.cb'), bl = sp.querySelector('.bl'); let over = false;
-    const finish = () => { if (over) return; over = window.opened = true; root.classList.remove('splash'); ground.arrive(); };
+    if (!job) scrollTo(0, 0); const svg = sp.firstElementChild, lt = sp.querySelector('.lt'), cb = sp.querySelector('.cb'), bl = sp.querySelector('.bl'); let over = false;
+    const finish = () => { if (over) return; over = window.opened = true; root.classList.remove('splash'); if (job) window.fx?.board(); else ground.arrive(); };
     const ease = 'cubic-bezier(.6,0,.25,1)';
     svg.animate([{ transform: 'scale(.72)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: 'ease-out', fill: 'both' });
-    setTimeout(() => { if (over) return; const b = svg.getBoundingClientRect(), to = ground.rest(), u = b.width / 123.1, k = to.r / (20 * u), cx = b.left + 56 * u, cy = b.top + 20 * u;
+    setTimeout(() => { if (over) return; const b = svg.getBoundingClientRect(), to = job ? { x: innerWidth / 2, y: innerHeight / 2, r: Math.hypot(innerWidth, innerHeight) * .56 } : ground.rest(), u = b.width / 123.1, k = to.r / (20 * u), cx = b.left + 56 * u, cy = b.top + 20 * u;
       svg.style.transformOrigin = `${56 * u}px ${20 * u}px`; lt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: 'both' }); bl.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 520, fill: 'both' });
+      if (job) for (const x of [bl, cb]) x.animate([{ fill: '#fff' }, { fill: '#fff', offset: .5 }, { fill: '#05251d' }], { duration: 540, fill: 'both' });
       svg.animate([{ transform: 'none' }, { transform: `translate(${to.x - cx}px,${to.y - cy}px) scale(${k})` }], { duration: 540, easing: ease, fill: 'both' }).finished.then(finish, finish); }, 950);
     for (const e of ['pointerdown', 'wheel', 'keydown', 'touchmove']) addEventListener(e, finish, { once: true, passive: true });
   } else window.opened = true;
