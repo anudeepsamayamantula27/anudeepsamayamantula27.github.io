@@ -423,3 +423,11 @@ dialog.vt[open]{animation:none}
 .shot:has(.desk2)::after{background:linear-gradient(80deg,rgba(5,6,18,.7),transparent 48%)}
 @media(max-width:820px){.shot .desk2>:is(video,img){width:88%;right:6%;top:30%}.shot .desk2>img{width:auto;max-width:88%;height:auto;max-height:58%;top:33%}.shot .desk2.tall>:is(video,img){height:66%;right:10%;top:36%}.shot:has(.desk2)::after{background:linear-gradient(0deg,rgba(5,6,18,.92) 12%,transparent 62%)}.board{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){.copy .tl{max-width:240px;max-height:124px}.top .tl{max-width:230px;max-height:110px}}
+
+/* JioStar's own logos, always next to words that say whose page this is */
+.jl{display:inline-block;width:auto;height:1.28em;vertical-align:-.4em}
+.to{display:flex;align-items:center;gap:.5em;font-weight:620;font-size:clamp(17px,1.35vw,23px);margin-bottom:clamp(8px,1.4vh,16px)}.to .jl{height:2.1em}
+.g-name span{display:flex;justify-content:center;align-items:center;gap:.5em;margin-top:.55em;font-weight:600;font-size:.5em}.g-name .jl{height:2.3em}
+.plan-head .season{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:#fff;font-weight:620;font-size:clamp(18px,1.4vw,22px)}
+.season .jh{width:auto;height:46px}.season span{display:grid;padding:7px 14px;border-radius:12px;background:#fff}.season span img{width:auto;height:44px}
+@media(max-width:700px){.plan-head .season{gap:8px 10px;font-size:16px}.season .jh{height:34px}.season span{padding:5px 9px;border-radius:9px}.season span img{height:32px}}
