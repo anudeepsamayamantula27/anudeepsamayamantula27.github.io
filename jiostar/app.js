@@ -6,7 +6,7 @@ const SITE = 'https://anudeepgupta.me';
 
 /* ---------- the catalogue ---------- */
 const T = {
-  ssl: { name: 'The Title Pitch', org: 'School Sports League', year: 'Nov 2026 to now', role: 'Sponsorships and operations intern',
+  ssl: { name: 'The Title Partner', org: 'School Sports League', year: 'Nov 2026 to now', role: 'Sponsorships and operations intern',
     line: 'A new school league needed a title partner. I built the deck and pitched it at ₹1–2 Cr.',
     nums: [['₹1–2 Cr', 'title partnership pitched, cash and in kind'], ['1,500', 'students planned for'], ['4 days', 'of play, Jan 2027']],
     eps: [['Build the package', 'I wrote the full SSL’27 sponsor deck for a league with no past season to point to.'], ['Take it to brands', 'The pitch asked for ₹1–2 Cr as a mix of cash and in-kind support. That range is what we asked for, not a signed deal.'], ['Plan what sponsors are buying', 'I also work on the points system, school outreach, travel and bookings.']] },
