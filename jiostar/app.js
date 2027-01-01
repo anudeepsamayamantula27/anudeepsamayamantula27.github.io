@@ -9,7 +9,7 @@ const T = {
   ssl: { name: 'The Title Partner', org: 'School Sports League', year: 'Nov 2026 to now', role: 'Sponsorships and operations intern',
     line: 'A new school league needed a title partner. I built the deck and pitched it at ₹1–2 Cr.',
     nums: [['₹1–2 Cr', 'title partnership pitched, cash and in kind'], ['1,500', 'students planned for'], ['4 days', 'of play, Jan 2027']],
-    eps: [['Build the package', 'I wrote the full SSL’27 sponsor deck for a league with no past season to point to.'], ['Take it to brands', 'The pitch asked for ₹1–2 Cr as a mix of cash and in-kind support, and one8 came on board. That range is what we asked for, not the final value of the deal.'], ['Plan what sponsors are buying', 'I also work on the points system, school outreach, travel and bookings.']] },
+    eps: [['Build the package', 'I wrote the full SSL’27 sponsor deck for a league with no past season to point to.'], ['Take it to brands', 'The pitch asked for ₹1–2 Cr as a mix of cash and in-kind support. That range is what we asked for, not a signed deal.'], ['Plan what sponsors are buying', 'I also work on the points system, school outreach, travel and bookings.']] },
   beds: { name: 'The Unsold Beds', org: 'goSTOPS', year: 'Sep 2026', role: 'I presented the plan to the judges. My three teammates did most of the work behind it', pdf: '/me/docs/gostops-gtm.pdf',
     line: 'Hostel beds and ad slots share a problem: unsold today is gone tomorrow. My team’s plan fills the empty months without cutting the price.',
     nums: [['Top 5', 'of 93 teams'], ['27.5 → 43.8%', 'July to September occupancy, projected'], ['₹11.9 Cr', 'added revenue projected, on ₹8.2 Cr of costs']],
@@ -219,7 +219,7 @@ function plan() {
 $('#brief').addEventListener('input', plan); $('#brief').addEventListener('submit', e => e.preventDefault()); plan();
 
 /* ---------- contact ---------- */
-const WAYS = [['A 15-minute call', 'Pick a time in my calendar.', 'Book the call', 'https://calendar.app.google/GHTx8vktZ8kw6CNe8'], ['The one-pager', 'My resume, as a PDF.', 'Open the resume', SITE + '/jiostar/Anudeep-Gupta-Resume.pdf'], ['A message', 'I reply on LinkedIn.', 'Message on LinkedIn', 'https://www.linkedin.com/in/itsanudeepgupta/']];
+const WAYS = [['A 15-minute call', 'Pick a time in my calendar.', 'Book the call', 'https://calendar.app.google/GHTx8vktZ8kw6CNe8'], ['The one-pager', 'My resume, as a PDF.', 'Open the resume', SITE + '/jiostar/Anudeep-Gupta-Resume.pdf?v=2'], ['A message', 'I reply on LinkedIn.', 'Message on LinkedIn', 'https://www.linkedin.com/in/itsanudeepgupta/']];
 $('#plans').innerHTML = WAYS.map(w => `<button type="button" role="radio"><b>${w[0]}</b><span>${w[1]}</span></button>`).join('');
 const ways = $$('#plans button');
 function pick(i, focus) { ways.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); $('#go').textContent = WAYS[i][2]; $('#go').href = WAYS[i][3]; if (focus) ways[i].focus(); }
