@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calmQ = matchMedia('(prefers-reduced-motion:reduce)'), calm = () => calmQ.matches, root = document.documentElement;
 root.classList.add('js');
-const C = { ink: '#17181d', blue: '#2456f5', skin: '#c8643c', white: '#ffffff', sun: '#ffc21a', red: '#ff5a43', green: '#1fb56c', dusk: '#5f84ff', clay: '#a87a00' };
+const C = { ink: '#17181d', blue: '#3186ff', skin: '#c8643c', white: '#ffffff', sun: '#ffbe00', red: '#fc413d', green: '#00af57', dusk: '#6ea5f7', clay: '#a87a00' };
 
 /* ---------- the dots ----------
    One set of dots draws every picture. Each scene lists where its dots go: [x, y, radius, colour, extra delay].
@@ -16,7 +16,7 @@ for (let i = 0; i < P.d.length; i++) { const ch = P.d[i]; if (ch === '.') contin
 for (let i = spots.length - 1, s = 7; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [spots[i], spots[j]] = [spots[j], spots[i]]; } // same shuffle every time
 const N = spots.length, X = new Float32Array(N), Y = new Float32Array(N), R = new Float32Array(N), FX = new Float32Array(N), FY = new Float32Array(N), FR = new Float32Array(N), D = new Float32Array(N), col = new Array(N).fill('blue'), was = new Array(N).fill('blue');
 
-const GROUND = ['#ffffff', '#0a7d46', '#ffc21a', '#d6321d', '#2456f5', '#17181d'], TEXT = ['#17181d', '#ffffff', '#17181d', '#ffffff', '#ffffff', '#ffffff'], MARK = [C.blue, '#0a7d46', '#ffc21a', '#d6321d', C.blue, '#17181d'];
+const GROUND = ['#ffffff', '#188038', '#ffbe00', '#d93025', '#1a73e8', '#17181d'], TEXT = ['#17181d', '#ffffff', '#17181d', '#ffffff', '#ffffff', '#ffffff'], MARK = [C.blue, '#188038', '#ffbe00', '#d93025', C.blue, '#17181d'];
 let notes = []; // words drawn beside the dots: [text, x, y, size, align, colour, delay]
 const wide = () => innerWidth > 860;
 function frame() { const s = Math.min(box.w, box.h); return { s, cx: box.x + box.w / 2, cy: box.y + box.h / 2 }; }
@@ -120,7 +120,7 @@ document.addEventListener('click', async e => {
   if (calm() || !e.detail) return settle(); // keyboard and reduced motion go straight there
   jumping = true; const x = e.clientX, y = e.clientY, s = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / 20 + 1;
   wipe.style.left = x + 'px'; wipe.style.top = y + 'px';
-  wipe.style.background = { results: '#0a7d46', role: C.sun, pilot: C.ink, work: '#d6321d' }[el.id] || C.blue;
+  wipe.style.background = { results: '#188038', role: C.sun, pilot: C.ink, work: '#d93025' }[el.id] || C.blue;
   try {
     await wipe.animate([{ scale: 0 }, { scale: s }], { duration: 420, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }).finished; settle();
     await new Promise(r => setTimeout(r, 90)); wipe.style.left = '50%'; wipe.style.top = '50%';
