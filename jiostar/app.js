@@ -55,7 +55,7 @@ const T = {
     line: '19 furniture brands, scored the way a shopper sees them.',
     nums: [['#6', 'of 19 on experience'], ['19', 'store visits across NCR'], ['30', 'customer interviews']],
     eps: [['Go and look', 'I mystery-shopped the stores and interviewed customers.'], ['Score it', 'One index across 7 touchpoints. Pepperfry scored 73.0 against an average of 66.5.'], ['Say what to fix', 'The recommended fixes were modelled to lift the score to 77.5.']] },
-  astralis: { name: 'The Astralis Paradox', pos: '90% 14%', org: 'Esports strategy', year: '2026', role: 'Solo project',
+  astralis: { name: 'The Astralis Paradox', pos: '90% 14%', org: 'Esports strategy', year: '2026', role: 'Solo project', pdf: '/me/docs/astralis-paradox.pdf', pdfText: 'Read the case study',
     line: 'A famous esports team has fans everywhere and still finds it hard to make money.',
     nums: [['Solo', 'strategy project'], ['DKK 5.4M', '2024 EBITDA loss at Astralis Nexus, the club’s venue']],
     eps: [['Read the accounts', 'I worked out where the money went. Salaries cost more than the club earned, and its own venue, Astralis Nexus, lost money in both 2023 and 2024.'], ['Plan the turnaround', 'An asset-light model, paid membership sold direct to fans, and an India creator plan.']] }
@@ -173,7 +173,7 @@ function fill(id) {
   <ol class="eps">${t.eps.map((e, i) => `<li style="--i:${i}"><i aria-hidden="true">${i + 1}</i><div><b>${e[0]}</b><p>${e[1]}</p></div></li>`).join('')}</ol>
   ${t.shots ? `<div class="shots">${t.shots.map(s => `<img src="img/${s[0]}.webp" alt="${s[1]}">`).join('')}</div>` : ''}
   <p class="fine">My part: ${t.role}.</p>
-  <div class="dl">${t.pdf ? `<a class="play" href="${SITE + t.pdf}" target="_blank" rel="noopener">Open the full deck</a>` : ''}<button class="ghost" type="button" data-next>Next title</button></div></div>`;
+  <div class="dl">${t.pdf ? `<a class="play" href="${SITE + t.pdf}" target="_blank" rel="noopener">${t.pdfText || 'Open the full deck'}</a>` : ''}<button class="ghost" type="button" data-next>Next title</button></div></div>`;
   $('.x', box).onclick = () => dlg.close();
   $('[data-next]', box).onclick = () => { const all = Object.keys(T), keep = from; open(all[(all.indexOf(id) + 1) % all.length]); from = keep; };
   if (!dlg.open) dlg.showModal();
