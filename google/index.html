@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anudeep Gupta for gTech Ads Programs</title>
+<meta name="claude:search" content="A one-page job portfolio told with coloured dots. Scroll and the dots turn from a portrait into charts of real project results. Includes a small calculator for judging a pilot. White ground with green, yellow, red and blue full-width sections.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Anudeep Gupta's work in research, pilots and planning, for the Strategy and Operations role in gTech Ads Programs.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232456f5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/me.webp" as="image">
+<link rel="stylesheet" href="details.css?v=1">
+<link rel="stylesheet" href="app.css?v=1">
+<script>document.documentElement.classList.add('details');setTimeout(()=>window.details||document.documentElement.classList.remove('details'),3000)</script>
+<script data-goatcounter="https://anudeepgupta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#pilot">Skip to the pilot calculator</a>
+
+<header class="bar">
+  <a class="me" href="#top"><i aria-hidden="true"></i>Anudeep Gupta</a>
+  <nav aria-label="Sections"><a href="#results">Results</a><a href="#pilot">Pilot</a><a href="#work">Work</a><a href="#role">The role</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="story" id="top" aria-label="Results">
+  <div class="stage" aria-hidden="true"><canvas id="dots"></canvas></div>
+  <div class="steps">
+    <article data-scene="0"><div class="hold">
+      <h1>Test it small. Roll out what works.</h1>
+      <p>I’m Anudeep Gupta, from Hyderabad. I spent nearly 3 years in research consulting, where I proposed and built a data product that 12 clients bought.</p>
+      <p>I made this page for the Strategy and Operations role in gTech Ads Programs.</p>
+      <p class="acts"><a class="btn" href="#results" data-magnet>See the results</a><a class="btn line" href="https://anudeepgupta.me/me/docs/resume-analyst.pdf" target="_blank" rel="noopener">Resume</a></p>
+    </div></article>
+
+    <article data-scene="1" id="results"><div class="hold">
+      <h2>600 projects, 12 clients</h2>
+      <p>At The Business Research Company I proposed a database of green hydrogen projects and built it. It tracked more than 600 of them, and 12 clients bought it at $12K each.</p>
+      <p class="key">Small dots are projects. Big dots are clients.</p>
+    </div></article>
+
+    <article data-scene="2"><div class="hold">
+      <h2>From 2 reports a week to 4</h2>
+      <p>I proposed an automated Excel workflow for drafting and got it built, and my output doubled. Reports also went out in 2 to 3 business days, down from 7.</p>
+      <p class="key">The Business Research Company, 2022 to 2025</p>
+    </div></article>
+
+    <article data-scene="3"><div class="hold">
+      <h2>About 100 wrong finish times, then none</h2>
+      <p>At HYROX Delhi, AI was reading finish times from photos, and about 100 came out wrong on day one. I ran the Masters’ Union zone. I pushed to use the official timing data, and the errors stopped.</p>
+      <p class="key">Each dot is 10 athletes. Dark dots are wrong times, and they turn yellow once fixed.</p>
+    </div></article>
+
+    <article data-scene="4"><div class="hold">
+      <h2>A plan to fill empty beds</h2>
+      <p>goSTOPS hostels were 27.5% full from July to September. My team planned for 43.8%, by selling to graduates waiting to start work and to companies booking offsites. We came Top 5 of 93 teams.</p>
+      <p>I presented it. My three teammates did most of the work behind it.</p>
+      <p class="key">Out of every 1,000 beds: white were full, yellow is what we projected. <a href="https://anudeepgupta.me/me/docs/gostops-gtm.pdf" target="_blank" rel="noopener">Open the deck</a></p>
+    </div></article>
+
+    <article data-scene="5"><div class="hold">
+      <h2>100 athletes before a full launch</h2>
+      <p>For one8, my team of four proposed a ₹6L pilot: 100 athletes test the next training shoe for 90 days before it launches. Each target had a number that says go and a number that says stop.</p>
+      <p>I did the research, the model and the deck. We came Top 8 of 60 teams.</p>
+      <p class="key">Each dot is one athlete in the planned squad. <a href="https://anudeepgupta.me/me/docs/one8-proving-ground.pdf" target="_blank" rel="noopener">Open the deck</a></p>
+    </div></article>
+  </div>
+</section>
+
+<section class="pilot" id="pilot" aria-labelledby="h-p">
+  <div class="wrap">
+    <div class="head"><h2 id="h-p" data-reveal="words">Would you roll this one out?</h2>
+    <p data-reveal>Say a team offers big advertisers a new way to get technical help. Half the accounts get it and half don’t. Move the sliders and see when the result is strong enough to act on. I made the numbers up, and the maths is a standard 95% range.</p></div>
+    <div class="lab">
+      <form id="lab" aria-label="Pilot settings">
+        <label for="n">Accounts in each group <output id="o-n"></output></label><input type="range" id="n" min="10" max="200" step="5" value="40">
+        <label for="a">Used the service the old way <output id="o-a"></output></label><input type="range" id="a" min="10" max="80" step="1" value="30">
+        <label for="b">Used it the new way <output id="o-b"></output></label><input type="range" id="b" min="10" max="90" step="1" value="48">
+        <label for="t">Smallest gain worth the effort <output id="o-t"></output></label><input type="range" id="t" min="0" max="20" step="1" value="5">
+        <p class="small">I’d set that last one before the test starts, so nobody moves it afterwards.</p>
+      </form>
+      <div class="seen">
+        <div class="groups"><div><b>Old way</b><canvas id="g-a" aria-hidden="true"></canvas></div><div><b>New way</b><canvas id="g-b" aria-hidden="true"></canvas></div></div>
+        <div class="range" id="range" aria-hidden="true"><span class="rule"><em></em></span><span class="zero"><em>No change</em></span><i></i><u></u></div>
+        <div class="call" id="call" aria-live="polite"><h3></h3><p></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="h-w">
+  <div class="wrap"><h2 id="h-w" data-reveal="words">More work, and what my part was</h2></div>
+  <article class="big">
+    <div class="pic" data-media><img src="img/nivia.webp" alt="Anudeep on stage with a microphone, presenting the NIVIA plan" loading="lazy" width="2400" height="1600"></div>
+    <div class="txt" data-reveal><h3>A launch plan for India’s football jersey</h3>
+      <p>NIVIA asked for a go-to-market plan. I led the team and worked on the research, pricing, budget and sales model. We planned a ₹50L launch and modelled 30,000 jerseys sold in 90 days.</p>
+      <p>The biggest line was ₹12L for performance ads, where a click can become a sale.</p>
+      <p class="res">Top 3 of 50 teams</p><a class="btn line" href="https://anudeepgupta.me/me/docs/nivia-gtm.pdf" target="_blank" rel="noopener">Open the deck</a></div>
+  </article>
+  <div class="wrap trio">
+    <article data-reveal><div class="pic"><img src="img/oohlala.webp" alt="Cover slide: More of the right shoppers, fewer leaks on the way to pay" loading="lazy" width="960" height="540"></div>
+      <h3>Finding where shoppers gave up</h3><p>Oohlala shared seven months of Google Analytics 4 data. Most shoppers were lost between adding to cart and starting checkout. I analysed the data and wrote the recommendation: three fixes, each with a target and a stop rule.</p><p class="res">Top 5 of 30 teams</p></article>
+    <article data-reveal><div class="pic"><img src="img/pepperfry.webp" alt="Cover slide of the Pepperfry study, Beyond the Showroom" loading="lazy" width="1000" height="625"></div>
+      <h3>Scoring 19 furniture brands</h3><p>I ran 19 store visits and 30 customer interviews with my team, then built one score across 7 touchpoints. Pepperfry came sixth, and we modelled fixes to lift its score from 73.0 to 77.5.</p><p class="res"><a href="https://anudeepgupta.me/me/docs/pepperfry-odc.pdf" target="_blank" rel="noopener">Open the deck</a></p></article>
+    <article data-reveal><div class="pic"><img src="img/store.webp" alt="Anudeep behind the Better Store stall on campus" loading="lazy" width="960" height="1280" style="object-position:50% 12%"></div>
+      <h3>A store that sold ₹5L+ in six weeks</h3><p>Meta ads were costing The Better Store too much. Selling on Meesho was my idea, and it brought in about ₹4L of the sales. We made ₹1L in profit.</p><p class="res"><a href="https://anudeepgupta.me/me/docs/better-store.pdf" target="_blank" rel="noopener">Open the deck</a></p></article>
+  </div>
+</section>
+
+<section class="role" id="role" aria-labelledby="h-r">
+  <div class="wrap">
+    <h2 id="h-r" data-reveal="words">What the job needs, and what I’ve done</h2>
+    <dl>
+      <div data-reveal><dt>Make it simpler for sellers to get help</dt><dd>I wrote sample pages whenever sales asked. They got 20% more samples and proposals, and used them to pitch 500 to 600 reports.</dd></div>
+      <div data-reveal><dt>Improve a process</dt><dd>I got a manual drafting job automated, and my weekly output doubled.</dd></div>
+      <div data-reveal><dt>Pilot before scaling</dt><dd>I wrote a 90-day pilot for one8 with go and stop numbers.</dd></div>
+      <div data-reveal><dt>Back advice with data</dt><dd>I used seven months of GA4 data to tell Oohlala’s founders what to fix first.</dd></div>
+      <div data-reveal><dt>Get people to follow without being their boss</dt><dd>I led about 20 volunteers at HYROX, and cleared queues of 80 to 100 athletes in 10 to 15 minutes by moving them around.</dd></div>
+    </dl>
+    <figure class="said" data-reveal><blockquote>“I particularly appreciated his ability to turn intricate data into clear, impactful reports, often identifying subtle patterns that others might overlook.”</blockquote><figcaption>Dinesh Thakur, Senior Consultant, The Business Research Company</figcaption></figure>
+    <div class="short" data-reveal><h3>Where I’m short</h3><p>You ask for 4 years and I have nearly 3. I haven’t worked at a technology company or run ad accounts for clients. What I do have is practice at learning a market fast: 55+ reports across 10 industries.</p></div>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="h-a">
+  <div class="wrap">
+    <div class="abt"><h2 id="h-a" data-reveal="words">Away from the spreadsheet</h2>
+    <p data-reveal>I played badminton for Telangana and led a college esports team. I’m now in the founding batch of Sports Management &amp; Gaming at Masters’ Union, and helping launch a school league for 1,500 students this January. I speak English, Hindi and Telugu.</p></div>
+    <figure data-reveal><div class="pic"><img src="img/court.webp" alt="Anudeep with a teammate on a badminton court" loading="lazy" width="960" height="1280"></div><figcaption>On court</figcaption></figure>
+    <figure data-reveal><div class="pic"><img src="img/hyrox.webp" alt="Crowd at the finish line of HYROX Delhi" loading="lazy" width="1400" height="1050"></div><figcaption>HYROX Delhi, 10,500 athletes over 3 days</figcaption></figure>
+    <figure data-reveal><div class="pic"><img src="img/team.webp" alt="The student club team after the auction" loading="lazy" width="1280" height="960"></div><figcaption>The team behind our IPL auction for 60 students</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <h2 data-reveal="words">Give me one small problem to start with.</h2>
+    <p data-reveal>I’m from Hyderabad and can work from there or Gurugram.</p>
+    <p class="acts" data-reveal><a class="btn" href="mailto:anudeepgupta31@gmail.com" data-magnet>anudeepgupta31@gmail.com</a><a class="btn line" href="https://calendar.app.google/GHTx8vktZ8kw6CNe8" target="_blank" rel="noopener">Book 15 minutes</a><a class="btn line" href="https://www.linkedin.com/in/itsanudeepgupta" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://anudeepgupta.me/me/docs/resume-analyst.pdf" target="_blank" rel="noopener">Resume</a></p>
+  </div>
+</footer>
+<div id="wipe" aria-hidden="true"></div>
+<script src="portrait.js?v=1"></script>
+<script src="details.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

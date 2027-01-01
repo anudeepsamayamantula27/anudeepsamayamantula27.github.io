@@ -1,0 +1,57 @@
+/* Seven website details. Goes with details.js, which explains the attributes. A site sets the tokens in this first rule to its own values. */
+:root{--d-ground:#fff;--d-curtain:#ffc42e;--d-sign:#111;--d-sign-font:system-ui,sans-serif;--d-pill:#111;--d-pill-text:#fff;--d-corner:36px;--d-media:8px;--d-out:cubic-bezier(.23,1,.32,1);--d-both:cubic-bezier(.77,0,.175,1)}
+
+/* 1. Section transitions: the page lifts and uncovers its closing section; a sheet with a curved edge slides over the section before it */
+[data-lift]{position:relative;z-index:1;background:var(--d-ground);border-radius:0 0 var(--d-corner) var(--d-corner)}
+[data-under]{position:sticky;bottom:0;z-index:0;margin-top:calc(var(--d-corner)*-1);padding-top:var(--d-corner)}
+[data-sheet]{position:relative;clip-path:inset(0 round var(--d-corner) var(--d-corner) var(--d-foot,0px) var(--d-foot,0px))}
+[data-lift] [data-sheet]:last-child{--d-foot:var(--d-corner)}
+@supports(animation-timeline:view()){.details [data-sheet]{animation:d-rise linear both;animation-timeline:view();animation-range:entry 0% cover 42%}@keyframes d-rise{from{translate:0 14vh;clip-path:inset(0 round 50% 50% var(--d-foot,0px) var(--d-foot,0px)/46% 46% var(--d-foot,0px) var(--d-foot,0px))}}}
+@media(max-height:640px){[data-under]{position:relative}}
+
+/* 2. Page transitions: a coloured band passes through with a word on it, or a shared picture travels to its new place */
+.d-sign{position:fixed;inset:0;display:grid;place-items:center;font:600 min(15vw,22vh)/1.4 var(--d-sign-font);color:var(--d-sign);view-transition-name:d-sign;pointer-events:none;white-space:nowrap}
+html:is([data-go=forward],[data-go=back])::view-transition{background:var(--d-curtain)}html[data-go=shared]::view-transition{background:var(--d-ground)}
+html[data-go]::view-transition-old(root),html[data-go]::view-transition-new(root){mix-blend-mode:normal}
+html[data-go=forward]::view-transition-old(root){animation:d-leave .95s linear both}html[data-go=forward]::view-transition-new(root){animation:d-enter .95s linear both}html[data-go=forward]::view-transition-new(d-sign){animation:d-pass .95s linear both}
+html[data-go=back]::view-transition-old(root){animation:d-leave-back .95s linear both}html[data-go=back]::view-transition-new(root){animation:d-enter-back .95s linear both}html[data-go=back]::view-transition-new(d-sign){animation:d-pass-back .95s linear both}
+/* in quickly, slow enough in the middle to read the word, out quickly */
+@keyframes d-leave{0%{transform:none;animation-timing-function:cubic-bezier(.7,0,.6,.9)}38%{transform:translateY(-68%);animation-timing-function:linear}58%{transform:translateY(-78%);animation-timing-function:cubic-bezier(.3,.2,.2,1)}100%{transform:translateY(-146%)}}
+@keyframes d-enter{0%{transform:translateY(146%);animation-timing-function:cubic-bezier(.7,0,.6,.9)}38%{transform:translateY(78%);animation-timing-function:linear}58%{transform:translateY(68%);animation-timing-function:cubic-bezier(.3,.2,.2,1)}100%{transform:none}}
+@keyframes d-pass{0%{transform:translateY(73vh);animation-timing-function:cubic-bezier(.7,0,.6,.9)}38%{transform:translateY(5vh);animation-timing-function:linear}58%{transform:translateY(-5vh);animation-timing-function:cubic-bezier(.3,.2,.2,1)}100%{transform:translateY(-73vh)}}
+@keyframes d-leave-back{0%{transform:none;animation-timing-function:cubic-bezier(.7,0,.6,.9)}38%{transform:translateY(68%);animation-timing-function:linear}58%{transform:translateY(78%);animation-timing-function:cubic-bezier(.3,.2,.2,1)}100%{transform:translateY(146%)}}
+@keyframes d-enter-back{0%{transform:translateY(-146%);animation-timing-function:cubic-bezier(.7,0,.6,.9)}38%{transform:translateY(-78%);animation-timing-function:linear}58%{transform:translateY(-68%);animation-timing-function:cubic-bezier(.3,.2,.2,1)}100%{transform:none}}
+@keyframes d-pass-back{0%{transform:translateY(-73vh);animation-timing-function:cubic-bezier(.7,0,.6,.9)}38%{transform:translateY(-5vh);animation-timing-function:linear}58%{transform:translateY(5vh);animation-timing-function:cubic-bezier(.3,.2,.2,1)}100%{transform:translateY(73vh)}}
+html[data-go=shared]::view-transition-old(root){animation:d-fade .22s ease reverse both}html[data-go=shared]::view-transition-new(root){animation:d-fade .42s ease .16s both}@keyframes d-fade{from{opacity:0}}
+::view-transition-group(d-shared){animation-duration:.62s;animation-timing-function:var(--d-both);overflow:clip}::view-transition-old(d-shared),::view-transition-new(d-shared){width:100%;height:100%;object-fit:cover;overflow:clip;animation-duration:.24s;animation-delay:.12s;animation-fill-mode:both}
+
+/* 3. Parallax */
+@supports(animation-timeline:view()){.details [data-depth]{animation:d-drift linear both;animation-timeline:view();animation-range:cover}@keyframes d-drift{from{translate:0 var(--by,16px)}to{translate:0 calc(var(--by,16px)*-1)}}}
+
+/* 4. Scroll animations */
+.details [data-reveal]{transition:opacity .7s ease var(--wait,0ms),translate .9s var(--d-out) var(--wait,0ms)}
+.details [data-reveal]:not(.in,[data-reveal=words],[data-reveal=draw]){opacity:0;translate:0 28px}.details [data-reveal=words]:not(.in,.split){opacity:0}
+.d-w{display:inline-block;overflow:clip;overflow-clip-margin:.14em;vertical-align:top}.d-in{display:inline-block;transition:transform .85s var(--d-out) calc(var(--wait,0ms) + var(--i)*34ms)}
+.details [data-reveal=words]:not(.in) .d-in{transform:translateY(130%)}
+[data-reveal=draw] [pathLength]{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s var(--d-both) var(--wait,0ms),fill-opacity .5s ease calc(var(--wait,0ms) + .75s)}
+.details [data-reveal=draw]:not(.in) [pathLength]{stroke-dashoffset:1;fill-opacity:0}[data-reveal=draw] text{transition:opacity .5s ease calc(var(--wait,0ms) + .9s)}.details [data-reveal=draw]:not(.in) text{opacity:0}
+
+/* 5. Cursor */
+.d-cursor{position:fixed;inset:0;z-index:99;pointer-events:none;contain:strict}.d-cursor i,.d-cursor b{position:absolute;left:0;top:0;opacity:0;transition:opacity .3s ease}
+.d-cursor i>*{display:block;translate:-50% -50%}.d-cursor.on:not(.named) i,.d-cursor.on.named b{opacity:1}
+.d-cursor b{font:600 15px/1 var(--d-sign-font);color:var(--d-pill-text);background:var(--d-pill);border-radius:99px;padding:11px 15px 9px;white-space:nowrap}
+.d-l{display:inline-block}
+
+/* 6. Media showcase */
+[data-media]{overflow:clip}.details [data-media]{transition:clip-path 1s var(--d-both) var(--wait,0ms);clip-path:inset(0 round var(--d-media))}.details [data-media]:not(.in){clip-path:inset(15% 11% round 30px)}
+.details [data-media]>*{transition:scale 1.2s var(--d-out) var(--wait,0ms)}.details [data-media]:not(.in)>*{scale:1.2}
+@supports(animation-timeline:scroll()){.details [data-media=grow].in{animation:d-grow linear both;animation-timeline:scroll();animation-range:0 380px}@keyframes d-grow{from{clip-path:inset(var(--d-from,0 5%) round var(--d-from-round,28px))}to{clip-path:inset(0 round 0px)}}}
+[data-scenes]>:first-child{align-self:start}[data-scenes].pinned>:first-child{position:sticky}
+
+/* 7. Micro interactions: everything that can be pressed gives a little */
+a,button{transition:scale .16s var(--d-out),color .2s ease,background-color .2s ease,opacity .3s ease}a:active,button:active{scale:.97}
+
+/* Still: motion paused by the visitor, "reduce motion", or on paper. Everything is simply there. */
+.still :is([data-reveal],[data-media],[data-media]>*,[data-depth],[data-sheet],.d-in,[pathLength]){opacity:1!important;translate:none!important;scale:none!important;stroke-dashoffset:0!important;fill-opacity:1!important;animation:none!important;transition:none!important}.still .d-in{transform:none!important}.still [data-media]{clip-path:inset(0 round var(--d-media))!important}.still .d-cursor{display:none}
+@media(prefers-reduced-motion:reduce){:is([data-reveal],[data-media],[data-media]>*,[data-depth],[data-sheet],.d-in,[pathLength]){opacity:1!important;translate:none!important;scale:none!important;stroke-dashoffset:0!important;fill-opacity:1!important;animation:none!important;transition:none!important}.d-in{transform:none!important}[data-media]{clip-path:inset(0 round var(--d-media))!important}}
+@media print{:is([data-reveal],[data-media],[data-media]>*,[data-depth],[data-sheet],.d-in,[pathLength]){opacity:1!important;translate:none!important;scale:none!important;clip-path:none!important;stroke-dashoffset:0!important;fill-opacity:1!important;animation:none!important}.d-in{transform:none!important}.d-cursor{display:none}[data-under]{position:static}}
