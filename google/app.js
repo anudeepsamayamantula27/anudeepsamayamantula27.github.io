@@ -63,7 +63,7 @@ function go(n, now = performance.now()) {
   for (const m of notes) last = Math.max(last, m[6]);
   busyUntil = t0 + last + FLY + 60; if (calm()) { t0 = now - 1e5; busyUntil = 0; } wake();
 }
-const ptr = { x: 0, y: 0, on: false, f: 0 }, lens = { x: 0, y: 0, r: 0 };
+const ptr = { x: 0, y: 0, on: false, f: 0 }, lens = { x: 0, y: 0, r: 0 }, home = { x: 0, y: 0 };
 function draw(now) {
   raf = 0; ctx.clearRect(0, 0, W, H); const M = goal.length, e = now - t0, groups = {};
   ptr.f += ((ptr.on ? 1 : 0) - ptr.f) * .14; let moving = now < busyUntil || (ptr.f > .01 && ptr.f < .99) || ptr.moved; ptr.moved = false;
@@ -71,6 +71,7 @@ function draw(now) {
   let lr = 0;
   if (scene === 0 && face) {
     const ready = calm() ? 1 : Math.min(1, Math.max(0, (e - 1500) / 700)), onMe = ptr.on && ptr.x > face.x - 60 && ptr.x < face.x + face.w + 60, hx = face.x + face.w * .6, hy = face.y + face.h * .26;
+    home.x = hx; home.y = hy; // the face always stays a photograph; a second window follows the pointer
     const tx = onMe ? ptr.x : hx, ty = onMe ? ptr.y : hy; if (!lens.r) { lens.x = hx; lens.y = hy; } const k = calm() ? 1 : .16;
     lens.x += (tx - lens.x) * k; lens.y += (ty - lens.y) * k; lens.r = face.h * .235 * ease(ready) || .01; lr = photo.complete && photo.naturalWidth ? lens.r : 0;
     if (Math.abs(tx - lens.x) + Math.abs(ty - lens.y) > .4 || ready < 1) moving = true;
@@ -83,11 +84,11 @@ function draw(now) {
     X[i] = FX[i] + (g[0] - FX[i]) * k + arc; Y[i] = FY[i] + (g[1] - FY[i]) * k - arc; R[i] = FR[i] + (r - FR[i]) * k; col[i] = t > .25 ? c : was[i];
     if (R[i] < .15) continue; let x = X[i], y = Y[i];
     if (push > .01) { const dx = x - ptr.x, dy = y - ptr.y, d = Math.hypot(dx, dy); if (d < pr && d > .1) { const q = (1 - d / pr) ** 2 * pr * .55 * push / d; x += dx * q; y += dy * q; } }
-    if (lr && Math.hypot(x - lens.x, y - lens.y) < lr + 1) continue;
+    if (lr && (Math.hypot(x - lens.x, y - lens.y) < lr + 1 || Math.hypot(x - home.x, y - home.y) < lr + 1)) continue;
     (groups[col[i]] ||= []).push(x, y, R[i]);
   }
   for (const c in groups) { const a = groups[c]; ctx.fillStyle = C[c]; ctx.beginPath(); for (let i = 0; i < a.length; i += 3) { ctx.moveTo(a[i] + a[i + 2], a[i + 1]); ctx.arc(a[i], a[i + 1], a[i + 2], 0, 6.2832); } ctx.fill(); }
-  if (lr > 1) { ctx.save(); ctx.beginPath(); ctx.arc(lens.x, lens.y, lr, 0, 6.2832); ctx.fillStyle = C.sun; ctx.fill(); ctx.clip(); ctx.drawImage(photo, face.x, face.y, face.w, face.h); ctx.restore(); }
+  if (lr > 1) { ctx.save(); ctx.beginPath(); ctx.arc(home.x, home.y, lr, 0, 6.2832); ctx.moveTo(lens.x + lr, lens.y); ctx.arc(lens.x, lens.y, lr, 0, 6.2832); ctx.fillStyle = C.sun; ctx.fill(); ctx.clip(); ctx.drawImage(photo, face.x, face.y, face.w, face.h); ctx.restore(); }
   for (const m of notes) { const a = calm() ? 1 : Math.min(1, Math.max(0, (e - m[6]) / 350)); if (!a) continue; ctx.globalAlpha = a; ctx.fillStyle = m[5]; ctx.font = `700 ${m[3]}px Gabarito, Figtree, sans-serif`; ctx.textAlign = m[4]; ctx.textBaseline = 'middle'; ctx.fillText(m[0], m[1], m[2]); } ctx.globalAlpha = 1;
   if (moving && seen) wake();
 }
