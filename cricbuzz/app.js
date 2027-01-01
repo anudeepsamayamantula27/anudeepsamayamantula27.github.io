@@ -6,8 +6,21 @@
   const mark = i => chips.forEach((c, k) => k === i - 1 ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'));
   ground.onland(i => { if (ground.scene === i) board(Math.min(6, i)); });
   let on = -1, due = false;
-  const look = () => { due = false; const line = innerWidth <= 860 ? innerHeight * .8 : innerHeight * .55; let i = 0; arts.forEach((a, k) => { if (a.getBoundingClientRect().top < line) i = k; }); if (i !== on) { on = i; ground.go(i); board(i === 7 ? 6 : Math.max(0, i - 1)); mark(i); } };
+  const look = () => { due = false; const line = innerWidth <= 860 ? innerHeight * .8 : innerHeight * .55; let i = 0; arts.forEach((a, k) => { if (a.getBoundingClientRect().top < line) i = k; }); const b = arts[i].getBoundingClientRect(); ground.slide(Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - innerHeight)))); const over = $('.over').getBoundingClientRect(), phone = innerWidth <= 860, q = calm.matches ? 0 : Math.min(1, Math.max(0, 1 - (over.bottom / innerHeight - (phone ? .48 : 1)) / (phone ? .5 : .8))); ground.cover(i === 7 ? q : 0); $('.sum').style.opacity = i === 7 ? Math.max(0, Math.min(1, phone ? 3 - q * 3.4 : 1 - q * 2.6)) : ''; $('.sum').style.visibility = i === 7 && !phone && q > .4 ? 'hidden' : ''; $('.over').classList.toggle('gone', i === 7 && q > .8); if (i !== on) { on = i; $('.over').dataset.sky = i; ground.go(i); board(i === 7 ? 6 : Math.max(0, i - 1)); mark(i); } };
   addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(look); } }, { passive: true }); addEventListener('resize', look); look();
+  /* the logo first, the way the app opens; then its ball drops into the page */
+  const root = document.documentElement, sp = $('#splash');
+  if (root.classList.contains('splash')) {
+    scrollTo(0, 0); const svg = sp.firstElementChild, lt = sp.querySelector('.lt'), cb = sp.querySelector('.cb'), bl = sp.querySelector('.bl'); let over = false;
+    const finish = () => { if (over) return; over = window.opened = true; root.classList.remove('splash'); ground.arrive(); };
+    const ease = 'cubic-bezier(.6,0,.25,1)';
+    svg.animate([{ transform: 'scale(.72)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: 'ease-out', fill: 'both' });
+    setTimeout(() => { if (over) return; const b = svg.getBoundingClientRect(), to = ground.rest(), u = b.width / 123.1, k = to.r / (20 * u), cx = b.left + 56 * u, cy = b.top + 20 * u;
+      svg.style.transformOrigin = `${56 * u}px ${20 * u}px`; lt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: 'both' }); bl.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 520, fill: 'both' });
+      svg.animate([{ transform: 'none' }, { transform: `translate(${to.x - cx}px,${to.y - cy}px) scale(${k})` }], { duration: 540, easing: ease, fill: 'both' }).finished.then(finish, finish); }, 950);
+    for (const e of ['pointerdown', 'wheel', 'keydown', 'touchmove']) addEventListener(e, finish, { once: true, passive: true });
+  } else window.opened = true;
+  let lx = 0; $('.over').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ground.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1, lx ? e.clientX - lx : 0); lx = e.clientX; });
 
   /* the alert game. Everything here is invented: pull is the share of waiting fans who open that alert */
   const BALLS = [
@@ -27,21 +40,17 @@
   const end = () => { const m = model(picks), same = picks.every(Boolean); $('#n-b').innerHTML = '<b>20.0</b>'; $('#n-h').textContent = m.sent ? `${m.sent} alert${m.sent > 1 ? 's' : ''}, ${fmt(m.back)} fans back` : 'No alerts, so nobody came back';
     $('#n-p').textContent = same ? `You sent one every ball, and ${fmt(m.off)} fans switched alerts off. They won’t hear from you next match.` : `An alert every ball brings back ${fmt(ALL.back)}, but ${fmt(ALL.off)} switch alerts off. You lost ${fmt(m.off)}. The first thing I’d test is a single alert with one ball left, against the usual result alert.`;
     $('#g-acts').innerHTML = '<button class="btn" id="again" type="button">Play the over again</button>'; $('#again').onclick = () => { at = 0; picks = []; $('#feed').innerHTML = ''; buttons(); nums(); worm(); show(); $('#send').focus({ preventScroll: true }); }; $('#again').focus({ preventScroll: true }); };
-  const nums = () => { const m = model(picks); $('#g-in').textContent = fmt(m.back); $('#g-out').textContent = fmt(m.off); };
-  const pick = v => { const b = BALLS[at], note = $('#note'); picks.push(v ? 1 : 0); note.classList.remove('go'); if (v) { note.querySelector('b').textContent = b.a; note.querySelector('span').textContent = b.n; void note.offsetWidth; note.classList.add('go'); } nums(); worm(); at++; at < 6 ? show() : end(); };
+  const shown = { in: 0, out: 0 }; let run = 0;
+  const nums = () => { const m = model(picks), a = { ...shown }, t0 = performance.now(), id = ++run, step = t => { if (id !== run) return; const k = calm.matches ? 1 : Math.min(1, (t - t0) / 800), e = 1 - (1 - k) ** 3; shown.in = a.in + (m.back - a.in) * e; shown.out = a.out + (m.off - a.out) * e; $('#g-in').textContent = fmt(shown.in); $('#g-out').textContent = fmt(shown.out); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const pick = v => { const b = BALLS[at], note = $('#note'); picks.push(v ? 1 : 0); note.classList.remove('go'); if (v) { note.querySelector('b').textContent = b.a; note.querySelector('span').textContent = b.n; void note.offsetWidth; note.classList.add('go'); window.fx?.alert(); } nums(); worm(); at++; at < 6 ? show() : end(); if (at < 6) window.fx?.event(BALLS[at].r); };
   const buttons = () => { $('#g-acts').innerHTML = '<button class="btn" id="send" type="button">Send the alert</button><button class="btn line" id="hold" type="button">Hold it</button>'; $('#send').onclick = () => pick(true); $('#hold').onclick = () => pick(false); };
   buttons(); worm(); show();
 
   /* the two jobs; /cricbuzz/#product opens on the product one */
-  const tabs = $$('[role=tab]'), open = (t, focus) => { tabs.forEach(b => { const me = b === t; b.setAttribute('aria-selected', me); b.tabIndex = me ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = !me; }); $$('[data-cv]').forEach(a => { a.href = a.href.replace(/Resume-\w+/, t.id === 't-p' ? 'Resume-Product' : 'Resume-Marketing'); }); if (focus) t.focus(); };
+  const tabs = $$('[role=tab]'), open = (t, focus) => { tabs.forEach(b => { const me = b === t; b.setAttribute('aria-selected', me); b.tabIndex = me ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = !me; }); $$('[data-cv]').forEach(a => { a.href = a.href.replace(/Resume-\w+/, t.id === 't-p' ? 'Resume-Product' : 'Resume-Marketing'); }); window.fx?.board(); if (focus) t.focus(); };
   tabs.forEach((b, i) => { b.onclick = () => open(b); b.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); open(tabs[1 - i], true); } }; });
   if (location.hash === '#product') { open(tabs[1]); requestAnimationFrame(() => $('#jobs').scrollIntoView()); }
 
   /* the auction clip plays only while it can be seen */
   const v = $('video'); new IntersectionObserver(([e]) => { if (e.isIntersecting && !calm.matches) v.play().catch(() => {}); else v.pause(); }, { threshold: .3 }).observe(v);
-
-  /* the ball comes back at the end */
-  const cv = $('#last'), c = cv.getContext('2d'); let see = false, spin = 0, prev = 0, wait = 0;
-  const roll = t => { wait = 0; const b = cv.getBoundingClientRect(), D = Math.min(devicePixelRatio || 1, 2.5), w = Math.round(b.width * D), h = Math.round(b.height * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } spin += Math.min(.05, (t - prev) / 1000) * .5; prev = t; c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, b.width, b.height); Ground.ball(c, b.width / 2, b.height / 2, b.width * .49, spin, -.7 + spin * .12); if (see && !calm.matches) wait = requestAnimationFrame(roll); };
-  new IntersectionObserver(([e]) => { see = e.isIntersecting; if (see && !wait) wait = requestAnimationFrame(roll); }).observe(cv);
 })();
