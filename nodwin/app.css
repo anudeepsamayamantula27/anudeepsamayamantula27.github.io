@@ -70,7 +70,9 @@ fieldset{border:0;padding:0}legend,.dial>span{font-weight:600;font-size:17px;pad
 .work{position:relative;background:var(--ink);color:#fff}
 .card{position:relative;min-height:min(100vh,860px);display:grid;align-items:center;overflow:clip;background:var(--deep)}
 .card .pic{position:absolute;inset:var(--bar) 0 0 34%}.card .pic img{width:100%;height:100%;object-fit:cover;transform-origin:50% 0}
-.card:first-child .pic img{object-position:62% 0}.card:nth-child(2) .pic img{object-position:60% 50%}
+.card:first-child .pic img{object-position:62% 0}.card:nth-child(2) .pic img{object-position:50% 20%}
+.see{margin-top:6px}
+.cap{position:absolute;right:0;bottom:calc(clamp(20px,5vh,46px) + clamp(58px,6.6vw,106px));background:#fff;color:var(--ink);font-weight:600;font-size:16px;line-height:1.35;padding:9px 16px}
 .card .slab{position:absolute;inset:0;--w:38vw;--s:calc(100vh*var(--tan));background:var(--purple);clip-path:polygon(0 0,calc(var(--w) + var(--s)) 0,var(--w) 100%,0 100%)}
 .card:nth-child(even) .slab{background:var(--ink)}
 .card.logo{background:#fff}.card.logo .pic{display:grid;place-items:center;padding-left:12%}.card.logo .pic img{width:min(62%,620px);height:auto;object-fit:contain}
@@ -121,12 +123,13 @@ fieldset{border:0;padding:0}legend,.dial>span{font-weight:600;font-size:17px;pad
   .copy .for{position:absolute;bottom:calc(100% + 13vw);left:0;font-size:15px;padding:7px 14px;gap:10px}.copy .for img{width:112px}
   .first .copy>p:nth-of-type(3){display:block}.copy .acts .line{display:none}
   .desk{grid-template-columns:1fr;margin-inline:calc(clamp(40px,10vw,160px)/-4)}.dials{padding:24px 20px}.chart{min-height:300px}
-.card .pic{inset:var(--bar) 0 50% 0}.card:first-child .pic img{object-position:80% 0}.card .slab{clip-path:polygon(0 calc(44% + 12vw),100% 44%,100% 100%,0 100%)}.card{align-items:end;min-height:100svh}.card.logo .pic{padding:60px 0 0}.say{width:auto;margin-inline:20px;padding:0 0 92px;gap:11px}.say h3{font-size:clamp(29px,8.4vw,50px)}.say p{font-size:16px;line-height:1.4}.say .tag{position:absolute;bottom:calc(100% + 15vw);background:#fff;color:var(--ink);padding:6px 12px;left:-20px;font-size:16px}
+.card .pic{inset:var(--bar) 0 50% 0}.card:first-child .pic img{object-position:80% 0}.card .slab{clip-path:polygon(0 calc(44% + 12vw),100% 44%,100% 100%,0 100%)}.card{align-items:end;min-height:100svh}.card.logo .pic{padding:60px 0 0}.cap{top:calc(44% + 12vw + 10px);bottom:auto;left:0;right:auto;padding:6px 12px 6px 20px}.say{width:auto;margin-inline:20px;padding:0 0 92px;gap:11px}.say h3{font-size:clamp(29px,8.4vw,50px)}.say p{font-size:16px;line-height:1.4}.say .see{margin-top:0}.say .see .btn{min-height:46px;padding:8px 22px}.say .tag{position:absolute;bottom:calc(100% + 15vw);background:#fff;color:var(--ink);padding:6px 12px;left:-20px;font-size:16px}
   .draw{grid-template-columns:1fr}.bracket,.cup{display:none}.sweep i{width:60vw}
   .fit dl>div{grid-template-columns:1fr}
   .end .for{font-size:16px;padding:8px 14px;gap:10px}.end .for img{width:130px}
 }
 @media(max-width:860px) and (max-height:700px){.copy p{font-size:15px}.copy{gap:8px}.copy .role{display:none}}
+@media(max-width:860px) and (max-height:760px){.card .pic{bottom:58%}.card .slab{clip-path:polygon(0 calc(36% + 12vw),100% 36%,100% 100%,0 100%)}.say p{font-size:15px;line-height:1.35}.say{gap:8px;padding-bottom:80px}.say .role{display:none}.cap{top:calc(36% + 12vw + 8px)}.say .tag{bottom:calc(100% + 13vw)}}
 
 /* opening: the logo comes together on white, then the screen splits along its slant and the arena lights come on. CSS only, so it always ends */
 .open{position:fixed;inset:0;z-index:100;overflow:clip;animation:gone 0s 2.15s both}
