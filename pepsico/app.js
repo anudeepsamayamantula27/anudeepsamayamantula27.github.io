@@ -18,11 +18,13 @@ const sound = {
   tick() { if (!wake()) return; noise(ac.currentTime, .025, 2400, 5, .16); }
 };
 
+window.shopSound = sound;
+
 /* ---------- shutter ---------- */
-const outside = [$('.board'), $('.strip'), $('main'), $('footer')], lift = $('#lift');
+const outside = [$('.board'), $('#top'), $('.strip'), $('main'), $('footer')], lift = $('#lift');
 let auto = 0;
 function shut(on) { root.classList.toggle('shut', on); outside.forEach(e => e.inert = on); clearTimeout(auto); }
-function openShop(heard) { if (!root.classList.contains('shut')) return; if (heard) sound.shutter(); shut(false); scrollTo({ top: 0, behavior: 'instant' }); setTimeout(() => push(5), calm ? 0 : 500); const f = $('#fridge'); setTimeout(() => { f.classList.add('ajar'); setTimeout(() => f.classList.remove('ajar'), 1500); }, calm ? 0 : 1300); }
+function openShop(heard) { if (!root.classList.contains('shut')) return; if (heard) sound.shutter(); shut(false); setTimeout(() => window.Stage && Stage.start(), 350); scrollTo({ top: 0, behavior: 'instant' }); setTimeout(() => push(5), calm ? 0 : 500); const f = $('#fridge'); new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); push(6); f.classList.add('ajar'); setTimeout(() => f.classList.remove('ajar'), 1700); }, { threshold: .5 }).observe(f); }
 lift.onclick = () => openShop(true);
 addEventListener('wheel', () => openShop(false), { passive: true });
 $('#again').onclick = () => { sound.shutter(); shut(true); setTimeout(() => lift.focus(), 50); };
@@ -115,18 +117,35 @@ function market(k, cost) {
   k.forEach(([p, g], i) => { sales += q[i] * p; profit += q[i] * (p * .85 - g * cost - 1.2); });
   return { q, none, sales, profit };
 }
+// the 1,000 shoppers, five to a dot, walking to whatever they pick
+const dots = Array.from({ length: 200 }, (_, i) => ({ l: -1, x: 0, y: 0, d: (i * 37 % 200) / 200 })); let cwd, cx, cw = 0, cr = 0, aim = null;
+function crowd(v) { const c = v.map(x => Math.round(x / 5)); c[3] += 200 - c.reduce((a, b) => a + b); aim = c; settle(); }
+function settle() {
+  cwd = cwd || $('#crowd'); if (!aim || !cwd) return; const lanes = $$('#who i'), base = cwd.getBoundingClientRect(), w = Math.round(base.width), h = Math.round(base.height); if (!w) return;
+  if (cw !== w || cwd.hh !== h) { const k = Math.min(2, devicePixelRatio || 1); cw = w; cwd.hh = h; cwd.width = w * k; cwd.height = h * k; cx = cwd.getContext('2d'); cx.scale(k, k); }
+  const need = aim.slice(); dots.forEach(d => { if (d.l >= 0 && need[d.l] > 0) need[d.l]--; else d.l = -1; });
+  const t = performance.now(), fill = [0, 0, 0, 0], lr = lanes.map(e => e.getBoundingClientRect()), gap = Math.min(7.4, lr[0].width / 46);
+  dots.forEach(d => { if (d.l < 0) { d.l = need.findIndex(n => n > 0); need[d.l]--; d.new = 1; } const k = fill[d.l]++, r = lr[d.l]; d.x0 = d.x; d.y0 = d.y; d.x1 = r.left - base.left + 4 + Math.floor(k / 3) * gap; d.y1 = r.top - base.top + 5 + k % 3 * 7.5; d.t = t + d.d * (d.new ? 420 : 120); d.hop = d.new ? 1 : 0; d.new = 0; d.r = Math.min(3.1, gap * .43); });
+  if (!cr) cr = requestAnimationFrame(walk);
+}
+function walk(t) {
+  let live = false; cx.clearRect(0, 0, cw, cwd.hh);
+  for (const d of dots) { let p = calm ? 1 : Math.min(1, Math.max(0, (t - d.t) / (d.hop ? 650 : 260))); if (p < 1) live = true; const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; d.x = d.x0 + (d.x1 - d.x0) * e; d.y = d.y0 + (d.y1 - d.y0) * e; cx.fillStyle = [...COL, '#8296aa'][d.l]; cx.beginPath(); cx.arc(d.x + (d.hop ? Math.sin(p * Math.PI) * 26 : 0), d.y - (d.hop ? Math.abs(Math.sin(p * Math.PI * 3)) * 5 : 0), d.r * (d.hop ? 1 + Math.sin(p * Math.PI) * .5 : 1), 0, 7); cx.fill(); }
+  cr = live ? requestAnimationFrame(walk) : 0;
+}
+addEventListener('resize', () => settle());
 const START = market(BASE, .16); let now = BASE.map(x => [...x]), dear = false;
 const rs = n => (n < 0 ? '−' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN'), per = k => k[0] / k[1] * 100;
 $('#packs').innerHTML = NAMES.map((n, i) => `<div class="one" style="--c:${COL[i]}"><div class="slot"><img src="img/${IMG[i]}.webp" alt="" loading="lazy"></div><p class="edge"><b></b><span></span></p>
 <label for="p${i}">${n} price<output for="p${i}"></output></label><input id="p${i}" type="range" min="${LIM[i][0]}" max="${LIM[i][1]}" step="1"><label for="g${i}">Weight<output for="g${i}"></output></label><input id="g${i}" type="range" min="${LIM[i][2]}" max="${LIM[i][3]}" step="1"></div>`).join('');
-$('#who').innerHTML = [...NAMES.map((n, i) => `<div style="--c:${COL[i]}"><span>${n}</span><i></i><b></b></div>`), '<div style="--c:#9aaec1"><span>Walked away</span><i></i><b></b></div>'].join('');
+$('#who').innerHTML = [...NAMES.map((n, i) => `<div style="--c:${COL[i]}"><span>${n}</span><i></i><b></b></div>`), '<div style="--c:#9aaec1"><span>Walked away</span><i></i><b></b></div>'].join('') + '<canvas id="crowd" aria-hidden="true"></canvas>';
 const MOVES = [['Take ₹10 off the big pack', () => now[2][0] = 40], ['Shrink the small one to 21 g', () => now[0][1] = 21], ['Make the small one ₹11', () => now[0][0] = 11], ['Ingredients cost 6% more', () => dear = true], ['Start again', () => {}]];
 $('#moves').innerHTML = MOVES.map(m => `<button type="button">${m[0]}</button>`).join('');
 $$('#moves button').forEach((b, i) => b.onclick = () => { now = BASE.map(x => [...x]); dear = false; MOVES[i][1](); sound.tick(); paint(i); });
 function paint(move = -1) {
   const m = market(now, dear ? .1696 : .16), kept = 1000 - Math.round(m.none), had = 1000 - Math.round(START.none), dp = Math.round(m.profit) - Math.round(START.profit), ds = Math.round(m.sales) - Math.round(START.sales), lost = had - kept;
   $$('.one').forEach((o, i) => { const [p, g] = now[i]; $('.slot', o).style.setProperty('--s', Math.round(16.2 * Math.sqrt(g))); $('.edge b', o).textContent = '₹' + p; $('.edge span', o).textContent = `₹${per(now[i]).toFixed(1)} per 100 g`; const [op, og] = $$('output', o); op.textContent = '₹' + p; og.textContent = g + ' g'; $('#p' + i).value = p; $('#g' + i).value = g; });
-  [...m.q, m.none].forEach((v, i) => { const d = $('#who').children[i]; d.style.setProperty('--w', v / 6.5); $('b', d).textContent = Math.round(v); });
+  [...m.q, m.none].forEach((v, i) => { $('b', $('#who').children[i]).textContent = Math.round(v); }); crowd([...m.q, m.none]);
   $('#sales').textContent = rs(m.sales); $('#profit').textContent = rs(m.profit);
   const say = d => d === 0 ? 'same as the start' : `${rs(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than the start`;
   $('#dsales').textContent = say(ds); $('#dprofit').textContent = say(dp);
@@ -156,12 +175,24 @@ $('#rows').innerHTML = [
   ['Excel and PowerPoint', 'Used through nearly three years of consulting and every deck here.', 'Yes'],
   ['Power BI and Python', 'Power BI for charts, Python from my IBM data science courses.', 'Yes'],
   ['Elasticity modelling', 'Only the small model on this page so far.', 'Learning'],
-  ['FMCG', 'The nearest I’ve come is a focus shot I co-founded.', '0%', 'voltix']
+  ['FMCG', 'The nearest I’ve come is planning a ₹69 focus shot, which wasn’t made before I left.', '0%', 'voltix']
 ].map(r => `<div class="need"><b>${r[0]}</b><p>${r[3] ? `<button type="button" data-open="${r[3]}">${r[1]}</button>` : r[1]}</p><strong>${r[2].replace(/, projected/, '')}</strong></div>`).join('');
 
+/* ---------- headings slam in word by word; numbers roll when reached ---------- */
+$$('main h2').forEach(h => { h.innerHTML = h.textContent.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' '); });
+const roll = (el, to, show, ms = 1100) => { if (calm) return; const t0 = performance.now(), from = to * .35; (function f(t) { const p = Math.min(1, Math.max(0, t - t0) / ms), e = 1 - Math.pow(1 - p, 4); el.textContent = show(from + (to - from) * e); if (p < 1) requestAnimationFrame(f); else el.textContent = show(to); })(t0); };
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const ROLL = { beds() { $$('.pair dd').forEach((d, i) => roll(d, [1069, 1091][i], inr)); setTimeout(() => roll($$('.dorm figcaption b')[1], 43.8, n => n.toFixed(1) + '%', 1900), 500); }, bench() { $$('.mk b').forEach((b, i) => roll(b, +b.textContent, n => n.toFixed(1), 900 + i * 200)); }, ladder() { $$('.tk.ours b').forEach((b, i) => roll(b, [899, 1499, 2499, 4999][i], inr, 900 + i * 250)); } };
+
+/* ---------- loose snacks that fall and turn as you scroll ---------- */
+const DROPS = [['iron', 'chip', 93, 12, 150], ['iron', 'chip', 2, 78, 110], ['iron', 'chip', 47, 90, 90], ['ladder', 'ice', 90, 30, 130], ['ladder', 'ice', 50, 60, 90], ['beds', 'curl', 45, 8, 130], ['beds', 'curl', 94, 80, 150], ['bench', 'lime', 92, 14, 150], ['bench', 'lime', 60, 84, 110], ['shelf', 'chip', 3, 10, 120], ['shelf', 'corn', 94, 16, 140], ['label', 'corn', 94, 72, 170], ['label', 'chip', 80, 88, 120], ['contact', 'ice', 46, 14, 120], ['contact', 'chip', 2, 84, 150], ['contact', 'curl', 52, 80, 130]];
+const falling = DROPS.map(([s, k, x, y, w], i) => { const e = new Image(); e.src = `img/bit-${k}.webp`; e.alt = ''; e.className = 'bit' + (x > 12 && x < 88 ? ' mid' : x < 50 ? ' lft' : ' rgt'); e.loading = 'lazy'; const S = $('#' + s); e.style.cssText = `left:${x}%;top:${y}%;--w:${w}px`; S.prepend(e); return { e, S, v: .25 + (i * .37 % 1) * .5, r: (i % 2 ? 1 : -1) * (.12 + (i * .23 % 1) * .2), a: i * 47 }; });
+let fq = 0; const fall = () => { fq = 0; if (calm) return; for (const f of falling) { const r = f.S.getBoundingClientRect(); if (r.bottom < -300 || r.top > innerHeight + 300) continue; const d = innerHeight / 2 - (r.top + r.height / 2); f.e.style.transform = `translateY(${(d * f.v).toFixed(1)}px) rotate(${(f.a + d * f.r).toFixed(1)}deg)`; } $$('.tape').forEach((t, i) => { const y = t.getBoundingClientRect().top; if (y > -200 && y < innerHeight + 200) t.firstChild.style.setProperty('--x', ((y - innerHeight) * (i ? -.3 : .3)).toFixed(1) + 'px'); }); };
+addEventListener('scroll', () => { if (!fq) fq = requestAnimationFrame(fall); }, { passive: true }); fall();
+
 /* ---------- arriving, tabs, copy ---------- */
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), { threshold: .16 });
-$$('main>section:not(.label):not(.shop)').forEach(s => seen.observe(s));
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); ROLL[e.target.id] && ROLL[e.target.id](); seen.unobserve(e.target); } }), { threshold: .16 });
+$$('main>section').forEach(s => seen.observe(s));
 const hung = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in2'); hung.unobserve(e.target); } }), { threshold: .05 });
 $$('.label .hang').forEach(s => hung.observe(s));
 const tabs = $$('.strip div a'), secs = tabs.map(a => $(a.hash)); let q = 0;
