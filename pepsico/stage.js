@@ -22,17 +22,18 @@ function go(i, heard) {
   flat.src = `img/${a.id}.webp`; flat.classList.toggle('tin', !!a.can); if (show) show.to(i);
 }
 go(0);
+new IntersectionObserver(e => $('#shop').classList.toggle('away', !e[0].isIntersecting)).observe($('#shop'));
 window.Stage = { start() { since = performance.now(); if (show) show.burst(true); } };
-new IntersectionObserver(e => { onScreen = e[0].isIntersecting; if (onScreen && show) show.wake(); }, { threshold: .02 }).observe(stage);
+new IntersectionObserver(e => { onScreen = e[0].isIntersecting; stage.classList.toggle('away', !onScreen); if (onScreen && show) show.wake(); }, { threshold: .02 }).observe(stage);
 if (!calm) setInterval(() => { if (auto && onScreen && !document.hidden && !document.documentElement.classList.contains('shut') && !$('#pack').open && performance.now() - since > 4600) go((now + 1) % ACTS.length); }, 300);
 
 /* ---------- the live part ---------- */
 const force = /[?&]gl=1/.test(location.search);
 function strong() { try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const e = g.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(n); } catch { return false; } }
-if (!calm && (force || strong())) import('./snacks.js').then(build).catch(() => {});
+if (!calm && (force || strong())) import('./snacks.js?v=4').then(build).catch(() => {});
 async function build({ T, studio, packet, can, loose }) {
   const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.toneMapping = T.NoToneMapping;
-  let q = Math.min(devicePixelRatio || 1, 1.5); const sc = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60); studio(r, sc);
+  let q = Math.min(devicePixelRatio || 1, 1.25); const sc = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60); studio(r, sc);
   const L = new T.TextureLoader(), maps = await Promise.all(ACTS.map(a => L.loadAsync(`tex/${a.id}.webp`))), N = small ? 24 : 44, dummy = new T.Object3D();
   const S = ACTS.map((a, i) => {
     const m = maps[i]; m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; const body = a.can ? can(m) : packet(m, 11 + i * 17), g = new T.Group(); g.add(body); g.visible = false; sc.add(g);
@@ -46,7 +47,7 @@ async function build({ T, studio, packet, can, loose }) {
   stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = e.clientX / W * 2 - 1; ty = e.clientY / H * 2 - 1; } });
   const back = x => { x = Math.min(1, Math.max(0, x)) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; }, out5 = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4);
   function frame(t) {
-    const dt = Math.min(.05, (t - last) / 1000); if (last && t - last < 200) { slow += t - last; if (++n === 45) { if (slow / n > 23 && q > .7) { q = Math.max(.7, q - .3); size(); } n = slow = 0; } } last = t;
+    const dt = Math.min(.05, (t - last) / 1000); if (last && t - last < 70) { slow += t - last; if (++n === 40) { if (slow / n > 21 && q > .8) { q = Math.max(.8, q - .2); size(); } n = slow = 0; } } last = t;
     const k = Math.min(1, Math.max(0, scrollY / H)), time = t / 1000, rx = cam.aspect * 2.5 + .9; mx += (tx - mx) * .07; my += (ty - my) * .07;
     cam.position.set(mx * .55, -my * .3, 9 - k * 1.6); cam.lookAt(0, 0, 0);
     S.forEach((s, i) => {
