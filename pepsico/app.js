@@ -67,7 +67,7 @@ function openPack(id, btn) {
   <div class="txt"><h3 id="p-name">${p.name}</h3><p class="org">${p.org}${p.when === 'PDF' ? '' : '. ' + p.when}</p>${p.line ? `<p class="lead">${p.line}</p>` : ''}
   <dl class="facts">${p.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
   ${p.eps ? `<ul>${p.eps.map(e => `<li>${e}</li>`).join('')}</ul><p><b>My part:</b> ${p.part}</p>` : ''}
-  <div class="acts">${p.pdf ? `<a class="btn" href="https://anudeepgupta.me${p.pdf}" target="_blank" rel="noopener">Open the full deck</a>` : ''}${id === 'resume' ? '<a class="btn" href="Anudeep-Gupta-Resume.pdf" target="_blank" rel="noopener">Open my resume</a>' : ''}<button class="btn line" type="button" data-next>Next one</button></div></div></div>`;
+  <div class="acts">${p.pdf ? `<a class="btn" href="https://anudeepgupta.me${p.pdf}" target="_blank" rel="noopener">Open the full deck</a>` : ''}${id === 'resume' ? '<a class="btn" href="Anudeep-Gupta-Resume.pdf?v=2" target="_blank" rel="noopener">Open my resume</a>' : ''}<button class="btn line" type="button" data-next>Next one</button></div></div></div>`;
   const t = $('.turn', box), me = spin = { at: 0, to: 0, held: false, ready: false };
   const draw = () => { const k = ((Math.round(me.at) % 24) + 24) % 24; t.style.backgroundPosition = `${k % 6 * 20}% ${Math.floor(k / 6) * 100 / 3}%`; };
   let r = 0, lt = 0;
