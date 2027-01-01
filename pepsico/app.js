@@ -186,24 +186,9 @@ const ROLL = { beds() { $$('.pair dd').forEach((d, i) => roll(d, [1069, 1091][i]
 
 /* ---------- loose snacks that fall and turn as you scroll ---------- */
 const DROPS = [['iron', 'chip', 93, 12, 150], ['iron', 'chip', 2, 78, 110], ['iron', 'chip', 47, 90, 90], ['ladder', 'ice', 90, 30, 130], ['ladder', 'ice', 50, 60, 90], ['beds', 'curl', 45, 8, 130], ['beds', 'curl', 94, 80, 150], ['bench', 'lime', 92, 14, 150], ['bench', 'lime', 60, 84, 110], ['shelf', 'chip', 3, 10, 120], ['shelf', 'corn', 94, 16, 140], ['label', 'corn', 94, 72, 170], ['label', 'chip', 80, 88, 120], ['contact', 'ice', 46, 14, 120], ['contact', 'chip', 2, 84, 150], ['contact', 'curl', 52, 80, 130]];
-const falling = DROPS.map(([s, k, x, y, w], i) => {
-  const e = new Image(), S = $('#' + s), v = .25 + (i * .37 % 1) * .5, r = (i % 2 ? 1 : -1) * (.12 + (i * .23 % 1) * .2);
-  e.src = `img/bit-${k}.webp?v=4`; e.alt = ''; e.decoding = 'async'; e.className = 'bit' + (x > 12 && x < 88 ? ' mid' : x < 50 ? ' lft' : ' rgt');
-  e.style.cssText = `left:${x}%;top:${y}%;--w:${Math.round(w * 1.3)}px;--y:${Math.round(v * 760)}px;--a:${i * 47 % 360}deg;--t:${Math.round(r * 760)}deg`; S.prepend(e); return { e, S, v, r, a: i * 47 % 360 };
-});
-const tapes = $$('.tape');
-// Chrome and Edge move these on the graphics chip, in step with the scroll (see "falling" in the styles). Other browsers use this.
-if (!calm && !CSS.supports('animation-timeline: view()')) {
-  let fq = 0, at = [];
-  const measure = () => { const o = scrollY; at = [...falling.map(f => f.S), ...tapes].map(s => { const r = s.getBoundingClientRect(); return [r.top + o, r.height]; }); };
-  const fall = () => {
-    fq = 0; const o = scrollY, h = innerHeight;
-    falling.forEach((f, i) => { const [t, n] = at[i]; if (t + n < o - 300 || t > o + h + 300) return; const d = o + h / 2 - t - n / 2; f.e.style.transform = `translate3d(0,${(d * f.v).toFixed(1)}px,0) rotate(${(f.a + d * f.r).toFixed(1)}deg)`; });
-    tapes.forEach((t, i) => { const y = at[falling.length + i][0] - o; if (y > -200 && y < h + 200) t.firstChild.style.setProperty('--x', ((y - h) * (i ? -.3 : .3)).toFixed(1) + 'px'); });
-  };
-  addEventListener('scroll', () => { if (!fq) fq = requestAnimationFrame(fall); }, { passive: true });
-  new ResizeObserver(() => { measure(); fall(); }).observe(document.body);
-}
+const falling = DROPS.map(([s, k, x, y, w], i) => { const e = new Image(); e.src = `img/bit-${k}.webp`; e.alt = ''; e.className = 'bit' + (x > 12 && x < 88 ? ' mid' : x < 50 ? ' lft' : ' rgt'); e.loading = 'lazy'; const S = $('#' + s); e.style.cssText = `left:${x}%;top:${y}%;--w:${w}px`; S.prepend(e); return { e, S, v: .25 + (i * .37 % 1) * .5, r: (i % 2 ? 1 : -1) * (.12 + (i * .23 % 1) * .2), a: i * 47 }; });
+let fq = 0; const fall = () => { fq = 0; if (calm) return; for (const f of falling) { const r = f.S.getBoundingClientRect(); if (r.bottom < -300 || r.top > innerHeight + 300) continue; const d = innerHeight / 2 - (r.top + r.height / 2); f.e.style.transform = `translateY(${(d * f.v).toFixed(1)}px) rotate(${(f.a + d * f.r).toFixed(1)}deg)`; } $$('.tape').forEach((t, i) => { const y = t.getBoundingClientRect().top; if (y > -200 && y < innerHeight + 200) t.firstChild.style.setProperty('--x', ((y - innerHeight) * (i ? -.3 : .3)).toFixed(1) + 'px'); }); };
+addEventListener('scroll', () => { if (!fq) fq = requestAnimationFrame(fall); }, { passive: true }); fall();
 
 /* ---------- arriving, tabs, copy ---------- */
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); ROLL[e.target.id] && ROLL[e.target.id](); seen.unobserve(e.target); } }), { threshold: .16 });
@@ -211,8 +196,7 @@ $$('main>section').forEach(s => seen.observe(s));
 const hung = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in2'); hung.unobserve(e.target); } }), { threshold: .05 });
 $$('.label .hang').forEach(s => hung.observe(s));
 const tabs = $$('.strip div a'), secs = tabs.map(a => $(a.hash)); let q = 0;
-let tops = [], tall = 0, was = -2; new ResizeObserver(() => { const o = scrollY; tops = secs.map(s => s.getBoundingClientRect().top + o); tall = root.scrollHeight; lit(); }).observe(document.body);
-function lit() { q = 0; let k = -1; tops.forEach((t, i) => { if (t - scrollY < innerHeight * .4) k = i; }); if (tall && innerHeight + scrollY > tall - 80) k = secs.length - 1; if (k === was) return; was = k; tabs.forEach((a, i) => { if (a.classList.contains('on') === (i === k)) return; a.classList.toggle('on', i === k); if (i === k) { a.setAttribute('aria-current', 'true'); const b = a.parentNode; b.scrollTo({ left: a.offsetLeft - b.offsetLeft - b.clientWidth / 2 + a.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } else a.removeAttribute('aria-current'); }); }
+function lit() { q = 0; let k = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (innerHeight + scrollY > root.scrollHeight - 80) k = secs.length - 1; tabs.forEach((a, i) => { if (a.classList.contains('on') === (i === k)) return; a.classList.toggle('on', i === k); if (i === k) { a.setAttribute('aria-current', 'true'); const b = a.parentNode; b.scrollTo({ left: a.offsetLeft - b.offsetLeft - b.clientWidth / 2 + a.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } else a.removeAttribute('aria-current'); }); }
 let sy = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(lit); const d = scrollY - sy; sy = scrollY; if (railOn && Math.abs(d) > 4) push(Math.max(-.5, Math.min(.5, d / 160))); }, { passive: true }); lit();
 $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('anudeepgupta31@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Select it to copy'; } setTimeout(() => b.textContent = 'Copy', 1800); };
 window.shopReady = 1;
