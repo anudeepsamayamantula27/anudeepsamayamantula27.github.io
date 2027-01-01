@@ -1,7 +1,7 @@
 // Effects for the lower half: slanted sweeps between sections, project cards that wipe, the bracket, confetti and the closing crowd.
 window.fx = (() => {
   const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)'), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
-  const work = $('.work'), cards = [...document.querySelectorAll('.card')], edge = $('.edge'), plan = $('.plan'), draw = $('.draw'), sweep = $('.sweep'), bar = $('.sweep i'), cuts = [$('.fit'), $('.end')];
+  const work = $('.work'), cards = [...document.querySelectorAll('.card')], edge = $('.edge'), plan = $('.plan'), draw = $('.draw'), met = $('.met'), metIn = met.querySelector('.wrap'), sweep = $('.sweep'), bar = $('.sweep i'), cuts = [$('.fit'), $('.end')];
   const tints = ['#ff8a1f', '#16c4c4', '#ff3d78', '#ffffff', '#a976e8', '#ffc53d'];
   // the tape repeats its line so it can run
   const tapes = cards.map(c => { const p = c.querySelector('.tape p'), t = p.textContent; p.textContent = ''; for (let i = 0; i < 12; i++) { const s = document.createElement('span'); s.textContent = t; if (i) s.setAttribute('aria-hidden', 'true'); p.append(s); } return p; });
@@ -21,10 +21,11 @@ window.fx = (() => {
       tapes.forEach((p, i) => { const s = p.firstChild.offsetWidth + 40; p.style.transform = `translateX(${-((run * 70 + q * 420 + i * 90) % s + s) % s}px)`; });
     }
     if (dr.bottom > 0 && dr.top < H) { const d = clamp((H * .82 - dr.top) / (dr.height + H * .12)); draw.style.setProperty('--d', d.toFixed(4)); draw.style.setProperty('--cup', ease(clamp((d - .86) / .14)).toFixed(3)); }
+    const mr = met.getBoundingClientRect(); if (mr.bottom > 0 && mr.top < H) metIn.style.setProperty('--m', (1 - (1 - clamp((H * .95 - mr.top) / (H * .8))) ** 3).toFixed(4));
     let s = -1; for (const r of cr) { const k = (H - r.top) / H; if (k > .04 && k < .96) s = k; }
     sweep.style.visibility = s < 0 ? 'hidden' : 'visible'; if (s >= 0) bar.style.transform = `translateX(${118 - ease(clamp(s / .7)) * 168}vw) skewX(-11.9deg)`;
   }
-  const on = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? on.add(e.target) : on.delete(e.target)); const was = near; near = on.size > 0; if (near && !was) { t0 = 0; requestAnimationFrame(tick); } if (!near) sweep.style.visibility = 'hidden'; }); [plan, work, $('.fit'), $('.end')].forEach(e => io.observe(e));
+  const on = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? on.add(e.target) : on.delete(e.target)); const was = near; near = on.size > 0; if (near && !was) { t0 = 0; requestAnimationFrame(tick); } if (!near) sweep.style.visibility = 'hidden'; }); [plan, work, met, $('.fit'), $('.end')].forEach(e => io.observe(e));
 
   /* confetti over the page */
   const cv = $('#confetti'), g = cv.getContext('2d'); let bits = [], busy = false, last = 0;

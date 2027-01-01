@@ -83,6 +83,15 @@ fieldset{border:0;padding:0}legend,.dial>span{font-weight:600;font-size:17px;pad
 .on .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}.work.on{height:460vh}
 .on .card{position:absolute;inset:0;min-height:0}.on .edge{display:block;position:absolute;top:0;bottom:0;left:0;width:calc(100vh*var(--tan) + 46px);background:linear-gradient(90deg,#fff 0 26px,var(--purple) 26px);clip-path:polygon(calc(100% - 46px) 0,100% 0,46px 100%,0 100%);transform:translateX(-200vw);will-change:transform}
 
+/* met: two real photos, printed-photo style, sliding in from the sides. Never larger than the files */
+.met{background:#ff8a1f;color:var(--ink);padding:clamp(70px,9vw,130px) 0 clamp(80px,10vw,150px);overflow:clip}
+.met .wrap{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:clamp(24px,3vw,56px);align-items:center;--ph:min(78vh,600px,38vw);--in:calc(1 - var(--m,1))}
+.met h2{color:var(--ink);font-size:clamp(42px,6.2vw,104px);grid-column:1/-1}
+.met figure{margin:0;background:#fff;padding:14px 14px 0;box-shadow:0 18px 40px rgb(66 32 106/.35);transform:translateX(calc(var(--in)*60vw)) rotate(calc(-2.2deg + var(--in)*14deg))}.met figure+figure{transform:translateX(calc(var(--in)*95vw)) rotate(calc(1.8deg + var(--in)*18deg))}
+.met img{display:block;height:var(--ph);width:auto;aspect-ratio:3/4;object-fit:cover}.met figure+figure img{aspect-ratio:960/860}
+.met figcaption{font-weight:600;font-size:17px;line-height:1.35;padding:12px 2px 16px;width:0;min-width:100%}
+@media(max-width:860px){.met .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.met figure{width:84%}.met figure+figure{width:100%}.met img,.met figure+figure img{width:100%;height:auto}}
+
 /* fit */
 .fit{background:var(--purple);color:var(--on);padding:clamp(80px,11vw,170px) 0;position:relative;overflow:clip}
 .fit h2,.end h2{color:#fff}
